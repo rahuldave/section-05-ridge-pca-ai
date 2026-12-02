@@ -1,0 +1,700 @@
+{
+  "tool": "htmpres",
+  "repository": "https://github.com/rahuldave/htmpres",
+  "commit": "c854f4095e5c3b47d0c457bc823f9bd02123e8a7",
+  "git_tree": "12da6959eee62aef213ac5a7415eeafc91e6aaa5",
+  "extension_version": "0.2.0",
+  "quarto_version_checked": "1.8.26",
+  "install": "quarto add a git archive of the exact commit; installed files are vendored here.",
+  "uv_boundary": "Quarto and its bundled Deno/Pandoc are external to the Python uv lock.",
+  "files": [
+    {
+      "path": "_extensions/htmpres/_extension.yml",
+      "sha256": "d6b1c83107b45a97b574ad6b12f4ac658a3a439e1d36f464d256d1349692d3e1"
+    },
+    {
+      "path": "_extensions/htmpres/htmpres.ts",
+      "sha256": "351035f48267c3bbf09cae29b2c1d5af68cc89508c96cc8685dbd40a94fa71e0"
+    },
+    {
+      "path": "_extensions/htmpres/lib/images.mjs",
+      "sha256": "283c28915e612559712fe78742d9e5e0fd488d488332b792dc90f6718ecae075"
+    },
+    {
+      "path": "_extensions/htmpres/lib/preview.mjs",
+      "sha256": "632b02e1bb3deb41f54c2eeba3ee803d3312fda7797ea9c5e24a26e0a97822d2"
+    },
+    {
+      "path": "_extensions/htmpres/lib/render.mjs",
+      "sha256": "f47cda306b12f687ff76052af9c68eec5ca2d5a1df89872fcd12c856886dd3ce"
+    },
+    {
+      "path": "_extensions/htmpres/lib/source.mjs",
+      "sha256": "675ccc6968c0b444277d53e6d8fa734bbc41efd97a07a2789909a36225a427b7"
+    },
+    {
+      "path": "_extensions/htmpres/runtime/htmpres-custom-deck.js",
+      "sha256": "7b467af22329598a39f8821867154c3f23d0cdd5860009eccb3692dd90a0afa7"
+    },
+    {
+      "path": "_extensions/htmpres/runtime/htmpres-interactions.html",
+      "sha256": "b844068be119732f953803fdaafa9bc65b331a998dd121f2d35f15b88692ecff"
+    },
+    {
+      "path": "_extensions/htmpres/runtime/htmpres-math.js",
+      "sha256": "7b93cdc2657163441da29fff1782a51008d5da9112bf4fa78b715de7b6f78f17"
+    },
+    {
+      "path": "_extensions/htmpres/runtime/htmpres-media.css",
+      "sha256": "b132eea021c57cf040379423a82041098cfaf715a554d862a211060ed3f96d96"
+    },
+    {
+      "path": "_extensions/htmpres/runtime/htmpres-semantic.css",
+      "sha256": "42f38cd2f9dd3cd2db35a382635e0f12dd6513e326fa8cb84af83eca3b093e78"
+    },
+    {
+      "path": "_extensions/htmpres/runtime/htmpres-steps.css",
+      "sha256": "1db5c14992a2e6aed59f1f30ae0542d174e029091401c28722889b437d4b5a48"
+    },
+    {
+      "path": "_extensions/htmpres/templates/source.css",
+      "sha256": "0084d78b3b32317f5d72bcedd362546a1f45915e99be19eee0595f0e96beca78"
+    },
+    {
+      "path": "_extensions/htmpres/themes/attribution.mjs",
+      "sha256": "325ae1ca353aa3673afef4eb21d618b2fad1ac13e9fb28c2a5b0866defda04dc"
+    },
+    {
+      "path": "_extensions/htmpres/themes/catalog.json",
+      "sha256": "bf3da27e3a72addffc9a62207e45b482b6a2d10851a7312fd7fb42c9b8bfd38b"
+    },
+    {
+      "path": "_extensions/htmpres/themes/component-defaults.mjs",
+      "sha256": "7f8ac9a10e9ef516ae648c9496b99c69bba641d084b9d9bb5071ed15386bf4a8"
+    },
+    {
+      "path": "_extensions/htmpres/themes/fonts/dm-sans-400-normal.ttf",
+      "sha256": "b0ae3e89a7d3ef2b1838bb4b1ceb0b17cc3435af061eee809d76aa623ff116e9"
+    },
+    {
+      "path": "_extensions/htmpres/themes/fonts/dm-sans-500-normal.ttf",
+      "sha256": "376427b5322148d8de1e03f263bcca4935a2d60ba71d9f94f4947ab664c711ae"
+    },
+    {
+      "path": "_extensions/htmpres/themes/fonts/dm-sans-600-normal.ttf",
+      "sha256": "b79a2ea7a38f33fd96a282fadb9ce97626bb0724a44d21075859f0e50239993a"
+    },
+    {
+      "path": "_extensions/htmpres/themes/fonts/dm-sans-700-normal.ttf",
+      "sha256": "2a8e7f713ee79fbccdef3cef5c787aff47580299f7da60144961e7db2ec08211"
+    },
+    {
+      "path": "_extensions/htmpres/themes/fonts/dmsans-OFL.txt",
+      "sha256": "7ec15e79c59bc14b86436a17e5eb7926b46cbcaeb08e1a7e6c110b415e6eb2a2"
+    },
+    {
+      "path": "_extensions/htmpres/themes/fonts/et-book-bold-line-figures.woff",
+      "sha256": "ea6efd96090dc2d0be0a826d1f2b79b07ca9af21f6483f2f96694b761d669ddc"
+    },
+    {
+      "path": "_extensions/htmpres/themes/fonts/et-book-display-italic-old-style-figures.woff",
+      "sha256": "e5bae09f1cb8391fcd35b903fefd306d5294456872af87674b376fa897ded416"
+    },
+    {
+      "path": "_extensions/htmpres/themes/fonts/et-book-roman-line-figures.woff",
+      "sha256": "be0f2c061cd8c57b38b5edd8c03dac72ca7d87fb5c3f7f5c32ed72dede39a601"
+    },
+    {
+      "path": "_extensions/htmpres/themes/fonts/et-book-roman-old-style-figures.woff",
+      "sha256": "58d154747bfa14725671c667c034066242c19039b9e90180ef46ca5c984a1b05"
+    },
+    {
+      "path": "_extensions/htmpres/themes/fonts/ibm-plex-mono-400-italic.ttf",
+      "sha256": "b8282cd74fb0321912a5f74aae7c0a50ef94af598fae65e6e8c4ad941d9a1fa9"
+    },
+    {
+      "path": "_extensions/htmpres/themes/fonts/ibm-plex-mono-400-normal.ttf",
+      "sha256": "a7fdc993f9f0387caedba4e42521136fa97e4c0837ae6239bf0413ccf8af00c2"
+    },
+    {
+      "path": "_extensions/htmpres/themes/fonts/ibm-plex-mono-500-normal.ttf",
+      "sha256": "4fc14a73ca53ba9d32fd759ae1ca1a3133326035d0dd337862b3ee1633cc156e"
+    },
+    {
+      "path": "_extensions/htmpres/themes/fonts/ibmplexmono-OFL.txt",
+      "sha256": "d741e57d5f865e294df801f96b7b5161a88b211df65887e4358d271c9fc5fb4f"
+    },
+    {
+      "path": "_extensions/htmpres/themes/fonts/inter-400-italic.ttf",
+      "sha256": "ef8f755d933b9310804cc9152f1f18cb2ac460d6b05054ec913d889c9f11f79e"
+    },
+    {
+      "path": "_extensions/htmpres/themes/fonts/inter-400-normal.ttf",
+      "sha256": "1b08e7fc267a5c7e1d614100f604b83e7e8a0be241f0f288faa2b3ac93a683ba"
+    },
+    {
+      "path": "_extensions/htmpres/themes/fonts/inter-600-normal.ttf",
+      "sha256": "e7a1aaf7eda9f2fad4131725fa556265ec75ca7b2d756260173a040363e8d4f7"
+    },
+    {
+      "path": "_extensions/htmpres/themes/fonts/inter-700-normal.ttf",
+      "sha256": "b37284b5701b6b168dfc770aa1a4ac492106422fd3ba76bc7641e37434e8019c"
+    },
+    {
+      "path": "_extensions/htmpres/themes/fonts/inter-OFL.txt",
+      "sha256": "5dd548d31a85f756e01d63e00d7faf1e324103ed3e9102fcbbabf2cc2db6dd39"
+    },
+    {
+      "path": "_extensions/htmpres/themes/fonts/lato-400-italic.ttf",
+      "sha256": "ae2f4abf0bf802b3710c474f05d1a34f086ef57001f5751d03e428e113f5a684"
+    },
+    {
+      "path": "_extensions/htmpres/themes/fonts/lato-400-normal.ttf",
+      "sha256": "f43f1c7780d69792278f04b136c934a0298fc66f2e974bac13dd2e53adc52bde"
+    },
+    {
+      "path": "_extensions/htmpres/themes/fonts/lato-700-normal.ttf",
+      "sha256": "02e8f4be57ddc47cb7882c41b60216b6085b1ceaf717514be2b88fa15396238d"
+    },
+    {
+      "path": "_extensions/htmpres/themes/fonts/lato-OFL.txt",
+      "sha256": "19e7e97ffc31e58fa0e54919b8189b2ddcc6fd75539f387e2822b107b6a51423"
+    },
+    {
+      "path": "_extensions/htmpres/themes/fonts/libre-caslon-display-400-normal.ttf",
+      "sha256": "199b2a7deefd8d7d9bae05d34902c4c6486bd11b8e5d1a22c0cea8862943a5a1"
+    },
+    {
+      "path": "_extensions/htmpres/themes/fonts/librecaslondisplay-OFL.txt",
+      "sha256": "78c9f56e0d8a7ad7b9d26842a8eae728337a8671d8ddc6e889fa10645935dc7b"
+    },
+    {
+      "path": "_extensions/htmpres/themes/fonts/open-sans-400-italic.ttf",
+      "sha256": "1bc0594a83762b2c25d38915a34464b7fec6088298ca22d151757bf98d6700ec"
+    },
+    {
+      "path": "_extensions/htmpres/themes/fonts/open-sans-400-normal.ttf",
+      "sha256": "47ed1cfaa7ffca04a04ab850b2938fd52c09d1b44cfa3e2980878e166b0cbd87"
+    },
+    {
+      "path": "_extensions/htmpres/themes/fonts/open-sans-600-normal.ttf",
+      "sha256": "733eb93b167e6d45de09aa768f6c0355647c2c26f5416dbc7407a08ed41e81c6"
+    },
+    {
+      "path": "_extensions/htmpres/themes/fonts/open-sans-700-normal.ttf",
+      "sha256": "75367e6da7d914eaed87883ba51b2a2b5816b5cdbb39f96ec5c81a5b032bfd5a"
+    },
+    {
+      "path": "_extensions/htmpres/themes/fonts/open-sans-OFL.txt",
+      "sha256": "fbbbcfef55318de350562559b671360de6d597112ecc5c73881b05092db89602"
+    },
+    {
+      "path": "_extensions/htmpres/themes/fonts/source-serif-4-400-italic.ttf",
+      "sha256": "eb04ae6974781ab7145f7ea57838bf0248b6fc0280a5a5e803c1b56f687e7621"
+    },
+    {
+      "path": "_extensions/htmpres/themes/fonts/source-serif-4-400-normal.ttf",
+      "sha256": "f01900495012279f1e95d721c59363395eeffb79ef806eaa4dfa8bd923ccec0b"
+    },
+    {
+      "path": "_extensions/htmpres/themes/fonts/source-serif-4-600-normal.ttf",
+      "sha256": "0b03b227d7edf5addbf0094b88c3aa1d66d9448b2b501ed686eb4818b691c247"
+    },
+    {
+      "path": "_extensions/htmpres/themes/fonts/sourceserif4-OFL.txt",
+      "sha256": "0fd8b796c1c6220a559a5682cfd00d1c8488b428369f7cb70deb671888cef85f"
+    },
+    {
+      "path": "_extensions/htmpres/themes/foundations-contract.schema.json",
+      "sha256": "de7aeac4bcf3839b48e34515547b26d6c4b7ce2f3c2ea3de41b4abed272cb80c"
+    },
+    {
+      "path": "_extensions/htmpres/themes/foundations.mjs",
+      "sha256": "6ba6fef32bc04a755b07e7ef63cd3312141a6f02a040a871008bb77d863cabf4"
+    },
+    {
+      "path": "_extensions/htmpres/themes/foundations/atelier.json",
+      "sha256": "3ec385d97407a81a0c0296742f1e96a6ef4ffa58d23ca5327059389614e6a44c"
+    },
+    {
+      "path": "_extensions/htmpres/themes/foundations/darkly-reading.json",
+      "sha256": "b084c63f7487aeb8e93f690258cd7ab0384529ea6007a30656c4c2423124823d"
+    },
+    {
+      "path": "_extensions/htmpres/themes/foundations/folio.json",
+      "sha256": "55d01ee2b4df07fc32bb058833ff4c267b511854fa1ee338fe2f226fa784ee33"
+    },
+    {
+      "path": "_extensions/htmpres/themes/foundations/litera-reading.json",
+      "sha256": "eddd68b2ae7ebfb4b2f98be61da0f53e1cfe7bb0be8b9acb55a1d54ac139de0d"
+    },
+    {
+      "path": "_extensions/htmpres/themes/foundations/nocturne.json",
+      "sha256": "02381470c683f1002f88f0ef82b07543d3b168bb8dff5f3d7e7557f39cffb5b2"
+    },
+    {
+      "path": "_extensions/htmpres/themes/foundations/pulse-reading.json",
+      "sha256": "272ef2054d08336592d526087db1ae6be86beda2d68d27c3ad2c5e9428ec092d"
+    },
+    {
+      "path": "_extensions/htmpres/themes/foundations/simplex-reading.json",
+      "sha256": "e7b79329b789a89a06183b9de58e03ce2ce76d1fd368403f3bb777aa6206e09b"
+    },
+    {
+      "path": "_extensions/htmpres/themes/foundations/tufte.json",
+      "sha256": "b0cb548a3a28a689450693806eec82f09632610e72828991bd1d74aee68aea85"
+    },
+    {
+      "path": "_extensions/htmpres/themes/foundations/zephyr-reading.json",
+      "sha256": "e426bbf820b70b1a36646df17c5d3e626644b2f17c93601fd68e5dd24a74ccbf"
+    },
+    {
+      "path": "_extensions/htmpres/themes/licenses/atelier-BOOTSTRAP-LICENSE",
+      "sha256": "4620c84ad5ce8602ff65640ed6b7c8b78ebb9e036584f0ebc1ccc88206a4bb51"
+    },
+    {
+      "path": "_extensions/htmpres/themes/licenses/atelier-LICENSE",
+      "sha256": "2f32e9058e5d102b484b05a8fefa046b61602aa7c6bf549846a495bf794ea0a7"
+    },
+    {
+      "path": "_extensions/htmpres/themes/licenses/atelier-dmsans-OFL.txt",
+      "sha256": "7ec15e79c59bc14b86436a17e5eb7926b46cbcaeb08e1a7e6c110b415e6eb2a2"
+    },
+    {
+      "path": "_extensions/htmpres/themes/licenses/atelier-ibmplexmono-OFL.txt",
+      "sha256": "d741e57d5f865e294df801f96b7b5161a88b211df65887e4358d271c9fc5fb4f"
+    },
+    {
+      "path": "_extensions/htmpres/themes/licenses/bootstrap-LICENSE",
+      "sha256": "4620c84ad5ce8602ff65640ed6b7c8b78ebb9e036584f0ebc1ccc88206a4bb51"
+    },
+    {
+      "path": "_extensions/htmpres/themes/licenses/bootswatch-LICENSE",
+      "sha256": "af0520cd61f5231a8e158cbbeb79c837f8d65d0b288c14fae8d648f9e6204ce1"
+    },
+    {
+      "path": "_extensions/htmpres/themes/licenses/darkly-reading-BOOTSTRAP-LICENSE",
+      "sha256": "4620c84ad5ce8602ff65640ed6b7c8b78ebb9e036584f0ebc1ccc88206a4bb51"
+    },
+    {
+      "path": "_extensions/htmpres/themes/licenses/darkly-reading-BOOTSWATCH-LICENSE",
+      "sha256": "af0520cd61f5231a8e158cbbeb79c837f8d65d0b288c14fae8d648f9e6204ce1"
+    },
+    {
+      "path": "_extensions/htmpres/themes/licenses/darkly-reading-LICENSE",
+      "sha256": "046dc06f2aad319757fba6a3747da64c73d30745b22a0d4972a21660d9626d46"
+    },
+    {
+      "path": "_extensions/htmpres/themes/licenses/darkly-reading-READING-LICENSE",
+      "sha256": "046dc06f2aad319757fba6a3747da64c73d30745b22a0d4972a21660d9626d46"
+    },
+    {
+      "path": "_extensions/htmpres/themes/licenses/darkly-reading-ibmplexmono-OFL.txt",
+      "sha256": "d741e57d5f865e294df801f96b7b5161a88b211df65887e4358d271c9fc5fb4f"
+    },
+    {
+      "path": "_extensions/htmpres/themes/licenses/darkly-reading-lato-OFL.txt",
+      "sha256": "19e7e97ffc31e58fa0e54919b8189b2ddcc6fd75539f387e2822b107b6a51423"
+    },
+    {
+      "path": "_extensions/htmpres/themes/licenses/folio-BOOTSTRAP-LICENSE",
+      "sha256": "4620c84ad5ce8602ff65640ed6b7c8b78ebb9e036584f0ebc1ccc88206a4bb51"
+    },
+    {
+      "path": "_extensions/htmpres/themes/licenses/folio-LICENSE",
+      "sha256": "2f32e9058e5d102b484b05a8fefa046b61602aa7c6bf549846a495bf794ea0a7"
+    },
+    {
+      "path": "_extensions/htmpres/themes/licenses/folio-dmsans-OFL.txt",
+      "sha256": "7ec15e79c59bc14b86436a17e5eb7926b46cbcaeb08e1a7e6c110b415e6eb2a2"
+    },
+    {
+      "path": "_extensions/htmpres/themes/licenses/folio-ibmplexmono-OFL.txt",
+      "sha256": "d741e57d5f865e294df801f96b7b5161a88b211df65887e4358d271c9fc5fb4f"
+    },
+    {
+      "path": "_extensions/htmpres/themes/licenses/folio-librecaslondisplay-OFL.txt",
+      "sha256": "78c9f56e0d8a7ad7b9d26842a8eae728337a8671d8ddc6e889fa10645935dc7b"
+    },
+    {
+      "path": "_extensions/htmpres/themes/licenses/folio-sourceserif4-OFL.txt",
+      "sha256": "0fd8b796c1c6220a559a5682cfd00d1c8488b428369f7cb70deb671888cef85f"
+    },
+    {
+      "path": "_extensions/htmpres/themes/licenses/litera-reading-BOOTSTRAP-LICENSE",
+      "sha256": "4620c84ad5ce8602ff65640ed6b7c8b78ebb9e036584f0ebc1ccc88206a4bb51"
+    },
+    {
+      "path": "_extensions/htmpres/themes/licenses/litera-reading-BOOTSWATCH-LICENSE",
+      "sha256": "af0520cd61f5231a8e158cbbeb79c837f8d65d0b288c14fae8d648f9e6204ce1"
+    },
+    {
+      "path": "_extensions/htmpres/themes/licenses/litera-reading-LICENSE",
+      "sha256": "6b56df744c53c8c74b901efc790e416f158577a77c911c6c99ab887b7c468418"
+    },
+    {
+      "path": "_extensions/htmpres/themes/licenses/litera-reading-READING-LICENSE",
+      "sha256": "6b56df744c53c8c74b901efc790e416f158577a77c911c6c99ab887b7c468418"
+    },
+    {
+      "path": "_extensions/htmpres/themes/licenses/litera-reading-ibmplexmono-OFL.txt",
+      "sha256": "d741e57d5f865e294df801f96b7b5161a88b211df65887e4358d271c9fc5fb4f"
+    },
+    {
+      "path": "_extensions/htmpres/themes/licenses/nocturne-BOOTSTRAP-LICENSE",
+      "sha256": "4620c84ad5ce8602ff65640ed6b7c8b78ebb9e036584f0ebc1ccc88206a4bb51"
+    },
+    {
+      "path": "_extensions/htmpres/themes/licenses/nocturne-LICENSE",
+      "sha256": "2f32e9058e5d102b484b05a8fefa046b61602aa7c6bf549846a495bf794ea0a7"
+    },
+    {
+      "path": "_extensions/htmpres/themes/licenses/nocturne-dmsans-OFL.txt",
+      "sha256": "7ec15e79c59bc14b86436a17e5eb7926b46cbcaeb08e1a7e6c110b415e6eb2a2"
+    },
+    {
+      "path": "_extensions/htmpres/themes/licenses/nocturne-ibmplexmono-OFL.txt",
+      "sha256": "d741e57d5f865e294df801f96b7b5161a88b211df65887e4358d271c9fc5fb4f"
+    },
+    {
+      "path": "_extensions/htmpres/themes/licenses/nocturne-sourceserif4-OFL.txt",
+      "sha256": "0fd8b796c1c6220a559a5682cfd00d1c8488b428369f7cb70deb671888cef85f"
+    },
+    {
+      "path": "_extensions/htmpres/themes/licenses/pulse-reading-BOOTSTRAP-LICENSE",
+      "sha256": "4620c84ad5ce8602ff65640ed6b7c8b78ebb9e036584f0ebc1ccc88206a4bb51"
+    },
+    {
+      "path": "_extensions/htmpres/themes/licenses/pulse-reading-BOOTSWATCH-LICENSE",
+      "sha256": "af0520cd61f5231a8e158cbbeb79c837f8d65d0b288c14fae8d648f9e6204ce1"
+    },
+    {
+      "path": "_extensions/htmpres/themes/licenses/pulse-reading-LICENSE",
+      "sha256": "edbb3e836c1f58537d2419bbc4a9eba003c7f37fe6a54eaa95bd8949177bcd74"
+    },
+    {
+      "path": "_extensions/htmpres/themes/licenses/pulse-reading-READING-LICENSE",
+      "sha256": "edbb3e836c1f58537d2419bbc4a9eba003c7f37fe6a54eaa95bd8949177bcd74"
+    },
+    {
+      "path": "_extensions/htmpres/themes/licenses/pulse-reading-ibmplexmono-OFL.txt",
+      "sha256": "d741e57d5f865e294df801f96b7b5161a88b211df65887e4358d271c9fc5fb4f"
+    },
+    {
+      "path": "_extensions/htmpres/themes/licenses/simplex-reading-BOOTSTRAP-LICENSE",
+      "sha256": "4620c84ad5ce8602ff65640ed6b7c8b78ebb9e036584f0ebc1ccc88206a4bb51"
+    },
+    {
+      "path": "_extensions/htmpres/themes/licenses/simplex-reading-BOOTSWATCH-LICENSE",
+      "sha256": "af0520cd61f5231a8e158cbbeb79c837f8d65d0b288c14fae8d648f9e6204ce1"
+    },
+    {
+      "path": "_extensions/htmpres/themes/licenses/simplex-reading-LICENSE",
+      "sha256": "e7046a4da350799e60a47cbf9954383900a118c4be66b45d0802f54dd1ba92e2"
+    },
+    {
+      "path": "_extensions/htmpres/themes/licenses/simplex-reading-READING-LICENSE",
+      "sha256": "e7046a4da350799e60a47cbf9954383900a118c4be66b45d0802f54dd1ba92e2"
+    },
+    {
+      "path": "_extensions/htmpres/themes/licenses/simplex-reading-ibmplexmono-OFL.txt",
+      "sha256": "d741e57d5f865e294df801f96b7b5161a88b211df65887e4358d271c9fc5fb4f"
+    },
+    {
+      "path": "_extensions/htmpres/themes/licenses/simplex-reading-open-sans-OFL.txt",
+      "sha256": "fbbbcfef55318de350562559b671360de6d597112ecc5c73881b05092db89602"
+    },
+    {
+      "path": "_extensions/htmpres/themes/licenses/tufte-LICENSE",
+      "sha256": "46ee34d6a00a975a506db5b0faa0cc99acd3154cd52a09d0309a224979898d02"
+    },
+    {
+      "path": "_extensions/htmpres/themes/licenses/zephyr-reading-BOOTSTRAP-LICENSE",
+      "sha256": "4620c84ad5ce8602ff65640ed6b7c8b78ebb9e036584f0ebc1ccc88206a4bb51"
+    },
+    {
+      "path": "_extensions/htmpres/themes/licenses/zephyr-reading-BOOTSWATCH-LICENSE",
+      "sha256": "af0520cd61f5231a8e158cbbeb79c837f8d65d0b288c14fae8d648f9e6204ce1"
+    },
+    {
+      "path": "_extensions/htmpres/themes/licenses/zephyr-reading-LICENSE",
+      "sha256": "7e5570620fafd604efd27ef20a976acd96fd3b3bea5c4c2334a32dc85100aed8"
+    },
+    {
+      "path": "_extensions/htmpres/themes/licenses/zephyr-reading-READING-LICENSE",
+      "sha256": "7e5570620fafd604efd27ef20a976acd96fd3b3bea5c4c2334a32dc85100aed8"
+    },
+    {
+      "path": "_extensions/htmpres/themes/licenses/zephyr-reading-ibmplexmono-OFL.txt",
+      "sha256": "d741e57d5f865e294df801f96b7b5161a88b211df65887e4358d271c9fc5fb4f"
+    },
+    {
+      "path": "_extensions/htmpres/themes/licenses/zephyr-reading-inter-OFL.txt",
+      "sha256": "5dd548d31a85f756e01d63e00d7faf1e324103ed3e9102fcbbabf2cc2db6dd39"
+    },
+    {
+      "path": "_extensions/htmpres/themes/matches.mjs",
+      "sha256": "8749a0e050609a695dd553cc796d975114534084791c853ded10a5e67ab69449"
+    },
+    {
+      "path": "_extensions/htmpres/themes/themes.mjs",
+      "sha256": "505467dcf620c332e82ba2d8f3b28c768e7916aeea78306913ddf6f5e12aa888"
+    },
+    {
+      "path": "_extensions/htmpres/vendor/katex/LICENSE",
+      "sha256": "766ccc1f306c885aa45542a9846bbd0a505b27a0374f146778171c2254ce18e3"
+    },
+    {
+      "path": "_extensions/htmpres/vendor/katex/fonts/KaTeX_AMS-Regular.ttf",
+      "sha256": "68534840bcfdd2bffb6f0e8deb48684dd01e7f04ea2813267577afb906de1d13"
+    },
+    {
+      "path": "_extensions/htmpres/vendor/katex/fonts/KaTeX_AMS-Regular.woff",
+      "sha256": "30da91e84c893f875e252689faebdc590b2871145e8adc7f9a9d4dbd8ce0b251"
+    },
+    {
+      "path": "_extensions/htmpres/vendor/katex/fonts/KaTeX_AMS-Regular.woff2",
+      "sha256": "0cdd387c9590a1a9f9794560022dbb59654a7d86f187aa0c81495ad42d3a7308"
+    },
+    {
+      "path": "_extensions/htmpres/vendor/katex/fonts/KaTeX_Caligraphic-Bold.ttf",
+      "sha256": "07d8e303ce4fc12b4bb54f1004170dd190a1f3db45d400fe68060df3e0897268"
+    },
+    {
+      "path": "_extensions/htmpres/vendor/katex/fonts/KaTeX_Caligraphic-Bold.woff",
+      "sha256": "1ae6bd7475590e97e7f145a89e09ccde322f7a6bc0b91607b1c8b8ee28290fed"
+    },
+    {
+      "path": "_extensions/htmpres/vendor/katex/fonts/KaTeX_Caligraphic-Bold.woff2",
+      "sha256": "de7701e42cf1f4cf0b766c03fb27977207eee2f4fd5d76fa82188406da43ea4c"
+    },
+    {
+      "path": "_extensions/htmpres/vendor/katex/fonts/KaTeX_Caligraphic-Regular.ttf",
+      "sha256": "ed0b74372feefcbb9c0666b2e210da37b7e49fa7fbbf3eeb11db5f693dacfbb7"
+    },
+    {
+      "path": "_extensions/htmpres/vendor/katex/fonts/KaTeX_Caligraphic-Regular.woff",
+      "sha256": "3398dd02302557a793f2863f88e02d96ce10df2abffa07c8e9fa90775116e65c"
+    },
+    {
+      "path": "_extensions/htmpres/vendor/katex/fonts/KaTeX_Caligraphic-Regular.woff2",
+      "sha256": "5d53e70ad607c2352162dec9e0923fb54ecdafaccbf604cd8dcf7d00facb989b"
+    },
+    {
+      "path": "_extensions/htmpres/vendor/katex/fonts/KaTeX_Fraktur-Bold.ttf",
+      "sha256": "9163df9c7122432e6495b4229fa9071cf9ae86a758ae5efc4924ec2e1a6dbce1"
+    },
+    {
+      "path": "_extensions/htmpres/vendor/katex/fonts/KaTeX_Fraktur-Bold.woff",
+      "sha256": "9be7ceb88004ab8ad124082246fbfcca4091e36385d4ec6ed1df67375dad50fb"
+    },
+    {
+      "path": "_extensions/htmpres/vendor/katex/fonts/KaTeX_Fraktur-Bold.woff2",
+      "sha256": "74444efd593c005e3f4573b44524704c0af0a937fe911cca9e94068d0d140d3f"
+    },
+    {
+      "path": "_extensions/htmpres/vendor/katex/fonts/KaTeX_Fraktur-Regular.ttf",
+      "sha256": "1e6f9579e90e2cac37f8f60a597c436e075c114385652b7cbeb0dec0421291b3"
+    },
+    {
+      "path": "_extensions/htmpres/vendor/katex/fonts/KaTeX_Fraktur-Regular.woff",
+      "sha256": "5e28753be717dac97f559f49bc10be9cf3c124ddcabda6659d11cb68febc6463"
+    },
+    {
+      "path": "_extensions/htmpres/vendor/katex/fonts/KaTeX_Fraktur-Regular.woff2",
+      "sha256": "51814d270d06ff0255dba0799994fa4d8c84d11f09951d47595f4abb1f3602dc"
+    },
+    {
+      "path": "_extensions/htmpres/vendor/katex/fonts/KaTeX_Main-Bold.ttf",
+      "sha256": "138ac28d1663b3037e9c5f52371fa5c63d8324f4a38d22cd573e6ea3a3fd0cf8"
+    },
+    {
+      "path": "_extensions/htmpres/vendor/katex/fonts/KaTeX_Main-Bold.woff",
+      "sha256": "c76c5d696297d51b9cb1639c7da4334f0e7dec81b42b11213b5e25ef671bb822"
+    },
+    {
+      "path": "_extensions/htmpres/vendor/katex/fonts/KaTeX_Main-Bold.woff2",
+      "sha256": "0f60d1b897938ec918c8ce073092411baf9438f6739465693ff18b0f9d20b021"
+    },
+    {
+      "path": "_extensions/htmpres/vendor/katex/fonts/KaTeX_Main-BoldItalic.ttf",
+      "sha256": "70ee1f64a20f2048c21940ef46d0144fd215baa953ca69afd1e31e98544f708f"
+    },
+    {
+      "path": "_extensions/htmpres/vendor/katex/fonts/KaTeX_Main-BoldItalic.woff",
+      "sha256": "a6f7ec0d846ac7ad975adb8959c37ed49b94acbc4ae436db9ce9e20287e4a64c"
+    },
+    {
+      "path": "_extensions/htmpres/vendor/katex/fonts/KaTeX_Main-BoldItalic.woff2",
+      "sha256": "99cd42a3c072d918f2f44984a807cf7aa16e13545fd0875fc07c6c65f99e715b"
+    },
+    {
+      "path": "_extensions/htmpres/vendor/katex/fonts/KaTeX_Main-Italic.ttf",
+      "sha256": "0d85ae7cc30f23790a7f1a58c4a112fdca8aae769b6ba11429af1d98b1b6cb3a"
+    },
+    {
+      "path": "_extensions/htmpres/vendor/katex/fonts/KaTeX_Main-Italic.woff",
+      "sha256": "f1d6ef86f3b11a528bd5185199bd2443ecb2b0dead96d88674b5a2c12be24bdf"
+    },
+    {
+      "path": "_extensions/htmpres/vendor/katex/fonts/KaTeX_Main-Italic.woff2",
+      "sha256": "97479ca6cce906abc961ecac96faa5f9ca2e61b8e7670d475826bcdee9a7c267"
+    },
+    {
+      "path": "_extensions/htmpres/vendor/katex/fonts/KaTeX_Main-Regular.ttf",
+      "sha256": "d0332f52868370fd83ae7fa46470f90c8f2eab2fcf12bc4f88080b340c95a830"
+    },
+    {
+      "path": "_extensions/htmpres/vendor/katex/fonts/KaTeX_Main-Regular.woff",
+      "sha256": "c6368d87e8a1a3a5d337623d83d8dc4b868f242a9ad476237d6f8d1e0f168cdc"
+    },
+    {
+      "path": "_extensions/htmpres/vendor/katex/fonts/KaTeX_Main-Regular.woff2",
+      "sha256": "c2342cd8b869e01752a9321dc17213fc40d4d04c79688c1d43f2cf316abd7866"
+    },
+    {
+      "path": "_extensions/htmpres/vendor/katex/fonts/KaTeX_Math-BoldItalic.ttf",
+      "sha256": "f9377ab0271cda59af24bcffbd46a4d0c8a3572ffafdbb38de2ad5ea7b0d5ee5"
+    },
+    {
+      "path": "_extensions/htmpres/vendor/katex/fonts/KaTeX_Math-BoldItalic.woff",
+      "sha256": "850c0af5c2238497febaf5e461d880bf458c341f42f4f330f1b1ab5698b1998e"
+    },
+    {
+      "path": "_extensions/htmpres/vendor/katex/fonts/KaTeX_Math-BoldItalic.woff2",
+      "sha256": "dc47344dbb6cb5b655c8460d561f4df5f501b90c804ad3c6cec65fe322351ab1"
+    },
+    {
+      "path": "_extensions/htmpres/vendor/katex/fonts/KaTeX_Math-Italic.ttf",
+      "sha256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a"
+    },
+    {
+      "path": "_extensions/htmpres/vendor/katex/fonts/KaTeX_Math-Italic.woff",
+      "sha256": "8a8d244581371912b8f3f5a23e2437cb2a59cd9bcaebb0346e722c05737a2571"
+    },
+    {
+      "path": "_extensions/htmpres/vendor/katex/fonts/KaTeX_Math-Italic.woff2",
+      "sha256": "7af58c5ec8f132a2ddde9027c6d7814decce4d3b822a11192a42a20e2e973264"
+    },
+    {
+      "path": "_extensions/htmpres/vendor/katex/fonts/KaTeX_SansSerif-Bold.ttf",
+      "sha256": "1ece03f79f95277d57dc7f6b435a74e1379b0d46104a8530286b60ff49369ea0"
+    },
+    {
+      "path": "_extensions/htmpres/vendor/katex/fonts/KaTeX_SansSerif-Bold.woff",
+      "sha256": "ece03cfd83e22c212cdef66feb8442d25a083beb988db3f1883f3f9738d750ba"
+    },
+    {
+      "path": "_extensions/htmpres/vendor/katex/fonts/KaTeX_SansSerif-Bold.woff2",
+      "sha256": "e99ae51144bf1232efcc1bfe5add36262c6866b0faab24fa75740e1b98577a62"
+    },
+    {
+      "path": "_extensions/htmpres/vendor/katex/fonts/KaTeX_SansSerif-Italic.ttf",
+      "sha256": "3931dd81faed86ba021bb2bbdc36f5bed9a38d6b4f4077aca59b265aa1b02083"
+    },
+    {
+      "path": "_extensions/htmpres/vendor/katex/fonts/KaTeX_SansSerif-Italic.woff",
+      "sha256": "91ee67500cc0129aa0ace3ac5c61ff1692102f0f31d02b69347fba35dcb75bf2"
+    },
+    {
+      "path": "_extensions/htmpres/vendor/katex/fonts/KaTeX_SansSerif-Italic.woff2",
+      "sha256": "00b26ac825e2095056396e0553b8ac26d3f8ad158c3826e28b4c45b385c4714a"
+    },
+    {
+      "path": "_extensions/htmpres/vendor/katex/fonts/KaTeX_SansSerif-Regular.ttf",
+      "sha256": "f36ea897e19f4a2e571d1e900e4e3710e438deb05a842486045ba0a3e616a4ad"
+    },
+    {
+      "path": "_extensions/htmpres/vendor/katex/fonts/KaTeX_SansSerif-Regular.woff",
+      "sha256": "11e4dc8a6471ff6d6ee561d53d10fde8f7489e798257ff449c5d37c197435605"
+    },
+    {
+      "path": "_extensions/htmpres/vendor/katex/fonts/KaTeX_SansSerif-Regular.woff2",
+      "sha256": "68e8c73ef42afd3ccec58bf0fba302cce448938e7fc020a5e31f8a952eee1342"
+    },
+    {
+      "path": "_extensions/htmpres/vendor/katex/fonts/KaTeX_Script-Regular.ttf",
+      "sha256": "1c67f068fea8bb09bf099c088b1cf64bd27516a6e07f4684344873564bb66a67"
+    },
+    {
+      "path": "_extensions/htmpres/vendor/katex/fonts/KaTeX_Script-Regular.woff",
+      "sha256": "d96cdf2b3bdd4d64a8fd5f74a4c467f123a8a73931cd435889f08ffaf9bf947a"
+    },
+    {
+      "path": "_extensions/htmpres/vendor/katex/fonts/KaTeX_Script-Regular.woff2",
+      "sha256": "036d4e95149b69ff9bcc0cd55771efeb25ffa3947293e69acd78d5ac328c684b"
+    },
+    {
+      "path": "_extensions/htmpres/vendor/katex/fonts/KaTeX_Size1-Regular.ttf",
+      "sha256": "95b6d2f1a50173bfedb8c63e1d1c99b10427d0a4df4201cb44513b226951a22b"
+    },
+    {
+      "path": "_extensions/htmpres/vendor/katex/fonts/KaTeX_Size1-Regular.woff",
+      "sha256": "c943cc986384f59e86bea5fd7dc50a9c4dfe567a7c05eb40d6790720dead97c9"
+    },
+    {
+      "path": "_extensions/htmpres/vendor/katex/fonts/KaTeX_Size1-Regular.woff2",
+      "sha256": "6b47c40166b6dbe21a5dfca7718413f2147fd2399be1ba605d8ad39cedf25dfe"
+    },
+    {
+      "path": "_extensions/htmpres/vendor/katex/fonts/KaTeX_Size2-Regular.ttf",
+      "sha256": "a6b2099fb555c60e3a0db3a08842ebf1d732c6eb4e4bf44913613bed4fc4e39b"
+    },
+    {
+      "path": "_extensions/htmpres/vendor/katex/fonts/KaTeX_Size2-Regular.woff",
+      "sha256": "2014c523c3210bcc166648c4d4cc57f05b747df07a24277bf71c51e67dc79e3d"
+    },
+    {
+      "path": "_extensions/htmpres/vendor/katex/fonts/KaTeX_Size2-Regular.woff2",
+      "sha256": "d04c54219f9eaec6d4d4fd42dfb28785975a4794d6b2fc71e566b9cd6db842dd"
+    },
+    {
+      "path": "_extensions/htmpres/vendor/katex/fonts/KaTeX_Size3-Regular.ttf",
+      "sha256": "500e04d54f0d51666332c9d2089aa803be22aa878eca539e59fa53c6e522b082"
+    },
+    {
+      "path": "_extensions/htmpres/vendor/katex/fonts/KaTeX_Size3-Regular.woff",
+      "sha256": "6ab6b62e9b62dae2c00dd90f791bd10950be0ecc3490d7d6045f51c2e8fe0949"
+    },
+    {
+      "path": "_extensions/htmpres/vendor/katex/fonts/KaTeX_Size3-Regular.woff2",
+      "sha256": "73d591271b1604960cb10bb90fee021670af7297017e0e98480b332d11f51995"
+    },
+    {
+      "path": "_extensions/htmpres/vendor/katex/fonts/KaTeX_Size4-Regular.ttf",
+      "sha256": "c647367d1dd4e162468717d020e1fc0f1dc5c26ebfdffbe55261713bf88c5877"
+    },
+    {
+      "path": "_extensions/htmpres/vendor/katex/fonts/KaTeX_Size4-Regular.woff",
+      "sha256": "99f9c6750b489c9462bf04900bd3f939df9b829339daaaaa99ef5495cdddea58"
+    },
+    {
+      "path": "_extensions/htmpres/vendor/katex/fonts/KaTeX_Size4-Regular.woff2",
+      "sha256": "a4af7d414440a1c1790825cfb700cf9cf43b0f2c4b04f0ebc523011ad9853ec0"
+    },
+    {
+      "path": "_extensions/htmpres/vendor/katex/fonts/KaTeX_Typewriter-Regular.ttf",
+      "sha256": "f01f3e87d9c6a61c0c081ceb577abd864eb00a612f7ac1620dd6915fad2ef5aa"
+    },
+    {
+      "path": "_extensions/htmpres/vendor/katex/fonts/KaTeX_Typewriter-Regular.woff",
+      "sha256": "e14fed02b1aba7ce9f5afd5844b5d0321b22351febc720e0de8b8723527609f7"
+    },
+    {
+      "path": "_extensions/htmpres/vendor/katex/fonts/KaTeX_Typewriter-Regular.woff2",
+      "sha256": "71d517d67827787cfabdf186914cc3358eda539e37931941f2b2fd4a21f68c0b"
+    },
+    {
+      "path": "_extensions/htmpres/vendor/katex/katex.min.css",
+      "sha256": "00e0b094171b07f58422075f469b4feac2b2f7bce1aeec943c08da4d697f4dcf"
+    },
+    {
+      "path": "_extensions/htmpres/vendor/katex/katex.min.js",
+      "sha256": "fa140498b8cfc8302cbe5e7cb1bdbc1f952bc38b3fa258ede09e73edbf9a74bc"
+    },
+    {
+      "path": "_extensions/htmpres/vendor/katex/provenance.json",
+      "sha256": "78580ec80c2918aa4d8c0fbfb512f8aaa78d50d3888c16f5c0d06d983f4ad259"
+    }
+  ]
+}

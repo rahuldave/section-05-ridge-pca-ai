@@ -1,0 +1,46 @@
+{
+  "scikit_learn_version": "1.9.0",
+  "rows": 442,
+  "predictors": [
+    "age",
+    "sex",
+    "bmi",
+    "bp",
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "s6"
+  ],
+  "target": "target",
+  "raw_sex_codes": [
+    1.0,
+    2.0
+  ],
+  "missing_values": 0,
+  "notebook_loader": "sklearn.datasets.load_diabetes(scaled=False, as_frame=True)",
+  "files": [
+    {
+      "source_package_path": "datasets/data/diabetes_data_raw.csv.gz",
+      "copy": "data/scikit-learn/diabetes_data_raw.csv.gz",
+      "sha256": "7fc0ded571454b1982210d3bb43f0aca44eae01a0b8654a3b24022bdb6b38009"
+    },
+    {
+      "source_package_path": "datasets/data/diabetes_target.csv.gz",
+      "copy": "data/scikit-learn/diabetes_target.csv.gz",
+      "sha256": "8e53f65eb811df43c206f3534bb3af0e5fed213bc37ed6ba36310157d6023803"
+    },
+    {
+      "source_package_path": "datasets/descr/diabetes.rst",
+      "copy": "data/scikit-learn/diabetes.rst",
+      "sha256": "07dcfc13957a82485bdfce44aecffba72e7977595966d118b81f162cb827e381"
+    },
+    {
+      "copy": "data/diabetes_raw.csv",
+      "sha256": "2365fc77f87c803ad10adbd7b5b1009d66de3b59e19276bcbbedc936ff9e769b",
+      "derived_from": "load_diabetes(scaled=False, as_frame=True)",
+      "exact_float_roundtrip": true
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "purpose": "Preserve Section 5 sources for outline review before AI activity design.",
+  "copied_on": "2026-12-02",
+  "files": [
+    {
+      "source": "/Users/rahul/Harvard/2026-CS1090A-private/hw/hw3-materials/sec05-regularization-bootstrap/cs1090a_sec05.ipynb",
+      "copy": "cs1090a_sec05.ipynb",
+      "sha256": "86dc2afa5ef4b8ea3dc2ccd2e1044c34e08c4fc3b2d92c1b3a2cd0f1b8e970ae",
+      "bytes": 1507334
+    },
+    {
+      "source": "/Users/rahul/Harvard/2026-CS1090A-private/hw/hw3-materials/sec05-regularization-bootstrap/cs1090a_sec05_revised.ipynb",
+      "copy": "cs1090a_sec05_revised.ipynb",
+      "sha256": "7edb3b85c4401b51398f44e8c7b99bf14a13361561ac90e162e85d7773aaa919",
+      "bytes": 911300
+    },
+    {
+      "source": "/Users/rahul/Harvard/2026-CS1090A-private/hw/hw3-materials/sec05-regularization-bootstrap/cs1090a_sec05_student.ipynb",
+      "copy": "cs1090a_sec05_student.ipynb",
+      "sha256": "aaa3cfb36c433928adfd9471ce200962a195ed8456e586c741c81aede85d9452",
+      "bytes": 77103
+    },
+    {
+      "source": "/Users/rahul/Harvard/2026-CS1090A-private/hw/hw3-materials/sec05-regularization-bootstrap/cs1090a_sec05_solutions.ipynb",
+      "copy": "cs1090a_sec05_solutions.ipynb",
+      "sha256": "05e1bc2f3b6aa655ced1b0d201a499f99b3b2a2de8cf30e4e298ffaf002947ae",
+      "bytes": 840962
+    },
+    {
+      "source": "/Users/rahul/Harvard/2026-CS1090A-private/hw/hw3-materials/sec05-regularization-bootstrap/pyproject.toml",
+      "copy": "reference-environment/pyproject.toml",
+      "sha256": "25af9b5fa586ac50b850ed75d45d92d3c97912d8d95b06eead7f099896ec0fae",
+      "bytes": 1141
+    },
+    {
+      "source": "/Users/rahul/Harvard/2026-CS1090A-private/hw/hw3-materials/sec05-regularization-bootstrap/uv.lock",
+      "copy": "reference-environment/uv.lock",
+      "sha256": "05f00e28b15c52b1fae5911b4403b4814a4afd0e5d5cb2fec164c1e38c8daf66",
+      "bytes": 215166
+    },
+    {
+      "source": "/Users/rahul/Harvard/sec5-rahul/diabetes_collinearity_ridge_lasso_teaching.ipynb",
+      "copy": "diabetes_collinearity_ridge_lasso_teaching.ipynb",
+      "sha256": "8d20264b52d67924f7ad0e03f21e9de8c57706161ee87926b9f0338b1db9960a",
+      "bytes": 566374
+    }
+  ]
+}

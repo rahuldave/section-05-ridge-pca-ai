@@ -1,0 +1,58 @@
+/* Only named terms participate in equation steps. Future text fragments remain
+   hidden by the shell's fragment rules; this never previews unread text. */
+.slide .equation-term {
+  transition: opacity var(--fragment-duration, 180ms) ease,
+    background-color var(--fragment-duration, 180ms) ease;
+}
+
+.slide .equation-term-dim {
+  opacity: 0.35;
+}
+
+.slide .equation-term-highlight {
+  opacity: 1;
+  background: var(--htmpres-fragment-highlight-bg, rgba(193, 131, 34, 0.14));
+  border-radius: 0.12em;
+}
+
+/* Named pairs gain their colors on reveal. Hidden future text keeps the shell's
+   visibility rules; teaching highlights and dimming still describe the current step. */
+.slide[data-step-summary="match"] [data-match-slot]:not(.code-line) {
+  color: var(--_htmpres-match-ink);
+  background: var(--htmpres-summary-surface, transparent);
+}
+.slide[data-step-summary="match"] [data-match-slot] :is(p, li) { color: inherit; }
+.slide.step-summary-active [data-match-slot]:not(.code-line) { opacity: 1; }
+
+.slide[data-step-summary="match"] code > .code-line {
+  position: relative;
+  padding-left: 3.1rem;
+}
+.slide.step-summary-active code > .code-line {
+  opacity: 1;
+  background: transparent;
+  box-shadow: none;
+}
+.slide[data-step-summary="match"] code > .code-line > a:first-child[href^="#"] { visibility: hidden; }
+
+/* An opaque theme-paper gutter keeps active numbers consistent with explaining text. */
+.slide[data-step-summary="match"] code > .code-line::before {
+  content: attr(data-line);
+  position: absolute;
+  left: .15rem;
+  width: 2.15rem;
+  padding-right: .3rem;
+  border-radius: .15rem;
+  text-align: right;
+  color: var(--_htmpres-match-ink, var(--muted));
+  background: var(--htmpres-summary-number-bg, var(--paper));
+  font-weight: var(--htmpres-code-emphasis-weight, 700);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide .equation-term { transition: none; }
+}
+
+@media print {
+  .slide .equation-term-dim { opacity: 1; }
+}

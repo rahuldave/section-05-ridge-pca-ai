@@ -1,0 +1,14 @@
+{
+  "scope": "Common core revision 02",
+  "source_sha256": "6f887c8395e1e9e9760956bb0c4fd875e47469d8015b4180cdb0270455b302ee",
+  "nbconvert": "PASS",
+  "numerical_replay": "PASS; OLS, five folds and ten-feature PCA covariance eigen replay",
+  "new_figure_visual_check": "PASS; actual PNG inspected with three requested pairs and identical axes",
+  "independent_review": "PASS",
+  "prior_revision_preserved": true,
+  "ai_requests": 0,
+  "limitations": [
+    "No live AI provider test",
+    "Reading time remains a planning estimate"
+  ]
+}
