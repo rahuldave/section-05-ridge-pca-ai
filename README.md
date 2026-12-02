@@ -5,7 +5,7 @@ Public repository: [rahuldave/section-05-ridge-pca-ai](https://github.com/rahuld
 Start with the [executed common core](outputs/section05_common_core_03.ipynb) or its [HTML reading copy](outputs/section05_common_core_03.html).
 It explains the shared concepts and runs the OLS baseline that every team will use.
 
-The [comparison site](https://rahuldave.github.io/section-05-ridge-pca-ai/) puts the latest checked worked reference beside its student AI walkthrough. The shared core has a separate page.
+The [comparison site](https://rahuldave.com/section-05-ridge-pca-ai/) puts the latest checked worked reference beside its student AI walkthrough. The shared core has a separate page.
 The [six selected topics](FOLLOW_ON_TOPICS.md) describe the investigations and section-day format.
 The six worked references are ready. T1, T2, and T4 have complete Learning-mode rehearsals.
 

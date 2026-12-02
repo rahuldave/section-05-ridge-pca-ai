@@ -12,7 +12,7 @@ project:
 website:
   title: Section 5
   description: Worked references and student walkthroughs for the diabetes regression investigations.
-  site-url: https://rahuldave.github.io/section-05-ridge-pca-ai/
+  site-url: https://rahuldave.com/section-05-ridge-pca-ai/
   navbar:
     left:
       - href: index.md
