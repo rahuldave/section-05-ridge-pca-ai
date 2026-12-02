@@ -5,7 +5,7 @@ Public repository: [rahuldave/section-05-ridge-pca-ai](https://github.com/rahuld
 Start with the [executed common core](outputs/section05_common_core_03.ipynb) or its [HTML reading copy](outputs/section05_common_core_03.html).
 It explains the shared concepts and runs the OLS baseline that every team will use.
 
-The [comparison site](https://rahuldave.com/section-05-ridge-pca-ai/) puts the latest checked worked reference beside its student AI walkthrough. The shared core has a separate page.
+The [notebook site](https://rahuldave.com/section-05-ridge-pca-ai/) links to each latest worked reference and student AI walkthrough. Each notebook opens on its own page, including the shared core.
 The [six selected topics](FOLLOW_ON_TOPICS.md) describe the investigations and section-day format.
 The six worked references are ready. T1, T2, and T4 have complete Learning-mode rehearsals.
 
@@ -72,7 +72,7 @@ The worked references are primarily for TAs judging whether a team has explored 
 
 The rehearsal uses GPT-6-Sol through the ChatGPT subscription in nbinlineai Learning mode. To use the same ten-line hint limit, open **Configure AI → Defaults → Edit style instructions → Learning** and paste the [saved Learning instructions](prompts/learning-style-10-lines.txt). JupyterLab saves this text in your user settings.
 
-## Build the comparison site
+## Build the notebook site
 
 Run `make site` to build the SmallDocs site with Atelier in `site/_site/`.
 The build uses the completed entries in the topic manifest and checks the saved artifact hashes.

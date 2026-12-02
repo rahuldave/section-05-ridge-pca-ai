@@ -4,10 +4,7 @@ project:
   render:
     - index.md
     - core.ipynb
-    - topics/**/*.md
     - topics/**/*.ipynb
-  resources:
-    - compare.css
 
 website:
   title: Section 5
@@ -28,14 +25,6 @@ website:
     right: Built with SmallDocs and Atelier
 
 theme: atelier
-css: /compare.css
 toc: true
 code-copy: true
 callout-icon: false
-include-in-header:
-  text: |
-    <script>
-      if (window.self !== window.top && new URLSearchParams(location.search).get("view") === "pane") {
-        document.documentElement.classList.add("notebook-pane");
-      }
-    </script>

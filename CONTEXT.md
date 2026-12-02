@@ -134,8 +134,8 @@ T4 preserves the full live dialogue for the TA's five-minute walkthrough. The le
 
 The live dialogue chose a different inner search recipe from reference 01. An exact recipe replay reproduced the original fold scores. The original and corrected references preserve the original numerical comparison. See `validation/t4-comparison-02.md` and its JSON receipt.
 
-## T2 release and comparison site
+## T2 release and notebook site
 
 T2 completed the authentic PCA and ridge exploration and passed independent review. The corrected reference keeps the original penalty grid and numerical results. A controlled replay reproduces those fold scores after using the original grid. The comparison is recorded in `validation/t2-comparison-02.md` and its JSON receipt.
 
-Build the SmallDocs and Atelier site with `make site`. It reads checked outputs listed in the topic manifest, puts the shared core on its own page, and labels the saved nbinlineai question and reply cells. Each completed topic has a comparison page and full-width reading links. Publish the verified site from `site/_site/` to GitHub Pages.
+Build the SmallDocs and Atelier site with `make site`. It reads checked outputs listed in the topic manifest, puts the shared core on its own page, and labels the saved nbinlineai question and reply cells. The index links directly to the worked references and completed walkthroughs. Each opens as its own SmallDocs notebook page. Publish the verified site from `site/_site/` to GitHub Pages.
