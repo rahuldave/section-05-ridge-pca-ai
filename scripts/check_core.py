@@ -12,7 +12,7 @@ import pandas as pd
 
 
 ROOT = Path(__file__).resolve().parents[1]
-STEM = "section05_common_core_02"
+STEM = "section05_common_core_03"
 
 
 def sha256(
@@ -137,7 +137,7 @@ def main() -> None:
         "cv_r2": r2_values,
         "ai_requests": 0,
     }
-    proof_path = ROOT / "work" / "core-r2" / "numerical-check.json"
+    proof_path = ROOT / "work" / "core-r3" / "numerical-check.json"
     proof_path.parent.mkdir(parents=True, exist_ok=True)
     proof_path.write_text(json.dumps(proof, indent=2) + "\n")
     print("PASS: preserved inputs, complete execution, fold scaling, and independent OLS replay.")

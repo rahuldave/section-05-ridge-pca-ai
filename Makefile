@@ -1,4 +1,4 @@
-.PHONY: setup core check lab presentation-check
+.PHONY: setup core check lab presentation-check topics
 
 setup:
 	uv sync --locked
@@ -16,3 +16,6 @@ lab:
 presentation-check:
 	quarto --version
 	cd presentations && quarto run _extensions/htmpres/htmpres.ts --help
+
+topics:
+	uv run --locked python scripts/run_topics.py

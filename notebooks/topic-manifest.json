@@ -1,0 +1,74 @@
+{
+  "core": "notebooks/section05_common_core_03.ipynb",
+  "topics": [
+    {
+      "id": "T1",
+      "slug": "conditioning",
+      "title": "Changing the conditioning set",
+      "reference": "notebooks/section05_t1_conditioning_reference_01.ipynb",
+      "core_cells": 20,
+      "expected_figures": 5,
+      "ai": "notebooks/section05_t1_conditioning_ai_02.ipynb",
+      "student": "notebooks/section05_t1_conditioning_student_02.ipynb",
+      "dialogue_status": "complete",
+      "corrected_reference": "notebooks/section05_t1_conditioning_reference_02.ipynb",
+      "comparison": "validation/t1-comparison-02.json"
+    },
+    {
+      "id": "T2",
+      "slug": "directions",
+      "title": "Principal directions, truncation, and ridge",
+      "reference": "notebooks/section05_t2_directions_reference_01.ipynb",
+      "core_cells": 20,
+      "expected_figures": 5,
+      "ai": "notebooks/section05_t2_directions_ai_02.ipynb",
+      "student": "notebooks/section05_t2_directions_student_02.ipynb",
+      "dialogue_status": "not_started"
+    },
+    {
+      "id": "T3",
+      "slug": "selection",
+      "title": "Lasso, elastic net, and selection stability",
+      "reference": "notebooks/section05_t3_selection_reference_01.ipynb",
+      "core_cells": 20,
+      "expected_figures": 5,
+      "ai": "notebooks/section05_t3_selection_ai_02.ipynb",
+      "student": "notebooks/section05_t3_selection_student_02.ipynb",
+      "dialogue_status": "not_started"
+    },
+    {
+      "id": "T4",
+      "slug": "expansion",
+      "title": "Feature expansion and regularization",
+      "reference": "notebooks/section05_t4_expansion_reference_01.ipynb",
+      "core_cells": 20,
+      "expected_figures": 5,
+      "ai": "notebooks/section05_t4_expansion_ai_02.ipynb",
+      "student": "notebooks/section05_t4_expansion_student_02.ipynb",
+      "dialogue_status": "in_progress",
+      "teaching_role": "TA full-prompt example"
+    },
+    {
+      "id": "T5",
+      "slug": "hypotheses",
+      "title": "Bootstrap uncertainty and conditional hypotheses",
+      "reference": "notebooks/section05_t5_hypotheses_reference_01.ipynb",
+      "core_cells": 20,
+      "expected_figures": 5,
+      "ai": "notebooks/section05_t5_hypotheses_ai_02.ipynb",
+      "student": "notebooks/section05_t5_hypotheses_student_02.ipynb",
+      "dialogue_status": "not_started"
+    },
+    {
+      "id": "T6",
+      "slug": "intervals",
+      "title": "Intervals for a mean and an individual outcome",
+      "reference": "notebooks/section05_t6_intervals_reference_01.ipynb",
+      "core_cells": 20,
+      "expected_figures": 5,
+      "ai": "notebooks/section05_t6_intervals_ai_02.ipynb",
+      "student": "notebooks/section05_t6_intervals_student_02.ipynb",
+      "dialogue_status": "not_started"
+    }
+  ]
+}

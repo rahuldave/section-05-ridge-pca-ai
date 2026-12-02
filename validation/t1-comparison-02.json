@@ -1,0 +1,143 @@
+{
+  "status": "PASS",
+  "files_sha256": {
+    "notebooks/section05_common_core_03.ipynb": "e5330f5b3e998f700c9293fcf7a4ec17a43a7bbe56c6242251aaea74ba005e24",
+    "uv.lock": "f920047d2ba63fd2d09953e9a4a346a6d1bd055d040f91c3aa6bc90a818ca38b",
+    "notebooks/section05_t1_conditioning_reference_01.ipynb": "a98bf434877ef59617e22700f079d0907964472266fc8a023a7bd14ba3f2bd29",
+    "outputs/section05_t1_conditioning_reference_01.ipynb": "c5c7b0657e6e3bba4c6158cc169da693da0cdd4527ca86733cbbbe22a01590dc",
+    "outputs/section05_t1_conditioning_reference_01.html": "1ec9dc1a9c0baaad558f0f634d014de088564ba67e830ed699f31f7b56a71759",
+    "notebooks/section05_t1_conditioning_reference_02.ipynb": "5650b39990e801f3a3d971ffe44aa425645df789b0550b0ed5e60896f3dbeccd",
+    "outputs/section05_t1_conditioning_reference_02.ipynb": "058a4d130146ab568ffa8f10e6f87d81eb1a97175fcf6b2cff7f4e9cc4e6b068",
+    "outputs/section05_t1_conditioning_reference_02.html": "b6d6fabe3f4291b7ab8c1e6f297b372bc9f166602d9c345c52a11f45f8c56746",
+    "notebooks/section05_t1_conditioning_ai_02.ipynb": "ca12cd435341e894f2551dd6ca2db90a2a90d75b04c6f0378c9cefa7a2190e98",
+    "outputs/section05_t1_conditioning_ai_02.ipynb": "5e9d3509f388d25ec8a783abbe96b73ba87f1566ff0adcc42c5888ab23666c15",
+    "outputs/section05_t1_conditioning_ai_02.html": "4a67abce9ef5fe1625b07ae001b51dbc46f12d023aba83e07bdc02fe409dcd7d"
+  },
+  "backend": "openai_codex_subscription",
+  "model": "gpt-6-sol",
+  "style": "learning",
+  "ui_reply_count": 17,
+  "max_fenced_code_hint_lines": 8,
+  "reply_text_and_pair_ids_preserved": true,
+  "development_rows": 331,
+  "bootstrap_draws": 200,
+  "matched_sample_positions": true,
+  "matched_fold_count": 5,
+  "comparison_absolute_tolerance": 1e-10,
+  "comparison_relative_tolerance": 1e-12,
+  "values": {
+    "features": [
+      "age",
+      "sex",
+      "bmi",
+      "bp",
+      "s1",
+      "s2",
+      "s3"
+    ],
+    "point_slopes": [
+      [
+        -32.678333137988965,
+        20.15165139638905,
+        1.7098173816477764
+      ],
+      [
+        46.60197792053312,
+        -43.224064816724095,
+        -29.976241975712405
+      ]
+    ],
+    "intervals": [
+      [
+        -72.25392156651166,
+        8.354925554401946
+      ],
+      [
+        -15.279811302298219,
+        51.454452320417964
+      ],
+      [
+        -19.21590243244492,
+        19.670949888844074
+      ],
+      [
+        29.430560561381323,
+        65.80363703401179
+      ],
+      [
+        -62.77646994149641,
+        -25.840140227268062
+      ],
+      [
+        -38.31543448353668,
+        -22.47512323513253
+      ]
+    ],
+    "vif": [
+      [
+        61.5807290592158,
+        8.469579305883551
+      ],
+      [
+        40.79773913958529,
+        8.255371790410585
+      ],
+      [
+        14.579588345961051,
+        1.9299111798911117
+      ]
+    ],
+    "rmse": [
+      [
+        51.59512176796401,
+        50.796197843184125
+      ],
+      [
+        62.31191316809259,
+        62.10533543492711
+      ],
+      [
+        54.86304836411941,
+        56.16508984109562
+      ],
+      [
+        55.07711085990638,
+        56.76884458252288
+      ],
+      [
+        50.677852568518375,
+        52.093596579441446
+      ]
+    ],
+    "r2": [
+      [
+        0.4956417847267107,
+        0.5111403102477556
+      ],
+      [
+        0.35874654245148174,
+        0.36299128787715007
+      ],
+      [
+        0.5279538463000393,
+        0.5052822306581891
+      ],
+      [
+        0.444352662350298,
+        0.4096942051300908
+      ],
+      [
+        0.6258316749488237,
+        0.6046340196410507
+      ]
+    ],
+    "paired_s1_interval": [
+      41.304503566108075,
+      115.64719960455993
+    ]
+  },
+  "bootstrap_slopes_match_all_draws": true,
+  "figures_per_notebook": 5,
+  "execution_errors": 0,
+  "test_outcomes_used": false
+}

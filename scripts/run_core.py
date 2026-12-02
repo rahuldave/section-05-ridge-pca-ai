@@ -14,7 +14,7 @@ import nbformat
 
 
 ROOT = Path(__file__).resolve().parents[1]
-STEM = "section05_common_core_02"
+STEM = "section05_common_core_03"
 SOURCE = ROOT / "notebooks" / f"{STEM}.ipynb"
 OUTPUTS = ROOT / "outputs"
 

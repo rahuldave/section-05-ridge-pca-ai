@@ -1,12 +1,13 @@
-# Proposed team investigations after the common core
+# Team investigations after the common core
 
-The proposed design gives six teams a shared core and six distinct investigations.
+The selected design gives six teams a shared core and six distinct investigations.
 Each team studies one question, supports its explanation with computed evidence, and presents a bounded conclusion.
-The topics below are proposals for selection. Their notebooks, AI questions, solutions, and presentations have not been written.
+The six directly authored reference notebooks are now implemented.
+The next sets will contain genuine Learning-mode dialogues and answer-free student starters.
 
 ## What every student reads first
 
-The common core is `notebooks/section05_common_core_02.ipynb`.
+The common core is `notebooks/section05_common_core_03.ipynb`.
 It explains the data, conditional coefficients, scaling, collinearity, regularization, validation, and different sources of uncertainty.
 It fits one OLS baseline and checks preprocessing within every validation fold.
 The common PCA recap uses the actual full ten-predictor diabetes matrix and assumes the earlier PCA class.
@@ -25,7 +26,7 @@ A starting planning estimate is about two hours of team work after reading the c
 Rehearsal with students should determine the actual workload.
 
 Each investigation has one central question, two planned comparisons, and one check that could weaken its conclusion.
-Keep the main report to two figures, one compact results table, and about 500 to 700 words of explanation.
+Use three investigation figures, one compact summary table, and a short explanation for the main report.
 Put supporting calculations in an appendix when needed.
 The same presentation allowance applies to every topic.
 
@@ -39,11 +40,11 @@ AI-generated code and prose become evidence only after students check them again
 | ID | Central question | Two comparisons | Check that could weaken the conclusion |
 |---|---|---|---|
 | T1. Changing the conditioning set | Why can a cholesterol coefficient change sign when other serum variables are removed? | Full versus S4/S5/S6-reduced OLS on identical development patients; their bootstrap coefficient spreads and VIFs. | Compare prediction error as well as coefficients. A sign change does not establish a biological reversal or a better predictive model. |
-| T2. Directions, PCA, and ridge | Should we keep the directions with the greatest predictor variance, or shrink all directions? | Principal-component regression versus ridge on the diabetes predictors; the same approaches on a small simulated example whose outcome depends on a thin direction. | High predictor variance may carry little outcome information. Scaling and PCA must be fitted inside each training fold. |
-| T3. Sparse selection and elastic net | Does selecting a variable mean the model consistently needs that particular variable? | Lasso versus elastic net on the serum block; selection frequencies and joint predictions across matched bootstrap resamples. | Add a near-duplicate predictor as a small controlled check. Individual selection may change while the shared predictive information remains similar. |
-| T4. More features and regularization | When do squares and interactions help prediction, and when do they fit noise? | Ten original columns versus the 65-column degree-two expansion; OLS versus ridge and lasso on that shared expansion. | Compare training and validation performance, with a small noise-feature control. A better training fit is insufficient evidence of improvement. |
-| T5. Uncertainty and conditional hypotheses | What does evidence about one conditional coefficient mean? | An S1 bootstrap interval versus a global target-shuffle reference; global shuffling versus an explicitly conditional test in one fixed simulated example with nonzero effects for other predictors. | Use a known-zero conditional coefficient and state the noise and model assumptions. Repeated rejection-rate calibration is optional. |
-| T6. Intervals for means and individuals | Why can the expected outcome be estimated more precisely than one patient's actual outcome? | Bootstrap intervals for a fitted mean versus intervals that also include residual variation; their coverage in a known simulated model with constant noise. | Check coverage as well as interval width. An input-dependent-noise extension is optional. |
+| T2. Directions, PCA, and ridge | Should we keep the directions with the greatest predictor variance, or shrink all directions? | Principal-component regression versus ridge on the diabetes predictors; their directional keep/drop and shrinkage multipliers on the actual diabetes matrix. | High predictor variance may carry little outcome information. Scaling and PCA must be fitted inside each training fold. |
+| T3. Sparse selection and elastic net | Does selecting a variable mean the model consistently needs that particular variable? | Lasso versus elastic net on the serum block; selection frequencies and joint coefficient movement across matched bootstrap resamples. | Compare individual coefficient movement with their sum. Selection identity and prediction stability are distinct. |
+| T4. More features and regularization | When do squares and interactions help prediction, and when do they fit noise? | Ten original columns versus the 65-column degree-two expansion; OLS versus ridge and lasso on that shared expansion. | Compare training and validation performance and inspect duplicate expanded columns. A better training fit is insufficient evidence of improvement. |
+| T5. Uncertainty and conditional hypotheses | What does evidence about one conditional coefficient mean? | An S1 bootstrap interval versus a global target-shuffle reference; the global target-shuffle null versus a conditional OLS t calculation on the same patients. | State the different null hypotheses and the conditional t calculation's linear, Gaussian, common-variance assumptions. |
+| T6. Intervals for means and individuals | Why can the expected outcome be estimated more precisely than one patient's actual outcome? | Bootstrap intervals for a fitted mean versus intervals that also include residual variation; their widths and individual-outcome inclusion on one held-out development fold. | Actual outcomes assess prediction-interval coverage, but do not reveal coverage for the unknown mean response. |
 
 ## Keep the topics distinct and bounded
 
@@ -55,7 +56,7 @@ Use identical patients, bootstrap indices, and scaling conventions in the paired
 The main explanation concerns the meaning of a partial slope and how its uncertainty changes.
 Leave the principal-component and sparse-selection experiments to T2 and T3.
 
-The two figures can show paired coefficient intervals and VIF changes.
+The figures can show paired coefficient intervals and VIF changes.
 The table should include matched validation prediction error so that coefficient interpretation and prediction remain separate.
 The source basis is the reduced-serum appendix and the companion's full/reduced comparison.
 
@@ -64,9 +65,9 @@ The source basis is the reduced-serum appendix and the companion's full/reduced 
 Use the original ten predictors, without polynomial expansion.
 Principal-component regression keeps a chosen number of directions, while ridge applies continuous shrinkage to all directions.
 Choose settings using development data with preprocessing inside the fitted pipeline.
-Use a small two-predictor simulation to isolate the effect of an informative thin direction.
+Use the actual full-matrix PCA spectrum and the development tuning curve to examine how retaining directions affects prediction.
 
-The two figures can show the direction geometry and the resulting prediction comparisons.
+The figures can show the direction geometry and the resulting prediction comparisons.
 The table should compare the selected settings and validation error.
 The source basis is the S1/S2 rotation, the full SVD discussion, and the ridge shrinkage derivation.
 Principal-component regression is the small addition to the existing material.
@@ -78,9 +79,9 @@ Choose one penalty for each method using development data, then hold those selec
 Label the resulting selection frequencies as conditional on those penalty choices.
 Use one fixed elastic-net mixing ratio, such as 0.5, to keep the comparison bounded.
 
-The two figures can show selection frequencies and the movement of the S1/S2 coefficient pair.
+The figures can show selection frequencies and the movement of the S1/S2 coefficient pair.
 The table should compare sparsity and prediction performance.
-Keep the near-duplicate example small and explain its purpose.
+Keep fixed-penalty stability separate from the nested prediction comparison.
 The source basis is the lasso discussion and the elastic-net appendix, with repeated selection added.
 
 ### T4. More features and regularization
@@ -90,9 +91,9 @@ The degree-two expansion contains 65 columns without an intercept column.
 Compare the same three estimators on the expansion, with scaling after feature creation.
 Keep penalty grids compact and assess tuned estimators using an outer validation loop.
 
-The two figures can show training versus validation error and the effect of regularization.
+The figures can show training versus validation error and the effect of regularization.
 The table should compare the original and expanded designs across the three methods.
-Use a few noise columns as a controlled check, rather than adding another feature-engineering project.
+The binary sex column duplicates its square in the expansion, so inspect column count and representation limits.
 The source basis is the wider-design appendix.
 
 ### T5. Uncertainty and conditional hypotheses
@@ -102,13 +103,12 @@ Explain that a coefficient bootstrap, a global permutation null, and a condition
 Target shuffling preserves the predictor matrix but removes all predictor-outcome association under its null.
 It must not be described as isolating S1 while preserving the other outcome effects.
 
-For the conditional comparison, use a simulated linear model with Gaussian independent errors and a known-zero S1 coefficient.
-Keep the other predictor effects nonzero and use the usual conditional OLS t statistic on one fixed generated dataset.
-The required example illustrates the different null questions and cannot establish long-run error control.
-Repeated rejection-rate calibration is an optional extension, with simulation uncertainty reported.
-Leave more general conditional randomization and residual-permutation methods outside this topic.
+For the conditional comparison, use the full-model OLS t statistic on the same development patients.
+Derive the standard error and degrees of freedom under the linear, Gaussian, common-variance working model.
+Keep this conditional null separate from globally exchangeable outcomes.
+No synthetic dataset or additional patient example is introduced.
 
-The two figures can show coefficient resampling and the contrasting null behavior.
+The figures can show coefficient resampling and the contrasting null behavior.
 The table should state each null, its assumptions, and the observed result.
 The source basis is the bootstrap and permutation appendix, with the source's null interpretation corrected.
 
@@ -116,14 +116,14 @@ The source basis is the bootstrap and permutation appendix, with the source's nu
 
 Use one fixed input for the diabetes illustration and keep the fitting recipe fixed across bootstrap resamples.
 Add residual variation only when constructing an interval for an individual's outcome.
-Develop and check the interval methods on development rows and simulated data before any final test-set check.
-Use a small linear simulation whose conditional mean and noise are known.
+Develop and check the interval methods on development rows while leaving the reserved test set untouched.
+Use the first saved development fold for interval evaluation and its training rows for fitting.
 
-The two figures can compare interval widths and coverage under constant noise.
-Input-dependent noise is an optional extension after the required comparison.
+The figures compare bootstrap mean distributions, residual-augmented predictions, and held-out outcome inclusion.
+Only prediction-interval inclusion estimates individual-outcome coverage.
 The table should distinguish the target of each interval and report coverage as well as width.
 Explain that pooled residual resampling does not automatically give valid conditional prediction coverage.
-The source basis is the prediction-interval appendix, with a simulation check added.
+The source basis is the prediction-interval appendix, with held-out development checks added.
 Keep optional extensions outside the shared workload and presentation requirement.
 
 ## How section day works
@@ -144,10 +144,11 @@ The notebook-combination code is a later task.
 
 ## What happens after topic selection
 
-After Rahul chooses the topics, create six team notebooks with the identical core at the beginning.
+The six references retain the identical core at the beginning.
+Next create six Learning-mode walkthroughs and six student starters with only their first AI question.
 Then write the instructor prompt material for nbinlineai and decide how the `sol` material is separated from student copies.
 The questions should guide students to generate and check code and explanations in the notebook.
 They should not replace the team's interpretation or hide a completed exploration in the student file.
 
-The current deliverable contains only the common core, this topic proposal, and the software setup.
-It contains no team investigation notebooks, AI prompt cells, instructor solutions, or student presentation decks.
+The directly authored references are the first of the requested three notebook sets.
+Student presentation decks and notebook-wiki assembly remain later work.

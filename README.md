@@ -2,10 +2,10 @@
 
 Public repository: [rahuldave/section-05-ridge-pca-ai](https://github.com/rahuldave/section-05-ridge-pca-ai).
 
-Start with the [executed common core](outputs/section05_common_core_02.ipynb) or its [HTML reading copy](outputs/section05_common_core_02.html).
+Start with the [executed common core](outputs/section05_common_core_03.ipynb) or its [HTML reading copy](outputs/section05_common_core_03.html).
 It explains the shared concepts and runs the OLS baseline that every team will use.
-The [six proposed topics](FOLLOW_ON_TOPICS.md) describe balanced follow-on investigations and the section-day format.
-Topic selection comes before creating the six team notebooks or writing their nbinlineai questions.
+The [six selected topics](FOLLOW_ON_TOPICS.md) describe the investigations and section-day format.
+The six worked references and the first full Learning-mode rehearsal are ready.
 
 ## Run the common core
 
@@ -22,7 +22,7 @@ The lock includes the scientific Python packages, JupyterLab, nbconvert, nbforma
 `make core` executes the notebook through nbconvert, exports HTML, and independently checks the numerical results.
 `make lab` starts JupyterLab with the same environment and its installed nbinlineai extension.
 
-Edit [notebooks/section05_common_core_02.ipynb](notebooks/section05_common_core_02.ipynb), then rebuild.
+Edit [notebooks/section05_common_core_03.ipynb](notebooks/section05_common_core_03.ipynb), then rebuild.
 The executed notebook, HTML, and hash receipt are in `outputs/`.
 Use `make check` to verify an existing build without executing it again.
 The runner creates a project kernel specification bound to its actual uv interpreter.
@@ -32,13 +32,48 @@ For later AI work, open **Configure AI** in JupyterLab and choose a connection.
 The [official nbinlineai setup guide](https://rahuldave.com/nbinlineai/manual/setup.html) explains account connection and notebook defaults.
 No account or provider selection has been saved into the common core.
 
+## Six worked investigations
+
+Run `make topics` to execute all six references through nbconvert and export their HTML copies.
+Every reference contains the exact shared core, three additional figures, and a summary table.
+The build rejects cell errors, missing figures, and unconverged fits.
+
+| Topic | Worked reference | Reading copy |
+|---|---|---|
+| T1. Changing the conditioning set | [Notebook](outputs/section05_t1_conditioning_reference_01.ipynb) | [HTML](outputs/section05_t1_conditioning_reference_01.html) |
+| T2. Principal directions, truncation, and ridge | [Notebook](outputs/section05_t2_directions_reference_01.ipynb) | [HTML](outputs/section05_t2_directions_reference_01.html) |
+| T3. Lasso, elastic net, and selection stability | [Notebook](outputs/section05_t3_selection_reference_01.ipynb) | [HTML](outputs/section05_t3_selection_reference_01.html) |
+| T4. Feature expansion and regularization | [Notebook](outputs/section05_t4_expansion_reference_01.ipynb) | [HTML](outputs/section05_t4_expansion_reference_01.html) |
+| T5. Bootstrap uncertainty and conditional hypotheses | [Notebook](outputs/section05_t5_hypotheses_reference_01.ipynb) | [HTML](outputs/section05_t5_hypotheses_reference_01.html) |
+| T6. Intervals for a mean and an individual outcome | [Notebook](outputs/section05_t6_intervals_reference_01.ipynb) | [HTML](outputs/section05_t6_intervals_reference_01.html) |
+
+The [execution receipt](validation/references-01.json) and [independent review](validation/references-01-review.md) record the checks.
+All investigations use the existing diabetes patients and leave the reserved test outcomes untouched.
+Comparable scope means three figures and one main table; equal preparation time still needs a student rehearsal.
+
+## How teams work with the tutor
+
+Ask one small question at a time. Start with a point you want to understand, then ask how to implement the next step. Run the suggested code and use its output to decide what to ask next. Keep early attempts and label later corrections or refactors. Explore useful suggestions and pursue your own questions when a result surprises you.
+
+The student copies will show a short opening sequence to demonstrate the size of a question and a useful follow-up. The number of later exchanges depends on what the team investigates. T4 feature expansion is planned as a full worked dialogue that the TA can present in five minutes, alongside the six student teams.
+
+The worked references are primarily for TAs judging whether a team has explored enough and supported its claims. Students may reach the goal by different routes. Compare each completed rehearsal with its worked reference. When a tutor suggestion or student follow-up improves the evidence, carry the verified change into a corrected revision and retain the original for comparison.
+
+- [Student workflow](prompts/STUDENT_WORKFLOW.md)
+- [T1 full student-role rehearsal](outputs/section05_t1_conditioning_ai_02.ipynb) and [HTML](outputs/section05_t1_conditioning_ai_02.html)
+- [T1 corrected worked reference](outputs/section05_t1_conditioning_reference_02.ipynb) and [HTML](outputs/section05_t1_conditioning_reference_02.html)
+- [T1 reference comparison and prompting notes](validation/t1-comparison-02.md)
+
+The rehearsal uses GPT-6-Sol through the ChatGPT subscription in nbinlineai Learning mode. To use the same ten-line hint limit, open **Configure AI → Defaults → Edit style instructions → Learning** and paste the [saved Learning instructions](prompts/learning-style-10-lines.txt). JupyterLab saves this text in your user settings.
+
 ## What the core shares
 
 The core contains 20 cells, including seven code cells.
 It covers conditional coefficients, standardization, collinearity, principal directions, ridge and lasso, validation, and uncertainty definitions.
 The PCA recap follows a PCA class and uses all ten existing diabetes predictors.
 Its three views compare PC1/PC2, PC9/PC10, and PC1/PC10 on identical scales.
-Revision 01 remains preserved beside the current revision 02.
+Revisions 01 and 02 remain preserved beside the current revision 03.
+Revision 03 corrects future-work wording; its calculations are unchanged from revision 02.
 
 It fits OLS and computes five-fold RMSE and R², with the scaler refitted inside every fold.
 The reading estimate is 20 to 25 minutes and still needs a student rehearsal.

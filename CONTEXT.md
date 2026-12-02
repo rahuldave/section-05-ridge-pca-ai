@@ -3,17 +3,17 @@
 ## Current request and completion
 
 Rahul requested a small shared core, a working uv environment including nbinlineai, execution through nbconvert, and roughly six balanced follow-on topics.
-He explicitly deferred the six topic notebooks and their instructor AI prompts until after topic selection.
+He first deferred the team notebooks, then selected the six topics and requested the three notebook sets described below.
 The intended workflow has teams create code and explanations in nbinlineai, present with htmpres, and contribute notebooks to a later TA-assembled wiki.
 
-The canonical new core is `notebooks/section05_common_core_02.ipynb`.
+The canonical new core is `notebooks/section05_common_core_03.ipynb`.
 It has 20 cells, including seven code cells, and a planning estimate of 20 to 25 minutes to read and run.
 It provides explanations and a checked OLS baseline without completing a team investigation.
 The executed notebook, HTML reading copy, and build receipt are in `outputs/`.
 
-`FOLLOW_ON_TOPICS.md` proposes six bounded investigations with the same reporting and presentation requirements.
+`FOLLOW_ON_TOPICS.md` describes six bounded investigations with the same reporting and presentation requirements.
 They cover conditioning sets, principal directions and ridge, sparse selection, expanded features, conditional hypotheses, and prediction intervals.
-The topics remain proposals. No team notebooks, AI prompt cells, instructor solutions, student decks, or wiki builder have been created.
+The six directly authored references and the T1 student-role rehearsal are complete. Student starter excerpts follow review of the full rehearsals. Presentations and wiki assembly remain later work.
 
 ## Shared design and software
 
@@ -78,13 +78,51 @@ Revision 02 preserves revision 01 and all earlier source notebooks and outputs.
 The numerical checker also verifies PCA against a covariance eigendecomposition.
 Rahul explicitly authorized a public GitHub repository and an initial commit and push.
 The section folder is the repository boundary; environments, scratch work, and credential files are excluded.
+
 The public remote is `https://github.com/rahuldave/section-05-ridge-pca-ai`.
 Revision 02 passed independent review and numerical checks, and its new three-panel figure was visually inspected.
 The public review summary is in `validation/`.
 
-## Next decisions
+## Current eighteen-notebook request and correction
 
-Choose or revise the six proposed topics before creating their notebooks.
-Keep the core identical in every later team notebook and preserve a source hash for that common prefix.
-Then decide the student/instructor `sol` convention and write nbinlineai prompts that guide code generation, explanation, and verification.
-The notebook-wiki assembly code remains a later task.
+The six directly authored references are complete and checked through nbconvert.
+They use the existing diabetes patients, have identical core03 prefixes, and contain three investigation figures each.
+The three-turn AI pilot was rejected by Rahul as pedagogically inadequate and is preserved only under `work/ai-stage/pilot-01/`.
+It must not be promoted as a completed student rehearsal.
+
+Rahul requires genuine student-led exploration in each notebook, with no predetermined exchange count.
+Ask one small, tightly scoped question at a time. Understand its answer, ask how to implement the next small step, execute that code, and inspect the result.
+Let the actual reply and output determine the next question or revision.
+Refactor code into functions in later cells when useful, retaining earlier attempts as part of the notebook process.
+Do not preload the completed reference code or replace exploration with a model quiz.
+
+Use nbinlineai Learning mode, the ChatGPT subscription, the available GPT-6-Sol model, and the saved ten-line code-hint ceiling.
+Global Learning instructions were saved through JupyterLab; the exact text remains in `prompts/learning-style-10-lines.txt`.
+T1 is complete at `notebooks/section05_t1_conditioning_ai_02.ipynb`. The notebook retains the full dialogue and executed learner attempts.
+Proceed one notebook at a time, adapting one question and code attempt at a time.
+JupyterLab remains on local port 8893, with runtime and logs under `work/ai-stage/`.
+
+The final student versions should retain the first two or three actual request/reply pairs and their small intervening code attempts as examples.
+They should then leave the remaining investigation to the students.
+This latest request supersedes the earlier first-prompt-only, no-answers starter design.
+Full dialogues belong in instructor copies; presentations and notebook-wiki assembly remain later work.
+
+## Core wording revision 03
+
+Revision 03 preserves revision 02 and its outputs. It removes an obsolete promise of a simulated null and updates the software introduction for the existing team notebooks.
+The revision keeps the same code cells. The six references and the current student-role rehearsal use the corrected twenty-cell prefix.
+
+## Prototype and TA walkthrough steering
+
+Finish a complete open-ended student exploration before stripping any notebook. Compare its code, reasoning, figures, and conclusions with the directly authored reference to judge the prompting.
+Rahul wants one full-prompt example on a simpler topic, rather than VIF or PCA. The current choice is T4 feature expansion, at `notebooks/section05_t4_expansion_ai_02.ipynb`.
+Complete T1 before assigning T4 to a sub-agent. Keep the main conversation available while the next rehearsal runs.
+
+Keep all prompts and actual replies in the T4 teaching example. The TA can act as a seventh presentation role, explaining the prompting process in five minutes.
+Other student excerpts will be selected only after the complete prototype and its prompting have been reviewed. Choose two to four opening request and reply pairs with their small code attempts.
+
+## Completed T1 rehearsal and reference comparison
+
+The completed T1 rehearsal used GPT-6-Sol in JupyterLab and was replayed through nbconvert. The three notebooks agree on the resampling, coefficients, VIFs, and validation results. The corrected worked reference adds the paired change in S1 slope and displays paired validation RMSE differences. Preserve both revisions.
+
+The README records the student workflow, how TAs use the references, and how to carry a verified improvement back into a corrected reference. The comparison and evidence are in `validation/t1-comparison-02.md` and its JSON companion. Complete the other rehearsals before selecting examples for the student copies.

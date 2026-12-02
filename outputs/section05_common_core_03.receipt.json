@@ -1,0 +1,41 @@
+{
+  "status": "EXECUTED",
+  "command": [
+    "/Users/rahul/Harvard/Classes/section-05-ridge-pca-ai/.venv/bin/python3",
+    "-m",
+    "nbconvert",
+    "--to",
+    "notebook",
+    "--execute",
+    "--ExecutePreprocessor.kernel_name=section05-core",
+    "--ExecutePreprocessor.timeout=180",
+    "--output-dir",
+    "/Users/rahul/Harvard/Classes/section-05-ridge-pca-ai/outputs",
+    "--output",
+    "section05_common_core_03.ipynb",
+    "/Users/rahul/Harvard/Classes/section-05-ridge-pca-ai/notebooks/section05_common_core_03.ipynb"
+  ],
+  "python": "/Users/rahul/Harvard/Classes/section-05-ridge-pca-ai/.venv/bin/python3",
+  "python_version": "3.13.3 (main, Apr  8 2025, 13:54:08) [Clang 16.0.0 (clang-1600.0.26.6)]",
+  "packages": {
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.0",
+    "matplotlib": "3.11.1",
+    "jupyterlab": "4.6.3",
+    "nbinlineai": "0.1.19",
+    "nbconvert": "7.17.1",
+    "nbformat": "5.11.1"
+  },
+  "source": "notebooks/section05_common_core_03.ipynb",
+  "source_sha256": "e5330f5b3e998f700c9293fcf7a4ec17a43a7bbe56c6242251aaea74ba005e24",
+  "study_design_sha256": "70b6b62976be6612b707076c11f0c2eab6b7eaf1770bd00400e8cafa24e168b2",
+  "data_sha256": "2365fc77f87c803ad10adbd7b5b1009d66de3b59e19276bcbbedc936ff9e769b",
+  "lock_sha256": "f920047d2ba63fd2d09953e9a4a346a6d1bd055d040f91c3aa6bc90a818ca38b",
+  "executed_sha256": "2b89737128741127bf7f30815c3b9e2ba581adb3b530640aebf262c0b09438b3",
+  "html_sha256": "4e1fcee9fb837514382efd1018ae2a18f57bfad2af12345bb8729a1c7f930a47",
+  "code_cells": 7,
+  "execution_errors": 0,
+  "ai_requests": 0
+}
