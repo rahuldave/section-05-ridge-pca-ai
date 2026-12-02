@@ -1,30 +1,18 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="generator" content="smalldocs-0.5.13"><meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes"><title>Student AI walkthrough · revision 02 – Section 5</title><link rel="icon" href="../../site_libs/themes/atelier/logo.svg"><link rel="stylesheet" href="../../site_libs/themes/atelier/atelier.css" data-mode="light" class="quarto-color-scheme" id="quarto-bootstrap-light" media="not all and (prefers-color-scheme: dark)"><link rel="stylesheet" href="../../site_libs/themes/atelier/atelier-dark.css" data-mode="dark" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap-dark" media="(prefers-color-scheme: dark)"><link rel="stylesheet" href="../../site_libs/bootstrap-icons/bootstrap-icons.min.css"><link rel="stylesheet" href="../../site_libs/smalldocs.css"><link rel="stylesheet" href="../../compare.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" defer></script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" defer></script><meta name="smalldocs:offset" content="../../"><script src="../../site_libs/bootstrap/bootstrap.bundle.min.js"></script><script src="../../site_libs/fuse/fuse.min.js"></script><script src="../../site_libs/smalldocs.js" defer></script><script>(function(){var d=document.documentElement,s=null;try{s=localStorage.getItem('smalldocs-scheme')}catch(e){}var alt=s?s==='alternate':!!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);var ls=document.querySelectorAll('link.quarto-color-scheme');if(alt)d.dataset.scheme='alternate';if(s)ls.forEach(function(l){var on=l.classList.contains('quarto-color-alternate')===alt;if(on)l.setAttribute('blocking','render');l.media=on?'all':'not all'});var on=ls[alt?1:0];if(on&&on.dataset.mode==='dark')d.classList.add('quarto-dark')})();</script><script>
-  if (window.self !== window.top && new URLSearchParams(location.search).get("view") === "pane") {
-    document.documentElement.classList.add("notebook-pane");
-  }
-</script>
-</head><body class="nav-fixed"><header id="quarto-header" class="headroom sticky-top"><nav class="navbar navbar-expand-lg sd-navbar-default"><div class="navbar-container container-fluid"><div class="navbar-brand-container mx-auto"><a class="navbar-brand" href="../../index.html"><span class="navbar-title">Section 5</span></a></div><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarCollapse"><ul class="navbar-nav navbar-nav-scroll me-auto"><li class="nav-item"><a class="nav-link" href="../../index.html"><span class="menu-text">Team notebooks</span></a></li><li class="nav-item"><a class="nav-link" href="../../core.html"><span class="menu-text">Shared core</span></a></li></ul><ul class="navbar-nav navbar-nav-scroll ms-auto"><li class="nav-item"><a class="nav-link" href="https://github.com/rahuldave/section-05-ridge-pca-ai"><i class="bi bi-github" role="img"></i> <span class="menu-text">GitHub</span></a></li><li class="nav-item compact"><a class="quarto-color-scheme-toggle nav-link" href="" title="Toggle dark mode" onclick="window.smalldocsToggleScheme(); return false;"><i class="bi"></i></a></li></ul><div class="quarto-navbar-tools"><div class="smalldocs-search" id="quarto-search"><i class="bi bi-search" aria-hidden="true"></i><input type="search" class="form-control form-control-sm" placeholder="Search" aria-label="Search" autocomplete="off"><div class="smalldocs-search-results dropdown-menu"></div></div></div></div></div></nav></header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article has-margin"><div id="quarto-margin-sidebar" class="sidebar margin-sidebar"><nav id="TOC" role="doc-toc" class="toc-active"><h2 id="toc-title">On this page</h2><ul><li><a href="#t1.-changing-the-conditioning-set" id="toc-t1.-changing-the-conditioning-set" class="nav-link" data-scroll-target="#t1.-changing-the-conditioning-set">T1. Changing the conditioning set</a><ul><li><a href="#check-what-changes-when-predictors-are-removed" id="toc-check-what-changes-when-predictors-are-removed" class="nav-link" data-scroll-target="#check-what-changes-when-predictors-are-removed">Check what changes when predictors are removed</a></li><li><a href="#try-one-bootstrap-before-repeating-it" id="toc-try-one-bootstrap-before-repeating-it" class="nav-link" data-scroll-target="#try-one-bootstrap-before-repeating-it">Try one bootstrap before repeating it</a></li><li><a href="#pair-the-samples-and-refactor-the-fit" id="toc-pair-the-samples-and-refactor-the-fit" class="nav-link" data-scroll-target="#pair-the-samples-and-refactor-the-fit">Pair the samples and refactor the fit</a></li><li><a href="#summarize-coefficient-uncertainty" id="toc-summarize-coefficient-uncertainty" class="nav-link" data-scroll-target="#summarize-coefficient-uncertainty">Summarize coefficient uncertainty</a></li><li><a href="#compare-prediction-separately" id="toc-compare-prediction-separately" class="nav-link" data-scroll-target="#compare-prediction-separately">Compare prediction separately</a></li><li><a href="#what-i-would-present" id="toc-what-i-would-present" class="nav-link" data-scroll-target="#what-i-would-present">What I would present</a></li></ul></li></ul></nav></div><main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title"><h1 class="title">Student AI walkthrough · revision 02</h1></div><div class="quarto-title-meta"></div></header><div class="reader-navigation">
-<p><a href="../../core.html">Shared core</a> · <a href="../../index.html">Team notebooks</a></p>
-</div>
-<section id="t1.-changing-the-conditioning-set" class="level1">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="generator" content="smalldocs-0.5.13"><meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes"><title>T1 · Changing the conditioning set · Student AI walkthrough – Section 5</title><link rel="icon" href="../../site_libs/themes/atelier/logo.svg"><link rel="stylesheet" href="../../site_libs/themes/atelier/atelier.css" data-mode="light" class="quarto-color-scheme" id="quarto-bootstrap-light" media="not all and (prefers-color-scheme: dark)"><link rel="stylesheet" href="../../site_libs/themes/atelier/atelier-dark.css" data-mode="dark" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap-dark" media="(prefers-color-scheme: dark)"><link rel="stylesheet" href="../../site_libs/bootstrap-icons/bootstrap-icons.min.css"><link rel="stylesheet" href="../../site_libs/smalldocs.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" defer></script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" defer></script><meta name="smalldocs:offset" content="../../"><script src="../../site_libs/bootstrap/bootstrap.bundle.min.js"></script><script src="../../site_libs/fuse/fuse.min.js"></script><script src="../../site_libs/smalldocs.js" defer></script><script>(function(){var d=document.documentElement,s=null;try{s=localStorage.getItem('smalldocs-scheme')}catch(e){}var alt=s?s==='alternate':!!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);var ls=document.querySelectorAll('link.quarto-color-scheme');if(alt)d.dataset.scheme='alternate';if(s)ls.forEach(function(l){var on=l.classList.contains('quarto-color-alternate')===alt;if(on)l.setAttribute('blocking','render');l.media=on?'all':'not all'});var on=ls[alt?1:0];if(on&&on.dataset.mode==='dark')d.classList.add('quarto-dark')})();</script></head><body class="nav-fixed"><header id="quarto-header" class="headroom sticky-top"><nav class="navbar navbar-expand-lg sd-navbar-default"><div class="navbar-container container-fluid"><div class="navbar-brand-container mx-auto"><a class="navbar-brand" href="../../index.html"><span class="navbar-title">Section 5</span></a></div><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarCollapse"><ul class="navbar-nav navbar-nav-scroll me-auto"><li class="nav-item"><a class="nav-link" href="../../index.html"><span class="menu-text">Team notebooks</span></a></li><li class="nav-item"><a class="nav-link" href="../../core.html"><span class="menu-text">Shared core</span></a></li></ul><ul class="navbar-nav navbar-nav-scroll ms-auto"><li class="nav-item"><a class="nav-link" href="https://github.com/rahuldave/section-05-ridge-pca-ai"><i class="bi bi-github" role="img"></i> <span class="menu-text">GitHub</span></a></li><li class="nav-item compact"><a class="quarto-color-scheme-toggle nav-link" href="" title="Toggle dark mode" onclick="window.smalldocsToggleScheme(); return false;"><i class="bi"></i></a></li></ul><div class="quarto-navbar-tools"><div class="smalldocs-search" id="quarto-search"><i class="bi bi-search" aria-hidden="true"></i><input type="search" class="form-control form-control-sm" placeholder="Search" aria-label="Search" autocomplete="off"><div class="smalldocs-search-results dropdown-menu"></div></div></div></div></div></nav></header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article has-margin"><div id="quarto-margin-sidebar" class="sidebar margin-sidebar"><nav id="TOC" role="doc-toc" class="toc-active"><h2 id="toc-title">On this page</h2><ul><li><a href="#t1.-changing-the-conditioning-set" id="toc-t1.-changing-the-conditioning-set" class="nav-link" data-scroll-target="#t1.-changing-the-conditioning-set">T1. Changing the conditioning set</a><ul><li><a href="#check-what-changes-when-predictors-are-removed" id="toc-check-what-changes-when-predictors-are-removed" class="nav-link" data-scroll-target="#check-what-changes-when-predictors-are-removed">Check what changes when predictors are removed</a></li><li><a href="#try-one-bootstrap-before-repeating-it" id="toc-try-one-bootstrap-before-repeating-it" class="nav-link" data-scroll-target="#try-one-bootstrap-before-repeating-it">Try one bootstrap before repeating it</a></li><li><a href="#pair-the-samples-and-refactor-the-fit" id="toc-pair-the-samples-and-refactor-the-fit" class="nav-link" data-scroll-target="#pair-the-samples-and-refactor-the-fit">Pair the samples and refactor the fit</a></li><li><a href="#summarize-coefficient-uncertainty" id="toc-summarize-coefficient-uncertainty" class="nav-link" data-scroll-target="#summarize-coefficient-uncertainty">Summarize coefficient uncertainty</a></li><li><a href="#compare-prediction-separately" id="toc-compare-prediction-separately" class="nav-link" data-scroll-target="#compare-prediction-separately">Compare prediction separately</a></li><li><a href="#what-i-would-present" id="toc-what-i-would-present" class="nav-link" data-scroll-target="#what-i-would-present">What I would present</a></li></ul></li></ul></nav></div><main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title"><h1 class="title">T1 · Changing the conditioning set · Student AI walkthrough</h1></div><div class="quarto-title-meta"></div></header><section id="t1.-changing-the-conditioning-set" class="level1">
 <h1 class="anchored" data-anchor-id="t1.-changing-the-conditioning-set">T1. Changing the conditioning set</h1>
 <p>I want to understand what happens to the serum coefficients when I remove S4/S5/S6 while keeping S1/S2/S3 and the same patients. I will build the investigation through questions, small code attempts, observations, and revisions.</p>
 <p>The questions and code attempts are by Codex acting as a student. The tutor responses are generated through nbinlineai in Learning mode using the ChatGPT subscription and GPT-6-Sol. Earlier attempts remain in the notebook when a later cell revises or refactors them.</p>
 <p>Ask one small question at a time. Work through the answer and run any suggested code before asking the next question. Let the observed result determine the next step.</p>
-<p><span id="question-1"></span></p>
 <div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 1</div></div><div class="callout-body-container callout-body">
 <p>Why is S1’s marginal correlation with the outcome positive while its full-model OLS coefficient is negative in the common core above?</p>
 </div></div>
-<p><span id="reply-1"></span></p>
 <div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 1</div></div><div class="callout-body-container callout-body">
 <p>The two numbers answer different questions. S1’s marginal correlation (<span class="math inline">\(0.251\)</span>) describes its association with the outcome <strong>without</strong> holding other predictors fixed. Its full-model coefficient (<span class="math inline">\(-32.678\)</span> per development SD) describes the fitted change in outcome as S1 increases <strong>while the other nine predictors stay fixed</strong>. Because serum measurements such as S1 and S2 are related, those comparisons can have opposite signs; neither sign alone establishes a causal effect.</p>
 <p>What would it mean, in practice, to increase total cholesterol (S1) while keeping LDL (S2) and the other serum measurements fixed?</p>
 </div></div>
-<p><span id="question-2"></span></p>
 <div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 2</div></div><div class="callout-body-container callout-body">
 <p>I think only the part of S1 that is not explained by the other predictors is varying. How can I isolate that part of S1 in code?</p>
 </div></div>
-<p><span id="reply-2"></span></p>
 <div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 2</div></div><div class="callout-body-container callout-body">
 <p>Yes—that’s the idea. Regress S1 on the other nine predictors using the development patients, then subtract its fitted values:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python">other_features <span class="op">=</span> [name <span class="cf">for</span> name <span class="kw">in</span> FEATURES <span class="cf">if</span> name <span class="op">!=</span> <span class="st">&quot;</span><span class="st">s1</span><span class="st">&quot;</span>]
@@ -46,22 +34,18 @@ fraction remaining       0.016239
 dtype: float64</code></pre>
 </div>
 </div>
-<p><span id="question-3"></span></p>
 <div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 3</div></div><div class="callout-body-container callout-body">
 <p>Only about 1.6% of S1’s variance remains. How does that small leftover variation make its OLS coefficient uncertain?</p>
 </div></div>
-<p><span id="reply-3"></span></p>
 <div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 3</div></div><div class="callout-body-container callout-body">
 <p>Exactly. The S1 coefficient is estimated from the variation in S1 <em>left over</em> after accounting for the other predictors. With only 1.6% remaining, outcome noise can have a much larger influence on that slope. In the fixed-design OLS formula, this corresponds to a VIF of about <span class="math inline">\(1/0.016\approx62\)</span>—not an uncertainty interval, but a warning that the coefficient may be imprecise.</p>
 <p>If you remove S4/S5/S6 but keep the same patients, would you expect <strong>more or less</strong> S1 variation to remain after accounting for the predictors still in the model?</p>
 </div></div>
 <section id="check-what-changes-when-predictors-are-removed" class="level2">
 <h2 class="anchored" data-anchor-id="check-what-changes-when-predictors-are-removed">Check what changes when predictors are removed</h2>
-<p><span id="question-4"></span></p>
 <div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 4</div></div><div class="callout-body-container callout-body">
 <p>I expect more S1 variation to remain because fewer predictors explain it. Can we turn the residual calculation into a function so I can check both conditioning sets?</p>
 </div></div>
-<p><span id="reply-4"></span></p>
 <div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 4</div></div><div class="callout-body-container callout-body">
 <p>Yes. Make the conditioning set an argument so the patients and S1 stay the same:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span class="kw">def</span> <span class="fu">leftover_s1</span>(condition_on):
@@ -119,20 +103,16 @@ remaining_comparison</code></pre></div><button title="Copy to Clipboard" class="
 </div>
 </div>
 </div>
-<p><span id="question-5"></span></p>
 <div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 5</div></div><div class="callout-body-container callout-body">
 <p>The reduced VIF is about 8.47 instead of 61.58. Does that tell me which sign the reduced-model S1 coefficient will have?</p>
 </div></div>
-<p><span id="reply-5"></span></p>
 <div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 5</div></div><div class="callout-body-container callout-body">
 <p>No. The lower VIF means more S1 variation remains after accounting for the retained predictors; it does <strong>not</strong> determine whether that variation is positively or negatively associated with the outcome. Removing S4/S5/S6 also changes what the S1 coefficient conditions on.</p>
 <p>What sign do you predict for S1 in the reduced model? Fit it on the <strong>same development patients</strong> and compare its S1 coefficient with the full-model value of <span class="math inline">\(-32.678\)</span>. Did your prediction hold?</p>
 </div></div>
-<p><span id="question-6"></span></p>
 <div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 6</div></div><div class="callout-body-container callout-body">
 <p>I predict S1 may become positive, but I am unsure because S2 and S3 remain. How do I fit the reduced model using the core’s make_regression function?</p>
 </div></div>
-<p><span id="reply-6"></span></p>
 <div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 6</div></div><div class="callout-body-container callout-body">
 <p>Your uncertainty makes sense: S2 and S3 are still in the conditioning set. Keep the same development patients and remove only S4/S5/S6 from the feature list:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python">reduced_features <span class="op">=</span> [name <span class="cf">for</span> name <span class="kw">in</span> FEATURES <span class="cf">if</span> name <span class="kw">not</span> <span class="kw">in</span> [<span class="st">&quot;</span><span class="st">s4</span><span class="st">&quot;</span>, <span class="st">&quot;</span><span class="st">s5</span><span class="st">&quot;</span>, <span class="st">&quot;</span><span class="st">s6</span><span class="st">&quot;</span>]]
@@ -195,20 +175,16 @@ point_comparison<span class="op">.</span>round(<span class="dv">3</span>)</code>
 </section>
 <section id="try-one-bootstrap-before-repeating-it" class="level2">
 <h2 class="anchored" data-anchor-id="try-one-bootstrap-before-repeating-it">Try one bootstrap before repeating it</h2>
-<p><span id="question-7"></span></p>
 <div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 7</div></div><div class="callout-body-container callout-body">
 <p>S1 changed from −32.68 to +46.60, as I predicted. How can I check whether that reduced-model estimate is stable across samples?</p>
 </div></div>
-<p><span id="reply-7"></span></p>
 <div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 7</div></div><div class="callout-body-container callout-body">
 <p>A useful next check is a <strong>patient bootstrap</strong>: sample development rows with replacement, refit the <em>reduced pipeline</em> (including its scaler), and record the S1 coefficient each time. Keep <code>reduced_features</code> fixed and leave the test set untouched.</p>
 <p>Before coding the repeats, can you make <strong>one</strong> bootstrap sample of row positions and fit <code>make_regression(LinearRegression())</code> on <code>X_dev[reduced_features]</code> and <code>y_dev</code> at those same positions? What S1 coefficient do you get compared with <span class="math inline">\(+46.60\)</span>? One resample won’t establish stability, but it checks that the procedure works.</p>
 </div></div>
-<p><span id="question-8"></span></p>
 <div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 8</div></div><div class="callout-body-container callout-body">
 <p>How do I draw one sample of row positions with replacement using the saved bootstrap seed?</p>
 </div></div>
-<p><span id="reply-8"></span></p>
 <div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 8</div></div><div class="callout-body-container callout-body">
 <p>First inspect <code>SEEDS</code> to find the saved bootstrap seed—I don’t have its key in the supplied cells:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span class="bu">print</span>(SEEDS)</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -240,11 +216,9 @@ bootstrap S1 SD             35.264119
 dtype: float64</code></pre>
 </div>
 </div>
-<p><span id="question-9"></span></p>
 <div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 9</div></div><div class="callout-body-container callout-body">
 <p>The bootstrap scaler uses an S1 SD of 35.26 rather than 35.84. Are its coefficient and the original coefficient in the same units?</p>
 </div></div>
-<p><span id="reply-9"></span></p>
 <div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 9</div></div><div class="callout-body-container callout-body">
 <p>Not exactly. Both coefficients are in outcome points per <strong>one standardized S1 unit</strong>, but that unit is 35.26 raw S1 units in the bootstrap fit and 35.84 in the original fit. The bootstrap’s <span class="math inline">\(38.38\)</span> therefore isn’t quite on the original coefficient’s scale.</p>
 <p>To compare them on the same scale, what would you get if you divided each coefficient by its fit’s S1 SD to express both in outcome points per <strong>one raw S1 unit</strong>? Keep in mind that a single resample cannot establish stability.</p>
@@ -267,11 +241,9 @@ dtype: float64</code></pre>
 </section>
 <section id="pair-the-samples-and-refactor-the-fit" class="level2">
 <h2 class="anchored" data-anchor-id="pair-the-samples-and-refactor-the-fit">Pair the samples and refactor the fit</h2>
-<p><span id="question-10"></span></p>
 <div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 10</div></div><div class="callout-body-container callout-body">
 <p>I converted the bootstrap slope to 39.01 points per original S1 SD. Can I use the same sampled row positions for both the full and reduced fits?</p>
 </div></div>
-<p><span id="reply-10"></span></p>
 <div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 10</div></div><div class="callout-body-container callout-body">
 <p>Yes. Using the <strong>same sampled development-row positions</strong> for the full and reduced fits makes each bootstrap draw a paired comparison. Select <code>X_dev</code> and <code>y_dev</code> with those positions for both fits, changing only the feature columns; refit each pipeline, including its scaler. Leave the test rows untouched.</p>
 <p>For each fit, divide its S1 coefficient by <strong>that fit’s</strong> S1 scale, then multiply by the original development S1 SD. That puts both slopes in points per original S1 SD, as you did for the reduced fit.</p>
@@ -290,11 +262,9 @@ Reduced    39.011
 dtype: float64</code></pre>
 </div>
 </div>
-<p><span id="question-11"></span></p>
 <div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 11</div></div><div class="callout-body-container callout-body">
 <p>The same resample gives −59.57 for full and +39.01 for reduced. How can I make one function that returns every slope in fixed development-SD units for a given feature list and resample?</p>
 </div></div>
-<p><span id="reply-11"></span></p>
 <div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 11</div></div><div class="callout-body-container callout-body">
 <p>Yes—your paired fits suggest a useful function interface: pass a feature list and the sampled row positions, then return a <code>pd.Series</code> indexed by those features. Refit the pipeline on those rows so its scaler reflects the resample.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span class="kw">def</span> <span class="fu">slopes_per_original_sd</span>(features, positions):
@@ -324,11 +294,9 @@ Reduced    39.011
 dtype: float64</code></pre>
 </div>
 </div>
-<p><span id="question-12"></span></p>
 <div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 12</div></div><div class="callout-body-container callout-body">
 <p>The function reproduces both S1 slopes. How should I arrange the draws so that every bootstrap comparison stays paired?</p>
 </div></div>
-<p><span id="reply-12"></span></p>
 <div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 12</div></div><div class="callout-body-container callout-body">
 <p>Make <strong>one row-position draw per bootstrap iteration</strong>, then pass that same draw to <code>slopes_per_original_sd</code> twice: once with <code>FEATURES</code> and once with <code>reduced_features</code>. Store the two S1 slopes together as one paired record. Draw new positions only after both fits are recorded; keep all draws within <code>X_dev</code> and <code>y_dev</code>.</p>
 <p>How might you organize the records so each row contains a draw’s <code>Full</code> and <code>Reduced</code> S1 slopes—and, later, their difference? If you want a reproducible sequence starting from the saved seed, initialize a fresh RNG before the loop rather than continuing the one used for your first draw.</p>
@@ -406,11 +374,9 @@ paired_s1<span class="op">.</span>head()<span class="op">.</span>round(<span cla
 </section>
 <section id="summarize-coefficient-uncertainty" class="level2">
 <h2 class="anchored" data-anchor-id="summarize-coefficient-uncertainty">Summarize coefficient uncertainty</h2>
-<p><span id="question-13"></span></p>
 <div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 13</div></div><div class="callout-body-container callout-body">
 <p>I have the 200 paired draws. How do I turn the three columns of bootstrap slopes into a 95% percentile interval for each coefficient?</p>
 </div></div>
-<p><span id="reply-13"></span></p>
 <div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 13</div></div><div class="callout-body-container callout-body">
 <p>Use the 2.5th and 97.5th percentiles <strong>down each column</strong> of <code>paired_s1</code>:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python">paired_s1<span class="op">.</span>quantile([<span class="fl">0.025</span>, <span class="fl">0.975</span>])</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -506,11 +472,9 @@ display(paired_s1[<span class="st">&quot;</span><span class="st">Reduced minus f
 Name: Reduced minus full, dtype: float64</code></pre>
 </div>
 </div>
-<p><span id="question-14"></span></p>
 <div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 14</div></div><div class="callout-body-container callout-body">
 <p>The S1 paired difference is positive across its percentile interval. Can you suggest a small error-bar example for plotting one model’s coefficient estimates and asymmetric bounds?</p>
 </div></div>
-<p><span id="reply-14"></span></p>
 <div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 14</div></div><div class="callout-body-container callout-body">
 <p>Yes. For the <strong>Full</strong> model, <code>matplotlib</code> expects <code>xerr</code> to contain distances from each estimate to its lower and upper bounds—not the bounds themselves:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python">one <span class="op">=</span> intervals<span class="op">.</span>loc[<span class="st">&quot;</span><span class="st">Full</span><span class="st">&quot;</span>, serum_focus]
@@ -609,20 +573,16 @@ plt<span class="op">.</span>show()</code></pre></div><button title="Copy to Clip
 </section>
 <section id="compare-prediction-separately" class="level2">
 <h2 class="anchored" data-anchor-id="compare-prediction-separately">Compare prediction separately</h2>
-<p><span id="question-15"></span></p>
 <div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 15</div></div><div class="callout-body-container callout-body">
 <p>The reduced S1 interval is entirely positive and its VIF is smaller. Does either result tell me whether the reduced model predicts better on held-out patients?</p>
 </div></div>
-<p><span id="reply-15"></span></p>
 <div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 15</div></div><div class="callout-body-container callout-body">
 <p>No. The positive reduced-model S1 interval describes <strong>coefficient stability</strong>, and its lower VIF describes how much independent S1 variation remains. Neither measures prediction error on patients left out of fitting.</p>
 <p>As a next check, how could you use the saved <code>CV_SPLITS</code> to compare full and reduced pipelines’ <strong>RMSE on the same validation folds</strong>, refitting each scaler within each fold? Keep <code>X_test</code> and <code>y_test</code> reserved. What would the fold-by-fold RMSE differences tell you that the coefficient intervals cannot?</p>
 </div></div>
-<p><span id="question-16"></span></p>
 <div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 16</div></div><div class="callout-body-container callout-body">
 <p>How do I adapt the core’s cross_validate call to get one reduced-model RMSE per saved fold?</p>
 </div></div>
-<p><span id="reply-16"></span></p>
 <div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 16</div></div><div class="callout-body-container callout-body">
 <p>Use the same <code>CV_SPLITS</code> and pass only the reduced columns. <code>cross_validate</code> will refit the pipeline, including its scaler, on each fold’s training rows:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python">reduced_cv <span class="op">=</span> cross_validate(
@@ -726,11 +686,9 @@ display(fold_comparison<span class="op">.</span>round(<span class="dv">3</span>)
 <pre><code>Folds with lower reduced RMSE: 2</code></pre>
 </div>
 </div>
-<p><span id="question-17"></span></p>
 <div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 17</div></div><div class="callout-body-container callout-body">
 <p>The reduced model wins on two of the five saved folds. Would a paired t test on those five RMSE differences overstate the evidence, given that the training sets overlap?</p>
 </div></div>
-<p><span id="reply-17"></span></p>
 <div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 17</div></div><div class="callout-body-container callout-body">
 <p>Yes. A conventional paired <span class="math inline">\(t\)</span> test treats the five fold differences as independent observations. Their validation patients differ, but the fitted models share much of their training data, and five folds provide little information about variability. Its usual <span class="math inline">\(p\)</span>-value could therefore overstate the evidence.</p>
 <p>For now, report the five paired RMSE differences descriptively: reduced is better on two folds and worse on three. What prediction claim can you make from that pattern <em>without</em> treating the five folds as five independent studies? Keep the reserved test set untouched while you decide.</p>

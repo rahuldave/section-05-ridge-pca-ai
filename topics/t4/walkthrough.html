@@ -1,30 +1,18 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="generator" content="smalldocs-0.5.13"><meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes"><title>Student AI walkthrough · revision 02 – Section 5</title><link rel="icon" href="../../site_libs/themes/atelier/logo.svg"><link rel="stylesheet" href="../../site_libs/themes/atelier/atelier.css" data-mode="light" class="quarto-color-scheme" id="quarto-bootstrap-light" media="not all and (prefers-color-scheme: dark)"><link rel="stylesheet" href="../../site_libs/themes/atelier/atelier-dark.css" data-mode="dark" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap-dark" media="(prefers-color-scheme: dark)"><link rel="stylesheet" href="../../site_libs/bootstrap-icons/bootstrap-icons.min.css"><link rel="stylesheet" href="../../site_libs/smalldocs.css"><link rel="stylesheet" href="../../compare.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" defer></script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" defer></script><meta name="smalldocs:offset" content="../../"><script src="../../site_libs/bootstrap/bootstrap.bundle.min.js"></script><script src="../../site_libs/fuse/fuse.min.js"></script><script src="../../site_libs/smalldocs.js" defer></script><script>(function(){var d=document.documentElement,s=null;try{s=localStorage.getItem('smalldocs-scheme')}catch(e){}var alt=s?s==='alternate':!!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);var ls=document.querySelectorAll('link.quarto-color-scheme');if(alt)d.dataset.scheme='alternate';if(s)ls.forEach(function(l){var on=l.classList.contains('quarto-color-alternate')===alt;if(on)l.setAttribute('blocking','render');l.media=on?'all':'not all'});var on=ls[alt?1:0];if(on&&on.dataset.mode==='dark')d.classList.add('quarto-dark')})();</script><script>
-  if (window.self !== window.top && new URLSearchParams(location.search).get("view") === "pane") {
-    document.documentElement.classList.add("notebook-pane");
-  }
-</script>
-</head><body class="nav-fixed"><header id="quarto-header" class="headroom sticky-top"><nav class="navbar navbar-expand-lg sd-navbar-default"><div class="navbar-container container-fluid"><div class="navbar-brand-container mx-auto"><a class="navbar-brand" href="../../index.html"><span class="navbar-title">Section 5</span></a></div><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarCollapse"><ul class="navbar-nav navbar-nav-scroll me-auto"><li class="nav-item"><a class="nav-link" href="../../index.html"><span class="menu-text">Team notebooks</span></a></li><li class="nav-item"><a class="nav-link" href="../../core.html"><span class="menu-text">Shared core</span></a></li></ul><ul class="navbar-nav navbar-nav-scroll ms-auto"><li class="nav-item"><a class="nav-link" href="https://github.com/rahuldave/section-05-ridge-pca-ai"><i class="bi bi-github" role="img"></i> <span class="menu-text">GitHub</span></a></li><li class="nav-item compact"><a class="quarto-color-scheme-toggle nav-link" href="" title="Toggle dark mode" onclick="window.smalldocsToggleScheme(); return false;"><i class="bi"></i></a></li></ul><div class="quarto-navbar-tools"><div class="smalldocs-search" id="quarto-search"><i class="bi bi-search" aria-hidden="true"></i><input type="search" class="form-control form-control-sm" placeholder="Search" aria-label="Search" autocomplete="off"><div class="smalldocs-search-results dropdown-menu"></div></div></div></div></div></nav></header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article has-margin"><div id="quarto-margin-sidebar" class="sidebar margin-sidebar"><nav id="TOC" role="doc-toc" class="toc-active"><h2 id="toc-title">On this page</h2><ul><li><a href="#t4.-feature-expansion-and-regularization" id="toc-t4.-feature-expansion-and-regularization" class="nav-link" data-scroll-target="#t4.-feature-expansion-and-regularization">T4. Feature expansion and regularization</a><ul><li><a href="#learner-interpretation-of-the-validation-comparison" id="toc-learner-interpretation-of-the-validation-comparison" class="nav-link" data-scroll-target="#learner-interpretation-of-the-validation-comparison">Learner interpretation of the validation comparison</a><ul><li><a href="#figure-1.-training-fit-and-held-out-prediction" id="toc-figure-1.-training-fit-and-held-out-prediction" class="nav-link" data-scroll-target="#figure-1.-training-fit-and-held-out-prediction">Figure 1. Training fit and held-out prediction</a></li><li><a href="#figure-2.-paired-changes-from-the-extra-terms" id="toc-figure-2.-paired-changes-from-the-extra-terms" class="nav-link" data-scroll-target="#figure-2.-paired-changes-from-the-extra-terms">Figure 2. Paired changes from the extra terms</a></li><li><a href="#figure-3.-weights-in-the-fitted-expanded-representation" id="toc-figure-3.-weights-in-the-fitted-expanded-representation" class="nav-link" data-scroll-target="#figure-3.-weights-in-the-fitted-expanded-representation">Figure 3. Weights in the fitted expanded representation</a></li></ul></li><li><a href="#learner-conclusion" id="toc-learner-conclusion" class="nav-link" data-scroll-target="#learner-conclusion">Learner conclusion</a></li></ul></li></ul></nav></div><main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title"><h1 class="title">Student AI walkthrough · revision 02</h1></div><div class="quarto-title-meta"></div></header><div class="reader-navigation">
-<p><a href="../../core.html">Shared core</a> · <a href="../../index.html">Team notebooks</a></p>
-</div>
-<section id="t4.-feature-expansion-and-regularization" class="level1">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="generator" content="smalldocs-0.5.13"><meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes"><title>T4 · Feature expansion and regularization · Student AI walkthrough – Section 5</title><link rel="icon" href="../../site_libs/themes/atelier/logo.svg"><link rel="stylesheet" href="../../site_libs/themes/atelier/atelier.css" data-mode="light" class="quarto-color-scheme" id="quarto-bootstrap-light" media="not all and (prefers-color-scheme: dark)"><link rel="stylesheet" href="../../site_libs/themes/atelier/atelier-dark.css" data-mode="dark" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap-dark" media="(prefers-color-scheme: dark)"><link rel="stylesheet" href="../../site_libs/bootstrap-icons/bootstrap-icons.min.css"><link rel="stylesheet" href="../../site_libs/smalldocs.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" defer></script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" defer></script><meta name="smalldocs:offset" content="../../"><script src="../../site_libs/bootstrap/bootstrap.bundle.min.js"></script><script src="../../site_libs/fuse/fuse.min.js"></script><script src="../../site_libs/smalldocs.js" defer></script><script>(function(){var d=document.documentElement,s=null;try{s=localStorage.getItem('smalldocs-scheme')}catch(e){}var alt=s?s==='alternate':!!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);var ls=document.querySelectorAll('link.quarto-color-scheme');if(alt)d.dataset.scheme='alternate';if(s)ls.forEach(function(l){var on=l.classList.contains('quarto-color-alternate')===alt;if(on)l.setAttribute('blocking','render');l.media=on?'all':'not all'});var on=ls[alt?1:0];if(on&&on.dataset.mode==='dark')d.classList.add('quarto-dark')})();</script></head><body class="nav-fixed"><header id="quarto-header" class="headroom sticky-top"><nav class="navbar navbar-expand-lg sd-navbar-default"><div class="navbar-container container-fluid"><div class="navbar-brand-container mx-auto"><a class="navbar-brand" href="../../index.html"><span class="navbar-title">Section 5</span></a></div><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarCollapse"><ul class="navbar-nav navbar-nav-scroll me-auto"><li class="nav-item"><a class="nav-link" href="../../index.html"><span class="menu-text">Team notebooks</span></a></li><li class="nav-item"><a class="nav-link" href="../../core.html"><span class="menu-text">Shared core</span></a></li></ul><ul class="navbar-nav navbar-nav-scroll ms-auto"><li class="nav-item"><a class="nav-link" href="https://github.com/rahuldave/section-05-ridge-pca-ai"><i class="bi bi-github" role="img"></i> <span class="menu-text">GitHub</span></a></li><li class="nav-item compact"><a class="quarto-color-scheme-toggle nav-link" href="" title="Toggle dark mode" onclick="window.smalldocsToggleScheme(); return false;"><i class="bi"></i></a></li></ul><div class="quarto-navbar-tools"><div class="smalldocs-search" id="quarto-search"><i class="bi bi-search" aria-hidden="true"></i><input type="search" class="form-control form-control-sm" placeholder="Search" aria-label="Search" autocomplete="off"><div class="smalldocs-search-results dropdown-menu"></div></div></div></div></div></nav></header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article has-margin"><div id="quarto-margin-sidebar" class="sidebar margin-sidebar"><nav id="TOC" role="doc-toc" class="toc-active"><h2 id="toc-title">On this page</h2><ul><li><a href="#t4.-feature-expansion-and-regularization" id="toc-t4.-feature-expansion-and-regularization" class="nav-link" data-scroll-target="#t4.-feature-expansion-and-regularization">T4. Feature expansion and regularization</a><ul><li><a href="#learner-interpretation-of-the-validation-comparison" id="toc-learner-interpretation-of-the-validation-comparison" class="nav-link" data-scroll-target="#learner-interpretation-of-the-validation-comparison">Learner interpretation of the validation comparison</a><ul><li><a href="#figure-1.-training-fit-and-held-out-prediction" id="toc-figure-1.-training-fit-and-held-out-prediction" class="nav-link" data-scroll-target="#figure-1.-training-fit-and-held-out-prediction">Figure 1. Training fit and held-out prediction</a></li><li><a href="#figure-2.-paired-changes-from-the-extra-terms" id="toc-figure-2.-paired-changes-from-the-extra-terms" class="nav-link" data-scroll-target="#figure-2.-paired-changes-from-the-extra-terms">Figure 2. Paired changes from the extra terms</a></li><li><a href="#figure-3.-weights-in-the-fitted-expanded-representation" id="toc-figure-3.-weights-in-the-fitted-expanded-representation" class="nav-link" data-scroll-target="#figure-3.-weights-in-the-fitted-expanded-representation">Figure 3. Weights in the fitted expanded representation</a></li></ul></li><li><a href="#learner-conclusion" id="toc-learner-conclusion" class="nav-link" data-scroll-target="#learner-conclusion">Learner conclusion</a></li></ul></li></ul></nav></div><main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title"><h1 class="title">T4 · Feature expansion and regularization · Student AI walkthrough</h1></div><div class="quarto-title-meta"></div></header><section id="t4.-feature-expansion-and-regularization" class="level1">
 <h1 class="anchored" data-anchor-id="t4.-feature-expansion-and-regularization">T4. Feature expansion and regularization</h1>
 <p>I will investigate what changes when the same ten diabetes predictors can enter through squares and pairwise products. The notebook records small questions, actual tutor replies, executed attempts, and later revisions.</p>
 <p>Ask one small question at a time. Work through the answer and run any suggested code before asking the next question. Use the observed result to choose the next step.</p>
 <p>Codex is acting as the student. Tutor replies come from nbinlineai Learning mode with the ChatGPT subscription and GPT-6-Sol. The complete dialogue will serve as the TA’s prompting example; student excerpts will be considered after the finished investigation is checked.</p>
-<p><span id="question-1"></span></p>
 <div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 1</div></div><div class="callout-body-container callout-body">
 <p>What does adding a BMI × blood-pressure term let our linear regression represent that it cannot represent now?</p>
 </div></div>
-<p><span id="reply-1"></span></p>
 <div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 1</div></div><div class="callout-body-container callout-body">
 <p>Right now, the model assumes the fitted change associated with BMI is the same at every blood pressure. A BMI × blood-pressure term lets that BMI slope vary with blood pressure (and vice versa), so their fitted contributions need not simply add.</p>
 <p>If the interaction coefficient were positive, would a one-unit BMI increase change the prediction more at high or low blood pressure? This describes a prediction pattern, not a causal effect.</p>
 </div></div>
-<p><span id="question-2"></span></p>
 <div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 2</div></div><div class="callout-body-container callout-body">
 <p>Higher blood pressure would make the BMI increase count more. How do I add that product as one column using our existing data?</p>
 </div></div>
-<p><span id="reply-2"></span></p>
 <div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 2</div></div><div class="callout-body-container callout-body">
 <p>Exactly. Make a copy so the shared <code>X_dev</code> stays unchanged, then multiply the two columns row by row:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python">X_dev_interaction <span class="op">=</span> X_dev<span class="op">.</span>copy()
@@ -95,11 +83,9 @@ Patient order unchanged: True</code></pre>
 <pre><code>[&#x27;age&#x27;, &#x27;sex&#x27;, &#x27;bmi&#x27;, &#x27;bp&#x27;, &#x27;s1&#x27;, &#x27;s2&#x27;, &#x27;s3&#x27;, &#x27;s4&#x27;, &#x27;s5&#x27;, &#x27;s6&#x27;, &#x27;bmi_x_bp&#x27;]</code></pre>
 </div>
 </div>
-<p><span id="question-3"></span></p>
 <div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 3</div></div><div class="callout-body-container callout-body">
 <p>How can I generate every square and pairwise product of the ten predictors without writing each one by hand?</p>
 </div></div>
-<p><span id="reply-3"></span></p>
 <div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 3</div></div><div class="callout-body-container callout-body">
 <p>You’ve added one product by hand. For all of them, look at scikit-learn’s <code>PolynomialFeatures</code> with <code>degree=2</code> and <code>include_bias=False</code>. It generates the original predictors, their squares, and products of distinct pairs; the regression pipeline already handles the intercept.</p>
 <p>With 10 starting predictors, how many columns do you expect: 10 originals + 10 squares + how many distinct pairs? After trying it on <code>X_dev</code>, check the resulting shape and feature names. Keep the reserved test set untouched for now.</p>
@@ -187,11 +173,9 @@ Actual shape: (331, 65)</code></pre>
  &#x27;s6^2&#x27;]</code></pre>
 </div>
 </div>
-<p><span id="question-4"></span></p>
 <div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 4</div></div><div class="callout-body-container callout-body">
 <p>The list includes sex², but sex is coded 0/1. Is that actually a new predictor?</p>
 </div></div>
-<p><span id="reply-4"></span></p>
 <div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 4</div></div><div class="callout-body-container callout-body">
 <p>No. Since <code>sex</code> is coded 0/1, <span class="math inline">\(sex^2=sex\)</span> for every patient, so it adds no new information. Can you check that the two columns match in <code>X_degree2</code>? What might an exact duplicate mean for interpreting their separate OLS coefficients? The <code>sex</code> × other-predictor products are a different question.</p>
 </div></div>
@@ -207,11 +191,9 @@ Expanded columns: 65
 Rank after centering and scaling: 64</code></pre>
 </div>
 </div>
-<p><span id="question-5"></span></p>
 <div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 5</div></div><div class="callout-body-container callout-body">
 <p>The rank is 64 for 65 columns. Only the sum of the duplicate coefficients seems identifiable. Can OLS still make predictions?</p>
 </div></div>
-<p><span id="reply-5"></span></p>
 <div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 5</div></div><div class="callout-body-container callout-body">
 <p>Yes. OLS can still make predictions: <code>sex</code> and <code>sex²</code> contain the same values, so shifting a coefficient from one to the other leaves every fitted value unchanged. Their separate coefficients are not uniquely determined, even though the fitted predictions are.</p>
 <p>If you removed <code>sex²</code> and refit, what would you expect to happen to the predictions—and to the reported <code>sex</code> coefficient?</p>
@@ -235,11 +217,9 @@ sex slope without duplicate   -9.381985
 dtype: float64</code></pre>
 </div>
 </div>
-<p><span id="question-6"></span></p>
 <div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 6</div></div><div class="callout-body-container callout-body">
 <p>The OLS predictions agree to numerical precision after removing sex². How do I put the degree-two expansion and scaling in one pipeline for validation?</p>
 </div></div>
-<p><span id="reply-6"></span></p>
 <div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 6</div></div><div class="callout-body-container callout-body">
 <p>Put the steps in this order: degree-two expansion, scaling, then <code>LinearRegression</code>. Use your existing <code>Pipeline</code>, <code>PolynomialFeatures</code>, and <code>StandardScaler</code> imports, and pass the <strong>original <code>X_dev</code></strong> to <code>cross_validate</code> with <code>CV_SPLITS</code>. That way each fold fits the pipeline using only its training rows.</p>
 <p>You can leave the duplicate <code>sex²</code> column in for this first prediction comparison. What would happen if you passed the already-expanded <code>X_degree2</code> into a pipeline that also contains <code>PolynomialFeatures</code>? Realize the pipeline and check fold RMSE against <code>cv_fold_scores</code>.</p>
@@ -362,20 +342,16 @@ ols_error_summary<span class="op">.</span>round(<span class="dv">3</span>)</code
 </div>
 </div>
 </div>
-<p><span id="question-7"></span></p>
 <div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 7</div></div><div class="callout-body-container callout-body">
 <p>Degree two lowered training RMSE from 53.52 to 47.91, but validation RMSE rose from 54.90 to 64.13. Why did the extra terms hurt held-out prediction?</p>
 </div></div>
-<p><span id="reply-7"></span></p>
 <div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 7</div></div><div class="callout-body-container callout-body">
 <p>Adding terms gives OLS more flexibility, so it can lower training error by fitting patterns that may not hold for new patients. Here it used 65 columns—including a duplicate <code>sex²</code>—and validation RMSE worsened in all five folds. That pattern is consistent with <strong>overfitting</strong>, though these scores alone cannot tell us which terms are responsible.</p>
 <p>If many expanded columns are correlated, what might happen to their fitted coefficients across folds? How could a penalty on those coefficients help while keeping the degree-two terms available?</p>
 </div></div>
-<p><span id="question-8"></span></p>
 <div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 8</div></div><div class="callout-body-container callout-body">
 <p>Those coefficients could swing across folds, and ridge could restrain them. Can we refactor the pipeline into a function taking the degree and regression estimator?</p>
 </div></div>
-<p><span id="reply-8"></span></p>
 <div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 8</div></div><div class="callout-body-container callout-body">
 <p>Yes—keep expansion before scaling so both are fitted within each validation fold. You can generalize your existing pipeline like this:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span class="kw">def</span> <span class="fu">make_expanded_regression</span>(degree, estimator):
@@ -409,20 +385,16 @@ ridge_trial_cv <span class="op">=</span> cross_validate(ridge_trial, X_dev, y_de
 <pre><code>Degree-two ridge, alpha=1 mean RMSE: 56.42863839717239</code></pre>
 </div>
 </div>
-<p><span id="question-9"></span></p>
 <div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 9</div></div><div class="callout-body-container callout-body">
 <p>Ridge at alpha=1 lowered validation RMSE to 56.43. How can I choose alpha without using the same held-out folds both to choose it and to report performance?</p>
 </div></div>
-<p><span id="reply-9"></span></p>
 <div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 9</div></div><div class="callout-body-container callout-body">
 <p>Use <strong>nested cross-validation</strong>. For each saved outer fold, fit a <code>GridSearchCV</code> that searches ridge alpha <strong>only on that fold’s training rows</strong>. Then score its selected pipeline on the outer fold’s held-out rows. Average those outer RMSEs to estimate the performance of the <em>alpha-selection procedure</em>. Keep expansion and scaling inside the searched pipeline, and leave <code>X_test</code> untouched.</p>
 <p>You’ve already seen that alpha=1 improves on expanded OLS. What would go wrong if you selected the best alpha using all five <code>CV_SPLITS</code> and then reported the best RMSE from those same folds?</p>
 </div></div>
-<p><span id="question-10"></span></p>
 <div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 10</div></div><div class="callout-body-container callout-body">
 <p>That would select a lucky validation minimum. How do I set up a three-fold inner search around our ridge pipeline?</p>
 </div></div>
-<p><span id="reply-10"></span></p>
 <div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 10</div></div><div class="callout-body-container callout-body">
 <p>Exactly. Start with a search that receives <strong>only an outer fold’s training rows</strong>; <code>cv=3</code> then makes three inner folds from those rows:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span class="im">from</span> sklearn.model_selection <span class="im">import</span> GridSearchCV
@@ -453,11 +425,9 @@ Outer-fold RMSE: 50.87964272667456
 Scaler training sample count: 264.0</code></pre>
 </div>
 </div>
-<p><span id="question-11"></span></p>
 <div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 11</div></div><div class="callout-body-container callout-body">
 <p>The inner search selected 100, the largest candidate. How can I check whether that penalty grid is wide enough?</p>
 </div></div>
-<p><span id="reply-11"></span></p>
 <div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 11</div></div><div class="callout-body-container callout-body">
 <p>Because the best alpha is at the grid’s upper edge, the search hasn’t checked whether stronger penalties help. Try extending the grid by powers of ten (for example, 1, 10, 100, 1,000, 10,000), then rerun the <strong>inner search on the same outer-training rows</strong>. Compare the candidates’ mean inner-validation RMSEs in <code>search.cv_results_</code>.</p>
 <p>Does RMSE reach a minimum inside the wider grid, or is the new best alpha still at its edge? Keep the outer-validation rows out of this grid check and <code>X_test</code> reserved.</p>
@@ -532,11 +502,9 @@ display(ridge_inner_curve)
 <pre><code>Best inner alpha: 100.0</code></pre>
 </div>
 </div>
-<p><span id="question-12"></span></p>
 <div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 12</div></div><div class="callout-body-container callout-body">
 <p>The wider grid still picks 100, now inside the grid. For the outer loop, should I pass search or search.best_estimator_ to cross_validate?</p>
 </div></div>
-<p><span id="reply-12"></span></p>
 <div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 12</div></div><div class="callout-body-container callout-body">
 <p>Pass <strong><code>search</code></strong> to <code>cross_validate</code>, with <code>cv=CV_SPLITS</code> and the original <code>X_dev, y_dev</code>. It will clone and refit the entire three-fold alpha search within each outer training fold, then score on that fold’s held-out rows.</p>
 <p>Passing <code>search.best_estimator_</code> would fix alpha at the value selected using the first outer fold’s training rows; it would <strong>not</strong> repeat selection independently in every fold. After running it, can you compare the five outer RMSEs with the degree-two OLS results? Keep <code>X_test</code> reserved.</p>
@@ -619,11 +587,9 @@ display(ols_fold_comparison<span class="op">.</span>join(ridge_fold_rmse)<span c
 Alpha chosen in each outer training fold: [np.float64(100.0), np.float64(100.0), np.float64(100.0), np.float64(10.0), np.float64(100.0)]</code></pre>
 </div>
 </div>
-<p><span id="question-13"></span></p>
 <div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 13</div></div><div class="callout-body-container callout-body">
 <p>Nested ridge RMSE is 55.00, close to original OLS at 54.90. Can I reuse the ridge alpha grid when I switch to lasso?</p>
 </div></div>
-<p><span id="reply-13"></span></p>
 <div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 13</div></div><div class="callout-body-container callout-body">
 <p>Not directly. Ridge and lasso scale their squared-error terms differently, so the same numerical alpha represents a different penalty strength. Start with a <strong>separate, logarithmically spaced lasso grid</strong>, then inspect its inner-validation RMSE and whether the selected value lands at an edge. Keep expansion and scaling inside the searched pipeline and repeat the search in each outer fold.</p>
 <p>What might happen to lasso’s coefficients if every candidate alpha is too large? Why would that make the grid’s edge worth checking?</p>
@@ -802,11 +768,9 @@ Selected alphas: [np.float64(3.1622776601683795), np.float64(3.1622776601683795)
 Warnings captured: 0</code></pre>
 </div>
 </div>
-<p><span id="question-14"></span></p>
 <div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 14</div></div><div class="callout-body-container callout-body">
 <p>Expanded ridge and lasso both rescued much of the OLS error increase. How can I tell whether the extra terms help, rather than regularization alone?</p>
 </div></div>
-<p><span id="reply-14"></span></p>
 <div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 14</div></div><div class="callout-body-container callout-body">
 <p>Compare <strong>degree-one ridge and lasso</strong> with their degree-two counterparts on the same five outer folds. Keep the same preprocessing and model-specific alpha grids, but rerun the inner search separately for each degree. Then compare paired outer-fold RMSEs: does degree two consistently improve on degree one, or does regularization alone account for the improvement over expanded OLS?</p>
 <p>Why wouldn’t it be fair to use the alpha selected for degree two when evaluating degree one? Keep the reserved test set untouched.</p>
@@ -924,11 +888,9 @@ Lasso    0.062352
 dtype: float64</code></pre>
 </div>
 </div>
-<p><span id="question-15"></span></p>
 <div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 15</div></div><div class="callout-body-container callout-body">
 <p>The paired ridge and lasso differences change sign across folds. Does that support saying that degree-two terms never help?</p>
 </div></div>
-<p><span id="reply-15"></span></p>
 <div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 15</div></div><div class="callout-body-container callout-body">
 <p>No. Degree two <strong>helped in some folds</strong> and hurt in others for both ridge and lasso. Its mean RMSE was only about 0.08 points higher for ridge and 0.06 higher for lasso—little evidence of a consistent benefit here, but not evidence that the terms <em>never</em> help.</p>
 <p>How would you phrase that conclusion so it stays limited to these patients, folds, and alpha-search procedures? What does the comparison suggest about how much of the improvement over expanded OLS came from regularization?</p>
@@ -936,11 +898,9 @@ dtype: float64</code></pre>
 <section id="learner-interpretation-of-the-validation-comparison" class="level2">
 <h2 class="anchored" data-anchor-id="learner-interpretation-of-the-validation-comparison">Learner interpretation of the validation comparison</h2>
 <p>The degree-two OLS fit lowered apparent training error but increased prediction error in every saved fold. Ridge and lasso removed most of that increase, yet degree two gave no consistent advantage over their degree-one versions. This conclusion is limited to these development patients, folds, and penalty grids.</p>
-<p><span id="question-16"></span></p>
 <div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 16</div></div><div class="callout-body-container callout-body">
 <p>After this nested comparison, how should I obtain one lasso fit for inspecting the retained terms?</p>
 </div></div>
-<p><span id="reply-16"></span></p>
 <div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 16</div></div><div class="callout-body-container callout-body">
 <p>Now that the nested comparison is complete, refit the <strong>degree-two lasso search</strong> on all of <code>X_dev, y_dev</code>. Its <code>best_estimator_</code> gives you one fitted pipeline, with alpha selected using development data only. Keep <code>X_test</code> reserved.</p>
 <p>To inspect retained terms, match the <code>expand</code> step’s feature names to the <code>model</code> step’s coefficients, then look for nonzero coefficients. Given that <code>sex²</code> duplicates <code>sex</code> and other expanded terms may be correlated, what would a retained term tell you about this fitted predictive representation—and what <em>wouldn’t</em> it establish? Did the refitted search select an alpha inside your grid? 验</p>
@@ -1045,11 +1005,9 @@ display(retained_terms<span class="op">.</span>tail(<span class="dv">12</span>)<
 </div>
 </div>
 </div>
-<p><span id="question-17"></span></p>
 <div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 17</div></div><div class="callout-body-container callout-body">
 <p>How should I interpret the BMI × BP coefficient of 30.81 when that product column was standardized?</p>
 </div></div>
-<p><span id="reply-17"></span></p>
 <div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 17</div></div><div class="callout-body-container callout-body">
 <p>The 30.81 is in <strong>outcome points per one development-sample standard deviation of the raw <code>bmi × bp</code> product</strong>, holding the other expanded columns fixed. It is not the change from increasing BMI by one unit, and it does not establish a causal interaction.</p>
 <p>To interpret how the fitted BMI slope differs between two blood-pressure values, what would you divide 30.81 by, and how would the <em>difference</em> between those BP values enter? The fitted scaler’s standard deviation for <code>bmi bp</code> is the missing piece.</p>
@@ -1101,11 +1059,9 @@ display(pd<span class="op">.</span>DataFrame({<span class="st">&quot;</span><spa
 </div>
 </div>
 </div>
-<p><span id="question-18"></span></p>
 <div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 18</div></div><div class="callout-body-container callout-body">
 <p>I would divide by the product SD and multiply by the BP difference. Lasso retained both identical sex columns; how should I show their weights in the plot?</p>
 </div></div>
-<p><span id="reply-18"></span></p>
 <div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 18</div></div><div class="callout-body-container callout-body">
 <p>Because <code>sex</code> and <code>sex²</code> are identical and have the same fitted scale, their separate lasso weights are not independently interpretable. For a coefficient plot, would you show them as <strong>one combined bar</strong> (about <span class="math inline">\(-9.84\)</span> per standardized sex column), labeled <code>sex + sex²</code>, with a note that it combines duplicate columns? If you show both bars instead, mark them as duplicates—not two distinct effects.</p>
 <p>What would the retained <code>sex × predictor</code> terms mean for interpreting that combined weight? 思</p>
@@ -1259,11 +1215,9 @@ comparison<span class="op">.</span>round(<span class="dv">3</span>)</code></pre>
 </div>
 </div>
 </div>
-<p><span id="question-19"></span></p>
 <div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 19</div></div><div class="callout-body-container callout-body">
 <p>How can I plot apparent training RMSE beside outer RMSE for the six rows in comparison?</p>
 </div></div>
-<p><span id="reply-19"></span></p>
 <div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 19</div></div><div class="callout-body-container callout-body">
 <p>Use <code>comparison</code>’s two-level index (<code>degree</code>, <code>model</code>) to label the six groups, then make a grouped bar chart from just <code>apparent training RMSE</code> and <code>outer RMSE</code>. Put RMSE on the y-axis and distinguish the two bars with a legend.</p>
 <p>Before plotting, which of those two measures was computed on the same patients used to fit each final model, and which came from held-out outer folds? That distinction belongs in the caption.</p>
@@ -1284,11 +1238,9 @@ plt<span class="op">.</span>show()</code></pre></div><button title="Copy to Clip
 <section id="figure-1.-training-fit-and-held-out-prediction" class="level3">
 <h3 class="anchored" data-anchor-id="figure-1.-training-fit-and-held-out-prediction">Figure 1. Training fit and held-out prediction</h3>
 <p>Development-fit bars score each model on the same 331 patients used to fit it. Outer-validation bars use omitted patients, with ridge and lasso penalties selected inside each training fold. Expanded OLS lowers apparent training error and raises validation error; regularization reduces that gap.</p>
-<p><span id="question-20"></span></p>
 <div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 20</div></div><div class="callout-body-container callout-body">
 <p>OLS’s paired RMSE changes are much larger than ridge and lasso’s. How can I show each method’s five fold changes clearly?</p>
 </div></div>
-<p><span id="reply-20"></span></p>
 <div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 20</div></div><div class="callout-body-container callout-body">
 <p>You already have the five paired changes in <code>paired_expansion</code> (degree-two RMSE minus degree-one RMSE). A <strong>dot plot</strong> with fold on the x-axis, RMSE change on the y-axis, and a different color for each method would show both the size and sign of every change. Add a horizontal line at zero; keep the same y-axis for all three methods so OLS’s larger changes remain visible rather than being hidden by separate scales.</p>
 <p>Which points fall below zero, indicating that degree two helped on that fold? Would connecting each method’s five dots clarify the comparison, or imply a trend across folds that isn’t meaningful?</p>
