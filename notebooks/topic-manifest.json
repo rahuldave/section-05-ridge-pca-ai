@@ -45,8 +45,11 @@
       "expected_figures": 5,
       "ai": "notebooks/section05_t4_expansion_ai_02.ipynb",
       "student": "notebooks/section05_t4_expansion_student_02.ipynb",
-      "dialogue_status": "in_progress",
-      "teaching_role": "TA full-prompt example"
+      "dialogue_status": "complete",
+      "teaching_role": "TA full-prompt example",
+      "corrected_reference": "notebooks/section05_t4_expansion_reference_02.ipynb",
+      "comparison": "validation/t4-comparison-02.json",
+      "dialogue_catalog": "prompts/t4-dialogue-02.json"
     },
     {
       "id": "T5",

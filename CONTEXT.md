@@ -13,7 +13,7 @@ The executed notebook, HTML reading copy, and build receipt are in `outputs/`.
 
 `FOLLOW_ON_TOPICS.md` describes six bounded investigations with the same reporting and presentation requirements.
 They cover conditioning sets, principal directions and ridge, sparse selection, expanded features, conditional hypotheses, and prediction intervals.
-The six directly authored references and the T1 student-role rehearsal are complete. Student starter excerpts follow review of the full rehearsals. Presentations and wiki assembly remain later work.
+The six directly authored references and the T1 and T4 student-role rehearsals are complete. Student starter excerpts follow review of the full rehearsals. Presentations and wiki assembly remain later work.
 
 ## Shared design and software
 
@@ -110,13 +110,14 @@ Full dialogues belong in instructor copies; presentations and notebook-wiki asse
 ## Core wording revision 03
 
 Revision 03 preserves revision 02 and its outputs. It removes an obsolete promise of a simulated null and updates the software introduction for the existing team notebooks.
-The revision keeps the same code cells. The six references and the current student-role rehearsal use the corrected twenty-cell prefix.
+The revision keeps the same code cells. The six references and both completed student rehearsals use the corrected twenty-cell prefix.
 
 ## Prototype and TA walkthrough steering
 
 Finish a complete open-ended student exploration before stripping any notebook. Compare its code, reasoning, figures, and conclusions with the directly authored reference to judge the prompting.
-Rahul wants one full-prompt example on a simpler topic, rather than VIF or PCA. The current choice is T4 feature expansion, at `notebooks/section05_t4_expansion_ai_02.ipynb`.
-Complete T1 before assigning T4 to a sub-agent. Keep the main conversation available while the next rehearsal runs.
+Rahul wants one full-prompt example on a simpler topic, rather than VIF or PCA. The T4 feature-expansion example is `notebooks/section05_t4_expansion_ai_02.ipynb`.
+
+T1 was completed first. A sub-agent completed T4 while the main conversation stayed available. Report each later notebook when its reference comparison is complete.
 
 Keep all prompts and actual replies in the T4 teaching example. The TA can act as a seventh presentation role, explaining the prompting process in five minutes.
 Other student excerpts will be selected only after the complete prototype and its prompting have been reviewed. Choose two to four opening request and reply pairs with their small code attempts.
@@ -126,3 +127,9 @@ Other student excerpts will be selected only after the complete prototype and it
 The completed T1 rehearsal used GPT-6-Sol in JupyterLab and was replayed through nbconvert. The three notebooks agree on the resampling, coefficients, VIFs, and validation results. The corrected worked reference adds the paired change in S1 slope and displays paired validation RMSE differences. Preserve both revisions.
 
 The README records the student workflow, how TAs use the references, and how to carry a verified improvement back into a corrected reference. The comparison and evidence are in `validation/t1-comparison-02.md` and its JSON companion. Complete the other rehearsals before selecting examples for the student copies.
+
+## Completed T4 rehearsal and TA example
+
+T4 preserves the full live dialogue for the TA's five-minute walkthrough. The learner counted the 65 expanded columns, checked their rank, compared validation with apparent training error, and investigated the duplicate sex and sex-squared columns. The corrected reference shows paired fold changes and combines the two duplicate lasso contributions for display.
+
+The live dialogue chose a different inner search recipe from reference 01. An exact recipe replay reproduced the original fold scores. The original and corrected references preserve the original numerical comparison. See `validation/t4-comparison-02.md` and its JSON receipt.
