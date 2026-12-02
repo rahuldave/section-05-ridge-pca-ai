@@ -1,0 +1,1094 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="generator" content="smalldocs-0.5.13"><meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes"><title>Student AI walkthrough · revision 02 – Section 5</title><link rel="icon" href="../../site_libs/themes/atelier/logo.svg"><link rel="stylesheet" href="../../site_libs/themes/atelier/atelier.css" data-mode="light" class="quarto-color-scheme" id="quarto-bootstrap-light" media="not all and (prefers-color-scheme: dark)"><link rel="stylesheet" href="../../site_libs/themes/atelier/atelier-dark.css" data-mode="dark" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap-dark" media="(prefers-color-scheme: dark)"><link rel="stylesheet" href="../../site_libs/bootstrap-icons/bootstrap-icons.min.css"><link rel="stylesheet" href="../../site_libs/smalldocs.css"><link rel="stylesheet" href="../../compare.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" defer></script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" defer></script><meta name="smalldocs:offset" content="../../"><script src="../../site_libs/bootstrap/bootstrap.bundle.min.js"></script><script src="../../site_libs/fuse/fuse.min.js"></script><script src="../../site_libs/smalldocs.js" defer></script><script>(function(){var d=document.documentElement,s=null;try{s=localStorage.getItem('smalldocs-scheme')}catch(e){}var alt=s?s==='alternate':!!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);var ls=document.querySelectorAll('link.quarto-color-scheme');if(alt)d.dataset.scheme='alternate';if(s)ls.forEach(function(l){var on=l.classList.contains('quarto-color-alternate')===alt;if(on)l.setAttribute('blocking','render');l.media=on?'all':'not all'});var on=ls[alt?1:0];if(on&&on.dataset.mode==='dark')d.classList.add('quarto-dark')})();</script><script>
+  if (window.self !== window.top && new URLSearchParams(location.search).get("view") === "pane") {
+    document.documentElement.classList.add("notebook-pane");
+  }
+</script>
+</head><body class="nav-fixed"><header id="quarto-header" class="headroom sticky-top"><nav class="navbar navbar-expand-lg sd-navbar-default"><div class="navbar-container container-fluid"><div class="navbar-brand-container mx-auto"><a class="navbar-brand" href="../../index.html"><span class="navbar-title">Section 5</span></a></div><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarCollapse"><ul class="navbar-nav navbar-nav-scroll me-auto"><li class="nav-item"><a class="nav-link" href="../../index.html"><span class="menu-text">Team notebooks</span></a></li><li class="nav-item"><a class="nav-link" href="../../core.html"><span class="menu-text">Shared core</span></a></li></ul><ul class="navbar-nav navbar-nav-scroll ms-auto"><li class="nav-item"><a class="nav-link" href="https://github.com/rahuldave/section-05-ridge-pca-ai"><i class="bi bi-github" role="img"></i> <span class="menu-text">GitHub</span></a></li><li class="nav-item compact"><a class="quarto-color-scheme-toggle nav-link" href="" title="Toggle dark mode" onclick="window.smalldocsToggleScheme(); return false;"><i class="bi"></i></a></li></ul><div class="quarto-navbar-tools"><div class="smalldocs-search" id="quarto-search"><i class="bi bi-search" aria-hidden="true"></i><input type="search" class="form-control form-control-sm" placeholder="Search" aria-label="Search" autocomplete="off"><div class="smalldocs-search-results dropdown-menu"></div></div></div></div></div></nav></header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article has-margin"><div id="quarto-margin-sidebar" class="sidebar margin-sidebar"><nav id="TOC" role="doc-toc" class="toc-active"><h2 id="toc-title">On this page</h2><ul><li><a href="#t2.-principal-directions-truncation-and-ridge" id="toc-t2.-principal-directions-truncation-and-ridge" class="nav-link" data-scroll-target="#t2.-principal-directions-truncation-and-ridge">T2. Principal directions, truncation, and ridge</a><ul><li><a href="#figure-1.-development-tuning-curve" id="toc-figure-1.-development-tuning-curve" class="nav-link" data-scroll-target="#figure-1.-development-tuning-curve">Figure 1. Development tuning curve</a></li><li><a href="#what-the-multiplier-means" id="toc-what-the-multiplier-means" class="nav-link" data-scroll-target="#what-the-multiplier-means">What the multiplier means</a></li><li><a href="#figure-2.-matched-outer-fold-prediction-changes" id="toc-figure-2.-matched-outer-fold-prediction-changes" class="nav-link" data-scroll-target="#figure-2.-matched-outer-fold-prediction-changes">Figure 2. Matched outer-fold prediction changes</a></li><li><a href="#figure-3.-the-same-pca-basis-two-different-rules" id="toc-figure-3.-the-same-pca-basis-two-different-rules" class="nav-link" data-scroll-target="#figure-3.-the-same-pca-basis-two-different-rules">Figure 3. The same PCA basis, two different rules</a></li><li><a href="#my-conclusion" id="toc-my-conclusion" class="nav-link" data-scroll-target="#my-conclusion">My conclusion</a></li></ul></li></ul></nav></div><main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title"><h1 class="title">Student AI walkthrough · revision 02</h1></div><div class="quarto-title-meta"></div></header><div class="reader-navigation">
+<p><a href="../../core.html">Shared core</a> · <a href="../../index.html">Team notebooks</a></p>
+</div>
+<section id="t2.-principal-directions-truncation-and-ridge" class="level1">
+<h1 class="anchored" data-anchor-id="t2.-principal-directions-truncation-and-ridge">T2. Principal directions, truncation, and ridge</h1>
+<p>I will compare keeping leading PCA directions with shrinking all directions through ridge, using the existing diabetes patients. Strong and weak directions refer to predictor spread; their usefulness for predicting the outcome needs separate evidence.</p>
+<p>Ask one small question at a time. Work through the actual answer, run a small code attempt, and inspect its result before choosing the next question. Keep useful attempts and later refactors in the notebook.</p>
+<p>Codex is acting as the student. Tutor replies come from nbinlineai Learning mode with the ChatGPT subscription and GPT-6-Sol. The reserved test patients stay outside this investigation.</p>
+<p><span id="question-1"></span></p>
+<div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 1</div></div><div class="callout-body-container callout-body">
+<p>PC10 is very thin in the core plot. Does that mean I should discard it when predicting the outcome?</p>
+</div></div>
+<p><span id="reply-1"></span></p>
+<div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 1</div></div><div class="callout-body-container callout-body">
+<p>Not necessarily. PC10’s tiny variance tells you that patients vary little along that predictor direction—not whether its score helps predict disease progression. Discarding it could remove useful signal.</p>
+<p>What development-only comparison could you make, using the saved <code>CV_SPLITS</code>, to check whether predictions improve or worsen when PC10 is excluded? Where should scaling and PCA be fitted in each fold?</p>
+</div></div>
+<p><span id="question-2"></span></p>
+<div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 2</div></div><div class="callout-body-container callout-body">
+<p>I would compare nine versus ten components on the same folds, refitting scaling and PCA inside each training fold. How do I make the nine-component regression pipeline?</p>
+</div></div>
+<p><span id="reply-2"></span></p>
+<div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 2</div></div><div class="callout-body-container callout-body">
+<p>Yes—your plan keeps the comparison fair. <code>make_regression</code> has only scaling and a model, so for nine components you need PCA <strong>between</strong> them:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python">nine_pc <span class="op">=</span> Pipeline([
+    (<span class="st">&quot;</span><span class="st">scale</span><span class="st">&quot;</span>, StandardScaler()),
+    (<span class="st">&quot;</span><span class="st">pca</span><span class="st">&quot;</span>, PCA(n_components<span class="op">=</span><span class="dv">9</span>)),
+    (<span class="st">&quot;</span><span class="st">model</span><span class="st">&quot;</span>, LinearRegression()),
+])</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>What would you put in the corresponding ten-component pipeline, and how would you use <code>CV_SPLITS</code> to compare their RMSE on the <em>same</em> held-out folds?</p>
+</div></div>
+<div id="cell-6" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy cell-code"><code class="sourceCode python"><span class="im">from</span> sklearn.base <span class="im">import</span> clone
+<span class="co"># Use the same full-SVD calculation as the common-core recap.</span>
+nine_pc <span class="op">=</span> Pipeline([(<span class="st">&quot;</span><span class="st">scale</span><span class="st">&quot;</span>, StandardScaler()),
+                    (<span class="st">&quot;</span><span class="st">pca</span><span class="st">&quot;</span>, PCA(n_components<span class="op">=</span><span class="dv">9</span>, svd_solver<span class="op">=</span><span class="st">&quot;</span><span class="st">full</span><span class="st">&quot;</span>)),
+                    (<span class="st">&quot;</span><span class="st">model</span><span class="st">&quot;</span>, LinearRegression())])
+ten_pc <span class="op">=</span> clone(nine_pc)<span class="op">.</span>set_params(pca__n_components<span class="op">=</span><span class="dv">10</span>)</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="cell-7" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy cell-code"><code class="sourceCode python">scoring <span class="op">=</span> {<span class="st">&quot;</span><span class="st">rmse</span><span class="st">&quot;</span>: <span class="st">&quot;</span><span class="st">neg_root_mean_squared_error</span><span class="st">&quot;</span>, <span class="st">&quot;</span><span class="st">r2</span><span class="st">&quot;</span>: <span class="st">&quot;</span><span class="st">r2</span><span class="st">&quot;</span>}
+nine_cv <span class="op">=</span> cross_validate(nine_pc, X_dev, y_dev, cv<span class="op">=</span>CV_SPLITS, scoring<span class="op">=</span>scoring, return_estimator<span class="op">=</span><span class="cn">True</span>)
+ten_cv <span class="op">=</span> cross_validate(ten_pc, X_dev, y_dev, cv<span class="op">=</span>CV_SPLITS, scoring<span class="op">=</span>scoring, return_estimator<span class="op">=</span><span class="cn">True</span>)
+pcr_drop_comparison <span class="op">=</span> pd<span class="op">.</span>DataFrame({<span class="st">&quot;</span><span class="st">OLS</span><span class="st">&quot;</span>: cv_fold_scores<span class="op">.</span>RMSE,
+    <span class="st">&quot;</span><span class="st">PCR nine</span><span class="st">&quot;</span>: <span class="op">-</span>nine_cv[<span class="st">&quot;</span><span class="st">test_rmse</span><span class="st">&quot;</span>], <span class="st">&quot;</span><span class="st">PCR ten</span><span class="st">&quot;</span>: <span class="op">-</span>ten_cv[<span class="st">&quot;</span><span class="st">test_rmse</span><span class="st">&quot;</span>]})
+display(pcr_drop_comparison<span class="op">.</span>round(<span class="dv">3</span>))
+<span class="bu">print</span>(<span class="st">&quot;</span><span class="st">Mean RMSE:</span><span class="st">&quot;</span>, pcr_drop_comparison<span class="op">.</span>mean()<span class="op">.</span>to_dict())</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>OLS</th>
+      <th>PCR nine</th>
+      <th>PCR ten</th>
+    </tr>
+    <tr>
+      <th>fold</th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>1</th>
+      <td>51.595</td>
+      <td>51.505</td>
+      <td>51.595</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>62.312</td>
+      <td>62.140</td>
+      <td>62.312</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>54.863</td>
+      <td>55.118</td>
+      <td>54.863</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>55.077</td>
+      <td>55.370</td>
+      <td>55.077</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>50.678</td>
+      <td>51.054</td>
+      <td>50.678</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Mean RMSE: {&#x27;OLS&#x27;: 54.905009345720146, &#x27;PCR nine&#x27;: 55.037270647884554, &#x27;PCR ten&#x27;: 54.905009345720146}</code></pre>
+</div>
+</div>
+<p><span id="question-3"></span></p>
+<div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 3</div></div><div class="callout-body-container callout-body">
+<p>PCR with all ten components has exactly the same RMSE as OLS. Is PCA merely changing coordinates in that case?</p>
+</div></div>
+<p><span id="reply-3"></span></p>
+<div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 3</div></div><div class="callout-body-container callout-body">
+<p>Yes. With all ten components retained, PCA rotates the standardized predictors without discarding information. OLS can fit the same predictions in those new coordinates, which explains the identical fold RMSEs (apart from possible numerical rounding).</p>
+<p>Dropping PC10 is different: your nine-component model has a slightly higher mean RMSE (55.037 versus 54.905), but improves on two of the five folds. What does that mixed result let you conclude—and what <em>doesn’t</em> it establish—about PC10’s predictive value?</p>
+</div></div>
+<div id="cell-10" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy cell-code"><code class="sourceCode python"><span class="co"># The small mean gap and mixed fold changes do not establish PC10’s general value.</span>
+rotation_prediction_gaps <span class="op">=</span> []
+<span class="cf">for</span> pcr_fit, ols_fit, (_, validation) <span class="kw">in</span> <span class="bu">zip</span>(ten_cv[<span class="st">&quot;</span><span class="st">estimator</span><span class="st">&quot;</span>], cv_result[<span class="st">&quot;</span><span class="st">estimator</span><span class="st">&quot;</span>], CV_SPLITS, strict<span class="op">=</span><span class="cn">True</span>):
+    difference <span class="op">=</span> pcr_fit<span class="op">.</span>predict(X_dev<span class="op">.</span>iloc[validation]) <span class="op">-</span> ols_fit<span class="op">.</span>predict(X_dev<span class="op">.</span>iloc[validation])
+    rotation_prediction_gaps<span class="op">.</span>append(np<span class="op">.</span>max(np<span class="op">.</span>abs(difference)))
+<span class="bu">print</span>(<span class="st">&quot;</span><span class="st">Largest full-basis PCR versus OLS prediction gap:</span><span class="st">&quot;</span>, <span class="bu">max</span>(rotation_prediction_gaps))</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Largest full-basis PCR versus OLS prediction gap: 3.410605131648481e-13</code></pre>
+</div>
+</div>
+<div id="cell-11" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy cell-code"><code class="sourceCode python">two_pc <span class="op">=</span> clone(nine_pc)<span class="op">.</span>set_params(pca__n_components<span class="op">=</span><span class="dv">2</span>)
+two_cv <span class="op">=</span> cross_validate(two_pc, X_dev, y_dev, cv<span class="op">=</span>CV_SPLITS, scoring<span class="op">=</span>scoring)
+<span class="bu">print</span>(<span class="st">&quot;</span><span class="st">First-two-PC predictor variance share (</span><span class="st">%</span><span class="st">):</span><span class="st">&quot;</span>, <span class="dv">100</span> <span class="op">*</span> pca<span class="op">.</span>explained_variance_ratio_[:<span class="dv">2</span>]<span class="op">.</span>sum())
+<span class="bu">print</span>(<span class="st">&quot;</span><span class="st">Two-component mean validation RMSE:</span><span class="st">&quot;</span>, <span class="op">-</span>two_cv[<span class="st">&quot;</span><span class="st">test_rmse</span><span class="st">&quot;</span>]<span class="op">.</span>mean())</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>First-two-PC predictor variance share (%): 55.53106681309969
+Two-component mean validation RMSE: 64.33387099099589</code></pre>
+</div>
+</div>
+<p><span id="question-4"></span></p>
+<div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 4</div></div><div class="callout-body-container callout-body">
+<p>The first two PCs explain 55.5% of predictor variance but predict worse. How can I inspect each PC’s association with y as a development-only diagnostic?</p>
+</div></div>
+<p><span id="reply-4"></span></p>
+<div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 4</div></div><div class="callout-body-container callout-body">
+<p>You already have <code>pca_scores</code> for the development patients, with the same row index as <code>y_dev</code>. Try <code>pca_scores.corrwith(y_dev)</code> to see each score’s <em>individual</em> association with the outcome.</p>
+<p>Which PCs have the largest absolute correlations? In particular, how does PC10 compare with PC1 and PC2? This is an in-sample diagnostic, not evidence that a PC improves held-out predictions; your saved-fold RMSE comparison addresses that separate question.</p>
+</div></div>
+<div id="cell-14" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy cell-code"><code class="sourceCode python"><span class="kw">assert</span> pca_scores<span class="op">.</span>index<span class="op">.</span>equals(y_dev<span class="op">.</span>index)
+pc_outcome_diagnostic <span class="op">=</span> pca_variance<span class="op">.</span>copy()
+pc_outcome_diagnostic[<span class="st">&quot;</span><span class="st">correlation with y</span><span class="st">&quot;</span>] <span class="op">=</span> pca_scores<span class="op">.</span>corrwith(y_dev)
+pc_outcome_diagnostic[<span class="st">&quot;</span><span class="st">absolute correlation with y</span><span class="st">&quot;</span>] <span class="op">=</span> pc_outcome_diagnostic[<span class="st">&quot;</span><span class="st">correlation with y</span><span class="st">&quot;</span>]<span class="op">.</span>abs()
+pc_outcome_diagnostic<span class="op">.</span>round(<span class="dv">3</span>)</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>score variance</th>
+      <th>predictor variance (%)</th>
+      <th>correlation with y</th>
+      <th>absolute correlation with y</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>PC1</th>
+      <td>4.164</td>
+      <td>41.509</td>
+      <td>0.552</td>
+      <td>0.552</td>
+    </tr>
+    <tr>
+      <th>PC2</th>
+      <td>1.406</td>
+      <td>14.022</td>
+      <td>-0.116</td>
+      <td>0.116</td>
+    </tr>
+    <tr>
+      <th>PC3</th>
+      <td>1.188</td>
+      <td>11.845</td>
+      <td>0.205</td>
+      <td>0.205</td>
+    </tr>
+    <tr>
+      <th>PC4</th>
+      <td>0.973</td>
+      <td>9.703</td>
+      <td>-0.383</td>
+      <td>0.383</td>
+    </tr>
+    <tr>
+      <th>PC5</th>
+      <td>0.642</td>
+      <td>6.396</td>
+      <td>0.032</td>
+      <td>0.032</td>
+    </tr>
+    <tr>
+      <th>PC6</th>
+      <td>0.607</td>
+      <td>6.054</td>
+      <td>-0.100</td>
+      <td>0.100</td>
+    </tr>
+    <tr>
+      <th>PC7</th>
+      <td>0.533</td>
+      <td>5.309</td>
+      <td>0.060</td>
+      <td>0.060</td>
+    </tr>
+    <tr>
+      <th>PC8</th>
+      <td>0.432</td>
+      <td>4.305</td>
+      <td>0.033</td>
+      <td>0.033</td>
+    </tr>
+    <tr>
+      <th>PC9</th>
+      <td>0.077</td>
+      <td>0.773</td>
+      <td>-0.020</td>
+      <td>0.020</td>
+    </tr>
+    <tr>
+      <th>PC10</th>
+      <td>0.008</td>
+      <td>0.083</td>
+      <td>-0.052</td>
+      <td>0.052</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+</div>
+<p><span id="question-5"></span></p>
+<div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 5</div></div><div class="callout-body-container callout-body">
+<p>PC4 associates more with y than PC2 does. How can I plot validation RMSE as I keep the first k PCs, for k=1 to 10?</p>
+</div></div>
+<p><span id="reply-5"></span></p>
+<div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 5</div></div><div class="callout-body-container callout-body">
+<p>PC4’s stronger in-sample association makes it worth checking whether validation RMSE changes when you include it. Reuse <code>nine_pc</code>, but change <code>pca__n_components</code> <strong>inside the pipeline</strong> so scaling and PCA are refitted in each training fold.</p>
+<p>Start with a small attempt for <span class="math inline">\(k=1,2,4\)</span>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span class="cf">for</span> k <span class="kw">in</span> [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">4</span>]:
+    model <span class="op">=</span> clone(nine_pc)<span class="op">.</span>set_params(pca__n_components<span class="op">=</span>k)
+    result <span class="op">=</span> cross_validate(model, X_dev, y_dev, cv<span class="op">=</span>CV_SPLITS, scoring<span class="op">=</span>scoring)
+    <span class="bu">print</span>(k, <span class="op">-</span>result[<span class="st">&quot;</span><span class="st">test_rmse</span><span class="st">&quot;</span>]<span class="op">.</span>mean())</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>What pattern do you see? Then try <span class="math inline">\(k=1\)</span> through <span class="math inline">\(10\)</span>, store each mean RMSE, and plot it against <span class="math inline">\(k\)</span>. Remember that the PCA directions are recalculated within each fold.</p>
+</div></div>
+<div id="cell-17" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy cell-code"><code class="sourceCode python"><span class="cf">for</span> k <span class="kw">in</span> [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">4</span>]:
+    model <span class="op">=</span> clone(nine_pc)<span class="op">.</span>set_params(pca__n_components<span class="op">=</span>k)
+    result <span class="op">=</span> cross_validate(model, X_dev, y_dev, cv<span class="op">=</span>CV_SPLITS, scoring<span class="op">=</span>scoring)
+    <span class="bu">print</span>(<span class="st">&quot;</span><span class="st">Leading PCs:</span><span class="st">&quot;</span>, k, <span class="st">&quot;</span><span class="st">Mean validation RMSE:</span><span class="st">&quot;</span>, <span class="op">-</span>result[<span class="st">&quot;</span><span class="st">test_rmse</span><span class="st">&quot;</span>]<span class="op">.</span>mean())</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Leading PCs: 1 Mean validation RMSE: 64.97828489991464</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Leading PCs: 2 Mean validation RMSE: 64.33387099099589
+Leading PCs: 4 Mean validation RMSE: 55.28246316065795</code></pre>
+</div>
+</div>
+<div id="cell-18" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy cell-code"><code class="sourceCode python"><span class="kw">def</span> <span class="fu">make_pcr</span>(k: <span class="bu">int</span>) <span class="op">-</span><span class="op">&gt;</span> Pipeline:
+    <span class="st">&quot;&quot;&quot;Return a fresh training-only scaling, PCA, and regression pipeline.&quot;&quot;&quot;</span>
+    <span class="cf">return</span> clone(nine_pc)<span class="op">.</span>set_params(pca__n_components<span class="op">=</span>k)
+
+pcr_by_k <span class="op">=</span> {}
+<span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">11</span>):
+    pcr_by_k[k] <span class="op">=</span> cross_validate(make_pcr(k), X_dev, y_dev, cv<span class="op">=</span>CV_SPLITS,
+                                 scoring<span class="op">=</span>scoring, return_estimator<span class="op">=</span><span class="cn">True</span>)
+curve_fold_rmse <span class="op">=</span> pd<span class="op">.</span>DataFrame({k: <span class="op">-</span>result[<span class="st">&quot;</span><span class="st">test_rmse</span><span class="st">&quot;</span>] <span class="cf">for</span> k, result <span class="kw">in</span> pcr_by_k<span class="op">.</span>items()},
+                               index<span class="op">=</span>cv_fold_scores<span class="op">.</span>index)
+pcr_curve <span class="op">=</span> curve_fold_rmse<span class="op">.</span>mean()
+<span class="bu">print</span>(<span class="st">&quot;</span><span class="st">Best k on this curve:</span><span class="st">&quot;</span>, pcr_curve<span class="op">.</span>idxmin(), <span class="st">&quot;</span><span class="st">Mean RMSE:</span><span class="st">&quot;</span>, pcr_curve<span class="op">.</span>min())</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Best k on this curve: 7 Mean RMSE: 54.67900831543386</code></pre>
+</div>
+</div>
+<div id="cell-19" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy cell-code"><code class="sourceCode python">fig, ax <span class="op">=</span> plt<span class="op">.</span>subplots(figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="fl">4.5</span>))
+ax<span class="op">.</span>plot(pcr_curve<span class="op">.</span>index, pcr_curve<span class="op">.</span>to_numpy(), marker<span class="op">=</span><span class="st">&quot;</span><span class="st">o</span><span class="st">&quot;</span>, color<span class="op">=</span><span class="st">&quot;</span><span class="st">#326C96</span><span class="st">&quot;</span>)
+ax<span class="op">.</span>set(xticks<span class="op">=</span><span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">11</span>), xlabel<span class="op">=</span><span class="st">&quot;</span><span class="st">Number of leading principal components</span><span class="st">&quot;</span>,
+       ylabel<span class="op">=</span><span class="st">&quot;</span><span class="st">Mean development CV RMSE</span><span class="st">&quot;</span>,
+       title<span class="op">=</span><span class="st">&quot;</span><span class="st">Candidate component counts on the saved development folds</span><span class="st">&quot;</span>)
+fig<span class="op">.</span>tight_layout(); plt<span class="op">.</span>show()</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<img src="data:image/png;base64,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ulXq1q1rEkfCeTk5ORIfHy/BwcESGxsrQUFBVGc5HThwQHbs2CGtW7c2+ygcs2nTJjlx4kShZTVr1pSzzjqLqizH//nmzZtNPqimTZtSj05YuXKlqcei6tWrJ61ataJOnbBnzx45cuSI+R7nu7x89u3bJ4cPH5aWLVvanWsN+fTYePz4cbnwwgulODqtia6TlZUl7du3l8BAzw+jmIylkr311lvyn//8x5wA1qpVS7Zt21bZRfAK+/fvl7Fjx8r8+fNNULJz507p1KmTzJgxQ2JiYtxdvCrnpZdektdff92cqJw8eVKys7PlzTfflCFDhri7aFXWqVOn5LzzzjPB8wcffCC33Xabu4tU5fTr10/++usvadasmW2ZfgG/8sorbi1XVfXpp5/KAw88IDVq1LD9oPPJJ59wMuigK664QlJSUmz39Xi5evVqefTRR+XVV1919cfm1Xbt2iVDhw6V3bt3m//zLVu2SNeuXWXWrFkSHR3t7uJVKXoedNNNN5k61POg7du3y1NPPWXOlVC6mTNnypQpU0zdJScnF/tDjp6vX3XVVXL06FEJDQ01//e6n5YUFHoKzw9FvYz+uq871JdffmmCEjj/5XDllVfKRx99JAEBAeZLt0+fPnL77bfL999/T7U6yN/f37SMRkREmPua+uPGG280v2xVr16d+nTCPffcY74UNNCD82644QaZNGkSVVhOCxculFtuucUEdlqnatGiReakhV/9HbNgwYJC9/Vk77rrrpPhw4eznzro4YcfFj8/P9MKVa1aNTl27Jj50Xb8+PH83ztI9z+tw71795pARHtEdOvWTTp27Gh+NEPJtJVOA72EhAQZOXJksesMGzbM/BixYcMGc9557733yjXXXGMC6rCwMPFUjNGrZJMnTzbNvSgf/QVF/+n0n01pgHLzzTfL8uXLqVonPP7447YgT1166aWma0JiYiL16YTp06ebL9lx48ZRfy5oGf39999N1y6yATnvmWeekauvvtoW5Km+ffua7l0on//9739ywQUXSLt27ahKB+kPDZ07dzYBitKeTm3atDHLYb/MzExz/jNixAgT5CndH3v06CHvvvsuVVmG5557Ts4///wSH9+4caOsWbNGnnzySdt557/+9S/T3fi7774TT0aLHryG/hO2aNHC3cWosrTrjP4SqN2KtSvnXXfdxRgeJ2jL6COPPCI///wz4xxd4MMPPzRjonT/bNCggekGq79Sw35JSUkmWNZWZr2tXZC0a5d21Ub56DFz8eLFJtiD47Rr4a233mqGtcTFxcmKFStsrSuwn3bFDg8PN8NaCtL7Rcc5w3Hr1q0z1wXn1dDvIz2O6mPasuepCPTgFfQXFW1F+fzzz91dlCrdHenjjz82LSc6UYN++cIx2gqqLSbPP/+8OWlB+bsiabc4bW3OyMgwXWq0Vervv/9m/I4DDh06ZFpDV61aZVrvdbILHYvSs2dP05VT/9/hHP3hQU+wtesmHNe9e3czDOPpp582Y0a1G9zdd9/N8dNB2v31/vvvlwkTJpj9UScFmj17tvmBrLjxZnCMDmPR7pnWlmcrbYHWxzwZXTdR5Wl3Bf2S1S+Ka6+91t3FqbL0y/W3334zv1DrCXavXr3MlwTs9/LLL5uARLtnL1u2zFysrXzWXwRhPx0nau1SrF+wU6dONUHLTz/9RDU6wDqDrtabBslr1641J9Q61kS7H8E5GjxroKcTYHjyGB1Pdv3115t9Ub93/vjjD9Pa/PXXX8uDDz7o7qJVOS+88IKZ7O/XX3814xs1cL7vvvtsXTlRvmOodo8tOnwgPT3dtKZ6Mlr0UKVpNw+dAW3MmDGmjzVc88vgQw89ZPqiL126lNkiHRASEmJamrTVpCBtldITGW0xhfM0tYJ+4RbtnoTSNWrUyEwDrj+IaR0q7bapraPaxRjO+fHHH83EYHfeeSdV6ASdtVAnT3v//fdtk37Vrl3b9IrQAFpnfoZj3936o4NerAYNGsS8EC6gqWg0JZqmrahfv75ZlpeXZ354bNKkiXgyWvRQZem4HZ1JSn+xevHFF91dnCorLS2t2Nlh9SCm3RJgP53G2tqSV7BFT4NmgjzH6K+nRbsc6Q8PenLIhFaO/wChEywVDZB1psM6deo4uDVYaYCiY3Z0MhE4Tn+00RlfdT8sSH8UY790nLYuFf0e15l1GYZRfhdffLE5js6dO9e2TH8k03RUvXv3Fk9Gi14l05l7dDC8joPSLl7WE0HNG+Ppzb+eVo8a5OksSdqiZ61HpcussyKhbJr/SceU6ayl+quV5uLRXFA6dkLrFnCHgwcPmjyOOi5PZ4bUCRr0Bx39hVqDFjhGp6u//PLLTXcuze+o3bvmzJnj8TPGeSodl/PNN9/Iv//9b3cXpUrTcWX6faPjyvQHHB0+oD+KaRANx2jqLh3Koi31OmO2fq/379+ftB920DHLOoOmDrNQ1nPKDh06mDHM+oOE/mCruTK15VT3V+25o7O/6zqejITplUxnPdNxEUVpn3R+wbKfnqBMnDixxHxR+k8I++nYCP1i1fER2qXrsssuMzm3rGN74LyLLrrIjIMiaHacfunqmBMdV6b7pf64o+P29IsWjtOxea+//rppQdF8UDout0uXLlSlE7799lsToMybN4/JbMpBxzxpXmENmvVEW7sZa9dDT28l8VQaJOtQAe2qrT+K6Xh7zZOL0mkqJG39LOrtt9+Ws88+u9As0DrJjU68prmbtUeZpzfSEOgBAAAAgJchzAcAAAAAL0OgBwAAAABehkAPAAAAALwMgR4AAAAAeBkCPQAAAADwMgR6AAAAAOBlCPQAAAAAwMsQ6AGAh/n6669lz5494mkOHTok8+fPl88//9wkOi5Kk0fv2LGjUsqycOFCk1DdHa/trIooY0W976pQnwCA0hHoAUABixYtMoHMqVOnCtWLBhVz5syplLq688475bfffvOoz2XVqlXSunVrefvtt+Wbb74pNtC77777ZMmSJZVSnkceecR8Vu54bWdVRBkr6n1XhfqsSubOnSs7d+50dzEA+BgCPQAoYOzYsXLjjTfKpEmTCtWLBhWjRo3y2bqaMWOG9O7dW7799lsTCPv7e9bXx8CBA6VFixbiySqijFXhfUPknnvukZ9//pmqAFCpAiv35QDA8zVv3lwmT54so0ePlnr16hW7jgY7PXv2LPT4d999J61atTIXaxfMc889V4KCguTPP/+U6tWry4UXXmiCpN27d8v69eulcePGcs455xT7GgcOHDDPi4yMlAsuuED8/PwKPZ6VlSUrV66UpKQkOeuss8444be+vj5v7dq10qRJE+ncuXOxr5WSkmJaETMzM6Vbt26F3pcGd3/88YdUq1bNvG8ts74Pe5RVxh9++EESExNNGRs0aGDKFxERccZ2Dh8+bLbTsGFD6dix4xmP9+nTR5o2bXrGew8JCTH1HB4eLt27d5eAgIAzuqNqa6V1u9qKpWW0foZFWbcbGBhY4mdTUr07W8bs7GxZvXq1nDhxQs4777xCn01J2yytfPbWeVlKK1dZ+1R5/j/seY+OvH5Z9W/v/1lJ29EfidLT081+pv9Duvzaa681j+n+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" class="img-fluid">
+</div>
+</div>
+<p><span id="question-6"></span></p>
+<div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 6</div></div><div class="callout-body-container callout-body">
+<p>The curve favors k=7 with RMSE 54.68. Since I chose k from these folds, how should I estimate PCR performance after that choice?</p>
+</div></div>
+<p><span id="reply-6"></span></p>
+<div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 6</div></div><div class="callout-body-container callout-body">
+<p>The 54.68 RMSE is the <strong>best score used to choose</strong> <span class="math inline">\(k\)</span>, so it may be optimistic as an estimate of performance after selection. Use nested cross-validation on the development patients: in each outer fold, search <span class="math inline">\(k=1,
+\ldots,10\)</span> using only that fold’s training rows and inner folds, then score the selected pipeline on the untouched outer validation rows. Scaling and PCA must remain inside the searched pipeline. Keep the reserved test set untouched.</p>
+<p>The saved <code>CV_SPLITS</code> can serve as outer folds, but their positions refer to all development rows—not each outer training subset. How would you generate inner folds restricted to an outer training subset?</p>
+</div></div>
+<div id="cell-22" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy cell-code"><code class="sourceCode python"><span class="bu">print</span>(SEEDS)</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>{&#x27;bootstrap&#x27;: 12345, &#x27;simulation&#x27;: 109, &#x27;permutation&#x27;: 109}</code></pre>
+</div>
+</div>
+<section id="figure-1.-development-tuning-curve" class="level3">
+<h3 class="anchored" data-anchor-id="figure-1.-development-tuning-curve">Figure 1. Development tuning curve</h3>
+<p>Each candidate count refits scaling, PCA, and regression within every saved training fold. The curve shows a large improvement when the first four directions become available. Its minimum helped choose a setting, so a separate outer evaluation must repeat that choice inside its training rows.</p>
+<p><span id="question-7"></span></p>
+<div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 7</div></div><div class="callout-body-container callout-body">
+<p>How do I build the inner search over k using three shuffled folds and the saved seed 109?</p>
+</div></div>
+<p><span id="reply-7"></span></p>
+<div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 7</div></div><div class="callout-body-container callout-body">
+<p>Use <code>KFold(n_splits=3, shuffle=True, random_state=SEEDS[&quot;simulation&quot;])</code> for the inner folds. In a <code>GridSearchCV</code>, search <code>pca__n_components</code> over <code>range(1, 11)</code> on a PCR pipeline, scoring with <code>&quot;neg_root_mean_squared_error&quot;</code>.</p>
+<p>For each saved outer fold, <strong>which rows</strong> should you pass to the search’s <code>fit</code> method? Why must its inner fold positions refer to those rows rather than to all of <code>X_dev</code>?</p>
+</div></div>
+<div id="cell-26" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode python code-with-copy cell-code"><code class="sourceCode python"><span class="im">from</span> sklearn.model_selection <span class="im">import</span> GridSearchCV, KFold
+inner_cv <span class="op">=</span> KFold(n_splits<span class="op">=</span><span class="dv">3</span>, shuffle<span class="op">=</span><span class="cn">True</span>, random_state<span class="op">=</span>SEEDS[<span class="st">&quot;</span><span class="st">simulation</span><span class="st">&quot;</span>])
+pcr_search <span class="op">=</span> GridSearchCV(make_pcr(<span class="dv">10</span>), {<span class="st">&quot;</span><span class="st">pca__n_components</span><span class="st">&quot;</span>: <span class="bu">list</span>(<span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">11</span>))},
+                          cv<span class="op">=</span>inner_cv, scoring<span class="op">=</span><span class="st">&quot;</span><span class="st">neg_root_mean_squared_error</span><span class="st">&quot;</span>)
+train_positions, validation_positions <span class="op">=</span> CV_SPLITS[<span class="dv">0</span>]
+pcr_search<span class="op">.</span>fit(X_dev<span class="op">.</span>iloc[train_positions], y_dev<span class="op">.</span>iloc[train_positions])
+first_pcr_rmse <span class="op">=</span> np<span class="op">.</span>sqrt(np<span class="op">.</span>mean((y_dev<span class="op">.</span>iloc[validation_positions] <span class="op">-</span>
+    pcr_search<span class="op">.</span>predict(X_dev<span class="op">.</span>iloc[validation_positions]))<span class="op">*</span><span class="op">*</span><span class="dv">2</span>))
+<span class="bu">print</span>(<span class="st">&quot;</span><span class="st">Selected k:</span><span class="st">&quot;</span>, pcr_search<span class="op">.</span>best_params_[<span class="st">&quot;</span><span class="st">pca__n_components</span><span class="st">&quot;</span>], <span class="st">&quot;</span><span class="st">Outer RMSE:</span><span class="st">&quot;</span>, first_pcr_rmse)
+<span class="bu">print</span>(<span class="st">&quot;</span><span class="st">Scaler/PCA training rows:</span><span class="st">&quot;</span>, pcr_search<span class="op">.</span>best_estimator_<span class="op">.</span>named_steps[<span class="st">&quot;</span><span class="st">scale</span><span class="st">&quot;</span>]<span class="op">.</span>n_samples_seen_,
+      pcr_search<span class="op">.</span>best_estimator_<span class="op">.</span>named_steps[<span class="st">&quot;</span><span class="st">pca</span><span class="st">&quot;</span>]<span class="op">.</span>n_samples_)</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Selected k: 7 Outer RMSE: 51.31815578658507
+Scaler/PCA training rows: 264.0 264</code></pre>
+</div>
+</div>
+<p><span id="question-8"></span></p>
+<div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 8</div></div><div class="callout-body-container callout-body">
+<p>For the other outer folds, do I pass the search or its best_estimator_ to cross_validate?</p>
+</div></div>
+<p><span id="reply-8"></span></p>
+<div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 8</div></div><div class="callout-body-container callout-body">
+<p>Pass the <strong>unfitted <code>pcr_search</code></strong>, not its <code>best_estimator_</code>, to <code>cross_validate</code> with <code>X_dev</code>, <code>y_dev</code>, and <code>cv=CV_SPLITS</code>. <code>cross_validate</code> clones and fits the search separately on each outer training fold, so each fold selects its own <span class="math inline">\(k\)</span>. The existing <code>best_estimator_</code> was selected using the first fold’s training rows; reusing it would not repeat selection.</p>
+<p>Afterward, how would you turn the returned negative RMSE scores into RMSEs for the five outer folds?</p>
+</div></div>
+<div id="cell-29" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode python code-with-copy cell-code"><code class="sourceCode python">nested_pcr <span class="op">=</span> cross_validate(clone(pcr_search), X_dev, y_dev, cv<span class="op">=</span>CV_SPLITS,
+                            scoring<span class="op">=</span>scoring, return_estimator<span class="op">=</span><span class="cn">True</span>)
+pcr_outer_scores <span class="op">=</span> pd<span class="op">.</span>DataFrame({<span class="st">&quot;</span><span class="st">RMSE</span><span class="st">&quot;</span>: <span class="op">-</span>nested_pcr[<span class="st">&quot;</span><span class="st">test_rmse</span><span class="st">&quot;</span>],
+                                  <span class="st">&quot;</span><span class="st">R2</span><span class="st">&quot;</span>: nested_pcr[<span class="st">&quot;</span><span class="st">test_r2</span><span class="st">&quot;</span>]}, index<span class="op">=</span>cv_fold_scores<span class="op">.</span>index)
+display(pcr_outer_scores<span class="op">.</span>round(<span class="dv">3</span>))
+<span class="bu">print</span>(<span class="st">&quot;</span><span class="st">Mean post-selection PCR RMSE:</span><span class="st">&quot;</span>, pcr_outer_scores<span class="op">.</span>RMSE<span class="op">.</span>mean())
+<span class="bu">print</span>(<span class="st">&quot;</span><span class="st">Selected k in each outer training fold:</span><span class="st">&quot;</span>,
+      [fit<span class="op">.</span>best_params_[<span class="st">&quot;</span><span class="st">pca__n_components</span><span class="st">&quot;</span>] <span class="cf">for</span> fit <span class="kw">in</span> nested_pcr[<span class="st">&quot;</span><span class="st">estimator</span><span class="st">&quot;</span>]])</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>RMSE</th>
+      <th>R2</th>
+    </tr>
+    <tr>
+      <th>fold</th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>1</th>
+      <td>51.318</td>
+      <td>0.501</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>60.785</td>
+      <td>0.390</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>55.606</td>
+      <td>0.515</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>55.369</td>
+      <td>0.438</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>50.517</td>
+      <td>0.628</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Mean post-selection PCR RMSE: 54.71874212666968
+Selected k in each outer training fold: [7, 7, 6, 8, 7]</code></pre>
+</div>
+</div>
+<p><span id="question-9"></span></p>
+<div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 9</div></div><div class="callout-body-container callout-body">
+<p>To compare with PCR, should I put PCA before ridge too, or can ridge work on the standardized original predictors?</p>
+</div></div>
+<p><span id="reply-9"></span></p>
+<div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 9</div></div><div class="callout-body-container callout-body">
+<p>Ridge can work directly on the <strong>standardized original predictors</strong>; you don’t need a PCA step. Ridge already shrinks coefficients more strongly along thin principal directions, while PCR drops directions entirely. Keeping all ten PCs before ridge would just rotate the coordinates and give the same predictions, provided the scaling and ridge penalty are unchanged.</p>
+<p>For a fair comparison with your post-selection PCR score, where should you tune ridge’s <code>alpha</code>: on the outer validation folds, or within each outer training fold? Keep the reserved test set untouched.</p>
+</div></div>
+<p><span id="question-10"></span></p>
+<div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 10</div></div><div class="callout-body-container callout-body">
+<p>Within each outer training fold. For the core’s ridge objective, what is a sensible first alpha grid?</p>
+</div></div>
+<p><span id="reply-10"></span></p>
+<div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 10</div></div><div class="callout-body-container callout-body">
+<p>A sensible first grid is <code>np.logspace(-2, 4, 13)</code>: it spans weak to strong shrinkage on a logarithmic scale. Scikit-learn’s <code>Ridge(alpha=...)</code> uses the core’s <strong>unnormalized squared-error</strong> convention, so this grid is not interchangeable with a lasso alpha grid.</p>
+<p>Would you put <code>Ridge()</code> after <code>StandardScaler()</code> in <code>make_regression</code>, then search <code>model__alpha</code> <em>inside each outer training fold</em> as you did for PCR? Inspect whether the selected alphas land at either edge of the grid.</p>
+</div></div>
+<div id="cell-34" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode python code-with-copy cell-code"><code class="sourceCode python"><span class="im">from</span> sklearn.linear_model <span class="im">import</span> Ridge
+ridge_alphas <span class="op">=</span> np<span class="op">.</span>logspace(<span class="op">-</span><span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">13</span>)
+ridge_search <span class="op">=</span> GridSearchCV(make_regression(Ridge()), {<span class="st">&quot;</span><span class="st">model__alpha</span><span class="st">&quot;</span>: ridge_alphas},
+                            cv<span class="op">=</span>inner_cv, scoring<span class="op">=</span><span class="st">&quot;</span><span class="st">neg_root_mean_squared_error</span><span class="st">&quot;</span>)
+nested_ridge <span class="op">=</span> cross_validate(ridge_search, X_dev, y_dev, cv<span class="op">=</span>CV_SPLITS,
+                              scoring<span class="op">=</span>scoring, return_estimator<span class="op">=</span><span class="cn">True</span>)
+ridge_outer_scores <span class="op">=</span> pd<span class="op">.</span>DataFrame({<span class="st">&quot;</span><span class="st">RMSE</span><span class="st">&quot;</span>: <span class="op">-</span>nested_ridge[<span class="st">&quot;</span><span class="st">test_rmse</span><span class="st">&quot;</span>],
+                                    <span class="st">&quot;</span><span class="st">R2</span><span class="st">&quot;</span>: nested_ridge[<span class="st">&quot;</span><span class="st">test_r2</span><span class="st">&quot;</span>]}, index<span class="op">=</span>cv_fold_scores<span class="op">.</span>index)
+outer_alphas <span class="op">=</span> [fit<span class="op">.</span>best_params_[<span class="st">&quot;</span><span class="st">model__alpha</span><span class="st">&quot;</span>] <span class="cf">for</span> fit <span class="kw">in</span> nested_ridge[<span class="st">&quot;</span><span class="st">estimator</span><span class="st">&quot;</span>]]
+<span class="bu">print</span>(<span class="st">&quot;</span><span class="st">Mean nested ridge RMSE:</span><span class="st">&quot;</span>, ridge_outer_scores<span class="op">.</span>RMSE<span class="op">.</span>mean())
+<span class="bu">print</span>(<span class="st">&quot;</span><span class="st">Selected outer-training alphas:</span><span class="st">&quot;</span>, outer_alphas)
+<span class="bu">print</span>(<span class="st">&quot;</span><span class="st">Any selected grid endpoint:</span><span class="st">&quot;</span>, <span class="bu">any</span>(alpha <span class="kw">in</span> [ridge_alphas[<span class="dv">0</span>], ridge_alphas[<span class="op">-</span><span class="dv">1</span>]] <span class="cf">for</span> alpha <span class="kw">in</span> outer_alphas))</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Mean nested ridge RMSE: 54.98658836776218
+Selected outer-training alphas: [np.float64(31.622776601683793), np.float64(31.622776601683793), np.float64(10.0), np.float64(31.622776601683793), np.float64(31.622776601683793)]
+Any selected grid endpoint: False</code></pre>
+</div>
+</div>
+<p><span id="question-11"></span></p>
+<div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 11</div></div><div class="callout-body-container callout-body">
+<p>PCR has mean RMSE 54.72, ridge 54.99, and OLS 54.90. Can I call PCR the best predictor?</p>
+</div></div>
+<p><span id="reply-11"></span></p>
+<div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 11</div></div><div class="callout-body-container callout-body">
+<p>Not yet. PCR has the lowest <strong>mean RMSE on these five outer folds</strong>, but its advantage over OLS is only 0.19 points and over ridge 0.27 points. Those small gaps do not establish that PCR will predict best on new patients.</p>
+<p>As your next check, compare PCR and ridge <strong>fold by fold</strong> on the same outer validation patients. Does PCR win consistently, or do the differences change sign? Keep the reserved test set untouched for now.</p>
+</div></div>
+<div id="cell-37" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode python code-with-copy cell-code"><code class="sourceCode python">outer_rmse <span class="op">=</span> pd<span class="op">.</span>DataFrame({<span class="st">&quot;</span><span class="st">OLS</span><span class="st">&quot;</span>: cv_fold_scores<span class="op">.</span>RMSE,
+    <span class="st">&quot;</span><span class="st">PCR</span><span class="st">&quot;</span>: pcr_outer_scores<span class="op">.</span>RMSE, <span class="st">&quot;</span><span class="st">Ridge</span><span class="st">&quot;</span>: ridge_outer_scores<span class="op">.</span>RMSE})
+paired_model_differences <span class="op">=</span> pd<span class="op">.</span>DataFrame({<span class="st">&quot;</span><span class="st">PCR minus OLS</span><span class="st">&quot;</span>: outer_rmse<span class="op">.</span>PCR <span class="op">-</span> outer_rmse<span class="op">.</span>OLS,
+    <span class="st">&quot;</span><span class="st">Ridge minus OLS</span><span class="st">&quot;</span>: outer_rmse<span class="op">.</span>Ridge <span class="op">-</span> outer_rmse<span class="op">.</span>OLS,
+    <span class="st">&quot;</span><span class="st">PCR minus Ridge</span><span class="st">&quot;</span>: outer_rmse<span class="op">.</span>PCR <span class="op">-</span> outer_rmse<span class="op">.</span>Ridge})
+display(outer_rmse<span class="op">.</span>round(<span class="dv">3</span>))
+display(paired_model_differences<span class="op">.</span>round(<span class="dv">3</span>))
+<span class="bu">print</span>(<span class="st">&quot;</span><span class="st">Mean paired differences:</span><span class="st">&quot;</span>, paired_model_differences<span class="op">.</span>mean()<span class="op">.</span>to_dict())</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>OLS</th>
+      <th>PCR</th>
+      <th>Ridge</th>
+    </tr>
+    <tr>
+      <th>fold</th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>1</th>
+      <td>51.595</td>
+      <td>51.318</td>
+      <td>51.418</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>62.312</td>
+      <td>60.785</td>
+      <td>61.013</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>54.863</td>
+      <td>55.606</td>
+      <td>54.920</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>55.077</td>
+      <td>55.369</td>
+      <td>55.357</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>50.678</td>
+      <td>50.517</td>
+      <td>52.226</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>PCR minus OLS</th>
+      <th>Ridge minus OLS</th>
+      <th>PCR minus Ridge</th>
+    </tr>
+    <tr>
+      <th>fold</th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>1</th>
+      <td>-0.277</td>
+      <td>-0.177</td>
+      <td>-0.100</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>-1.527</td>
+      <td>-1.299</td>
+      <td>-0.229</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>0.743</td>
+      <td>0.057</td>
+      <td>0.686</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>0.291</td>
+      <td>0.279</td>
+      <td>0.012</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>-0.161</td>
+      <td>1.548</td>
+      <td>-1.709</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Mean paired differences: {&#x27;PCR minus OLS&#x27;: -0.18626721905047675, &#x27;Ridge minus OLS&#x27;: 0.08157902204202827, &#x27;PCR minus Ridge&#x27;: -0.267846241092505}</code></pre>
+</div>
+</div>
+<p><span id="question-12"></span></p>
+<div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 12</div></div><div class="callout-body-container callout-body">
+<p>For explaining the principal directions, should I use an outer-fold fit or refit the searches on all development patients?</p>
+</div></div>
+<p><span id="reply-12"></span></p>
+<div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 12</div></div><div class="callout-body-container callout-body">
+<p>Use the <strong>outer-fold fits</strong> to describe what the evaluation actually used and whether the selected directions were stable across folds. For a single set of directions to present, <strong>refit the PCR search on all development patients</strong>; label those loadings as the final development-data fit, not as directions used in every outer fold. Keep the test patients untouched.</p>
+<p>Which is your immediate goal: explaining one final fitted model, or checking whether its directions are stable across folds? Principal-component signs can flip between fits, so how would you account for that when comparing loadings?</p>
+</div></div>
+<div id="cell-40" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode python code-with-copy cell-code"><code class="sourceCode python"><span class="co"># Refit for one development-data illustration, not for another performance score.</span>
+pcr_search<span class="op">.</span>fit(X_dev, y_dev)
+ridge_search<span class="op">.</span>fit(X_dev, y_dev)
+final_pcr <span class="op">=</span> pcr_search<span class="op">.</span>best_estimator_
+final_ridge <span class="op">=</span> ridge_search<span class="op">.</span>best_estimator_
+chosen_k <span class="op">=</span> pcr_search<span class="op">.</span>best_params_[<span class="st">&quot;</span><span class="st">pca__n_components</span><span class="st">&quot;</span>]
+chosen_alpha <span class="op">=</span> ridge_search<span class="op">.</span>best_params_[<span class="st">&quot;</span><span class="st">model__alpha</span><span class="st">&quot;</span>]
+<span class="bu">print</span>(<span class="st">&quot;</span><span class="st">Final development k:</span><span class="st">&quot;</span>, chosen_k)
+<span class="bu">print</span>(<span class="st">&quot;</span><span class="st">Final development alpha:</span><span class="st">&quot;</span>, chosen_alpha)
+<span class="bu">print</span>(<span class="st">&quot;</span><span class="st">PCR loading matrix shape:</span><span class="st">&quot;</span>, final_pcr<span class="op">.</span>named_steps[<span class="st">&quot;</span><span class="st">pca</span><span class="st">&quot;</span>]<span class="op">.</span>components_<span class="op">.</span>shape)</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Final development k: 6
+Final development alpha: 31.622776601683793
+PCR loading matrix shape: (6, 10)</code></pre>
+</div>
+</div>
+<p><span id="question-13"></span></p>
+<div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 13</div></div><div class="callout-body-container callout-body">
+<p>To compute ridge’s directional multipliers, can I use pca.explained_variance_ directly as d²?</p>
+</div></div>
+<p><span id="reply-13"></span></p>
+<div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 13</div></div><div class="callout-body-container callout-body">
+<p>Not directly. <code>pca.explained_variance_</code> is <strong>sample variance</strong> along each direction; the ridge formula uses its <strong>total squared spread</strong>, <span class="math inline">\(d_j^2=(n-1)\,\texttt{explained_variance_}[j]\)</span>. For the core PCA fit, <span class="math inline">\(n=331\)</span>.</p>
+<p>Using your final development-fit <code>chosen_alpha</code>, what multipliers <span class="math inline">\(d_j^2/(d_j^2+\alpha)\)</span> do you get for PC1 and PC10? Which direction does ridge shrink more? For an outer-fold fit, you would need that fold’s own training-row count and PCA variances.</p>
+</div></div>
+<div id="cell-43" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode python code-with-copy cell-code"><code class="sourceCode python">d_squared <span class="op">=</span> (<span class="bu">len</span>(X_dev) <span class="op">-</span> <span class="dv">1</span>) <span class="op">*</span> pca<span class="op">.</span>explained_variance_
+np<span class="op">.</span>testing<span class="op">.</span>assert_allclose(d_squared, pca<span class="op">.</span>singular_values_<span class="op">*</span><span class="op">*</span><span class="dv">2</span>)
+ridge_multipliers <span class="op">=</span> d_squared <span class="op">/</span> (d_squared <span class="op">+</span> chosen_alpha)
+pcr_multipliers <span class="op">=</span> (np<span class="op">.</span>arange(<span class="bu">len</span>(FEATURES)) <span class="op">&lt;</span> chosen_k)<span class="op">.</span>astype(<span class="bu">float</span>)
+directional_comparison <span class="op">=</span> pca_variance<span class="op">.</span>copy()
+directional_comparison[<span class="st">&quot;</span><span class="st">d squared</span><span class="st">&quot;</span>] <span class="op">=</span> d_squared
+directional_comparison[<span class="st">&quot;</span><span class="st">PCR multiplier</span><span class="st">&quot;</span>] <span class="op">=</span> pcr_multipliers
+directional_comparison[<span class="st">&quot;</span><span class="st">ridge multiplier</span><span class="st">&quot;</span>] <span class="op">=</span> ridge_multipliers
+display(directional_comparison<span class="op">.</span>loc[[<span class="st">&quot;</span><span class="st">PC1</span><span class="st">&quot;</span>, <span class="st">&quot;</span><span class="st">PC2</span><span class="st">&quot;</span>, <span class="st">&quot;</span><span class="st">PC9</span><span class="st">&quot;</span>, <span class="st">&quot;</span><span class="st">PC10</span><span class="st">&quot;</span>]]<span class="op">.</span>round(<span class="dv">4</span>))</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>score variance</th>
+      <th>predictor variance (%)</th>
+      <th>d squared</th>
+      <th>PCR multiplier</th>
+      <th>ridge multiplier</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>PC1</th>
+      <td>4.1635</td>
+      <td>41.5094</td>
+      <td>1373.9622</td>
+      <td>1.0</td>
+      <td>0.9775</td>
+    </tr>
+    <tr>
+      <th>PC2</th>
+      <td>1.4064</td>
+      <td>14.0216</td>
+      <td>464.1161</td>
+      <td>1.0</td>
+      <td>0.9362</td>
+    </tr>
+    <tr>
+      <th>PC9</th>
+      <td>0.0775</td>
+      <td>0.7725</td>
+      <td>25.5701</td>
+      <td>0.0</td>
+      <td>0.4471</td>
+    </tr>
+    <tr>
+      <th>PC10</th>
+      <td>0.0084</td>
+      <td>0.0834</td>
+      <td>2.7615</td>
+      <td>0.0</td>
+      <td>0.0803</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+</div>
+<p><span id="question-14"></span></p>
+<div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 14</div></div><div class="callout-body-container callout-body">
+<p>How can I check the multiplier formula against the fitted ridge coefficients in the PC basis?</p>
+</div></div>
+<p><span id="reply-14"></span></p>
+<div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 14</div></div><div class="callout-body-container callout-body">
+<p>Use the <strong>same development-data PCA basis</strong> for both fits. Project <code>ols</code> and <code>final_ridge</code>’s standardized-feature coefficient vectors onto that basis with <code>pca.components_ @ coef_</code>. Then compare each ridge PC coefficient with <code>ridge_multipliers *</code> the corresponding OLS PC coefficient, rather than dividing by an OLS coefficient that might be near zero.</p>
+<p>Before comparing, how could you check that <code>ols</code> and <code>final_ridge</code> used the same fitted scaling? What numerical difference remains between the two PC-coefficient vectors? This checks the final development fits, not the outer-fold fits.</p>
+</div></div>
+<div id="cell-46" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode python code-with-copy cell-code"><code class="sourceCode python"><span class="cf">for</span> fitted <span class="kw">in</span> [final_ridge, final_pcr]:
+    np<span class="op">.</span>testing<span class="op">.</span>assert_allclose(fitted<span class="op">.</span>named_steps[<span class="st">&quot;</span><span class="st">scale</span><span class="st">&quot;</span>]<span class="op">.</span>mean_, ols<span class="op">.</span>named_steps[<span class="st">&quot;</span><span class="st">scale</span><span class="st">&quot;</span>]<span class="op">.</span>mean_)
+    np<span class="op">.</span>testing<span class="op">.</span>assert_allclose(fitted<span class="op">.</span>named_steps[<span class="st">&quot;</span><span class="st">scale</span><span class="st">&quot;</span>]<span class="op">.</span>scale_, ols<span class="op">.</span>named_steps[<span class="st">&quot;</span><span class="st">scale</span><span class="st">&quot;</span>]<span class="op">.</span>scale_)
+ols_pc_coefficients <span class="op">=</span> pca<span class="op">.</span>components_ <span class="op">@</span> ols<span class="op">.</span>named_steps[<span class="st">&quot;</span><span class="st">model</span><span class="st">&quot;</span>]<span class="op">.</span>coef_
+ridge_pc_coefficients <span class="op">=</span> pca<span class="op">.</span>components_ <span class="op">@</span> final_ridge<span class="op">.</span>named_steps[<span class="st">&quot;</span><span class="st">model</span><span class="st">&quot;</span>]<span class="op">.</span>coef_
+expected_ridge_pc_coefficients <span class="op">=</span> ridge_multipliers <span class="op">*</span> ols_pc_coefficients
+ridge_spectral_gap <span class="op">=</span> np<span class="op">.</span>max(np<span class="op">.</span>abs(ridge_pc_coefficients <span class="op">-</span> expected_ridge_pc_coefficients))
+<span class="bu">print</span>(<span class="st">&quot;</span><span class="st">Largest ridge PC-coefficient formula gap:</span><span class="st">&quot;</span>, ridge_spectral_gap)
+np<span class="op">.</span>testing<span class="op">.</span>assert_allclose(ridge_pc_coefficients, expected_ridge_pc_coefficients, atol<span class="op">=</span><span class="fl">1e-9</span>, rtol<span class="op">=</span><span class="fl">1e-10</span>)</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Largest ridge PC-coefficient formula gap: 1.3589129821411916e-13</code></pre>
+</div>
+</div>
+<div id="cell-47" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode python code-with-copy cell-code"><code class="sourceCode python">pcr_standardized_coefficients <span class="op">=</span> final_pcr<span class="op">.</span>named_steps[<span class="st">&quot;</span><span class="st">pca</span><span class="st">&quot;</span>]<span class="op">.</span>components_<span class="op">.</span>T <span class="op">@</span> final_pcr<span class="op">.</span>named_steps[<span class="st">&quot;</span><span class="st">model</span><span class="st">&quot;</span>]<span class="op">.</span>coef_
+pcr_pc_coefficients <span class="op">=</span> pca<span class="op">.</span>components_ <span class="op">@</span> pcr_standardized_coefficients
+expected_pcr_pc_coefficients <span class="op">=</span> pcr_multipliers <span class="op">*</span> ols_pc_coefficients
+pcr_spectral_gap <span class="op">=</span> np<span class="op">.</span>max(np<span class="op">.</span>abs(pcr_pc_coefficients <span class="op">-</span> expected_pcr_pc_coefficients))
+<span class="bu">print</span>(<span class="st">&quot;</span><span class="st">Largest PCR hard-truncation formula gap:</span><span class="st">&quot;</span>, pcr_spectral_gap)
+np<span class="op">.</span>testing<span class="op">.</span>assert_allclose(pcr_pc_coefficients, expected_pcr_pc_coefficients, atol<span class="op">=</span><span class="fl">1e-9</span>, rtol<span class="op">=</span><span class="fl">1e-10</span>)</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Largest PCR hard-truncation formula gap: 3.019806626980426e-14</code></pre>
+</div>
+</div>
+<p><span id="question-15"></span></p>
+<div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 15</div></div><div class="callout-body-container callout-body">
+<p>PC10 gets a ridge multiplier of 0.0803. Does that mean ridge has decided PC10 is mostly noise?</p>
+</div></div>
+<p><span id="reply-15"></span></p>
+<div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 15</div></div><div class="callout-body-container callout-body">
+<p>No. The 0.0803 multiplier means ridge shrinks PC10’s <strong>coefficient</strong> strongly because that direction has little predictor spread relative to the chosen penalty. It is not a finding that PC10 contains 92% noise. Ridge uses the same penalty across directions; it does not test each PC for signal.</p>
+<p>Your nine-versus-ten-component comparison had mixed fold results and only a small mean RMSE difference. Does that give you enough held-out evidence to label PC10 noise, or only reason to be cautious about relying on its fitted coefficient?ա</p>
+</div></div>
+</section>
+<section id="what-the-multiplier-means" class="level3">
+<h3 class="anchored" data-anchor-id="what-the-multiplier-means">What the multiplier means</h3>
+<p>I cannot label PC10 noise from these results. Its low predictor spread makes its OLS coefficient sensitive to the data, and ridge strongly shrinks that coefficient. The penalty does not test a separate signal hypothesis for each direction. Keeping nine rather than ten PCs gave mixed fold changes and a slightly higher mean RMSE.</p>
+<p>The coefficient checks agree to about <span class="math inline">\(10^{-13}\)</span>. In one common development PCA basis, the final ridge fit multiplies each OLS coefficient by <span class="math inline">\(d_j^2/(d_j^2+\alpha)\)</span>, while the final PCR fit retains the first six and sets the rest to zero. Both checks describe the final development fits. The nested outer folds supply the prediction comparison.</p>
+<div id="cell-51" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode python code-with-copy cell-code"><code class="sourceCode python">model_summary <span class="op">=</span> pd<span class="op">.</span>DataFrame({
+    <span class="st">&quot;</span><span class="st">Mean outer RMSE</span><span class="st">&quot;</span>: outer_rmse<span class="op">.</span>mean(),
+    <span class="st">&quot;</span><span class="st">Mean outer R2</span><span class="st">&quot;</span>: [cv_fold_scores<span class="op">.</span>R2<span class="op">.</span>mean(), pcr_outer_scores<span class="op">.</span>R2<span class="op">.</span>mean(), ridge_outer_scores<span class="op">.</span>R2<span class="op">.</span>mean()],
+    <span class="st">&quot;</span><span class="st">Final development setting</span><span class="st">&quot;</span>: [<span class="st">&quot;</span><span class="st">10 predictors</span><span class="st">&quot;</span>, <span class="st">f</span><span class="st">&quot;</span><span class="st">k = </span><span class="ss">{</span>chosen_k<span class="ss">}</span><span class="st">&quot;</span>, <span class="st">f</span><span class="st">&quot;</span><span class="st">alpha = </span><span class="ss">{</span>chosen_alpha<span class="ss">:</span><span class="st">.4g</span><span class="ss">}</span><span class="st">&quot;</span>],
+})
+display(model_summary<span class="op">.</span>round(<span class="dv">4</span>))
+fig, ax <span class="op">=</span> plt<span class="op">.</span>subplots(figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="fl">4.5</span>))
+<span class="cf">for</span> fold_number, (_, row) <span class="kw">in</span> <span class="bu">enumerate</span>(paired_model_differences<span class="op">.</span>iterrows(), start<span class="op">=</span><span class="dv">1</span>):
+    ax<span class="op">.</span>scatter(<span class="bu">range</span>(<span class="dv">3</span>), row<span class="op">.</span>to_numpy(), label<span class="op">=</span><span class="st">f</span><span class="st">&quot;</span><span class="st">Fold </span><span class="ss">{</span>fold_number<span class="ss">}</span><span class="st">&quot;</span>, s<span class="op">=</span><span class="dv">45</span>)
+ax<span class="op">.</span>scatter(<span class="bu">range</span>(<span class="dv">3</span>), paired_model_differences<span class="op">.</span>mean(), marker<span class="op">=</span><span class="st">&quot;</span><span class="st">D</span><span class="st">&quot;</span>, color<span class="op">=</span><span class="st">&quot;</span><span class="st">black</span><span class="st">&quot;</span>, s<span class="op">=</span><span class="dv">65</span>, label<span class="op">=</span><span class="st">&quot;</span><span class="st">Mean</span><span class="st">&quot;</span>, zorder<span class="op">=</span><span class="dv">4</span>)
+ax<span class="op">.</span>axhline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">&quot;</span><span class="st">0.5</span><span class="st">&quot;</span>, linewidth<span class="op">=</span><span class="dv">1</span>)
+ax<span class="op">.</span>set(xticks<span class="op">=</span><span class="bu">range</span>(<span class="dv">3</span>), xticklabels<span class="op">=</span>paired_model_differences<span class="op">.</span>columns,
+       ylabel<span class="op">=</span><span class="st">&quot;</span><span class="st">Paired outer-fold RMSE difference</span><span class="st">&quot;</span>, title<span class="op">=</span><span class="st">&quot;</span><span class="st">Small mean differences hide mixed fold results</span><span class="st">&quot;</span>)
+ax<span class="op">.</span>legend(ncol<span class="op">=</span><span class="dv">3</span>, fontsize<span class="op">=</span><span class="dv">9</span>)
+fig<span class="op">.</span>tight_layout()
+plt<span class="op">.</span>show()</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Mean outer RMSE</th>
+      <th>Mean outer R2</th>
+      <th>Final development setting</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>OLS</th>
+      <td>54.9050</td>
+      <td>0.4905</td>
+      <td>10 predictors</td>
+    </tr>
+    <tr>
+      <th>PCR</th>
+      <td>54.7187</td>
+      <td>0.4945</td>
+      <td>k = 6</td>
+    </tr>
+    <tr>
+      <th>Ridge</th>
+      <td>54.9866</td>
+      <td>0.4905</td>
+      <td>alpha = 31.62</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<img src="data:image/png;base64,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sPnz5+faNiWqN99802VvMrN582YbOnRorm5TIvr999/tnXfeCbnM559/bj/88IMlCgI7AADCsG/vAVv4zVob99xP9taj37t7PdZ0INqmT59ugwcPDrnMkCFDbNq0aXwYUfb444/bwoULM52vvlh33XUXn0OUzZ0715566qmQy7zxxhvugkeioI8dAABZ2LY+1Sa8MNdSd+wzU4scn1nKlr22fkWK/fTxH3Zx7+ZWrmoJ9iOyNGrUKEtNTc0wrUWLFta2bduo7r0NGzbYmDFj0h936NDBFYJIVEuXLrXPPvvssOk9evSwYsWKRf31lfGbMWOGFS1a1E4//XTXhytRvf/++644ib/jjjvOzjrrrKi+7o4dO+ytt97KME1VL2+44QaLVwR2AACEoIycgrrdO/8ZG82rpP/PvaZr/jX92liRYvysxqPUtAM2ft5aGzdnjW3etc8qlixil7WoaZ2b1bASRSP7mfbp08eOP/54a9iwYfq0o446yqJtz549tmTJEvf3a6+9ZhUrVozJwG73/t02ecVkm/j7RNuyZ4tVKF7BLqp7kXWq08mSCydH7HV+/PFHe+CBB+ymm246rLpqtD3yyCOuWe1JJ53kAu7u3bvbu+++a506dbJYOu4t/XGD/TZzne1O2WfJpYtYgzbVrP5JVSJ+nOvfv7+rZnviiSemTytbtqxF26ZNm+zOO++0nj17phdEKVeunMUzfoEAAAhBJzcuU5cJ3yGfm79s9gZrfFoN9mWcWb5xl3UdMdM2pKR5yVhbvXW3/bxqu7345TJ7p0cbq1c5smNXXXvttUGzAmlpaa7J5bp161zwp0xeKCkpKfbll1/aoUOHrF27diGXrV27tr300kvu77ffftti0YodK6zHpz1s055NlmRJ5jOfrd211uZvmm/D5w+3ER1GWJ0ydSL2eiVKlEjfJ4dty4oVNmvWLJe9O+2001wgHIqaZv78889Wp06dLMc6O+ecc+zf//53ekGOhx56yB599NGYCezyooXCRRddZA8//PBh0xVo639i1apVVr9+fTv55JOzvIDx5Zdfuqz4qaeeGtZrv/DCC7mSpc0N9LEDACAEXbF2JzehJJkt+WEd+zEOM3UK6pSlC5KMddM1X8tFm4I5ZSx0cqsT0/PPP99uvvnmkP24tPwzzzxj48ePdyexKiYRr5SpU1C3de9W91hBnf+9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AAAAIDebYg4YMMDatWtnU6ZMcYOTawy7b7/91s1TpUwAAAAAQIxn7Bo2bGgLFy60Dh062IUXXuiaZt566602f/58q1u3rkVLWlqavf3223bqqadaxYoVww4i33zzTWvRooXVrFnTOnbsaL/88kvUthEAAAAA4iJjd88999igQYPsscces9yk11u7dq3deeeddtVVV7mx9LLywQcfWI8ePezVV191lTyVbTzjjDNs0aJFVqVKlVzZbgAAAACIpiSf2lJmU/Hixd3o6oFVMaNNm6o+fWvWrLFatWrZtGnTXH+/UE444QRr06aNvfLKK+7xwYMHrXr16tazZ0/r169f3I0oDwAAACA2pMRQnJCjppitW7e2r776ynKbfwXOcGgHq9mlf0GXggUL2plnnpneJxAAAAAAErIpprJkagqprFejRo0Oy9xpXiz466+/3H1gk0s9njdvXsi+fLp5AgdiBwAAAIC4D+xeeuklK1SokI0YMSLo/HADO/WVe/fdd0MuM3v2bDvmmGNy3HTTy9L507YfOnQo0+f1798/7GaaAAAAABCXgd3mzZsj8uIKoJ544omQy5QvXz7H669UqZK737RpU4bpeuzNC6ZPnz527733ZsjYqU8fAAAAAOSbwC5SSpYs6W7RouBN2b7vvvvOOnfunD79m2++sUsvvTTT5xUtWtTdAAAAACBfBXZes0sNHZBZE0yPlskrvXv3tp9++im9OMpdd91lTz75pBtEXWPZPf/8867vncbdAwAAAICECuyefvrp9KDN+zu3A7v33nvP7rjjjvT+cRdffLEVLlzYHnzwQXeTnTt32rZt29Kfc/fdd9vGjRtdZUwVRKlRo4Z9+OGHVr9+/ahsIwAAAADExTh2eUWBmQK3QMnJye4mu3btsgMHDljZsmUzLKNgMDU11UqVKhXX41MAAAAAiA0pMRQn5Gkfu+wKp+9bZn32ChQokKOgDgAAAABi3REFdgcPHrR169a5DJm/2rVrH+l2AQAAAACiGdht2bLFbrvtNvvoo49s//79h82Po9adAAAAABD3CuTkSffdd59t377dvv/+e/d4wYIFNnLkSKtataoNGDAg0tsIAAAAAIh08ZRq1arZjBkzrE6dOpaUlOSaYhYsWNC++uorN9zA/PnzLT+JpU6RAAAAAGJDSgzFCTnK2K1fv94N/C16I1u3bnV/t2nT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" class="img-fluid">
+</div>
+</div>
+</section>
+<section id="figure-2.-matched-outer-fold-prediction-changes" class="level3">
+<h3 class="anchored" data-anchor-id="figure-2.-matched-outer-fold-prediction-changes">Figure 2. Matched outer-fold prediction changes</h3>
+<p>Every dot compares methods on the same held-out patients. A negative difference favors the first named method. PCR and ridge each selected their setting inside the outer training fold, including scaling and PCA where needed. PCR has the lowest mean RMSE here, but the fold changes have mixed signs and the mean gaps are small. The five overlapping training sets do not supply five independent replications.</p>
+<div id="cell-53" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode python code-with-copy cell-code"><code class="sourceCode python">fig, ax <span class="op">=</span> plt<span class="op">.</span>subplots(figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="fl">4.5</span>))
+positions <span class="op">=</span> np<span class="op">.</span>arange(<span class="bu">len</span>(FEATURES))
+ax<span class="op">.</span>bar(positions <span class="op">-</span> <span class="fl">0.18</span>, pcr_multipliers, width<span class="op">=</span><span class="fl">0.36</span>, label<span class="op">=</span><span class="st">f</span><span class="st">&quot;</span><span class="st">PCR, k=</span><span class="ss">{</span>chosen_k<span class="ss">}</span><span class="st">&quot;</span>, color<span class="op">=</span><span class="st">&quot;</span><span class="st">#326C96</span><span class="st">&quot;</span>)
+ax<span class="op">.</span>bar(positions <span class="op">+</span> <span class="fl">0.18</span>, ridge_multipliers, width<span class="op">=</span><span class="fl">0.36</span>, label<span class="op">=</span><span class="st">f</span><span class="st">&quot;</span><span class="st">Ridge, alpha=</span><span class="ss">{</span>chosen_alpha<span class="ss">:</span><span class="st">.2f</span><span class="ss">}</span><span class="st">&quot;</span>, color<span class="op">=</span><span class="st">&quot;</span><span class="st">#BA6130</span><span class="st">&quot;</span>)
+ax<span class="op">.</span>set(xticks<span class="op">=</span>positions, xticklabels<span class="op">=</span>pca_variance<span class="op">.</span>index, ylim<span class="op">=</span>(<span class="dv">0</span>, <span class="fl">1.08</span>),
+       xlabel<span class="op">=</span><span class="st">&quot;</span><span class="st">Development PCA direction, ordered by predictor variance</span><span class="st">&quot;</span>,
+       ylabel<span class="op">=</span><span class="st">&quot;</span><span class="st">Multiplier of OLS coefficient in PC basis</span><span class="st">&quot;</span>,
+       title<span class="op">=</span><span class="st">&quot;</span><span class="st">Hard truncation and gradual shrinkage in the same coordinates</span><span class="st">&quot;</span>)
+ax<span class="op">.</span>legend()
+fig<span class="op">.</span>tight_layout()
+plt<span class="op">.</span>show()
+display(directional_comparison<span class="op">.</span>round(<span class="dv">4</span>))</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA94AAAG4CAYAAACzXz9FAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAPYQAAD2EBqD+naQAAcLRJREFUeJzt3Qm8lPP////XOe37vmtBCy1ok6WSJYpsiUKl0iKVFpRUEmlRlshesn9SoSwVCZFEK0JJpJTSvi9o/rfn+/u/5jdnzsw5M3Pm6HTmcb/dzu3MXHPNdb2v97XM9XpvV5LP5/MZAAAAAADIFMmZs1gAAAAAAEDgDQAAAABAJqPGGwAAAACATETgDQAAAABAJiLwBgAAAAAgExF4AwAAAACQiQi8AQAAAADIRATeAAAAAABkIgJvAAAAAAAyEYE3gOOqdu3a1qpVK/ZCGEWLFrXevXtn+/w50Y6D/yq98dz/SUlJds899xz3NMUrHf+lhQsXunTPnTv3P1nf+++/79an9SJ7mThxotu3f/zxh3+azoecOXMe13QByHwE3kCC0Q2zfvS3bNkS8vOzzjrLqlatallN3rx5rV+/fpYdZedtAxDaxx9/7K7F+g/8F/Q7o98bAMcHxWsAkIXt3r37eCcBsEQ/Jhs3bmw+n+94JwPZ1JgxY9wfgOyNGm8AAAAAADIRgTeAdN11112uSaT+kpOTrVixYtaiRQv76quvUsynPq/q+7p582Zr3bq1FSlSxC655BL32YEDB6xPnz5WunRpK1iwoJs3sI9bOGoSr/UeOXLEJkyY4E+H1h/cZ/STTz6xs88+2/LkyWOPP/64W74+U5+6YKeddppdc801KaZ5y/niiy+sYcOGrkneqaeeai+99FLItE2ePNmtT9tTqlQpu+6662z16tUp1uGlV/33TjrpJOvatav99ddfEW9bqP60R48etfvvv9+qVatmuXPntjJlyliHDh1s48aNGdqeUHmUVvpjWU+sx4Fn//791qtXr1TfD9XnOtxxEc22RZreaI+1SNcfqalTp7pt1DlXsmRJd97Nnz8/5LyR7Ke08i7UMZnRY+2BBx6wHDly+Gv9fvnlF3/+6E/Lq1Wrlo0dO9aOHTuW4rs//vijO2cKFCjg9tPdd9/t//6zzz6bYt49e/a469kpp5zizp1y5cpZz549bdeuXVH38Q7sh/3EE09Y5cqVXTpVO75y5co0lzdp0iRr3ry5e63/3naGOn4iWXas26Vrz5AhQ9y1JH/+/FalShXr1KmTrV+/3j9PpPsiMD/0mY7pwoUL20033eTOW9H+rVixouXLl8+uuOKKkF2eYt0W77sDBw502+Mdg3q/d+9e/zwbNmxw10tdN7V8da3S9VTX1UCRzBe4zY888oidfPLJ7jhWnsnbb79tZ5xxhkuLznmdp6GE6uN92223uXNNedelSxf3Wn9KU+D2iM7NwH2kfL/gggtszpw5/nl0DdLvjPZ54LyB+/qHH36w66+/3v2e6Zw//fTT3fEX6Ndff3X7tEKFCu6Y0bV35MiRdvDgwXT3D5DwfAASSq9evdRe0vfnn3+G/PzMM8/0nXrqqWG///fff/t+/vln38033+wrXLiwb/369f7PrrjiCl+1atXc/88++8y3Y8cO3yuvvOI+u+yyy3zFixf3zZo1y7dnzx7fggULfC1btvTPn548efL4+vbtG/IzbY+Wcd1117m0/fbbb77Zs2f7Nm7c6D578sknU32nRo0avquvvjrVcq666irfTTfd5Fu7dq1v+/bt/vxavnx5inlvu+02l6Zx48a59Wjet99+29ezZ8+QaTxw4IDviy++8NWuXdvXpEkT37///hvRthUpUsSlIZDSWKhQId8bb7zh2717t2/JkiW+OnXq+MqVK5div0azPelJK/3RrCcjx8GxY8d8zZs395UoUcL33nvv+fbu3etbuHCh78orrwz5/XDHRTTbFml6oz3WIl1/qP0fbN68eW7djz32mG/nzp0unZ9++qmvRYsWqfIj0v2UVt6FSlO0yx40aJB7ffjwYXctyZcvn2/GjBlht1Hb9fLLL/vy58/vGz16tH/6H3/84Y6Hc8891/f999/7du3a5Zs0aZKvbdu2bj3PPPOMf14dLzpPqlat6vJs3759Lm1nnXWWr169er4jR46EXb/2j5Y3Z84c/zQdg5qmbR47dqxv27Ztbtu1rCpVqviOHj3qi2S/6X+waJadke3q16+fy79PPvnEd/DgQZefr776qq9///5R7wsvzddff73v8ccfd9d/XZvKli3ru+WWW3wjR470PfLII276smXLfOXLl/ddc801KZadkW3RcV+rVi1fpUqVXFp0LPz666/uGv3CCy+4ebZs2eKuk1qH0qbr59SpU931VMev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8GB7+umnrUyZMi4Av//++61bt27HNV1IiabmAAAAALK1KVOmuCbeW7dutb59+7qgVO+lY8eO9uSTT9rrr7/uAvN169bZnj177KabbrIlS5aEXM6ff/5p9957r91+++323XffZSht+/btc8vU/1hoe5T2r7/+2qV97dq1Lv3IWqjxBgAAAJAw+vfvb8OGDbMvv/zSPSbqjTfesLffftsuuugi/zw5c+a0a6+9Ns3l9OzZ0+666y776quv7IwzzogpLX/88YddeumlVq9ePXvppZfcNK9AIBzVuJ988snu9YYNG+yZZ56xl19+2WrVquUfhVvpQtZC4A0AAAAgYezcudP9L1SokM2cOdOKFy+ebpAdyq5du9z/PHnyxJQO9RlX0H311VfbhAkTXN9xNRtv165dmt9r2LChq3mXjz/+2A3UdtVVV7ntUq25+qdH2/ccmY/AGwAAAEC29ttvv1nJkiVt+/btNmLECCtbtqxddtll9uabb/prj6NZjvp4P/TQQy7Iveaaa6JOz7Jly1yw36tXLxs+fLh/ugZ0S6/GO7jGXOlRDb6am2vANo2crj7rXbt2jTpdyDwE3gAAAACytQceeMA10dZo5GoWPnnyZCtRooTlzp3bBarRLmfz5s1uELNPPvnELTNaCvrbt2+fIuj2RNPUXIG6+qUfOHDADQinJvJqsn7rrbfamWee6WrHkTUQeAMAAADI1tQ0u1mzZqmmKwh/7733bP/+/VawYMGIl6PRz9XH+4YbbnCDq0UbfGs09Hvuucdat27tmpt7om1qrkeHyYABA1zQLZ06dbK7777bFQoQeGcdWaLxvw5cNfvQ8/EipccA6AQBAAAAgFhoRHMZM2ZMyM+PHDkScrqCXPXLFj26K5BGFdeo52np3r27PfbYY66Z+kcffZSqqXlaf17QLRdeeKHrz61ab4+eEa4acD2zHFnHcQ281Sdh6NChrqSmVKlSbmTB9GjwgCFDhrhSJQ2EoGYWH3zwwX+SXgAAAADZR+XKlV2z83Hjxrnncc+fP9+WLl3q+n6r5vmRRx4J+12NHq6m5xpVXH2/PS1btrTRo0enu26t79FHH3XB97x582JK/0knnWS9e/d2jzWbPXu2LVy40D0GTXHSddddF9MykQ0Dbw0AoFEAZ82aFfF3VLL01FNPuZIh9cdQEw810fj5558zNa0AAAAATizqw63HbKlfdDg333yzrVixwg1Mpj7XGvBM8UmbNm1s8ODBaS5HNeaqdX7llVfc+71797pHfN14440h16XvazneqOO33XabC75Vsbh69eqYtlHf13PJVWs/aNAgq1Chgnumt/qwI+tI8qkK+ThTzbdGBPz0009D9r0IdOqpp7oRAMePH++fplpvBd9plUgF0glRpEgR92D5woULZzj9AAAAQHamgcRUq6v7bgWoCO2zzz6z6dOnu4pCZP9jf28UceUJNbia+i78+uuv1rhx4xTTmzZt6kp1AAAAAOB4USViehWJSExZYnC1SHmDBqg/eCC9DxxQINSgCCqNCPwDAAAAAOC/cELVeCclJfmH2Q8eFd3rJxGKBjcYMWKEnWjq93nmuK172ZM9LbsiX8nXEwnHK/l6IuF4BQAgG9R4ly9f3v3funVriul6X65cubDf06AIanfv/W3cuDHT0woAAAAAwAkReOtZ3bt373av1XFdD7n/+OOP/Z+r9lsPh2/SpEnYZWjkdHV2D/wDAAAAACDbB97qe719+3bbtWuXe6/aaL3XY8I8/fr1SzGYmoba10PjX375ZfcIMQ3Br6bmeqwYAAAAAABZzXENvN955x077bTT3LPv9Jy5W2+91b2fOHGif55ChQpZsWLF/O9vuOEGmzRpknuet76nZuOq8S5btuxx2goAAAAAALLo4Grt2rVzf2l57LHHUk3Tg+r1BwAAAABAVpfl+3gDAAAAAHAiO6EeJ4b/zrwudY9bdjd/ccVxWzcAAAASz48//miXXnqpff/99ym6uQZav369G3tq6dKlWa6bayTpD7ZkyRK79tprbd26dW4wamQuAm8AAAAAJ0SFTbQVNH/88Yedc8457nVSUpIVLVrUatWqZffee697WpLn6NGjtmnTJvfEpHA0oLPm0f+sJpL0hxroWt/x+Xz2X/vmm2/s8ccftxUrVrgxvVRoMHDgwBRPn/rzzz/d2F6vv/66lSpVyr744ouIlq0nYKm7sgbirl27to0aNcpOP/1099mxY8fs7bff9g/UrcdVd+rUyXVj1vGRmWhqDgAAACBb8oJlBWJfffWVvfrqqy7gbNasmW3ZssU/n4JxDdpcvHjx45reRLBx40a75557rHXr1jZr1iwXGGvQ7bZt26aYr2nTpm5f6bHRCsIj8dprr9kVV1xhl1xyic2ePdtuv/12Gzp0qP/zl156yd588033ZKx3333XDe7dq1cvGzt2rGU2Am8AAAAA2ZpqTE866SQ766yz7LnnnnOPM543b57/87Vr17qacT3e2PPtt9/aZZddZjVq1LCrr77aVq5cmWq5y5Yts+bNm/vnmTlzpltPYFC/detWFwCq1lXr79u3r+3evTvitG/bts0tU38nn3yyXXTRRTZ9+vR0m5Fr/g8//NBatGhh1atXd83Kf/3111TzLly40AWrerrUVVddZWvWrMnQutNToUIF91SqNm3auHQpSL7zzjvd/lCNtGf16tU2cuRIN38k9u3bZ71793aPn+7fv79Vq1bN7ZvA9N5yyy3uvbZX+6x9+/Yu8FbNemajqTkAAACAhFGgQAH3f+/evWGbaiswV5B53XXX2fjx4+2nn36yHj16pFjOjh077OKLL3aPO1aNugLFrl27uulec3StQ/3CNd/UqVNds+7777/fWrVq5ZpOR9K8WY9dXrx4sT+dixYtsi5duljBggWtZcuWaTYj7969uytoUJ90rVdNurUtuXLl8s971113ufSXKVPGBa3aZvUVV9oiWbfyrHLlymluw7nnnusPgJOTk1MFzKr5vuCCC1J8liNHDouGChlUcNK5c+cU09Nb5t9//50iPzILgTcAAACAhKAaVTUrVqClmtZwFKwWKVLEnn32WRe41alTxzWRVpDq0Wdqmu7No/7EmmfAgAH+eV544QXXh1nzeNRnWQOgqVb67LPPTjfNWrZqnD2nnHKKfffdd67ZdLjA26NCA9V4yyuvvGIVK1Z0Ta1V0xu4rY0aNXKvVcOs7di8ebOraY5k3QpmveA8nDwhBm9TQcZ7771n27dvd60N9Doj1Gdb+0MtFa6//noXhKsf/3333ee6EoSiFgCq7b777rstsxF4AwAAAMjWFIgp+FNNtmqd1SRcTY3DUfCmWtrA2lL1NQ6kWuHgec4///wU86iGWAFhlSpV3Hq9P9US//LLLxEF3vLGG2/Yiy++aL///rsdOnTI9u/fn2b6Papt92jgsjPPPNMFzoEUaHtU6y0Khr0m3pGsOzA4j9To0aPdIHeqgVfge/PNN9v7779vsVLNtWrPH3jgAVeDr4KThx9+2OWB9lVwGrWNanmgfTB48GDLkoG3mhl8+eWXduGFF7r3KuFQKc6pp57qOsr/F1X1AAAAABCJp59+2gXJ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9ddfb+eee65rbj516tR4pg8AAAAAgMQLvEeOHOl/XbVqVVuxYoUdPnzY8ubNG8+0AQAAAACQuM/xFj2/W8/x9h4jBgAAAAAA4hB4HzlyxIYPH24TJ060AwcOuGkFChSwO+64w+6//37LnTt3LIsFACDbm9el7nFbd/MXVxy3dQMAkMhiCrz79u1rs2fPdoF3w4YN3bQlS5bYfffdZ7t377ann3463ukEAAAAACBxAu833njD5s+f7w+6RaOZ16xZ05o3b07gDQAA/lO0JAAAZLvHieXPn98NqhasWrVq7jMAAAAAAJCBwLtFixb28MMPm8/n80/Ta03TZwAAAAAAIMqm5l27dvW/PnjwoI0ZM8amT59u9evXd0H38uXLbd26de6Z3gAAAAAAIMrAe//+/f7XycnJ1rZtW//7pKQka9CggfsDAAAAAAAxBN5Tp06NdFYAAAAAAJCRUc0BAACQ/TFaPAAcx8HVAAAAAABAZAi8AQAAAADIRATeAAAAAABkpcB769atMX0GAAAAAEAiiirw/uCDD6xbt25pPut79uzZ8UgXAAAAAACJF3hPmDDB+vXrF/bz/v37u3kAAAAAAEAMgfd3331nderUCft57dq13TwAAAAAACCGwHv37t1WqFChsJ/rs127dkWzSAAAAAAAsrWc0cxcuXJl++abb6xp06YhP9dnJ598crzSBgAAAGQ787rUPS7rbf7iiuOyXgBR1ni3bt3a7r77blfzHUzTBg4c6OaJ1ooVK2zu3Lm2cePGiOY/evSoC/I//PBD++mnn6JeHwAAAAAAWbLGe9CgQfb222/bqaeeal26dLEaNWqYz+ezn3/+2V588UUrXbq0mydS+/bts1atWrngWctatmyZC97vv//+sN9ZtGiRtWnTxgoXLuxq4JcuXer6lr/33ntuGgAAAAAAJ2zgXbRoURf43nPPPfb888/b3r173XQFvG3btrUxY8ZEFfwOHTrUNm3aZGvWrLFixYrZJ598YhdffLE1a9bM/YXSt29fO/fcc+2tt95y77dv3+6C9ieffNKGDBkSzeYAAAAAAJC1mppLiRIlXNC9Y8cO++OPP1zgvHPnTjetePHiES9HNeWvvfaa3XrrrS7olosuusjq169vr776atjvHThwwKpXr+5/X7JkSStVqpQdPHgw2k0BAAAAACBr1XirH3fPnj1ds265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83FiGkhNwfL69evt999/d69DDbiWFtWYK9ieOXOm/fvvvzZ48GC7/PLL3etwjh075kZPv+qqq2zXrl3uT99ZvXp1rJsCAAAAAEDWqvH2JCcnZ6hP96BBg6xq1ao2b948tyzVllevXt3VgN98880hv/P000/btGnTbOXKlVatWjU37e6777ZDhw7FnA4AAAAAAI574P3++++7/61atfK/DkfzpOeff/6xDz74wB599FEXdEuVKlXsggsucDXg4QLviRMn2k033eQPuqVw4cLuDwAAAACAEzbwVt9rOXz4sF155ZWWJ0+esPNqnvSoebrmO/XUU1NM1/uvvvoq5Hf27dvnHmWmZ4UrOF+2bJmVL1/eWrdubWXKlAm7riNHjrg/z969e9NNHwAAAAAA/2kfbwXJgQG19z7UXyQ0OJsE11QXKVLEDhw4EPI7e/bscf8feeQRe+aZZyxXrlyu9l213998803YdY0ePdot1/urWLFiRGkEAAAAAOA/q/HOmTOnax4eLwULFnT/d+/enWK63hcqVCjkd7zpxYsXtw8//NA/vWXLlm5gtvnz54f8nj4bMGBAihpvgm8AAAAAQJaq8dYjvvbv3x+3FVeqVMkKFCjgmo4H0ujkp59+esjvqLZaTcsbNmyYYrre//rrr2HXpWbxXj9w+oMDAAAAALJkjfe5555rl112mZ111lnufe/evcPOqwHQIgnk1Tf75Zdftttuu80Fx6tWrbKFCxfajBkz/PNNnz7dNmzYYHfeead7365dO1uwYIF7rJgGZfP5fPbZZ5/ZGWecEemmAAAAAACQ9QLvN9980x577DH75Zdf3Ps//vgjwysfO3asNWnSxBo1amT16tVz/bVvvPFGu/baa/3zqEn54sWL/YH3fffdZxdffLHVr1/fFQaob/e2bdtsypQpGU4PAAAAAADHLfBesWKFjRkzxr1OSkpyo4pnVLly5ey7775zAffWrVutY8eO1qxZsxTz3HDDDda4ceMUzc016vncuXPdyOgtWrSwSy+91PLmzZvh9AAAAAAAcNwCbw1gpmbd8ZY/f34XXIejoDqYRjPXI80AAAAAAMg2g6uVKFHC38wcAAAAAADEuca7ffv2Vrt2bStTpox7X6VKlbDzrl+/PtLFAgAAAACQrUUceD/++OPWpk0bV+vduXNnGzp0aOamDAAAAACARAq8RYOc6U+jjHft2jXzUgUAAAAAQKL18Q707LPPxj8lAAAAAABkQzEF3seOHbOJEyda3bp13eO9PIMGDYrL870BAAAAAEjowFv9vcePH2/dunWzvXv3+qefdtpp9uCDD8YzfQAAAAAAJGZT82nTptntt9+eYnrz5s3tnXfeiVfaAAAAAABIzMD7999/tzp16rjXSUlJ/un58+dPUQMOAAAAAECiiynw1jO8ly1blirwfuutt1xzcwAAAAAAEMPjxDwDBgywjh072qhRo9z7BQsW2Ny5c13f7+eeey6WRQIAAAAAkC3FFHj36NHDjh49av369XMjnDdr1sxKlixp48aNcwE5AAAAAADIQOAtffr0sd69e7vHhyn4rlixoiUnx9RyHQAAAACAbCvmwNvr362AGwAAAAAAhBZzFfXKlSutffv2Vr9+fatXr557rWkAAAAAACCDgfesWbNcwL1lyxZr2bKlXXHFFe61pr377ruxLBIAAAAAgGwppqbmw4YNs0cffdT69u2bYvqECRNs6NChdtVVV8UrfQAAAAAAJF6N9+rVq61Tp06ppmvamjVr4pEuAAAAAAASN/AuXbq0rVixItX0ZcuWWalSpeKRLgAAAAAAErepebdu3axt27Y2ePBgO/vss920r7/+2kaPHm29evWKdxoBAAAAAEi8Pt758uWzkSNH2o4dO9y0EiVK2MCBA+2uu+6KdxoBAAAAAEiswDs5OdkF2frbunWre563mp8DAAAAAIA4BN6BypQpk9FFAAAAAACQbcU0uNqcOXOsS5cuqaZ37tzZ5s6dG490AQAAAACQuIH3PffcY/379081XdPuvffeeKQLAAAAAIDEDbz1rO7KlSunmq5pP/30UzzSBQAAAABA4gbep5xyimtuHmz27NkhA3IAAAAAABJVTIOr9e3b17p3727r1q2zpk2bms/ns88//9zGjh1r48aNi38qAQAAAABIpMC7R48edvDgQRs1apQNGTLETStZsqSNGDHCfQYAAAAAADL4ODENpKaa740bN7rneJ900knu+d4AAAAAACBOz/FWoE2fbgAAAAAAwqOKGgAAAACATETgDQAAAABAJiLwBgAAAAAgqwfeu3fvtg0bNsRjUQAAAAAAJG7gvX37dnvggQdSTHvooYesRIkSbpC1evXq2ZYtW+KdRgAAAAAAEiPwfuSRRyx//vz+999//70NGzbMPVrsnXfesRw5ctiDDz6YGekEAAAAACD7P07s7bffttmzZ/vfz5o1y2rVqmXjx4937ytWrGjXX399/FMJAAAAAEAi1HirH3eFChX877/66iu75JJL/O8VhP/555/xTSEAAAAAAIkSeJcvX96WL1/uXh8+fNi+/PJLO//88/2fq3932bJl459KAAAAAAASoam5mpF36NDBevXqZZ9//rklJSXZpZdemqIGvEmTJpmRTgAAAAAAsn/gfd9999nWrVvdAGrFixe3119/3QoXLuz//Pnnn/f39wYAAAAAAFEG3hrRfMqUKe4vlE8//ZQ8BQAAAAAg1sA7Eg0aNLClS5fGe7EAAAAAENK8LnWPW840f3HFcVs3sungapFYtmxZvBcJAAAAAMAJK+6BNwAAAAAA+H8IvAEAAAAAyEQE3gAAAAAAZJXB1WrXrp15KQEAAAAAINED7xYtWsRlHgAAAAAAEkVUgff48eMzLyUAAAAAAGRDMT/He/369bZ27Vrz+XxWo0YNq1y5cnxTBgAAAABAIgbeP/74o3Xr1s0WLVqUYvp5551nL7zwgtWsWTOe6QMAAAAAIHFGNf/111+tcePGdvToUXv11Vftm2++cX96rWlNmjRx8wAAAAAAgBgC7+HDh1vLli1dsN2+fXtr2LCh+9NrTdPAavfff380i3Q15zfffLNdcskl1r9/f9u6dWvE3506daorCHjiiSeiWicAAAAAAFky8P7oo4/sgQcesKSkpFSfadqIESPcPJH6/PPPrVmzZlaxYkXr06ePrVq1ys4//3zbv39/ut9V//K7777bfvvtN2rZAQAAAADZI/DetWuXVapUKezn+mznzp0RL2/IkCF2zTXX2JgxY+zqq6+2mTNn2l9//WXPP/98mt87cuSItW3b1saNG2elSpWKZhMAAAAAAMi6gXe5cuXs+++/D/u5PitfvnxEyzp48KBrZn7VVVf5pxUoUMA1OZ83b16a3x04cKDVqlXL2rVrF0XqAQAAAADI4oG3aqf79u1re/bsSfWZpukzzROJjRs32rFjx6xChQoppuv9hg0bwn7vvffec39PPfVUxOlWDfnevXtT/AEAAAAAkOUeJzZs2DA755xz7JRTTrHOnTvbaaed5qavXr3apkyZYsWKFXPzROLvv/92//PmzZtier58+dwI6aFs2rTJunbtam+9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tmnTphTT9b5SpUpx+47kyZPH/QUqWrRohtKfCBR0E3iTrycKjlfy9UTC8Uq+nkg4XsnXEwXHKvl6PKRX033cB1fLnz+/nXfeefbuu+/6px04cMA+/vhja968uX/aL7/84u+/Hel3AAAAAADIKo7rqOYjR450jwNTU3AF0xqhvHTp0ta9e3f/PGPGjHHP647mOwAAAAAAZBXHNfC+4IIL7NNPP7Xff//dJkyYYLVq1bKFCxdawYIF/fNUq1bN6tWrF9V3kDFqlj98+PBUzfNBvmZFHK/k64mE45V8PZFwvJKvJwqOVfL1RJDki2TscwAAAAAAcOLVeAMAAAAAkN0ReAMAAAAAkIkIvAEAAAAAyETH7Tne+G8tX77cDh486F7ny5fPTj75ZCtevHjIeX/99VfbsWOHe2562bJlQ86zfv16++OPP6xBgwaWN29eS1RfffWV/fvvv+61Bvg75ZRTQj77XEMprF271vbu3WtVqlSxkiVLpprn8OHDtmbNGrdfTjrpJEtKSrJEdOzYMVu0aFGKZyMqXwsUKJBqXuX9zz//bIcOHXLzFC1aNNU8R48edfnqHfc5cuSwRKQ8WrZsmXutY0vHmfIj1PmrPFO+/vPPP3bqqadaoUKFwi539erVtn379oS9FuzZs8e+//57f76WKlXKneO5c+cOuQ+Ur8nJyVa1alV3THqOHDliS5YsSfUdDSBarFgxSzR//fWXyytRfum3qHLlyiHPX11X161b544/XQfCDQy6ceNG99umPM2VK5clIv1u6/dblJfly5d3v/XK42C7du1y9wM6/3WtCMyzn376yeVlMO0DXQsSjfJp8+bN7nXOnDndb7j+wh3bGzZscNfgcMe09tOWLVvccR9uOYkg8DjTNbVSpUph70s3bdpkf/75p5UpUybkPZTuwzQws5Z3+umnu0cUJwKdxz/88IN7rTzRk6D0GxXqGqhHNOteVcewfvsDf6MC77uWLl3q7nWVj6Hot+7HH39092/6rUMADa6G7K9GjRq+k046yXf++ef7zjrrLF+ePHl8N954o+/IkSP+eV577TVflSpVfKVKlfI1aNDAV758eV/16tV9U6dO9c8zf/5832WXXeYrUaKEBuXzrV271pfIChQo4DvllFNcvtapU8eXO3duX58+fXzHjh3zz/PEE0/4ypQp46tQoYLL19KlS7t98OGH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Rx6xUaNGJewAa96gXcpXBd2PPfaY+4HQDcmQIUPcYECR3ji/88479vbbb9tvv/1m5cqVs7Zt21oi0/muQdN006EbQQUhF198sT311FMRXQM0MNPtt99uc+fOJSAMKixT3qiA57777rNGjRq5G2e9141IenSt0LF6zTXXuPe6SVEhiAYVnDBhgiUqXQO8wSl17l999dXumqp8veKKK9L9vgrdNOCXbv5UeKfrtApEp0yZYs2bN7dEpJtg5asGslRhxMMPP2xdunRx01VwHO29wOeff+72j/I0kSnAVr7q+Pr6669dYcTQoUPdMahpkeRr3bp1rU2bNvbAAw+4QEj3Fyq817UkUemYVL7q3uqTTz5xgaLyVtcASS9fVRjUqVMnu/vuu90ydB+ge18NaKtlJwodk8oL/U6psKJJkyZucDTlY7NmzeKyDuVniRIlUkzz3idSXqeFwDuBqMRVJ5w3uvPixYvd6KP6wfRG5w030jnCmzVrln3zzTfuBrl69equBLVGjRoun1UDrr9wo+yGGsFTN5MK3Pv165fQ2f7666+74E4jZ+pmRDd1+sFUvupYjdRdd93l/nSTqZsgBTO//PKLG306ESnAVp6q1r9ly5Z2xx13uJou5evWrVvT/X737t1doK4CPN0MeSN667hXQZEC+UQ0evRod57rJqNz587Wu3dvVzgU6fGqYNILukUjb2vfPPnkkwkdeKsGULWEqtnW6x49erjpkearanLnzZvnCt+uvfZaF8T379/fFcBpZGkd+4lGhQ9evuqaOn78eBeY6PzVXzTXV1EQoxv4888/3xKZalSVrzrvNVq8Ct/VCkCVHhJJvqoARKP5a/RtBUn6zkUXXWTdunWz1157zRKRCiGVr2qtokL3Dz74wP126akykebrCy+84P70XRWQ6FqrlkWJVOOtFn+6HuqpOrfddpv16tXLXQOivadKi5avAo1AKvCUUE/6SEQE3gnk5ptvtjFjxqSa7tXGqIkItd7R002cbrJD5auCvW+//dbVtkRSw6sfWAXeqjlP5Npu70dCJf+h8vXpp592N816tEik9ANz5513ugDpyy+/TBHkJJLnnnvOzjnnnJD5+vHHH7ubkrSCERVY6KZQN0Leo5xk3Lhxrvm/CjkSkQK7UI/9Ub4q8FONV7SPslMwrpYJaqGQqE2jVbgTivJVv1np0WNzFLQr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3Kqlnjlzpl199dUZ3o5y5cpZ27Zt7b+g7VGNbGDgrWBw3759/8n6kf3UrFnTLrvssojnf/vtt+39998/IQPvaLcVAI4XAm8ACeORRx5xtdwe1ZK0b9/eBT1DhgxJMe+ff/7pgkEFhvXq1XMBn9d0ddasWda8eXMrUaKEf34F8++9916K6eGWkRY1y1Xtk5ahQCxXrlz+zxSgfvPNNy6wVMHB77//bnXr1rVKlSqlmueaa67xz3PGGWe4Gv5///3Xvv76a9u5c6cL7ELVMKeVZm/Z1157rVv2hg0brFatWnbyySf7a7K/+OILO3bsmGu+KzVq1HBpTG9/TJgwwQYMGODSXaFCBbvooousePHitn79elcjHhjYK68DKWBQIUqXLl1s0qRJEQfe2k4F+NqGYMqbwOUE5qvyUO9btGjh8klUK//rr7+62lVtr1pWBFNt5Lp166x69ep2+umnp/je4cOH/XmmbT/zzDPtyJEjKb6v/bd48WL766+/3DKC063P1IJArQdWrFhhBw8etEaNGlmRIkUiyo9o16OARy0NtL9btmzpPtu2bZt99dVXVrZsWbcNoahVgZaxe/dut/+DWzG8++67VqdOHcudO7fbRzoeVHMuOnaV/2qVoHwOPDY8P/zwgz+fCxYsGPF267xT4Y6OWf15pk+f7vIx8DxTY0FN1zmqfR5ItecffvihKwxSIVOoZQbOo+NCx8D555/v8k1+/vlnlx6913bmyZMnxTpU2KRWGjruAwuhPMrTvHnzppqufNH6lGad3940nc86f71jUNvrndfaBzrXtf3efvDoe9rn5513njsWtH/atGmTYh7VpOu6oMK4wPNi06ZNbhs0v5av/SraZzq2TjnllIjWFbytv/32W8TLaty4sa1cudK1LtG2lS5dOqI8C5TevgIAPzU1B4Ds7KuvvlKXGt9PP/2U6rNhw4b58ufP79u3b59/2gMPPOArUqSI77LLLvM1adLEV6pUKd+8efP8n5988sm+cePGpVjOK6+84itcuLDv0KFDES1jzpw5vhw5cqRYRrdu3XwFCxZ03znllFN81atX9/3222/+z6dPn+7SesEFF/gaNGjg/ufJk8f34osvpprn7LPP9jVu3NjXtGlTt54nn3zS17BhQ/f+/PPPd2n95ptvUqw/vTR7y77kkkt85557rq958+a+3Llz+9e/du1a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" class="img-fluid">
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>score variance</th>
+      <th>predictor variance (%)</th>
+      <th>d squared</th>
+      <th>PCR multiplier</th>
+      <th>ridge multiplier</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>PC1</th>
+      <td>4.1635</td>
+      <td>41.5094</td>
+      <td>1373.9622</td>
+      <td>1.0</td>
+      <td>0.9775</td>
+    </tr>
+    <tr>
+      <th>PC2</th>
+      <td>1.4064</td>
+      <td>14.0216</td>
+      <td>464.1161</td>
+      <td>1.0</td>
+      <td>0.9362</td>
+    </tr>
+    <tr>
+      <th>PC3</th>
+      <td>1.1881</td>
+      <td>11.8449</td>
+      <td>392.0665</td>
+      <td>1.0</td>
+      <td>0.9254</td>
+    </tr>
+    <tr>
+      <th>PC4</th>
+      <td>0.9733</td>
+      <td>9.7033</td>
+      <td>321.1784</td>
+      <td>1.0</td>
+      <td>0.9104</td>
+    </tr>
+    <tr>
+      <th>PC5</th>
+      <td>0.6416</td>
+      <td>6.3965</td>
+      <td>211.7235</td>
+      <td>1.0</td>
+      <td>0.8701</td>
+    </tr>
+    <tr>
+      <th>PC6</th>
+      <td>0.6072</td>
+      <td>6.0542</td>
+      <td>200.3924</td>
+      <td>1.0</td>
+      <td>0.8637</td>
+    </tr>
+    <tr>
+      <th>PC7</th>
+      <td>0.5326</td>
+      <td>5.3094</td>
+      <td>175.7425</td>
+      <td>0.0</td>
+      <td>0.8475</td>
+    </tr>
+    <tr>
+      <th>PC8</th>
+      <td>0.4318</td>
+      <td>4.3047</td>
+      <td>142.4868</td>
+      <td>0.0</td>
+      <td>0.8184</td>
+    </tr>
+    <tr>
+      <th>PC9</th>
+      <td>0.0775</td>
+      <td>0.7725</td>
+      <td>25.5701</td>
+      <td>0.0</td>
+      <td>0.4471</td>
+    </tr>
+    <tr>
+      <th>PC10</th>
+      <td>0.0084</td>
+      <td>0.0834</td>
+      <td>2.7615</td>
+      <td>0.0</td>
+      <td>0.0803</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+<section id="figure-3.-the-same-pca-basis-two-different-rules" class="level3">
+<h3 class="anchored" data-anchor-id="figure-3.-the-same-pca-basis-two-different-rules">Figure 3. The same PCA basis, two different rules</h3>
+<p>This figure uses the PCA basis fitted to all 331 development patients. The singular values satisfy <span class="math inline">\(d_j^2=(n-1)\operatorname{Var}(\mathrm{PC}_j)\)</span>. With the final ridge penalty, the coefficient multipliers are about 0.978 for PC1, 0.936 for PC2, 0.447 for PC9, and 0.080 for PC10. PCR instead makes a sharp cutoff after PC6. The bars describe coefficient shrinkage, not the fraction of signal or noise in a direction. Each outer fold used its own training basis and selected settings.</p>
+<div id="cell-55" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode python code-with-copy cell-code"><code class="sourceCode python">fold_settings <span class="op">=</span> []
+<span class="cf">for</span> fold, ((train_pos, valid_pos), pcr_fit, ridge_fit) <span class="kw">in</span> <span class="bu">enumerate</span>(<span class="bu">zip</span>(CV_SPLITS, nested_pcr[<span class="st">&quot;</span><span class="st">estimator</span><span class="st">&quot;</span>], nested_ridge[<span class="st">&quot;</span><span class="st">estimator</span><span class="st">&quot;</span>]), start<span class="op">=</span><span class="dv">1</span>):
+    pcr_best <span class="op">=</span> pcr_fit<span class="op">.</span>best_estimator_
+    ridge_best <span class="op">=</span> ridge_fit<span class="op">.</span>best_estimator_
+    <span class="kw">assert</span> pcr_best<span class="op">.</span>named_steps[<span class="st">&quot;</span><span class="st">scale</span><span class="st">&quot;</span>]<span class="op">.</span>n_samples_seen_ <span class="op">==</span> <span class="bu">len</span>(train_pos)
+    <span class="kw">assert</span> pcr_best<span class="op">.</span>named_steps[<span class="st">&quot;</span><span class="st">pca</span><span class="st">&quot;</span>]<span class="op">.</span>n_samples_ <span class="op">==</span> <span class="bu">len</span>(train_pos)
+    <span class="kw">assert</span> ridge_best<span class="op">.</span>named_steps[<span class="st">&quot;</span><span class="st">scale</span><span class="st">&quot;</span>]<span class="op">.</span>n_samples_seen_ <span class="op">==</span> <span class="bu">len</span>(train_pos)
+    fold_settings<span class="op">.</span>append({<span class="st">&quot;</span><span class="st">Fold</span><span class="st">&quot;</span>: fold, <span class="st">&quot;</span><span class="st">Training patients</span><span class="st">&quot;</span>: <span class="bu">len</span>(train_pos), <span class="st">&quot;</span><span class="st">Validation patients</span><span class="st">&quot;</span>: <span class="bu">len</span>(valid_pos),
+                          <span class="st">&quot;</span><span class="st">PCR k</span><span class="st">&quot;</span>: pcr_fit<span class="op">.</span>best_params_[<span class="st">&quot;</span><span class="st">pca__n_components</span><span class="st">&quot;</span>], <span class="st">&quot;</span><span class="st">Ridge alpha</span><span class="st">&quot;</span>: ridge_fit<span class="op">.</span>best_params_[<span class="st">&quot;</span><span class="st">model__alpha</span><span class="st">&quot;</span>]})
+fold_settings <span class="op">=</span> pd<span class="op">.</span>DataFrame(fold_settings)<span class="op">.</span>set_index(<span class="st">&quot;</span><span class="st">Fold</span><span class="st">&quot;</span>)
+<span class="kw">assert</span> np<span class="op">.</span>isfinite(outer_rmse<span class="op">.</span>to_numpy())<span class="op">.</span>all()
+display(fold_settings)</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Training patients</th>
+      <th>Validation patients</th>
+      <th>PCR k</th>
+      <th>Ridge alpha</th>
+    </tr>
+    <tr>
+      <th>Fold</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>1</th>
+      <td>264</td>
+      <td>67</td>
+      <td>7</td>
+      <td>31.622777</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>265</td>
+      <td>66</td>
+      <td>7</td>
+      <td>31.622777</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>265</td>
+      <td>66</td>
+      <td>6</td>
+      <td>10.000000</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>265</td>
+      <td>66</td>
+      <td>8</td>
+      <td>31.622777</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>265</td>
+      <td>66</td>
+      <td>7</td>
+      <td>31.622777</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+<section id="my-conclusion" class="level2">
+<h2 class="anchored" data-anchor-id="my-conclusion">My conclusion</h2>
+<p>Predictor spread is not a ranking of predictive usefulness. The first two PCs account for 55.5% of predictor variance, yet their mean validation RMSE is 64.33, compared with 54.91 for OLS. PC4 has a stronger development-sample correlation with the outcome than PC2 does. That correlation is a diagnostic, while the validation comparisons supply the prediction evidence. Dropping PC10 alone did not improve the mean on these folds.</p>
+<p>Keeping all ten PCs reproduces OLS predictions to numerical precision. A full rotation changes coordinates without removing information. PCR chooses a cutoff, whereas ridge gradually shrinks coefficients, especially along directions with low predictor spread. I verified both rules against the fitted coefficients in a common development PCA basis. PCA signs may flip without changing these predictions or multipliers.</p>
+<p>After inner selection within each saved outer training fold, mean RMSE is 54.72 for PCR, 54.91 for OLS, and 54.99 for ridge. The paired fold differences change sign. I can report this ordering on these folds, but I cannot claim a general winner from such small gaps. The final development fit selects six components; the outer fits selected six to eight, so even the preferred cutoff varies with the training sample.</p>
+<p>All investigation and selection used development patients. Scaling, PCA, and tuning stayed within the appropriate training folds, and the reserved test data remain unused. The full-development plots explain a fitted model; they are not a second independent estimate of prediction error. A different inner split or penalty grid could change the selected settings.</p>
+</section>
+</section>
+</main></div><footer class="footer"><div class="nav-footer"><div class="nav-footer-left">Harvard Classes · Section 5</div><div class="nav-footer-center"></div><div class="nav-footer-right">Built with SmallDocs and Atelier</div></div></footer></body></html>

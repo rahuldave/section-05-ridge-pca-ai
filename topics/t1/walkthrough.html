@@ -1,0 +1,809 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="generator" content="smalldocs-0.5.13"><meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes"><title>Student AI walkthrough · revision 02 – Section 5</title><link rel="icon" href="../../site_libs/themes/atelier/logo.svg"><link rel="stylesheet" href="../../site_libs/themes/atelier/atelier.css" data-mode="light" class="quarto-color-scheme" id="quarto-bootstrap-light" media="not all and (prefers-color-scheme: dark)"><link rel="stylesheet" href="../../site_libs/themes/atelier/atelier-dark.css" data-mode="dark" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap-dark" media="(prefers-color-scheme: dark)"><link rel="stylesheet" href="../../site_libs/bootstrap-icons/bootstrap-icons.min.css"><link rel="stylesheet" href="../../site_libs/smalldocs.css"><link rel="stylesheet" href="../../compare.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" defer></script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" defer></script><meta name="smalldocs:offset" content="../../"><script src="../../site_libs/bootstrap/bootstrap.bundle.min.js"></script><script src="../../site_libs/fuse/fuse.min.js"></script><script src="../../site_libs/smalldocs.js" defer></script><script>(function(){var d=document.documentElement,s=null;try{s=localStorage.getItem('smalldocs-scheme')}catch(e){}var alt=s?s==='alternate':!!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);var ls=document.querySelectorAll('link.quarto-color-scheme');if(alt)d.dataset.scheme='alternate';if(s)ls.forEach(function(l){var on=l.classList.contains('quarto-color-alternate')===alt;if(on)l.setAttribute('blocking','render');l.media=on?'all':'not all'});var on=ls[alt?1:0];if(on&&on.dataset.mode==='dark')d.classList.add('quarto-dark')})();</script><script>
+  if (window.self !== window.top && new URLSearchParams(location.search).get("view") === "pane") {
+    document.documentElement.classList.add("notebook-pane");
+  }
+</script>
+</head><body class="nav-fixed"><header id="quarto-header" class="headroom sticky-top"><nav class="navbar navbar-expand-lg sd-navbar-default"><div class="navbar-container container-fluid"><div class="navbar-brand-container mx-auto"><a class="navbar-brand" href="../../index.html"><span class="navbar-title">Section 5</span></a></div><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarCollapse"><ul class="navbar-nav navbar-nav-scroll me-auto"><li class="nav-item"><a class="nav-link" href="../../index.html"><span class="menu-text">Team notebooks</span></a></li><li class="nav-item"><a class="nav-link" href="../../core.html"><span class="menu-text">Shared core</span></a></li></ul><ul class="navbar-nav navbar-nav-scroll ms-auto"><li class="nav-item"><a class="nav-link" href="https://github.com/rahuldave/section-05-ridge-pca-ai"><i class="bi bi-github" role="img"></i> <span class="menu-text">GitHub</span></a></li><li class="nav-item compact"><a class="quarto-color-scheme-toggle nav-link" href="" title="Toggle dark mode" onclick="window.smalldocsToggleScheme(); return false;"><i class="bi"></i></a></li></ul><div class="quarto-navbar-tools"><div class="smalldocs-search" id="quarto-search"><i class="bi bi-search" aria-hidden="true"></i><input type="search" class="form-control form-control-sm" placeholder="Search" aria-label="Search" autocomplete="off"><div class="smalldocs-search-results dropdown-menu"></div></div></div></div></div></nav></header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article has-margin"><div id="quarto-margin-sidebar" class="sidebar margin-sidebar"><nav id="TOC" role="doc-toc" class="toc-active"><h2 id="toc-title">On this page</h2><ul><li><a href="#t1.-changing-the-conditioning-set" id="toc-t1.-changing-the-conditioning-set" class="nav-link" data-scroll-target="#t1.-changing-the-conditioning-set">T1. Changing the conditioning set</a><ul><li><a href="#check-what-changes-when-predictors-are-removed" id="toc-check-what-changes-when-predictors-are-removed" class="nav-link" data-scroll-target="#check-what-changes-when-predictors-are-removed">Check what changes when predictors are removed</a></li><li><a href="#try-one-bootstrap-before-repeating-it" id="toc-try-one-bootstrap-before-repeating-it" class="nav-link" data-scroll-target="#try-one-bootstrap-before-repeating-it">Try one bootstrap before repeating it</a></li><li><a href="#pair-the-samples-and-refactor-the-fit" id="toc-pair-the-samples-and-refactor-the-fit" class="nav-link" data-scroll-target="#pair-the-samples-and-refactor-the-fit">Pair the samples and refactor the fit</a></li><li><a href="#summarize-coefficient-uncertainty" id="toc-summarize-coefficient-uncertainty" class="nav-link" data-scroll-target="#summarize-coefficient-uncertainty">Summarize coefficient uncertainty</a></li><li><a href="#compare-prediction-separately" id="toc-compare-prediction-separately" class="nav-link" data-scroll-target="#compare-prediction-separately">Compare prediction separately</a></li><li><a href="#what-i-would-present" id="toc-what-i-would-present" class="nav-link" data-scroll-target="#what-i-would-present">What I would present</a></li></ul></li></ul></nav></div><main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title"><h1 class="title">Student AI walkthrough · revision 02</h1></div><div class="quarto-title-meta"></div></header><div class="reader-navigation">
+<p><a href="../../core.html">Shared core</a> · <a href="../../index.html">Team notebooks</a></p>
+</div>
+<section id="t1.-changing-the-conditioning-set" class="level1">
+<h1 class="anchored" data-anchor-id="t1.-changing-the-conditioning-set">T1. Changing the conditioning set</h1>
+<p>I want to understand what happens to the serum coefficients when I remove S4/S5/S6 while keeping S1/S2/S3 and the same patients. I will build the investigation through questions, small code attempts, observations, and revisions.</p>
+<p>The questions and code attempts are by Codex acting as a student. The tutor responses are generated through nbinlineai in Learning mode using the ChatGPT subscription and GPT-6-Sol. Earlier attempts remain in the notebook when a later cell revises or refactors them.</p>
+<p>Ask one small question at a time. Work through the answer and run any suggested code before asking the next question. Let the observed result determine the next step.</p>
+<p><span id="question-1"></span></p>
+<div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 1</div></div><div class="callout-body-container callout-body">
+<p>Why is S1’s marginal correlation with the outcome positive while its full-model OLS coefficient is negative in the common core above?</p>
+</div></div>
+<p><span id="reply-1"></span></p>
+<div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 1</div></div><div class="callout-body-container callout-body">
+<p>The two numbers answer different questions. S1’s marginal correlation (<span class="math inline">\(0.251\)</span>) describes its association with the outcome <strong>without</strong> holding other predictors fixed. Its full-model coefficient (<span class="math inline">\(-32.678\)</span> per development SD) describes the fitted change in outcome as S1 increases <strong>while the other nine predictors stay fixed</strong>. Because serum measurements such as S1 and S2 are related, those comparisons can have opposite signs; neither sign alone establishes a causal effect.</p>
+<p>What would it mean, in practice, to increase total cholesterol (S1) while keeping LDL (S2) and the other serum measurements fixed?</p>
+</div></div>
+<p><span id="question-2"></span></p>
+<div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 2</div></div><div class="callout-body-container callout-body">
+<p>I think only the part of S1 that is not explained by the other predictors is varying. How can I isolate that part of S1 in code?</p>
+</div></div>
+<p><span id="reply-2"></span></p>
+<div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 2</div></div><div class="callout-body-container callout-body">
+<p>Yes—that’s the idea. Regress S1 on the other nine predictors using the development patients, then subtract its fitted values:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python">other_features <span class="op">=</span> [name <span class="cf">for</span> name <span class="kw">in</span> FEATURES <span class="cf">if</span> name <span class="op">!=</span> <span class="st">&quot;</span><span class="st">s1</span><span class="st">&quot;</span>]
+s1_fit <span class="op">=</span> LinearRegression()<span class="op">.</span>fit(X_dev[other_features], X_dev[<span class="st">&quot;</span><span class="st">s1</span><span class="st">&quot;</span>])
+s1_leftover <span class="op">=</span> X_dev[<span class="st">&quot;</span><span class="st">s1</span><span class="st">&quot;</span>] <span class="op">-</span> s1_fit<span class="op">.</span>predict(X_dev[other_features])</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>How much does <code>s1_leftover</code> vary compared with the original S1? That tells you how much S1 variation remains after accounting for the other predictors.</p>
+</div></div>
+<div id="cell-6" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy cell-code"><code class="sourceCode python">other_features <span class="op">=</span> [name <span class="cf">for</span> name <span class="kw">in</span> FEATURES <span class="cf">if</span> name <span class="op">!=</span> <span class="st">&quot;</span><span class="st">s1</span><span class="st">&quot;</span>]
+s1_fit <span class="op">=</span> LinearRegression()<span class="op">.</span>fit(X_dev[other_features], X_dev[<span class="st">&quot;</span><span class="st">s1</span><span class="st">&quot;</span>])
+s1_leftover <span class="op">=</span> X_dev[<span class="st">&quot;</span><span class="st">s1</span><span class="st">&quot;</span>] <span class="op">-</span> s1_fit<span class="op">.</span>predict(X_dev[other_features])
+pd<span class="op">.</span>Series({<span class="st">&quot;</span><span class="st">S1 variance</span><span class="st">&quot;</span>: X_dev<span class="op">.</span>s1<span class="op">.</span>var(ddof<span class="op">=</span><span class="dv">0</span>),
+           <span class="st">&quot;</span><span class="st">leftover variance</span><span class="st">&quot;</span>: s1_leftover<span class="op">.</span>var(ddof<span class="op">=</span><span class="dv">0</span>),
+           <span class="st">&quot;</span><span class="st">fraction remaining</span><span class="st">&quot;</span>: s1_leftover<span class="op">.</span>var(ddof<span class="op">=</span><span class="dv">0</span>) <span class="op">/</span> X_dev<span class="op">.</span>s1<span class="op">.</span>var(ddof<span class="op">=</span><span class="dv">0</span>)})</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<pre><code>S1 variance           1284.835589
+leftover variance       20.864248
+fraction remaining       0.016239
+dtype: float64</code></pre>
+</div>
+</div>
+<p><span id="question-3"></span></p>
+<div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 3</div></div><div class="callout-body-container callout-body">
+<p>Only about 1.6% of S1’s variance remains. How does that small leftover variation make its OLS coefficient uncertain?</p>
+</div></div>
+<p><span id="reply-3"></span></p>
+<div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 3</div></div><div class="callout-body-container callout-body">
+<p>Exactly. The S1 coefficient is estimated from the variation in S1 <em>left over</em> after accounting for the other predictors. With only 1.6% remaining, outcome noise can have a much larger influence on that slope. In the fixed-design OLS formula, this corresponds to a VIF of about <span class="math inline">\(1/0.016\approx62\)</span>—not an uncertainty interval, but a warning that the coefficient may be imprecise.</p>
+<p>If you remove S4/S5/S6 but keep the same patients, would you expect <strong>more or less</strong> S1 variation to remain after accounting for the predictors still in the model?</p>
+</div></div>
+<section id="check-what-changes-when-predictors-are-removed" class="level2">
+<h2 class="anchored" data-anchor-id="check-what-changes-when-predictors-are-removed">Check what changes when predictors are removed</h2>
+<p><span id="question-4"></span></p>
+<div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 4</div></div><div class="callout-body-container callout-body">
+<p>I expect more S1 variation to remain because fewer predictors explain it. Can we turn the residual calculation into a function so I can check both conditioning sets?</p>
+</div></div>
+<p><span id="reply-4"></span></p>
+<div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 4</div></div><div class="callout-body-container callout-body">
+<p>Yes. Make the conditioning set an argument so the patients and S1 stay the same:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span class="kw">def</span> <span class="fu">leftover_s1</span>(condition_on):
+    fit <span class="op">=</span> LinearRegression()<span class="op">.</span>fit(X_dev[condition_on], X_dev[<span class="st">&quot;</span><span class="st">s1</span><span class="st">&quot;</span>])
+    <span class="cf">return</span> X_dev[<span class="st">&quot;</span><span class="st">s1</span><span class="st">&quot;</span>] <span class="op">-</span> fit<span class="op">.</span>predict(X_dev[condition_on])</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Try it first with <code>other_features</code>, then with that list excluding <code>s4</code>, <code>s5</code>, and <code>s6</code>. How does the fraction of S1 variance remaining change?</p>
+</div></div>
+<div id="cell-12" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy cell-code"><code class="sourceCode python"><span class="kw">def</span> <span class="fu">leftover_s1</span>(condition_on: <span class="bu">list</span>[<span class="bu">str</span>]) <span class="op">-</span><span class="op">&gt;</span> pd<span class="op">.</span>Series:
+    <span class="st">&quot;&quot;&quot;Remove the part of S1 fitted from the specified other predictors.&quot;&quot;&quot;</span>
+    fit <span class="op">=</span> LinearRegression()<span class="op">.</span>fit(X_dev[condition_on], X_dev[<span class="st">&quot;</span><span class="st">s1</span><span class="st">&quot;</span>])
+    <span class="cf">return</span> X_dev[<span class="st">&quot;</span><span class="st">s1</span><span class="st">&quot;</span>] <span class="op">-</span> fit<span class="op">.</span>predict(X_dev[condition_on])
+
+reduced_controls <span class="op">=</span> [name <span class="cf">for</span> name <span class="kw">in</span> other_features <span class="cf">if</span> name <span class="kw">not</span> <span class="kw">in</span> [<span class="st">&quot;</span><span class="st">s4</span><span class="st">&quot;</span>, <span class="st">&quot;</span><span class="st">s5</span><span class="st">&quot;</span>, <span class="st">&quot;</span><span class="st">s6</span><span class="st">&quot;</span>]]
+remaining <span class="op">=</span> pd<span class="op">.</span>Series({<span class="st">&quot;</span><span class="st">Full</span><span class="st">&quot;</span>: leftover_s1(other_features)<span class="op">.</span>var(ddof<span class="op">=</span><span class="dv">0</span>),
+                       <span class="st">&quot;</span><span class="st">Reduced</span><span class="st">&quot;</span>: leftover_s1(reduced_controls)<span class="op">.</span>var(ddof<span class="op">=</span><span class="dv">0</span>)}) <span class="op">/</span> X_dev<span class="op">.</span>s1<span class="op">.</span>var(ddof<span class="op">=</span><span class="dv">0</span>)
+remaining_comparison <span class="op">=</span> pd<span class="op">.</span>DataFrame({<span class="st">&quot;</span><span class="st">fraction remaining</span><span class="st">&quot;</span>: remaining, <span class="st">&quot;</span><span class="st">VIF</span><span class="st">&quot;</span>: <span class="dv">1</span> <span class="op">/</span> remaining})
+remaining_comparison</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>fraction remaining</th>
+      <th>VIF</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Full</th>
+      <td>0.016239</td>
+      <td>61.580729</td>
+    </tr>
+    <tr>
+      <th>Reduced</th>
+      <td>0.118070</td>
+      <td>8.469579</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+</div>
+<p><span id="question-5"></span></p>
+<div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 5</div></div><div class="callout-body-container callout-body">
+<p>The reduced VIF is about 8.47 instead of 61.58. Does that tell me which sign the reduced-model S1 coefficient will have?</p>
+</div></div>
+<p><span id="reply-5"></span></p>
+<div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 5</div></div><div class="callout-body-container callout-body">
+<p>No. The lower VIF means more S1 variation remains after accounting for the retained predictors; it does <strong>not</strong> determine whether that variation is positively or negatively associated with the outcome. Removing S4/S5/S6 also changes what the S1 coefficient conditions on.</p>
+<p>What sign do you predict for S1 in the reduced model? Fit it on the <strong>same development patients</strong> and compare its S1 coefficient with the full-model value of <span class="math inline">\(-32.678\)</span>. Did your prediction hold?</p>
+</div></div>
+<p><span id="question-6"></span></p>
+<div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 6</div></div><div class="callout-body-container callout-body">
+<p>I predict S1 may become positive, but I am unsure because S2 and S3 remain. How do I fit the reduced model using the core’s make_regression function?</p>
+</div></div>
+<p><span id="reply-6"></span></p>
+<div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 6</div></div><div class="callout-body-container callout-body">
+<p>Your uncertainty makes sense: S2 and S3 are still in the conditioning set. Keep the same development patients and remove only S4/S5/S6 from the feature list:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python">reduced_features <span class="op">=</span> [name <span class="cf">for</span> name <span class="kw">in</span> FEATURES <span class="cf">if</span> name <span class="kw">not</span> <span class="kw">in</span> [<span class="st">&quot;</span><span class="st">s4</span><span class="st">&quot;</span>, <span class="st">&quot;</span><span class="st">s5</span><span class="st">&quot;</span>, <span class="st">&quot;</span><span class="st">s6</span><span class="st">&quot;</span>]]
+reduced_ols <span class="op">=</span> make_regression(LinearRegression())<span class="op">.</span>fit(X_dev[reduced_features], y_dev)
+pd<span class="op">.</span>Series(reduced_ols<span class="op">.</span>named_steps[<span class="st">&quot;</span><span class="st">model</span><span class="st">&quot;</span>]<span class="op">.</span>coef_, index<span class="op">=</span>reduced_features)<span class="op">.</span>loc[<span class="st">&quot;</span><span class="st">s1</span><span class="st">&quot;</span>]</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Is the resulting S1 coefficient positive as you predicted? How does it compare with the full-model value of <span class="math inline">\(-32.678\)</span>? Set aside the VIF when deciding what the sign means.</p>
+</div></div>
+<div id="cell-17" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy cell-code"><code class="sourceCode python">reduced_features <span class="op">=</span> [name <span class="cf">for</span> name <span class="kw">in</span> FEATURES <span class="cf">if</span> name <span class="kw">not</span> <span class="kw">in</span> [<span class="st">&quot;</span><span class="st">s4</span><span class="st">&quot;</span>, <span class="st">&quot;</span><span class="st">s5</span><span class="st">&quot;</span>, <span class="st">&quot;</span><span class="st">s6</span><span class="st">&quot;</span>]]
+reduced_ols <span class="op">=</span> make_regression(LinearRegression())<span class="op">.</span>fit(X_dev[reduced_features], y_dev)
+reduced_coefficients <span class="op">=</span> pd<span class="op">.</span>Series(reduced_ols<span class="op">.</span>named_steps[<span class="st">&quot;</span><span class="st">model</span><span class="st">&quot;</span>]<span class="op">.</span>coef_, index<span class="op">=</span>reduced_features)
+serum_focus <span class="op">=</span> [<span class="st">&quot;</span><span class="st">s1</span><span class="st">&quot;</span>, <span class="st">&quot;</span><span class="st">s2</span><span class="st">&quot;</span>, <span class="st">&quot;</span><span class="st">s3</span><span class="st">&quot;</span>]
+point_comparison <span class="op">=</span> pd<span class="op">.</span>DataFrame({<span class="st">&quot;</span><span class="st">Full</span><span class="st">&quot;</span>: ols_coefficients<span class="op">.</span>loc[serum_focus],
+                                 <span class="st">&quot;</span><span class="st">Reduced</span><span class="st">&quot;</span>: reduced_coefficients<span class="op">.</span>loc[serum_focus]})
+point_comparison<span class="op">.</span>round(<span class="dv">3</span>)</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Full</th>
+      <th>Reduced</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>s1</th>
+      <td>-32.678</td>
+      <td>46.602</td>
+    </tr>
+    <tr>
+      <th>s2</th>
+      <td>20.152</td>
+      <td>-43.224</td>
+    </tr>
+    <tr>
+      <th>s3</th>
+      <td>1.710</td>
+      <td>-29.976</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+<section id="try-one-bootstrap-before-repeating-it" class="level2">
+<h2 class="anchored" data-anchor-id="try-one-bootstrap-before-repeating-it">Try one bootstrap before repeating it</h2>
+<p><span id="question-7"></span></p>
+<div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 7</div></div><div class="callout-body-container callout-body">
+<p>S1 changed from −32.68 to +46.60, as I predicted. How can I check whether that reduced-model estimate is stable across samples?</p>
+</div></div>
+<p><span id="reply-7"></span></p>
+<div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 7</div></div><div class="callout-body-container callout-body">
+<p>A useful next check is a <strong>patient bootstrap</strong>: sample development rows with replacement, refit the <em>reduced pipeline</em> (including its scaler), and record the S1 coefficient each time. Keep <code>reduced_features</code> fixed and leave the test set untouched.</p>
+<p>Before coding the repeats, can you make <strong>one</strong> bootstrap sample of row positions and fit <code>make_regression(LinearRegression())</code> on <code>X_dev[reduced_features]</code> and <code>y_dev</code> at those same positions? What S1 coefficient do you get compared with <span class="math inline">\(+46.60\)</span>? One resample won’t establish stability, but it checks that the procedure works.</p>
+</div></div>
+<p><span id="question-8"></span></p>
+<div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 8</div></div><div class="callout-body-container callout-body">
+<p>How do I draw one sample of row positions with replacement using the saved bootstrap seed?</p>
+</div></div>
+<p><span id="reply-8"></span></p>
+<div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 8</div></div><div class="callout-body-container callout-body">
+<p>First inspect <code>SEEDS</code> to find the saved bootstrap seed—I don’t have its key in the supplied cells:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span class="bu">print</span>(SEEDS)</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Once you identify it, use <code>np.random.default_rng(seed).integers(0, len(X_dev), size=len(X_dev))</code>, where <code>seed</code> is that saved value. This draws development-row <strong>positions</strong> with replacement. Which key in <code>SEEDS</code> is for the bootstrap?</p>
+</div></div>
+<div id="cell-23" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy cell-code"><code class="sourceCode python"><span class="bu">print</span>(SEEDS)</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>{&#x27;bootstrap&#x27;: 12345, &#x27;simulation&#x27;: 109, &#x27;permutation&#x27;: 109}</code></pre>
+</div>
+</div>
+<div id="cell-24" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy cell-code"><code class="sourceCode python">rng <span class="op">=</span> np<span class="op">.</span>random<span class="op">.</span>default_rng(SEEDS[<span class="st">&quot;</span><span class="st">bootstrap</span><span class="st">&quot;</span>])
+positions <span class="op">=</span> rng<span class="op">.</span>integers(<span class="dv">0</span>, <span class="bu">len</span>(X_dev), size<span class="op">=</span><span class="bu">len</span>(X_dev))
+sample_X <span class="op">=</span> X_dev<span class="op">.</span>iloc[positions][reduced_features]
+sample_y <span class="op">=</span> y_dev<span class="op">.</span>iloc[positions]
+one_boot <span class="op">=</span> make_regression(LinearRegression())<span class="op">.</span>fit(sample_X, sample_y)
+s1_position <span class="op">=</span> reduced_features<span class="op">.</span>index(<span class="st">&quot;</span><span class="st">s1</span><span class="st">&quot;</span>)
+one_coefficient <span class="op">=</span> one_boot<span class="op">.</span>named_steps[<span class="st">&quot;</span><span class="st">model</span><span class="st">&quot;</span>]<span class="op">.</span>coef_[s1_position]
+pd<span class="op">.</span>Series({<span class="st">&quot;</span><span class="st">original S1 coefficient</span><span class="st">&quot;</span>: reduced_coefficients<span class="op">.</span>s1,
+           <span class="st">&quot;</span><span class="st">bootstrap S1 coefficient</span><span class="st">&quot;</span>: one_coefficient,
+           <span class="st">&quot;</span><span class="st">original S1 SD</span><span class="st">&quot;</span>: X_dev<span class="op">.</span>s1<span class="op">.</span>std(ddof<span class="op">=</span><span class="dv">0</span>),
+           <span class="st">&quot;</span><span class="st">bootstrap S1 SD</span><span class="st">&quot;</span>: one_boot<span class="op">.</span>named_steps[<span class="st">&quot;</span><span class="st">scale</span><span class="st">&quot;</span>]<span class="op">.</span>scale_[s1_position]})</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<pre><code>original S1 coefficient     46.601978
+bootstrap S1 coefficient    38.378985
+original S1 SD              35.844603
+bootstrap S1 SD             35.264119
+dtype: float64</code></pre>
+</div>
+</div>
+<p><span id="question-9"></span></p>
+<div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 9</div></div><div class="callout-body-container callout-body">
+<p>The bootstrap scaler uses an S1 SD of 35.26 rather than 35.84. Are its coefficient and the original coefficient in the same units?</p>
+</div></div>
+<p><span id="reply-9"></span></p>
+<div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 9</div></div><div class="callout-body-container callout-body">
+<p>Not exactly. Both coefficients are in outcome points per <strong>one standardized S1 unit</strong>, but that unit is 35.26 raw S1 units in the bootstrap fit and 35.84 in the original fit. The bootstrap’s <span class="math inline">\(38.38\)</span> therefore isn’t quite on the original coefficient’s scale.</p>
+<p>To compare them on the same scale, what would you get if you divided each coefficient by its fit’s S1 SD to express both in outcome points per <strong>one raw S1 unit</strong>? Keep in mind that a single resample cannot establish stability.</p>
+</div></div>
+<div id="cell-27" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy cell-code"><code class="sourceCode python">original_s1_sd <span class="op">=</span> X_dev<span class="op">.</span>s1<span class="op">.</span>std(ddof<span class="op">=</span><span class="dv">0</span>)
+bootstrap_s1_sd <span class="op">=</span> one_boot<span class="op">.</span>named_steps[<span class="st">&quot;</span><span class="st">scale</span><span class="st">&quot;</span>]<span class="op">.</span>scale_[s1_position]
+boot_raw_slope <span class="op">=</span> one_coefficient <span class="op">/</span> bootstrap_s1_sd
+boot_fixed_slope <span class="op">=</span> boot_raw_slope <span class="op">*</span> original_s1_sd
+pd<span class="op">.</span>Series({<span class="st">&quot;</span><span class="st">bootstrap slope per raw unit</span><span class="st">&quot;</span>: boot_raw_slope,
+           <span class="st">&quot;</span><span class="st">bootstrap slope per original SD</span><span class="st">&quot;</span>: boot_fixed_slope,
+           <span class="st">&quot;</span><span class="st">original fit slope per original SD</span><span class="st">&quot;</span>: reduced_coefficients<span class="op">.</span>s1})<span class="op">.</span>round(<span class="dv">3</span>)</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<pre><code>bootstrap slope per raw unit           1.088
+bootstrap slope per original SD       39.011
+original fit slope per original SD    46.602
+dtype: float64</code></pre>
+</div>
+</div>
+</section>
+<section id="pair-the-samples-and-refactor-the-fit" class="level2">
+<h2 class="anchored" data-anchor-id="pair-the-samples-and-refactor-the-fit">Pair the samples and refactor the fit</h2>
+<p><span id="question-10"></span></p>
+<div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 10</div></div><div class="callout-body-container callout-body">
+<p>I converted the bootstrap slope to 39.01 points per original S1 SD. Can I use the same sampled row positions for both the full and reduced fits?</p>
+</div></div>
+<p><span id="reply-10"></span></p>
+<div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 10</div></div><div class="callout-body-container callout-body">
+<p>Yes. Using the <strong>same sampled development-row positions</strong> for the full and reduced fits makes each bootstrap draw a paired comparison. Select <code>X_dev</code> and <code>y_dev</code> with those positions for both fits, changing only the feature columns; refit each pipeline, including its scaler. Leave the test rows untouched.</p>
+<p>For each fit, divide its S1 coefficient by <strong>that fit’s</strong> S1 scale, then multiply by the original development S1 SD. That puts both slopes in points per original S1 SD, as you did for the reduced fit.</p>
+<p>As a next check, what full-model S1 slope do you get from your existing bootstrap positions, and how does its sign compare with the reduced-model slope? One pair is a procedure check, not a stability estimate.</p>
+</div></div>
+<div id="cell-31" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy cell-code"><code class="sourceCode python">full_boot_once <span class="op">=</span> make_regression(LinearRegression())<span class="op">.</span>fit(X_dev<span class="op">.</span>iloc[positions], sample_y)
+full_s1_position <span class="op">=</span> FEATURES<span class="op">.</span>index(<span class="st">&quot;</span><span class="st">s1</span><span class="st">&quot;</span>)
+full_raw_slope <span class="op">=</span> (full_boot_once<span class="op">.</span>named_steps[<span class="st">&quot;</span><span class="st">model</span><span class="st">&quot;</span>]<span class="op">.</span>coef_[full_s1_position]
+                  <span class="op">/</span> full_boot_once<span class="op">.</span>named_steps[<span class="st">&quot;</span><span class="st">scale</span><span class="st">&quot;</span>]<span class="op">.</span>scale_[full_s1_position])
+first_pair <span class="op">=</span> pd<span class="op">.</span>Series({<span class="st">&quot;</span><span class="st">Full</span><span class="st">&quot;</span>: full_raw_slope <span class="op">*</span> original_s1_sd, <span class="st">&quot;</span><span class="st">Reduced</span><span class="st">&quot;</span>: boot_fixed_slope})
+first_pair<span class="op">.</span>round(<span class="dv">3</span>)</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<pre><code>Full      -59.570
+Reduced    39.011
+dtype: float64</code></pre>
+</div>
+</div>
+<p><span id="question-11"></span></p>
+<div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 11</div></div><div class="callout-body-container callout-body">
+<p>The same resample gives −59.57 for full and +39.01 for reduced. How can I make one function that returns every slope in fixed development-SD units for a given feature list and resample?</p>
+</div></div>
+<p><span id="reply-11"></span></p>
+<div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 11</div></div><div class="callout-body-container callout-body">
+<p>Yes—your paired fits suggest a useful function interface: pass a feature list and the sampled row positions, then return a <code>pd.Series</code> indexed by those features. Refit the pipeline on those rows so its scaler reflects the resample.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span class="kw">def</span> <span class="fu">slopes_per_original_sd</span>(features, positions):
+    fit <span class="op">=</span> make_regression(LinearRegression())<span class="op">.</span>fit(
+        X_dev<span class="op">.</span>iloc[positions][features], y_dev<span class="op">.</span>iloc[positions]
+    )
+    coefficients <span class="op">=</span> pd<span class="op">.</span>Series(fit<span class="op">.</span>named_steps[<span class="st">&quot;</span><span class="st">model</span><span class="st">&quot;</span>]<span class="op">.</span>coef_, index<span class="op">=</span>features)
+    sample_scales <span class="op">=</span> pd<span class="op">.</span>Series(fit<span class="op">.</span>named_steps[<span class="st">&quot;</span><span class="st">scale</span><span class="st">&quot;</span>]<span class="op">.</span>scale_, index<span class="op">=</span>features)
+    <span class="co"># Return coefficients converted to points per original development SD.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>For each feature, what should you divide <code>coefficients</code> by, and what should you multiply by from <code>X_dev[features]</code>? Check that your function reproduces the two S1 values from this resample before repeating it.</p>
+</div></div>
+<div id="cell-34" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode python code-with-copy cell-code"><code class="sourceCode python"><span class="kw">def</span> <span class="fu">slopes_per_original_sd</span>(features, rows):
+    fit <span class="op">=</span> make_regression(LinearRegression())<span class="op">.</span>fit(X_dev<span class="op">.</span>iloc[rows][features], y_dev<span class="op">.</span>iloc[rows])
+    coefficients <span class="op">=</span> pd<span class="op">.</span>Series(fit<span class="op">.</span>named_steps[<span class="st">&quot;</span><span class="st">model</span><span class="st">&quot;</span>]<span class="op">.</span>coef_, index<span class="op">=</span>features)
+    sample_scales <span class="op">=</span> pd<span class="op">.</span>Series(fit<span class="op">.</span>named_steps[<span class="st">&quot;</span><span class="st">scale</span><span class="st">&quot;</span>]<span class="op">.</span>scale_, index<span class="op">=</span>features)
+    original_scales <span class="op">=</span> X_dev[features]<span class="op">.</span>std(ddof<span class="op">=</span><span class="dv">0</span>)
+    <span class="cf">return</span> coefficients <span class="op">/</span> sample_scales <span class="op">*</span> original_scales
+
+refactored_pair <span class="op">=</span> pd<span class="op">.</span>Series({<span class="st">&quot;</span><span class="st">Full</span><span class="st">&quot;</span>: slopes_per_original_sd(FEATURES, positions)<span class="op">.</span>s1,
+                             <span class="st">&quot;</span><span class="st">Reduced</span><span class="st">&quot;</span>: slopes_per_original_sd(reduced_features, positions)<span class="op">.</span>s1})
+np<span class="op">.</span>testing<span class="op">.</span>assert_allclose(refactored_pair, first_pair)
+refactored_pair<span class="op">.</span>round(<span class="dv">3</span>)</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<pre><code>Full      -59.570
+Reduced    39.011
+dtype: float64</code></pre>
+</div>
+</div>
+<p><span id="question-12"></span></p>
+<div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 12</div></div><div class="callout-body-container callout-body">
+<p>The function reproduces both S1 slopes. How should I arrange the draws so that every bootstrap comparison stays paired?</p>
+</div></div>
+<p><span id="reply-12"></span></p>
+<div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 12</div></div><div class="callout-body-container callout-body">
+<p>Make <strong>one row-position draw per bootstrap iteration</strong>, then pass that same draw to <code>slopes_per_original_sd</code> twice: once with <code>FEATURES</code> and once with <code>reduced_features</code>. Store the two S1 slopes together as one paired record. Draw new positions only after both fits are recorded; keep all draws within <code>X_dev</code> and <code>y_dev</code>.</p>
+<p>How might you organize the records so each row contains a draw’s <code>Full</code> and <code>Reduced</code> S1 slopes—and, later, their difference? If you want a reproducible sequence starting from the saved seed, initialize a fresh RNG before the loop rather than continuing the one used for your first draw.</p>
+</div></div>
+<div id="cell-37" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode python code-with-copy cell-code"><code class="sourceCode python">bootstrap_rng <span class="op">=</span> np<span class="op">.</span>random<span class="op">.</span>default_rng(SEEDS[<span class="st">&quot;</span><span class="st">bootstrap</span><span class="st">&quot;</span>])
+draws <span class="op">=</span> bootstrap_rng<span class="op">.</span>integers(<span class="dv">0</span>, <span class="bu">len</span>(X_dev), size<span class="op">=</span>(<span class="dv">200</span>, <span class="bu">len</span>(X_dev)))
+boot_full <span class="op">=</span> pd<span class="op">.</span>DataFrame([slopes_per_original_sd(FEATURES, draw)[serum_focus] <span class="cf">for</span> draw <span class="kw">in</span> draws])
+boot_reduced <span class="op">=</span> pd<span class="op">.</span>DataFrame([slopes_per_original_sd(reduced_features, draw)[serum_focus] <span class="cf">for</span> draw <span class="kw">in</span> draws])
+paired_s1 <span class="op">=</span> pd<span class="op">.</span>DataFrame({<span class="st">&quot;</span><span class="st">Full</span><span class="st">&quot;</span>: boot_full<span class="op">.</span>s1, <span class="st">&quot;</span><span class="st">Reduced</span><span class="st">&quot;</span>: boot_reduced<span class="op">.</span>s1})
+paired_s1[<span class="st">&quot;</span><span class="st">Reduced minus full</span><span class="st">&quot;</span>] <span class="op">=</span> paired_s1<span class="op">.</span>Reduced <span class="op">-</span> paired_s1<span class="op">.</span>Full
+np<span class="op">.</span>testing<span class="op">.</span>assert_array_equal(draws[<span class="dv">0</span>], positions)
+np<span class="op">.</span>testing<span class="op">.</span>assert_allclose(paired_s1<span class="op">.</span>loc[<span class="dv">0</span>, [<span class="st">&quot;</span><span class="st">Full</span><span class="st">&quot;</span>, <span class="st">&quot;</span><span class="st">Reduced</span><span class="st">&quot;</span>]], first_pair)
+paired_s1<span class="op">.</span>head()<span class="op">.</span>round(<span class="dv">2</span>)</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Full</th>
+      <th>Reduced</th>
+      <th>Reduced minus full</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>-59.57</td>
+      <td>39.01</td>
+      <td>98.58</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>-18.80</td>
+      <td>45.03</td>
+      <td>63.83</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>-58.57</td>
+      <td>55.47</td>
+      <td>114.03</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>-37.12</td>
+      <td>58.62</td>
+      <td>95.73</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>-62.57</td>
+      <td>25.44</td>
+      <td>88.01</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+<section id="summarize-coefficient-uncertainty" class="level2">
+<h2 class="anchored" data-anchor-id="summarize-coefficient-uncertainty">Summarize coefficient uncertainty</h2>
+<p><span id="question-13"></span></p>
+<div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 13</div></div><div class="callout-body-container callout-body">
+<p>I have the 200 paired draws. How do I turn the three columns of bootstrap slopes into a 95% percentile interval for each coefficient?</p>
+</div></div>
+<p><span id="reply-13"></span></p>
+<div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 13</div></div><div class="callout-body-container callout-body">
+<p>Use the 2.5th and 97.5th percentiles <strong>down each column</strong> of <code>paired_s1</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python">paired_s1<span class="op">.</span>quantile([<span class="fl">0.025</span>, <span class="fl">0.975</span>])</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>That gives a percentile interval for <code>Full</code>, <code>Reduced</code>, and the <strong>paired difference</strong>. With 200 draws, the endpoints are somewhat sensitive to the bootstrap draws. Does the interval for <code>Reduced minus full</code> include zero? What would that tell you about how consistently the two fitted S1 slopes differ across resamples?</p>
+</div></div>
+<div id="cell-41" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode python code-with-copy cell-code"><code class="sourceCode python"><span class="co"># paired_s1 has three S1 summaries, not three different predictors.</span>
+<span class="co"># Use the full and reduced slope tables to get intervals for S1, S2, and S3.</span>
+intervals <span class="op">=</span> pd<span class="op">.</span>concat({<span class="st">&quot;</span><span class="st">Full</span><span class="st">&quot;</span>: boot_full<span class="op">.</span>quantile([<span class="fl">.025</span>, <span class="fl">.975</span>])<span class="op">.</span>T,
+                       <span class="st">&quot;</span><span class="st">Reduced</span><span class="st">&quot;</span>: boot_reduced<span class="op">.</span>quantile([<span class="fl">.025</span>, <span class="fl">.975</span>])<span class="op">.</span>T},
+                      names<span class="op">=</span>[<span class="st">&quot;</span><span class="st">model</span><span class="st">&quot;</span>, <span class="st">&quot;</span><span class="st">feature</span><span class="st">&quot;</span>])<span class="op">.</span>rename(columns<span class="op">=</span>{<span class="fl">.025</span>: <span class="st">&quot;</span><span class="st">lower</span><span class="st">&quot;</span>, <span class="fl">.975</span>: <span class="st">&quot;</span><span class="st">upper</span><span class="st">&quot;</span>})
+intervals[<span class="st">&quot;</span><span class="st">estimate</span><span class="st">&quot;</span>] <span class="op">=</span> [point_comparison<span class="op">.</span>loc[feature, model] <span class="cf">for</span> model, feature <span class="kw">in</span> intervals<span class="op">.</span>index]
+display(intervals<span class="op">.</span>round(<span class="dv">2</span>))
+display(paired_s1[<span class="st">&quot;</span><span class="st">Reduced minus full</span><span class="st">&quot;</span>]<span class="op">.</span>quantile([<span class="fl">.025</span>, <span class="fl">.975</span>])<span class="op">.</span>round(<span class="dv">2</span>))</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th></th>
+      <th>lower</th>
+      <th>upper</th>
+      <th>estimate</th>
+    </tr>
+    <tr>
+      <th>model</th>
+      <th>feature</th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th rowspan="3" valign="top">Full</th>
+      <th>s1</th>
+      <td>-72.25</td>
+      <td>8.35</td>
+      <td>-32.68</td>
+    </tr>
+    <tr>
+      <th>s2</th>
+      <td>-15.28</td>
+      <td>51.45</td>
+      <td>20.15</td>
+    </tr>
+    <tr>
+      <th>s3</th>
+      <td>-19.22</td>
+      <td>19.67</td>
+      <td>1.71</td>
+    </tr>
+    <tr>
+      <th rowspan="3" valign="top">Reduced</th>
+      <th>s1</th>
+      <td>29.43</td>
+      <td>65.80</td>
+      <td>46.60</td>
+    </tr>
+    <tr>
+      <th>s2</th>
+      <td>-62.78</td>
+      <td>-25.84</td>
+      <td>-43.22</td>
+    </tr>
+    <tr>
+      <th>s3</th>
+      <td>-38.32</td>
+      <td>-22.48</td>
+      <td>-29.98</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<pre><code>0.025     41.30
+0.975    115.65
+Name: Reduced minus full, dtype: float64</code></pre>
+</div>
+</div>
+<p><span id="question-14"></span></p>
+<div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 14</div></div><div class="callout-body-container callout-body">
+<p>The S1 paired difference is positive across its percentile interval. Can you suggest a small error-bar example for plotting one model’s coefficient estimates and asymmetric bounds?</p>
+</div></div>
+<p><span id="reply-14"></span></p>
+<div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 14</div></div><div class="callout-body-container callout-body">
+<p>Yes. For the <strong>Full</strong> model, <code>matplotlib</code> expects <code>xerr</code> to contain distances from each estimate to its lower and upper bounds—not the bounds themselves:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python">one <span class="op">=</span> intervals<span class="op">.</span>loc[<span class="st">&quot;</span><span class="st">Full</span><span class="st">&quot;</span>, serum_focus]
+xerr <span class="op">=</span> np<span class="op">.</span>vstack([one[<span class="st">&quot;</span><span class="st">estimate</span><span class="st">&quot;</span>] <span class="op">-</span> one[<span class="st">&quot;</span><span class="st">lower</span><span class="st">&quot;</span>],
+                  one[<span class="st">&quot;</span><span class="st">upper</span><span class="st">&quot;</span>] <span class="op">-</span> one[<span class="st">&quot;</span><span class="st">estimate</span><span class="st">&quot;</span>]])
+fig, ax <span class="op">=</span> plt<span class="op">.</span>subplots()
+ax<span class="op">.</span>errorbar(one[<span class="st">&quot;</span><span class="st">estimate</span><span class="st">&quot;</span>], one<span class="op">.</span>index, xerr<span class="op">=</span>xerr, fmt<span class="op">=</span><span class="st">&quot;</span><span class="st">o</span><span class="st">&quot;</span>, capsize<span class="op">=</span><span class="dv">4</span>)
+ax<span class="op">.</span>axvline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">&quot;</span><span class="st">gray</span><span class="st">&quot;</span>, linewidth<span class="op">=</span><span class="dv">1</span>)
+ax<span class="op">.</span>set_xlabel(<span class="st">&quot;</span><span class="st">Outcome points per original development SD</span><span class="st">&quot;</span>)
+plt<span class="op">.</span>show()</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Which of the Full-model intervals cross zero? How does that compare with the Reduced-model intervals in your table? These are coefficient-resampling intervals, not prediction intervals.</p>
+</div></div>
+<div id="cell-44" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode python code-with-copy cell-code"><code class="sourceCode python"><span class="co"># Select rows for one model with xs. The tutor&#x27;s .loc form also indexes columns.</span>
+fig, axis <span class="op">=</span> plt<span class="op">.</span>subplots(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="fl">3.4</span>))
+<span class="cf">for</span> offset, model, color <span class="kw">in</span> [(<span class="op">-</span><span class="fl">.13</span>, <span class="st">&quot;</span><span class="st">Full</span><span class="st">&quot;</span>, <span class="st">&quot;</span><span class="st">#276489</span><span class="st">&quot;</span>), (<span class="fl">.13</span>, <span class="st">&quot;</span><span class="st">Reduced</span><span class="st">&quot;</span>, <span class="st">&quot;</span><span class="st">#b95f1c</span><span class="st">&quot;</span>)]:
+    one <span class="op">=</span> intervals<span class="op">.</span>xs(model)<span class="op">.</span>loc[serum_focus]
+    y_positions <span class="op">=</span> np<span class="op">.</span>arange(<span class="bu">len</span>(serum_focus)) <span class="op">+</span> offset
+    axis<span class="op">.</span>hlines(y_positions, one<span class="op">.</span>lower, one<span class="op">.</span>upper, color<span class="op">=</span>color, linewidth<span class="op">=</span><span class="dv">2</span>)
+    axis<span class="op">.</span>scatter(one<span class="op">.</span>estimate, y_positions, color<span class="op">=</span>color, label<span class="op">=</span>model, zorder<span class="op">=</span><span class="dv">3</span>)
+axis<span class="op">.</span>axvline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">&quot;</span><span class="st">0.5</span><span class="st">&quot;</span>, linewidth<span class="op">=</span><span class="dv">1</span>)
+axis<span class="op">.</span>set(yticks<span class="op">=</span>np<span class="op">.</span>arange(<span class="bu">len</span>(serum_focus)), yticklabels<span class="op">=</span>[s<span class="op">.</span>upper() <span class="cf">for</span> s <span class="kw">in</span> serum_focus],
+         xlabel<span class="op">=</span><span class="st">&quot;</span><span class="st">Outcome points per original development SD</span><span class="st">&quot;</span>,
+         title<span class="op">=</span><span class="st">&quot;</span><span class="st">Same bootstrap patients, different conditioning sets</span><span class="st">&quot;</span>)
+axis<span class="op">.</span>legend()
+fig<span class="op">.</span>tight_layout()
+plt<span class="op">.</span>show()</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAxYAAAFKCAYAAACAbckCAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAPYQAAD2EBqD+naQAAQ3JJREFUeJzt3Qd8U+X6wPGnpaUFWkpBCkX2uCwVZAooDgRFRRysC+p1IIgLt+hVBFQUxauIMi+iqFxRUNwMERTBASIIylBEBCllFSirdJz/53n15J+kSZv0JJ2/7+cTSk5OTt6870nyPuddEZZlWQIAAAAADkQ6eTIAAAAAEFgAAAAACAlaLAAAAAA4RmABAAAAwDECCwAAAACOEVgAAAAAcIzAAgAAAIBjBBYAAAAAHCOwAAAAAOAYgQVQwk2ZMkUiIiLk999/L+qkwKG33nrLlOWGDRtKdV5+9dVX5n1+9NFH+b73X375RS666CKpUqWKefyNN94w2z/55BNp1aqVxMbGmu379u0r9PdRVtxyyy0m/91ddtll0rp164CPEez+BVVYrwPANwILlDlr166V/v37S4MGDaRChQrSuHFj+ec//ymff/55USetxHn11VdNpW7Tpk1F8vySqDi85+KQhkDdeOONcvToUfntt9/Esiy55pprTBChn+FLLrlEDh06ZLafcsopUlxdeOGF0q5dOyntysr7LCzkJ0oiAguUKUuXLpUOHTrI4cOH5b333pMDBw6Yq6YxMTHSrVs3+fXXX4s6iSjDBgwYYCrJp512mpQ1vt77yZMnZeXKlXLppZdK1apVXdtXr14tR44ckX79+pnPLgqffm/qRZpw7V9QhfU6AHyL8rMdKJWeffZZc6V27ty5UqlSJbOtWbNm5gpuly5dpFy5ckWdRAB/05aJnJwc07Lobs+ePeav93YAQBGzgDKkY8eOVlJSUkD7Ll261NKPiH2rUKGCdeaZZ1pTpkzx2G/y5Mnm8V9++cW6//77rerVq1tVqlSxbr31ViszM9Pc7rvvPqtGjRpWxYoVrQEDBliHDx/O9XopKSnW0KFDrVNPPdWKjo626tSpY453/PjxPNPp/vr6Ovr6+jqXXHKJtXnz5lz7//TTT9aVV15pVa1a1YqJibFatGhhPf/881ZOTk5Q+z322GMe+WPf3nvvPfP4wYMHrTvuuMOqX7++FRsbazVq1Mi67bbbrN27dwf0fPf39fDDD1vJycnmvuZHQcomkLxxkreBpCm/9/y///3P3F+/fn3Q54ad1q1bt1ojR460atasadLQo0cPsy3QNORXbsH69ttvrXPOOcccS9M/duxYa/ny5eY1P/zwQ9d+3u99+PDhPtPp63b11VcXKK98nVvq888/ty688EKrcuXK5txv27atNW/ePI/31aVLF3P7448/rEsvvdScF/rdoq+VlZXl2k/zzzu9lSpVyjffNA0XXXSRlZiYaMXFxZk8XLhwocc+s2bNstq0aWPyNj4+3urevbu1cuXKAqXTpp/xhg0bmmO2a9fOlJXmZ0JCgsd+eqxWrVoF/D699w/Xe/D1OsHmwfjx460GDRrkmwe+fPPNN9bFF19sviu03PTcmT59eq7Xye8cyy8/A30doLARWKBMuffee80X9AsvvGBlZ2cH9dw9e/ZYEyZMsMqVK2e9/vrruSopgwYNsl577TVTMfvss8/Ml/2///1v684777RmzpxptmvlU39Ibr/9do9ja2VIK0D6A6s/qunp6daXX35pfuD1xyMv9uv379/fmjZtmpWWlmb9+OOPVvv27c2Ppx7btnHjRvPjrZWUDRs2WAcOHDDPL1++vDVs2LCg99P3pa+t+3vr06eP+XH+7rvvTIVt27Zt5hiPP/54QM+335cGYlo537dvn/Xqq69aJ06cCLpsAskbp3kbaJryes++AotAzw07rddff72pYGiZrV271uynAbU7p+UWKD13tBLXs2dPa8uWLdbevXtNYKEBa36BhdqxY4fZppXdQNIfbF75Ordmz55tRUZGms/t77//bvLRLketBNu0oqqB41VXXWUqeXqxYMaMGVZERIQ1ceJEj3R169bNVPwCpa+jxxk8eLAJYPXYWrnVSrFt3LhxZp9Ro0ZZqampJnjUstNgSr9nCpLOMWPGmPf53HPPmTzR/NXX1OA0v8Aiv/fpa/9wvAd/gUWgz9fAW/NAfyP2799v8v+KK64wAU9+gYV+5vX7/V//+pcJYo4dO2b98MMP1pAhQ6xVq1a59gv0HPOXn4G+DlAUCCxQpmhFo1evXqZSUa1aNevyyy83PyTeV8jyoj8yZ599dq5KyiOPPOKxn37Ja6XqoYce8tiuFXPd7t5CcPPNN5ttO3fu9NhXAxQ99uLFi/2mx359DZrcaYUwKirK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N1nZ2dmUQwjk5ORYY8aMsZKSkqzmzZtb9erVs+rUqWN98sknHvsdO3bM6t27t1WxYkWrWbNmVoUKFayXX36ZMgjh+e9+jl9//fVWVlYW+Rsma9assS688EKrWrVqVuvWrc15PXDgQOv48eMe+3344YdW1apVrUaNGpnfgA4dOli7d++mXMJg3Lhx5jegVatWuR578sknXZ+P2NhY69prr7UyMzMphxCaN2+eVbNmTathw4bWaaedZj4fe/fudT2un42rrrrKfPfbvwEvvvgiZaARMbkArUx17drVBAr79+83GZKenm699tprrszZtWuX+bF55plnzP2jR49abdq0sa688koyMMS+/PJL82U2YMCAXIHF/PnzrejoaGvFihXm/qZNm6yEhARrwoQJlEMIZGRkWI8++qgJtO3PxiOPPGJVqlTJI4i+7777TPBtV6reeecdKyIiwlq9ejXl4NBHH31kRUVFmc+B2rJli6nEPvfcc+RtmMyZM8f67LPPXPe3b99uJScnW/fff79rm57reuFp7NixruC6ffv2Vq9evSiXEPv222/NRY1rrrkmV2CxYMECq1y5ctbSpUvN/a1bt5pgTwMRhMYXX3xhgroZM2a4tml+b9iwwXV/xIgRVu3atU3dSL333ns6w6r1zTfflPliILCAtXDhQvOB0KtW/vznP/+xKleubCpetjfeeMN8we3bt49cDBEN7PQHRb/Yhg4dmiuw0Faliy++2GPb4MGDfV7VQmjs3LnTfD70c2IHG3pl94knnvDYT1s4brvtNrLdIb0KqFcH3d1yyy1Wy5YtydtCpN8rnTp1ct3Xq7EaWLi3YmirtlbAaLkOnYMHD5oWoUWLFlnDhw/P9d3er18/67zzzvPYdvvtt1tNmzYNYSrKtvPPP9/q0aNHnvvUqFHDGjVqlMc2bdkYOnSoVdYxxgKyZMkSOfXUU+XMM8+UTZs2yU8//SQZGRkeOaP9bk8//XQpX768a1uHDh1MH0R/4wAQvBtvvFEGDhwoXbt29fm4lkPbtm09tmk5aD/QzMxMsjwMtB+zatSokatPrY5x8S6H9u3bm/KBM/7O8Y0bN+b6XkJ4aG+G77//Xho3buxRLi1btpTY2FiPctHxYOvWraMoQmTIkCFy+eWXS/fu3YP6fOiYl2PHjlEODul3zFdffSW9evWS9PR08znwHuel41p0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" class="img-fluid">
+</div>
+</div>
+<div id="cell-45" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode python code-with-copy cell-code"><code class="sourceCode python"><span class="co"># Extend leftover_s1 to any predictor in the fitted design.</span>
+<span class="kw">def</span> <span class="fu">feature_vif</span>(feature, features):
+    controls <span class="op">=</span> [name <span class="cf">for</span> name <span class="kw">in</span> features <span class="cf">if</span> name <span class="op">!=</span> feature]
+    auxiliary <span class="op">=</span> LinearRegression()<span class="op">.</span>fit(X_dev[controls], X_dev[feature])
+    <span class="cf">return</span> <span class="dv">1</span> <span class="op">/</span> (<span class="dv">1</span> <span class="op">-</span> auxiliary<span class="op">.</span>score(X_dev[controls], X_dev[feature]))
+
+vif_results <span class="op">=</span> pd<span class="op">.</span>DataFrame({model: [feature_vif(f, names) <span class="cf">for</span> f <span class="kw">in</span> serum_focus]
+                            <span class="cf">for</span> model, names <span class="kw">in</span> [(<span class="st">&quot;</span><span class="st">Full</span><span class="st">&quot;</span>, FEATURES), (<span class="st">&quot;</span><span class="st">Reduced</span><span class="st">&quot;</span>, reduced_features)]},
+                           index<span class="op">=</span>serum_focus)
+np<span class="op">.</span>testing<span class="op">.</span>assert_allclose(vif_results<span class="op">.</span>loc[<span class="st">&quot;</span><span class="st">s1</span><span class="st">&quot;</span>], remaining_comparison<span class="op">.</span>VIF)
+display(vif_results<span class="op">.</span>round(<span class="dv">2</span>))
+ax <span class="op">=</span> vif_results<span class="op">.</span>rename(index<span class="op">=</span><span class="bu">str</span><span class="op">.</span>upper)<span class="op">.</span>plot<span class="op">.</span>bar(color<span class="op">=</span>[<span class="st">&quot;</span><span class="st">#276489</span><span class="st">&quot;</span>, <span class="st">&quot;</span><span class="st">#b95f1c</span><span class="st">&quot;</span>], rot<span class="op">=</span><span class="dv">0</span>,
+                                                 figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="fl">3.4</span>))
+ax<span class="op">.</span>set(ylabel<span class="op">=</span><span class="st">&quot;</span><span class="st">Variance inflation factor</span><span class="st">&quot;</span>, title<span class="op">=</span><span class="st">&quot;</span><span class="st">The conditioning set changes VIF</span><span class="st">&quot;</span>)
+plt<span class="op">.</span>tight_layout()
+plt<span class="op">.</span>show()</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Full</th>
+      <th>Reduced</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>s1</th>
+      <td>61.58</td>
+      <td>8.47</td>
+    </tr>
+    <tr>
+      <th>s2</th>
+      <td>40.80</td>
+      <td>8.26</td>
+    </tr>
+    <tr>
+      <th>s3</th>
+      <td>14.58</td>
+      <td>1.93</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAArIAAAFKCAYAAADhULxpAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAPYQAAD2EBqD+naQAANS5JREFUeJzt3QucjHX///EP1mGdJUUs1vmwWJGi5JRTakt0OxRh6SAhSdwpin78dFChssghPykqqfsOkaQ7KkRoSeWwu06LXUvYtXb+j8/3fsz8d3Z3mJ2d2Zlr5/V8PK7HzlxzXdd899rZnfd+53t9voVsNptNAAAAAIsp7O8GAAAAAJ4gyAIAAMCSCLIAAACwJIIsAAAALIkgCwAAAEsiyAIAAMCSCLIAAACwJIIsAAAALIkgCwAAAEsiyAIW9ccff0ihQoVk/vz5EmxKlCgho0ePdtw/deqUORdvvvmmW/vndntP5dfzWFUwv4YBeAdBFgggd911l3ljv9bSvn17fzc14MXHx5tzNXv2bH83pUDgfPrOsmXLzGt13rx5Lrf5888/pXDhwvLYY4+Z++np6Wafvn37Oraxr3O16M8QKGgIskAAWb9+vdhsNsfy4YcfmvX6NfP6b7/91t9NDSjXX3+9OS+Ze2m9uX1+tQvBqVevXnLdddfJggULXG6jj+lradiwYdc8Xp8+fZz+XtiXatWqebnlgP8RZAEA8KPixYvLww8/LD/++KPs3bs32+NXrlyRxYsXS2RkpLRs2dIvbQQCFUEWKAA++eQTadiwoXlDbNq0qaxduzbbNpcvX5Zp06ZJo0aNzBhT7QHSnptDhw5d8/i67//+7/9KkyZNJDQ01PTsREdHS0JCgmOb5ORkGTVqlFSvXl2KFSsmYWFh8tRTT5n1OY2JdKfNJ06cMG/w5cuXN8vAgQMlJSXlmmNRv//+e/P8Sttg/2h1xIgROW7vq+8hp+fJ7Tk4fvy49O/fP9s5yDpO2JW33nrL/NxKly4tN910k9x///3yyy+/5Oq1ca3zmZfXjZ075yIkJMTx3PrzqVWrljz77LPy999/58v5dfd3yJ1znpW9pzWn8cL//ve/5ejRozJ06NCrHgMISjYAAevDDz+06a+pfs3qwIED5rEHH3zQNnLkSFtcXJzt6NGjtqioKFtoaKjt+PHjjm2vXLli69Gjh+3666+3LV++3JaUlGT27969u61KlSq2EydOuGxDenq6rWvXrrby5cvbFi1aZDt58qR5noULF9omTZpktrl06ZKtefPm5lhr1661nT171rZ+/Xpb1apVbU2bNrVduHAh122+ePGirXHjxrbw8HDbd999Z465atUqW79+/WzFixe3jRo1yrFtYmKiOe7MmTMd6/TYum7WrFnZvqectvfF95DT8+Rmf33Ohg0b2mrXrm37/vvvTZu++OIL28MPP5ztHOTkvffesxUtWtT8zFNSUmynTp0y+/fv3z/Xr42rnU9PXze5ORdZ6ffz73//27TxkUce8fn5dfc8uXPOXbnttttsFStWtKWmpjqtt7ddn9Pu8uXL5vvs06fPVdcBBR1BFrB4kG3VqpXT+sOHD5v1r7/+umPdRx99ZNatWLHCadvk5GQTNJ577jmXbVi6dKnZd9myZS63iYmJMdusXr3aaf1XX33lFH5y0+a5c+eadRs3bnTaVoOCrvd2kPXF93C1IOvO/u+++65Zt2nTJqdt58+fn+0c5KRv374mqF2Nu6+N3AZZd143uTkXrsyePdtWuHDhbP9oePv8unue3Dnnrtif9+OPP3asO3bsmC0kJMQ2cOBAp22vFmRzWp588kmP2gQEOoYWABbXo0cPp/v6sXiZMmXkr7/+cqz74osvzEexUVFRTtuWK1fOjLnbtGmTy+Prx5r6ke6DDz7ocpsNGzaY42dtS7du3czHq/p4btus++i6rBUa9GNaX/DF93A17uy/ceNGKVu2rNx5551O22b9ObrSrFkziY2NNR+Rb9++3Yy1zCovr42rced1k9tzuW7dOunSpYtUrFjRXMFvH96QkZGRbVtvn193z5M759wVrUCgbcw8vGDRokWmGkFuhhXkdLEX1TtQUBFkAYurUqVKtnX65px5XKeOA0xLS5OSJUuacFGkSBFHENBKCadPn3Z5/JMnT8qNN95o9nNF97/hhhvMMbPSfXWsaG7brMfUfbNy9Tx55Yvv4WrcPQfappyqIbhzDp555hmZPHmyfP755yZsaQDs3bu37Nixwyuvjatx53WTm3Px3XffSffu3aVmzZqydetWuXjxogloGvTs41d9eX7dPU/unHNXSpUqJf369TPHO3LkiFn3/vvvS/369aVt27bX3B8IRgRZwOL0jfRa9I1Z38T1jVh7d7SXSHux7L01v//+u8t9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" class="img-fluid">
+</div>
+</div>
+</section>
+<section id="compare-prediction-separately" class="level2">
+<h2 class="anchored" data-anchor-id="compare-prediction-separately">Compare prediction separately</h2>
+<p><span id="question-15"></span></p>
+<div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 15</div></div><div class="callout-body-container callout-body">
+<p>The reduced S1 interval is entirely positive and its VIF is smaller. Does either result tell me whether the reduced model predicts better on held-out patients?</p>
+</div></div>
+<p><span id="reply-15"></span></p>
+<div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 15</div></div><div class="callout-body-container callout-body">
+<p>No. The positive reduced-model S1 interval describes <strong>coefficient stability</strong>, and its lower VIF describes how much independent S1 variation remains. Neither measures prediction error on patients left out of fitting.</p>
+<p>As a next check, how could you use the saved <code>CV_SPLITS</code> to compare full and reduced pipelines’ <strong>RMSE on the same validation folds</strong>, refitting each scaler within each fold? Keep <code>X_test</code> and <code>y_test</code> reserved. What would the fold-by-fold RMSE differences tell you that the coefficient intervals cannot?</p>
+</div></div>
+<p><span id="question-16"></span></p>
+<div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 16</div></div><div class="callout-body-container callout-body">
+<p>How do I adapt the core’s cross_validate call to get one reduced-model RMSE per saved fold?</p>
+</div></div>
+<p><span id="reply-16"></span></p>
+<div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 16</div></div><div class="callout-body-container callout-body">
+<p>Use the same <code>CV_SPLITS</code> and pass only the reduced columns. <code>cross_validate</code> will refit the pipeline, including its scaler, on each fold’s training rows:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python">reduced_cv <span class="op">=</span> cross_validate(
+    make_regression(LinearRegression()), X_dev[reduced_features], y_dev,
+    cv<span class="op">=</span>CV_SPLITS, scoring<span class="op">=</span><span class="st">&quot;</span><span class="st">neg_root_mean_squared_error</span><span class="st">&quot;</span>,
+)
+reduced_rmse <span class="op">=</span> <span class="op">-</span>reduced_cv[<span class="st">&quot;</span><span class="st">test_score</span><span class="st">&quot;</span>]</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Compare <code>reduced_rmse</code> with <code>cv_fold_scores[&quot;RMSE&quot;]</code> fold by fold. On how many folds is the reduced model’s RMSE lower? Keep the test set reserved.</p>
+</div></div>
+<div id="cell-51" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode python code-with-copy cell-code"><code class="sourceCode python">reduced_cv <span class="op">=</span> cross_validate(
+    make_regression(LinearRegression()), X_dev[reduced_features], y_dev,
+    cv<span class="op">=</span>CV_SPLITS, scoring<span class="op">=</span>{<span class="st">&quot;</span><span class="st">RMSE</span><span class="st">&quot;</span>: <span class="st">&quot;</span><span class="st">neg_root_mean_squared_error</span><span class="st">&quot;</span>, <span class="st">&quot;</span><span class="st">R2</span><span class="st">&quot;</span>: <span class="st">&quot;</span><span class="st">r2</span><span class="st">&quot;</span>},
+)
+fold_comparison <span class="op">=</span> cv_fold_scores<span class="op">.</span>rename(columns<span class="op">=</span>{<span class="st">&quot;</span><span class="st">RMSE</span><span class="st">&quot;</span>: <span class="st">&quot;</span><span class="st">Full RMSE</span><span class="st">&quot;</span>, <span class="st">&quot;</span><span class="st">R2</span><span class="st">&quot;</span>: <span class="st">&quot;</span><span class="st">Full R2</span><span class="st">&quot;</span>})<span class="op">.</span>copy()
+fold_comparison[<span class="st">&quot;</span><span class="st">Reduced RMSE</span><span class="st">&quot;</span>] <span class="op">=</span> <span class="op">-</span>reduced_cv[<span class="st">&quot;</span><span class="st">test_RMSE</span><span class="st">&quot;</span>]
+fold_comparison[<span class="st">&quot;</span><span class="st">Reduced R2</span><span class="st">&quot;</span>] <span class="op">=</span> reduced_cv[<span class="st">&quot;</span><span class="st">test_R2</span><span class="st">&quot;</span>]
+fold_comparison[<span class="st">&quot;</span><span class="st">Reduced minus full RMSE</span><span class="st">&quot;</span>] <span class="op">=</span> fold_comparison[<span class="st">&quot;</span><span class="st">Reduced RMSE</span><span class="st">&quot;</span>] <span class="op">-</span> fold_comparison[<span class="st">&quot;</span><span class="st">Full RMSE</span><span class="st">&quot;</span>]
+display(fold_comparison<span class="op">.</span>round(<span class="dv">3</span>))
+<span class="bu">print</span>(<span class="st">&quot;</span><span class="st">Folds with lower reduced RMSE:</span><span class="st">&quot;</span>, <span class="bu">int</span>((fold_comparison[<span class="st">&quot;</span><span class="st">Reduced minus full RMSE</span><span class="st">&quot;</span>] <span class="op">&lt;</span> <span class="dv">0</span>)<span class="op">.</span>sum()))</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Full RMSE</th>
+      <th>Full R2</th>
+      <th>Reduced RMSE</th>
+      <th>Reduced R2</th>
+      <th>Reduced minus full RMSE</th>
+    </tr>
+    <tr>
+      <th>fold</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>1</th>
+      <td>51.595</td>
+      <td>0.496</td>
+      <td>50.796</td>
+      <td>0.511</td>
+      <td>-0.799</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>62.312</td>
+      <td>0.359</td>
+      <td>62.105</td>
+      <td>0.363</td>
+      <td>-0.207</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>54.863</td>
+      <td>0.528</td>
+      <td>56.165</td>
+      <td>0.505</td>
+      <td>1.302</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>55.077</td>
+      <td>0.444</td>
+      <td>56.769</td>
+      <td>0.410</td>
+      <td>1.692</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>50.678</td>
+      <td>0.626</td>
+      <td>52.094</td>
+      <td>0.605</td>
+      <td>1.416</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Folds with lower reduced RMSE: 2</code></pre>
+</div>
+</div>
+<p><span id="question-17"></span></p>
+<div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 17</div></div><div class="callout-body-container callout-body">
+<p>The reduced model wins on two of the five saved folds. Would a paired t test on those five RMSE differences overstate the evidence, given that the training sets overlap?</p>
+</div></div>
+<p><span id="reply-17"></span></p>
+<div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 17</div></div><div class="callout-body-container callout-body">
+<p>Yes. A conventional paired <span class="math inline">\(t\)</span> test treats the five fold differences as independent observations. Their validation patients differ, but the fitted models share much of their training data, and five folds provide little information about variability. Its usual <span class="math inline">\(p\)</span>-value could therefore overstate the evidence.</p>
+<p>For now, report the five paired RMSE differences descriptively: reduced is better on two folds and worse on three. What prediction claim can you make from that pattern <em>without</em> treating the five folds as five independent studies? Keep the reserved test set untouched while you decide.</p>
+</div></div>
+<div id="cell-54" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode python code-with-copy cell-code"><code class="sourceCode python">rmse_difference <span class="op">=</span> fold_comparison[<span class="st">&quot;</span><span class="st">Reduced minus full RMSE</span><span class="st">&quot;</span>]
+fig, ax <span class="op">=</span> plt<span class="op">.</span>subplots(figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="fl">3.4</span>))
+ax<span class="op">.</span>axhline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">&quot;</span><span class="st">0.4</span><span class="st">&quot;</span>, linewidth<span class="op">=</span><span class="dv">1</span>)
+ax<span class="op">.</span>bar(rmse_difference<span class="op">.</span>index, rmse_difference,
+       color<span class="op">=</span>np<span class="op">.</span>where(rmse_difference <span class="op">&lt;</span> <span class="dv">0</span>, <span class="st">&quot;</span><span class="st">#b95f1c</span><span class="st">&quot;</span>, <span class="st">&quot;</span><span class="st">#276489</span><span class="st">&quot;</span>))
+ax<span class="op">.</span>set(xlabel<span class="op">=</span><span class="st">&quot;</span><span class="st">Saved validation fold</span><span class="st">&quot;</span>, ylabel<span class="op">=</span><span class="st">&quot;</span><span class="st">Reduced minus full RMSE</span><span class="st">&quot;</span>,
+       xticks<span class="op">=</span>rmse_difference<span class="op">.</span>index, title<span class="op">=</span><span class="st">&quot;</span><span class="st">The prediction difference varies by fold</span><span class="st">&quot;</span>)
+fig<span class="op">.</span>tight_layout()
+plt<span class="op">.</span>show()
+summary <span class="op">=</span> pd<span class="op">.</span>DataFrame({<span class="st">&quot;</span><span class="st">S1 slope</span><span class="st">&quot;</span>: point_comparison<span class="op">.</span>loc[<span class="st">&quot;</span><span class="st">s1</span><span class="st">&quot;</span>], <span class="st">&quot;</span><span class="st">S1 VIF</span><span class="st">&quot;</span>: vif_results<span class="op">.</span>loc[<span class="st">&quot;</span><span class="st">s1</span><span class="st">&quot;</span>],
+                        <span class="st">&quot;</span><span class="st">Mean RMSE</span><span class="st">&quot;</span>: [fold_comparison[<span class="st">&quot;</span><span class="st">Full RMSE</span><span class="st">&quot;</span>]<span class="op">.</span>mean(), fold_comparison[<span class="st">&quot;</span><span class="st">Reduced RMSE</span><span class="st">&quot;</span>]<span class="op">.</span>mean()],
+                        <span class="st">&quot;</span><span class="st">Mean R²</span><span class="st">&quot;</span>: [fold_comparison[<span class="st">&quot;</span><span class="st">Full R2</span><span class="st">&quot;</span>]<span class="op">.</span>mean(), fold_comparison[<span class="st">&quot;</span><span class="st">Reduced R2</span><span class="st">&quot;</span>]<span class="op">.</span>mean()]})
+summary<span class="op">.</span>round(<span class="dv">3</span>)</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAArIAAAFKCAYAAADhULxpAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAPYQAAD2EBqD+naQAANtBJREFUeJzt3QmcTfUf//HPMIx9rzDWCNmXyr6UPRKRpVRSKktafgqlUEqJIkmoDNFPkR+lRVmyZInsSYjGkGVsM6OsOf/H5/v/n/u/98525869M/eM1/PxuI+599yzfO85d8zb93zO94RZlmUJAAAA4DDZMrsBAAAAgD8IsgAAAHAkgiwAAAAciSALAAAARyLIAgAAwJEIsgAAAHAkgiwAAAAciSALAAAARyLIAgAAwJEIskAmadCggbRo0eKa2f+5cuWSp59+2vX65MmTEhYWJhMnTgzYNoKxzoz87H///bc8/vjjUrJkSfN+nz59zPR9+/ZJ27ZtpVChQmb6vHnzMvwzXIv0+Oj+1uOVUUaNGmW2eeHChaBv65dffpGmTZtK/vz5zTaXLVsWlH2zYMECM+/mzZvT2WIgMYIsECBRUVHmH2tfHocPH2a/+0n3ne7D9957L8vtw/Hjx5uQunz5ctG7h+t3SvXt29cEm4MHD5rpPXv2zOymwuGuXr0q3bt3lyJFishff/1lvletWrXK7GYBaRae9kUAJEV7z+weNNcvWHi4tGvXTpYsWcJO81KsWDHzxzPU1xkMybVz5cqVcsstt8jNN9/smnbp0iVZt26dvPHGG1K4cOEMbum1TXvR3XvSs5KYmBg5cOCAjBgxwvTIAk5FjywAhIgTJ05I7ty5PabpqVvtPfOeDqSHXRLA9wpOR5AFMll0dLTceeedkjdvXilevLgMHz7cBBdvWr+mp/4KFixo/vjceuutsnjxYp9rcX///XezfJ48eUwNpm7n8uXLSc77xx9/SPv27U1PjX0aW+cdO3asVK1a1dR86inJHj16yJ9//umxjuPHj0vv3r1NPac+HnzwQYmPj0/UruTqRHU7b775ptSoUcN8zlKlSskjjzwiR44ckbVr10rp0qXNfE8++aSrVGPQoEEprvPs2bPy1FNPSZkyZSRnzpxmHbq8Trft37/fLPvhhx/KF198YXpFIyIipGbNmrJ06dJU93N6Prv22Ovr3377Tb7++muPMpTIyEiPz6vrdd9XqR0T98/13//+V6pVqyY5cuRwnSXQcgVtp373dN9UqFBBXn31Vfn3338T1W3qZ9EeSu1Rzpcvn9xzzz3mM3vTdT788MOm7douPZaTJ0+WK1eueMyT2na9zZ07N9lazi+//NK899VXX5nXWqLhvh+1vfr9/uyzzzyWsz/bmTNnzD6+/vrrXT3fydWB+tL2Y8eOyaOPPmq+a/o9rlKligwbNszjO5eSf/75Rx577DFzTAsUKCD33nuvR0mSfg5t23fffZdo2f/973/mPd0nSdHfae35V7169TLzVqxY0fX+zz//bP5N0u+atr1OnToyc+ZMn9qtZTG33XabOe7ly5eXDz74wKflAL9ZAIIme/bsVocOHZJ8r379+tYtt9xidenSxfr555+tuLg4a/r06Xq+2Zo6darHvLNnz7bCwsKsZ555xoqOjrZOnz5tvf3222b9n376aYpt0O3Uq1fPateundnO2bNnrblz51p58+a1HnzwwWTn3bBhg3XixAmz/n///dd8jmLFilnz5s2zzpw5Y+3bt89q3769VaJECev48eNm+fPnz1vVqlWzypcvb61evdp8pkWLFlm9evWyIiIirKeeesq1rdjYWPNZ33nnHde0K1euWG3btrUKFSpkRUVFme3/9ddf1syZM62RI0eaeWJiYsxykydPTvRZk1rnhQsXrDp16ph2Ll261LRp2bJlVmRkpFWzZk3rn3/+MfPp59Fl7733Xmvw4MFmO7rtTp06Wblz57aOHTuW4n5O72dXlStXTvR9Se7z+npM7M/VuXNnq3///ub7s3XrVmvdunXW77//bhUpUsRq0aKFmZaQkGB9++231g033GA99NBDrm3pvtd1PPbYY9Znn31mPttPP/1k5rv77rs92vXbb79ZhQsXtho0aGCtX7/erPPXX381+3Tt2rVmHl+3m9Q+1nX37Nkz0XvaDv3cly9fTvTe1atXrSNHjlijRo0yv0f6PfD+bPq7oN91/d2aMWOGeU+Pj76nx8vma9ubNGli1a5d29q+fbtptx6Ht956y3rvvfeS/Xzu7XnggQfMcdXfV/1d1O9GhQoVrPj4eDPfpUuXrOLFi1t33XVXonW0atXKvJfUvrBt2rTJbOe///2vx3T9Xuj3VderbdbfwbFjx1rZsmWzRo8e7ZovqX2j3/vw8HDr/vvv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" class="img-fluid">
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>S1 slope</th>
+      <th>S1 VIF</th>
+      <th>Mean RMSE</th>
+      <th>Mean R²</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Full</th>
+      <td>-32.678</td>
+      <td>61.581</td>
+      <td>54.905</td>
+      <td>0.491</td>
+    </tr>
+    <tr>
+      <th>Reduced</th>
+      <td>46.602</td>
+      <td>8.470</td>
+      <td>55.586</td>
+      <td>0.479</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+<section id="what-i-would-present" class="level2">
+<h2 class="anchored" data-anchor-id="what-i-would-present">What I would present</h2>
+<p>On the same 331 patients, the S1 coefficient changes from −32.68 in the full model to +46.60 in the reduced model, in outcome points per original development SD. The full fit uses the 1.6% of S1 variation left after accounting for its other predictors. The reduced fit leaves 11.8%, and its S1 VIF falls from 61.58 to 8.47. Each coefficient describes an association under its own conditioning set.</p>
+<p>The paired bootstrap interval for the reduced-minus-full S1 slope runs from 41.30 to 115.65. Subtracting within each draw answers how consistently the fitted slopes differ when both see the same sampled patients. The separate intervals show each slope’s uncertainty. The endpoints are approximate with 200 draws, and the associations do not establish a causal effect.</p>
+<p>Mean validation RMSE is 54.91 for full and 55.59 for reduced. The reduced model wins on two folds and loses on three. That small average difference describes these folds. Overlapping training sets make an ordinary paired t test on the five differences inappropriate here. The reserved test set remains unused.</p>
+<p>I would show the coefficient intervals, the VIF chart, and the paired RMSE differences in that order. They show why a clear coefficient sign and a better prediction score are separate goals.</p>
+</section>
+</section>
+</main></div><footer class="footer"><div class="nav-footer"><div class="nav-footer-left">Harvard Classes · Section 5</div><div class="nav-footer-center"></div><div class="nav-footer-right">Built with SmallDocs and Atelier</div></div></footer></body></html>
