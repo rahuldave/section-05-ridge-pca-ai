@@ -1,0 +1,41 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - index.md
+    - core.ipynb
+    - topics/**/*.md
+    - topics/**/*.ipynb
+  resources:
+    - compare.css
+
+website:
+  title: Section 5
+  description: Worked references and student walkthroughs for the diabetes regression investigations.
+  site-url: https://rahuldave.github.io/section-05-ridge-pca-ai/
+  navbar:
+    left:
+      - href: index.md
+        text: Team notebooks
+      - href: core.ipynb
+        text: Shared core
+    right:
+      - icon: github
+        text: GitHub
+        href: https://github.com/rahuldave/section-05-ridge-pca-ai
+  page-footer:
+    left: Harvard Classes · Section 5
+    right: Built with SmallDocs and Atelier
+
+theme: atelier
+css: /compare.css
+toc: true
+code-copy: true
+callout-icon: false
+include-in-header:
+  text: |
+    <script>
+      if (window.self !== window.top && new URLSearchParams(location.search).get("view") === "pane") {
+        document.documentElement.classList.add("notebook-pane");
+      }
+    </script>

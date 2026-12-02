@@ -9,3 +9,9 @@ __pycache__/
 .env.*
 !.env.example
 .jupyter/
+
+# SmallDocs pages generated from the checked notebook outputs
+/site/index.md
+/site/core.ipynb
+/site/topics/
+/site/_site/

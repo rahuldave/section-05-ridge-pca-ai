@@ -1,0 +1,252 @@
+{
+  "notebook": "notebooks/section05_t2_directions_ai_02.ipynb",
+  "backend": "openai_codex_subscription",
+  "model": "gpt-6-sol",
+  "response_style": "learning",
+  "hint_ceiling_lines": 10,
+  "exchanges": [
+    {
+      "question_id": "t2-question-001",
+      "question": "PC10 is very thin in the core plot. Does that mean I should discard it when predicting the outcome?",
+      "answer_id": "3fe20b5b-3edc-4178-99c4-ab0d6a54bbf9",
+      "answer": "Not necessarily. PC10’s tiny variance tells you that patients vary little along that predictor direction—not whether its score helps predict disease progression. Discarding it could remove useful signal.\n\nWhat development-only comparison could you make, using the saved `CV_SPLITS`, to check whether predictions improve or worsen when PC10 is excluded? Where should scaling and PCA be fitted in each fold?",
+      "learner_follow_through": []
+    },
+    {
+      "question_id": "0b760ec9-8f3b-4912-931e-d5d4169e964c",
+      "question": "I would compare nine versus ten components on the same folds, refitting scaling and PCA inside each training fold. How do I make the nine-component regression pipeline?",
+      "answer_id": "6ce7bea3-8b1a-4ae4-a01a-887aa48669b3",
+      "answer": "Yes—your plan keeps the comparison fair. `make_regression` has only scaling and a model, so for nine components you need PCA **between** them:\n\n```python\nnine_pc = Pipeline([\n    (\"scale\", StandardScaler()),\n    (\"pca\", PCA(n_components=9)),\n    (\"model\", LinearRegression()),\n])\n```\n\nWhat would you put in the corresponding ten-component pipeline, and how would you use `CV_SPLITS` to compare their RMSE on the *same* held-out folds?",
+      "learner_follow_through": [
+        {
+          "id": "d0d18cc7-0607-4c5c-860a-6761fa98d811",
+          "cell_type": "code",
+          "source": "from sklearn.base import clone\n# Use the same full-SVD calculation as the common-core recap.\nnine_pc = Pipeline([(\"scale\", StandardScaler()),\n                    (\"pca\", PCA(n_components=9, svd_solver=\"full\")),\n                    (\"model\", LinearRegression())])\nten_pc = clone(nine_pc).set_params(pca__n_components=10)"
+        },
+        {
+          "id": "d4d0f6c6-0f2e-49af-a1bb-2554c1a49c98",
+          "cell_type": "code",
+          "source": "scoring = {\"rmse\": \"neg_root_mean_squared_error\", \"r2\": \"r2\"}\nnine_cv = cross_validate(nine_pc, X_dev, y_dev, cv=CV_SPLITS, scoring=scoring, return_estimator=True)\nten_cv = cross_validate(ten_pc, X_dev, y_dev, cv=CV_SPLITS, scoring=scoring, return_estimator=True)\npcr_drop_comparison = pd.DataFrame({\"OLS\": cv_fold_scores.RMSE,\n    \"PCR nine\": -nine_cv[\"test_rmse\"], \"PCR ten\": -ten_cv[\"test_rmse\"]})\ndisplay(pcr_drop_comparison.round(3))\nprint(\"Mean RMSE:\", pcr_drop_comparison.mean().to_dict())"
+        }
+      ]
+    },
+    {
+      "question_id": "f8a87b27-0f14-4076-b7c4-2523bf505906",
+      "question": "PCR with all ten components has exactly the same RMSE as OLS. Is PCA merely changing coordinates in that case?",
+      "answer_id": "9fbb8662-900b-4a5e-afb3-02f7fc8c7d16",
+      "answer": "Yes. With all ten components retained, PCA rotates the standardized predictors without discarding information. OLS can fit the same predictions in those new coordinates, which explains the identical fold RMSEs (apart from possible numerical rounding).\n\nDropping PC10 is different: your nine-component model has a slightly higher mean RMSE (55.037 versus 54.905), but improves on two of the five folds. What does that mixed result let you conclude—and what *doesn’t* it establish—about PC10’s predictive value?",
+      "learner_follow_through": [
+        {
+          "id": "2eaf9a99-4782-4d8c-b40e-6ae5d6ac6fc7",
+          "cell_type": "code",
+          "source": "# The small mean gap and mixed fold changes do not establish PC10’s general value.\nrotation_prediction_gaps = []\nfor pcr_fit, ols_fit, (_, validation) in zip(ten_cv[\"estimator\"], cv_result[\"estimator\"], CV_SPLITS, strict=True):\n    difference = pcr_fit.predict(X_dev.iloc[validation]) - ols_fit.predict(X_dev.iloc[validation])\n    rotation_prediction_gaps.append(np.max(np.abs(difference)))\nprint(\"Largest full-basis PCR versus OLS prediction gap:\", max(rotation_prediction_gaps))"
+        },
+        {
+          "id": "5febef91-7216-4bfe-b51f-f29f292d376d",
+          "cell_type": "code",
+          "source": "two_pc = clone(nine_pc).set_params(pca__n_components=2)\ntwo_cv = cross_validate(two_pc, X_dev, y_dev, cv=CV_SPLITS, scoring=scoring)\nprint(\"First-two-PC predictor variance share (%):\", 100 * pca.explained_variance_ratio_[:2].sum())\nprint(\"Two-component mean validation RMSE:\", -two_cv[\"test_rmse\"].mean())"
+        }
+      ]
+    },
+    {
+      "question_id": "9d70718c-9160-4a36-8e36-a0b70d727abc",
+      "question": "The first two PCs explain 55.5% of predictor variance but predict worse. How can I inspect each PC’s association with y as a development-only diagnostic?",
+      "answer_id": "bcd1fd84-cd5c-4b38-ad0f-430b9678d5d5",
+      "answer": "You already have `pca_scores` for the development patients, with the same row index as `y_dev`. Try `pca_scores.corrwith(y_dev)` to see each score’s *individual* association with the outcome.\n\nWhich PCs have the largest absolute correlations? In particular, how does PC10 compare with PC1 and PC2? This is an in-sample diagnostic, not evidence that a PC improves held-out predictions; your saved-fold RMSE comparison addresses that separate question.",
+      "learner_follow_through": [
+        {
+          "id": "02f43525-4278-4563-a632-b984f0bdcdb4",
+          "cell_type": "code",
+          "source": "assert pca_scores.index.equals(y_dev.index)\npc_outcome_diagnostic = pca_variance.copy()\npc_outcome_diagnostic[\"correlation with y\"] = pca_scores.corrwith(y_dev)\npc_outcome_diagnostic[\"absolute correlation with y\"] = pc_outcome_diagnostic[\"correlation with y\"].abs()\npc_outcome_diagnostic.round(3)"
+        }
+      ]
+    },
+    {
+      "question_id": "e30cbd74-86a9-4300-bb71-33dae0befa0f",
+      "question": "PC4 associates more with y than PC2 does. How can I plot validation RMSE as I keep the first k PCs, for k=1 to 10?",
+      "answer_id": "3d19d164-3f2b-4974-a8a0-36a97c6b4e91",
+      "answer": "PC4’s stronger in-sample association makes it worth checking whether validation RMSE changes when you include it. Reuse `nine_pc`, but change `pca__n_components` **inside the pipeline** so scaling and PCA are refitted in each training fold.\n\nStart with a small attempt for $k=1,2,4$:\n\n```python\nfor k in [1, 2, 4]:\n    model = clone(nine_pc).set_params(pca__n_components=k)\n    result = cross_validate(model, X_dev, y_dev, cv=CV_SPLITS, scoring=scoring)\n    print(k, -result[\"test_rmse\"].mean())\n```\n\nWhat pattern do you see? Then try $k=1$ through $10$, store each mean RMSE, and plot it against $k$. Remember that the PCA directions are recalculated within each fold.",
+      "learner_follow_through": [
+        {
+          "id": "2f5a6e8c-94c1-41ae-bb0d-d6b5b3307598",
+          "cell_type": "code",
+          "source": "for k in [1, 2, 4]:\n    model = clone(nine_pc).set_params(pca__n_components=k)\n    result = cross_validate(model, X_dev, y_dev, cv=CV_SPLITS, scoring=scoring)\n    print(\"Leading PCs:\", k, \"Mean validation RMSE:\", -result[\"test_rmse\"].mean())"
+        },
+        {
+          "id": "d24c9395-4386-42bf-a5a8-c597a5521922",
+          "cell_type": "code",
+          "source": "def make_pcr(k: int) -> Pipeline:\n    \"\"\"Return a fresh training-only scaling, PCA, and regression pipeline.\"\"\"\n    return clone(nine_pc).set_params(pca__n_components=k)\n\npcr_by_k = {}\nfor k in range(1, 11):\n    pcr_by_k[k] = cross_validate(make_pcr(k), X_dev, y_dev, cv=CV_SPLITS,\n                                 scoring=scoring, return_estimator=True)\ncurve_fold_rmse = pd.DataFrame({k: -result[\"test_rmse\"] for k, result in pcr_by_k.items()},\n                               index=cv_fold_scores.index)\npcr_curve = curve_fold_rmse.mean()\nprint(\"Best k on this curve:\", pcr_curve.idxmin(), \"Mean RMSE:\", pcr_curve.min())"
+        },
+        {
+          "id": "7b90b3ae-bd4f-4979-b37c-ddcab2f4810a",
+          "cell_type": "code",
+          "source": "fig, ax = plt.subplots(figsize=(9, 4.5))\nax.plot(pcr_curve.index, pcr_curve.to_numpy(), marker=\"o\", color=\"#326C96\")\nax.set(xticks=range(1, 11), xlabel=\"Number of leading principal components\",\n       ylabel=\"Mean development CV RMSE\",\n       title=\"Candidate component counts on the saved development folds\")\nfig.tight_layout(); plt.show()"
+        }
+      ]
+    },
+    {
+      "question_id": "64d090b3-34f3-4036-8624-400eaee7b8f1",
+      "question": "The curve favors k=7 with RMSE 54.68. Since I chose k from these folds, how should I estimate PCR performance after that choice?",
+      "answer_id": "3ea47ab0-eb70-45c6-b6c8-cd7914b1b452",
+      "answer": "The 54.68 RMSE is the **best score used to choose** $k$, so it may be optimistic as an estimate of performance after selection. Use nested cross-validation on the development patients: in each outer fold, search $k=1,\n\\ldots,10$ using only that fold’s training rows and inner folds, then score the selected pipeline on the untouched outer validation rows. Scaling and PCA must remain inside the searched pipeline. Keep the reserved test set untouched.\n\nThe saved `CV_SPLITS` can serve as outer folds, but their positions refer to all development rows—not each outer training subset. How would you generate inner folds restricted to an outer training subset?",
+      "learner_follow_through": [
+        {
+          "id": "de28b8f1-0745-4120-85af-87619d0d5ef2",
+          "cell_type": "code",
+          "source": "print(SEEDS)"
+        },
+        {
+          "id": "d6a988bf-8387-4c4a-9315-b9bfaa481011",
+          "cell_type": "markdown",
+          "source": "### Figure 1. Development tuning curve\n\nEach candidate count refits scaling, PCA, and regression within every saved training fold. The curve shows a large improvement when the first four directions become available. Its minimum helped choose a setting, so a separate outer evaluation must repeat that choice inside its training rows."
+        }
+      ]
+    },
+    {
+      "question_id": "4685d80c-ee40-4034-a50c-c7881723cdff",
+      "question": "How do I build the inner search over k using three shuffled folds and the saved seed 109?",
+      "answer_id": "00110d99-cf99-483f-968b-278b68aa7bf3",
+      "answer": "Use `KFold(n_splits=3, shuffle=True, random_state=SEEDS[\"simulation\"])` for the inner folds. In a `GridSearchCV`, search `pca__n_components` over `range(1, 11)` on a PCR pipeline, scoring with `\"neg_root_mean_squared_error\"`.\n\nFor each saved outer fold, **which rows** should you pass to the search’s `fit` method? Why must its inner fold positions refer to those rows rather than to all of `X_dev`?",
+      "learner_follow_through": [
+        {
+          "id": "d2edd15d-6f7a-440c-913d-a5644e576e97",
+          "cell_type": "code",
+          "source": "from sklearn.model_selection import GridSearchCV, KFold\ninner_cv = KFold(n_splits=3, shuffle=True, random_state=SEEDS[\"simulation\"])\npcr_search = GridSearchCV(make_pcr(10), {\"pca__n_components\": list(range(1, 11))},\n                          cv=inner_cv, scoring=\"neg_root_mean_squared_error\")\ntrain_positions, validation_positions = CV_SPLITS[0]\npcr_search.fit(X_dev.iloc[train_positions], y_dev.iloc[train_positions])\nfirst_pcr_rmse = np.sqrt(np.mean((y_dev.iloc[validation_positions] -\n    pcr_search.predict(X_dev.iloc[validation_positions]))**2))\nprint(\"Selected k:\", pcr_search.best_params_[\"pca__n_components\"], \"Outer RMSE:\", first_pcr_rmse)\nprint(\"Scaler/PCA training rows:\", pcr_search.best_estimator_.named_steps[\"scale\"].n_samples_seen_,\n      pcr_search.best_estimator_.named_steps[\"pca\"].n_samples_)"
+        }
+      ]
+    },
+    {
+      "question_id": "916b7b77-575e-4aaa-9e00-56c759ad9448",
+      "question": "For the other outer folds, do I pass the search or its best_estimator_ to cross_validate?",
+      "answer_id": "b85815c0-dd74-43f5-99a1-1506fb9dd884",
+      "answer": "Pass the **unfitted `pcr_search`**, not its `best_estimator_`, to `cross_validate` with `X_dev`, `y_dev`, and `cv=CV_SPLITS`. `cross_validate` clones and fits the search separately on each outer training fold, so each fold selects its own $k$. The existing `best_estimator_` was selected using the first fold’s training rows; reusing it would not repeat selection.\n\nAfterward, how would you turn the returned negative RMSE scores into RMSEs for the five outer folds?",
+      "learner_follow_through": [
+        {
+          "id": "5ed33cd8-07c7-4476-b168-72228467e3dc",
+          "cell_type": "code",
+          "source": "nested_pcr = cross_validate(clone(pcr_search), X_dev, y_dev, cv=CV_SPLITS,\n                            scoring=scoring, return_estimator=True)\npcr_outer_scores = pd.DataFrame({\"RMSE\": -nested_pcr[\"test_rmse\"],\n                                  \"R2\": nested_pcr[\"test_r2\"]}, index=cv_fold_scores.index)\ndisplay(pcr_outer_scores.round(3))\nprint(\"Mean post-selection PCR RMSE:\", pcr_outer_scores.RMSE.mean())\nprint(\"Selected k in each outer training fold:\",\n      [fit.best_params_[\"pca__n_components\"] for fit in nested_pcr[\"estimator\"]])"
+        }
+      ]
+    },
+    {
+      "question_id": "26a9169c-fb9b-422b-8c6d-900af7d35f39",
+      "question": "To compare with PCR, should I put PCA before ridge too, or can ridge work on the standardized original predictors?",
+      "answer_id": "53622a85-ecd5-4eee-b421-ca9c3f999f0c",
+      "answer": "Ridge can work directly on the **standardized original predictors**; you don’t need a PCA step. Ridge already shrinks coefficients more strongly along thin principal directions, while PCR drops directions entirely. Keeping all ten PCs before ridge would just rotate the coordinates and give the same predictions, provided the scaling and ridge penalty are unchanged.\n\nFor a fair comparison with your post-selection PCR score, where should you tune ridge’s `alpha`: on the outer validation folds, or within each outer training fold? Keep the reserved test set untouched.",
+      "learner_follow_through": []
+    },
+    {
+      "question_id": "4ff9bc4c-8817-43aa-9bb6-972b96413b8e",
+      "question": "Within each outer training fold. For the core's ridge objective, what is a sensible first alpha grid?",
+      "answer_id": "cd02993b-5fae-45bc-a5d1-9f0c9cbb82fb",
+      "answer": "A sensible first grid is `np.logspace(-2, 4, 13)`: it spans weak to strong shrinkage on a logarithmic scale. Scikit-learn’s `Ridge(alpha=...)` uses the core’s **unnormalized squared-error** convention, so this grid is not interchangeable with a lasso alpha grid.\n\nWould you put `Ridge()` after `StandardScaler()` in `make_regression`, then search `model__alpha` *inside each outer training fold* as you did for PCR? Inspect whether the selected alphas land at either edge of the grid.",
+      "learner_follow_through": [
+        {
+          "id": "34c185d3-9279-4d90-905b-546fe0e5f133",
+          "cell_type": "code",
+          "source": "from sklearn.linear_model import Ridge\nridge_alphas = np.logspace(-2, 4, 13)\nridge_search = GridSearchCV(make_regression(Ridge()), {\"model__alpha\": ridge_alphas},\n                            cv=inner_cv, scoring=\"neg_root_mean_squared_error\")\nnested_ridge = cross_validate(ridge_search, X_dev, y_dev, cv=CV_SPLITS,\n                              scoring=scoring, return_estimator=True)\nridge_outer_scores = pd.DataFrame({\"RMSE\": -nested_ridge[\"test_rmse\"],\n                                    \"R2\": nested_ridge[\"test_r2\"]}, index=cv_fold_scores.index)\nouter_alphas = [fit.best_params_[\"model__alpha\"] for fit in nested_ridge[\"estimator\"]]\nprint(\"Mean nested ridge RMSE:\", ridge_outer_scores.RMSE.mean())\nprint(\"Selected outer-training alphas:\", outer_alphas)\nprint(\"Any selected grid endpoint:\", any(alpha in [ridge_alphas[0], ridge_alphas[-1]] for alpha in outer_alphas))"
+        }
+      ]
+    },
+    {
+      "question_id": "c6c24b83-26d8-47ab-b123-e38a595fb3e0",
+      "question": "PCR has mean RMSE 54.72, ridge 54.99, and OLS 54.90. Can I call PCR the best predictor?",
+      "answer_id": "15145f57-bea8-4d02-b244-da4a2f0630da",
+      "answer": "Not yet. PCR has the lowest **mean RMSE on these five outer folds**, but its advantage over OLS is only 0.19 points and over ridge 0.27 points. Those small gaps do not establish that PCR will predict best on new patients.\n\nAs your next check, compare PCR and ridge **fold by fold** on the same outer validation patients. Does PCR win consistently, or do the differences change sign? Keep the reserved test set untouched for now.",
+      "learner_follow_through": [
+        {
+          "id": "c812e40a-e276-4c06-9bf9-8cb89b956bd7",
+          "cell_type": "code",
+          "source": "outer_rmse = pd.DataFrame({\"OLS\": cv_fold_scores.RMSE,\n    \"PCR\": pcr_outer_scores.RMSE, \"Ridge\": ridge_outer_scores.RMSE})\npaired_model_differences = pd.DataFrame({\"PCR minus OLS\": outer_rmse.PCR - outer_rmse.OLS,\n    \"Ridge minus OLS\": outer_rmse.Ridge - outer_rmse.OLS,\n    \"PCR minus Ridge\": outer_rmse.PCR - outer_rmse.Ridge})\ndisplay(outer_rmse.round(3))\ndisplay(paired_model_differences.round(3))\nprint(\"Mean paired differences:\", paired_model_differences.mean().to_dict())"
+        }
+      ]
+    },
+    {
+      "question_id": "2eed4e37-ca88-4557-9d46-54c6d3f20b7f",
+      "question": "For explaining the principal directions, should I use an outer-fold fit or refit the searches on all development patients?",
+      "answer_id": "d7b13d01-535c-4244-8af2-f5e3290b8dbf",
+      "answer": "Use the **outer-fold fits** to describe what the evaluation actually used and whether the selected directions were stable across folds. For a single set of directions to present, **refit the PCR search on all development patients**; label those loadings as the final development-data fit, not as directions used in every outer fold. Keep the test patients untouched.\n\nWhich is your immediate goal: explaining one final fitted model, or checking whether its directions are stable across folds? Principal-component signs can flip between fits, so how would you account for that when comparing loadings?",
+      "learner_follow_through": [
+        {
+          "id": "e1b0c88d-0230-47ee-a8eb-d7fdda953dad",
+          "cell_type": "code",
+          "source": "# Refit for one development-data illustration, not for another performance score.\npcr_search.fit(X_dev, y_dev)\nridge_search.fit(X_dev, y_dev)\nfinal_pcr = pcr_search.best_estimator_\nfinal_ridge = ridge_search.best_estimator_\nchosen_k = pcr_search.best_params_[\"pca__n_components\"]\nchosen_alpha = ridge_search.best_params_[\"model__alpha\"]\nprint(\"Final development k:\", chosen_k)\nprint(\"Final development alpha:\", chosen_alpha)\nprint(\"PCR loading matrix shape:\", final_pcr.named_steps[\"pca\"].components_.shape)"
+        }
+      ]
+    },
+    {
+      "question_id": "b370e4ef-28d6-4816-9374-3422fbbe265c",
+      "question": "To compute ridge's directional multipliers, can I use pca.explained_variance_ directly as d²?",
+      "answer_id": "94f71047-6ef8-42cb-bb1f-fcf880a77303",
+      "answer": "Not directly. `pca.explained_variance_` is **sample variance** along each direction; the ridge formula uses its **total squared spread**, $d_j^2=(n-1)\\,\\texttt{explained_variance_}[j]$. For the core PCA fit, $n=331$.\n\nUsing your final development-fit `chosen_alpha`, what multipliers $d_j^2/(d_j^2+\\alpha)$ do you get for PC1 and PC10? Which direction does ridge shrink more? For an outer-fold fit, you would need that fold’s own training-row count and PCA variances.",
+      "learner_follow_through": [
+        {
+          "id": "e97a08ce-5367-418f-a68f-c7d40aa82424",
+          "cell_type": "code",
+          "source": "d_squared = (len(X_dev) - 1) * pca.explained_variance_\nnp.testing.assert_allclose(d_squared, pca.singular_values_**2)\nridge_multipliers = d_squared / (d_squared + chosen_alpha)\npcr_multipliers = (np.arange(len(FEATURES)) < chosen_k).astype(float)\ndirectional_comparison = pca_variance.copy()\ndirectional_comparison[\"d squared\"] = d_squared\ndirectional_comparison[\"PCR multiplier\"] = pcr_multipliers\ndirectional_comparison[\"ridge multiplier\"] = ridge_multipliers\ndisplay(directional_comparison.loc[[\"PC1\", \"PC2\", \"PC9\", \"PC10\"]].round(4))"
+        }
+      ]
+    },
+    {
+      "question_id": "597ffc4d-7979-49d7-831e-306c8f0b939c",
+      "question": "How can I check the multiplier formula against the fitted ridge coefficients in the PC basis?",
+      "answer_id": "38644b24-3a07-41b9-80a2-41595616c9f9",
+      "answer": "Use the **same development-data PCA basis** for both fits. Project `ols` and `final_ridge`’s standardized-feature coefficient vectors onto that basis with `pca.components_ @ coef_`. Then compare each ridge PC coefficient with `ridge_multipliers *` the corresponding OLS PC coefficient, rather than dividing by an OLS coefficient that might be near zero.\n\nBefore comparing, how could you check that `ols` and `final_ridge` used the same fitted scaling? What numerical difference remains between the two PC-coefficient vectors? This checks the final development fits, not the outer-fold fits.",
+      "learner_follow_through": [
+        {
+          "id": "dbd50a88-ff9e-4d05-9160-382cbbadaa7e",
+          "cell_type": "code",
+          "source": "for fitted in [final_ridge, final_pcr]:\n    np.testing.assert_allclose(fitted.named_steps[\"scale\"].mean_, ols.named_steps[\"scale\"].mean_)\n    np.testing.assert_allclose(fitted.named_steps[\"scale\"].scale_, ols.named_steps[\"scale\"].scale_)\nols_pc_coefficients = pca.components_ @ ols.named_steps[\"model\"].coef_\nridge_pc_coefficients = pca.components_ @ final_ridge.named_steps[\"model\"].coef_\nexpected_ridge_pc_coefficients = ridge_multipliers * ols_pc_coefficients\nridge_spectral_gap = np.max(np.abs(ridge_pc_coefficients - expected_ridge_pc_coefficients))\nprint(\"Largest ridge PC-coefficient formula gap:\", ridge_spectral_gap)\nnp.testing.assert_allclose(ridge_pc_coefficients, expected_ridge_pc_coefficients, atol=1e-9, rtol=1e-10)"
+        },
+        {
+          "id": "f5e12c53-9250-40e0-bf81-29c569c9071b",
+          "cell_type": "code",
+          "source": "pcr_standardized_coefficients = final_pcr.named_steps[\"pca\"].components_.T @ final_pcr.named_steps[\"model\"].coef_\npcr_pc_coefficients = pca.components_ @ pcr_standardized_coefficients\nexpected_pcr_pc_coefficients = pcr_multipliers * ols_pc_coefficients\npcr_spectral_gap = np.max(np.abs(pcr_pc_coefficients - expected_pcr_pc_coefficients))\nprint(\"Largest PCR hard-truncation formula gap:\", pcr_spectral_gap)\nnp.testing.assert_allclose(pcr_pc_coefficients, expected_pcr_pc_coefficients, atol=1e-9, rtol=1e-10)"
+        }
+      ]
+    },
+    {
+      "question_id": "f50ac972-5cb2-44b0-8ab7-9fbde24cb366",
+      "question": "PC10 gets a ridge multiplier of 0.0803. Does that mean ridge has decided PC10 is mostly noise?",
+      "answer_id": "7f1cb2d1-5433-4da4-a142-0d000f405080",
+      "answer": "No. The 0.0803 multiplier means ridge shrinks PC10’s **coefficient** strongly because that direction has little predictor spread relative to the chosen penalty. It is not a finding that PC10 contains 92% noise. Ridge uses the same penalty across directions; it does not test each PC for signal.\n\nYour nine-versus-ten-component comparison had mixed fold results and only a small mean RMSE difference. Does that give you enough held-out evidence to label PC10 noise, or only reason to be cautious about relying on its fitted coefficient?ա",
+      "learner_follow_through": [
+        {
+          "id": "08dd5563-b71d-4702-afb6-95f5440c1a15",
+          "cell_type": "markdown",
+          "source": "### What the multiplier means\n\nI cannot label PC10 noise from these results. Its low predictor spread makes its OLS coefficient sensitive to the data, and ridge strongly shrinks that coefficient. The penalty does not test a separate signal hypothesis for each direction. Keeping nine rather than ten PCs gave mixed fold changes and a slightly higher mean RMSE.\n\nThe coefficient checks agree to about $10^{-13}$. In one common development PCA basis, the final ridge fit multiplies each OLS coefficient by $d_j^2/(d_j^2+\\alpha)$, while the final PCR fit retains the first six and sets the rest to zero. Both checks describe the final development fits. The nested outer folds supply the prediction comparison."
+        },
+        {
+          "id": "1dca136e-b41a-4b71-8a94-78a69c84ce10",
+          "cell_type": "code",
+          "source": "model_summary = pd.DataFrame({\n    \"Mean outer RMSE\": outer_rmse.mean(),\n    \"Mean outer R2\": [cv_fold_scores.R2.mean(), pcr_outer_scores.R2.mean(), ridge_outer_scores.R2.mean()],\n    \"Final development setting\": [\"10 predictors\", f\"k = {chosen_k}\", f\"alpha = {chosen_alpha:.4g}\"],\n})\ndisplay(model_summary.round(4))\nfig, ax = plt.subplots(figsize=(9, 4.5))\nfor fold_number, (_, row) in enumerate(paired_model_differences.iterrows(), start=1):\n    ax.scatter(range(3), row.to_numpy(), label=f\"Fold {fold_number}\", s=45)\nax.scatter(range(3), paired_model_differences.mean(), marker=\"D\", color=\"black\", s=65, label=\"Mean\", zorder=4)\nax.axhline(0, color=\"0.5\", linewidth=1)\nax.set(xticks=range(3), xticklabels=paired_model_differences.columns,\n       ylabel=\"Paired outer-fold RMSE difference\", title=\"Small mean differences hide mixed fold results\")\nax.legend(ncol=3, fontsize=9)\nfig.tight_layout()\nplt.show()"
+        },
+        {
+          "id": "96aef151-8baf-4f56-9806-210b5124d334",
+          "cell_type": "markdown",
+          "source": "### Figure 2. Matched outer-fold prediction changes\n\nEvery dot compares methods on the same held-out patients. A negative difference favors the first named method. PCR and ridge each selected their setting inside the outer training fold, including scaling and PCA where needed. PCR has the lowest mean RMSE here, but the fold changes have mixed signs and the mean gaps are small. The five overlapping training sets do not supply five independent replications."
+        },
+        {
+          "id": "fb1ef0ce-16e4-4f55-bb8d-fa6ff28fc416",
+          "cell_type": "code",
+          "source": "fig, ax = plt.subplots(figsize=(10, 4.5))\npositions = np.arange(len(FEATURES))\nax.bar(positions - 0.18, pcr_multipliers, width=0.36, label=f\"PCR, k={chosen_k}\", color=\"#326C96\")\nax.bar(positions + 0.18, ridge_multipliers, width=0.36, label=f\"Ridge, alpha={chosen_alpha:.2f}\", color=\"#BA6130\")\nax.set(xticks=positions, xticklabels=pca_variance.index, ylim=(0, 1.08),\n       xlabel=\"Development PCA direction, ordered by predictor variance\",\n       ylabel=\"Multiplier of OLS coefficient in PC basis\",\n       title=\"Hard truncation and gradual shrinkage in the same coordinates\")\nax.legend()\nfig.tight_layout()\nplt.show()\ndisplay(directional_comparison.round(4))"
+        },
+        {
+          "id": "b153272b-816e-4f35-b05f-2e621b7b12cb",
+          "cell_type": "markdown",
+          "source": "### Figure 3. The same PCA basis, two different rules\n\nThis figure uses the PCA basis fitted to all 331 development patients. The singular values satisfy $d_j^2=(n-1)\\operatorname{Var}(\\mathrm{PC}_j)$. With the final ridge penalty, the coefficient multipliers are about 0.978 for PC1, 0.936 for PC2, 0.447 for PC9, and 0.080 for PC10. PCR instead makes a sharp cutoff after PC6. The bars describe coefficient shrinkage, not the fraction of signal or noise in a direction. Each outer fold used its own training basis and selected settings."
+        },
+        {
+          "id": "4cda2431-b85a-4f3e-96bb-464c16ff92c7",
+          "cell_type": "code",
+          "source": "fold_settings = []\nfor fold, ((train_pos, valid_pos), pcr_fit, ridge_fit) in enumerate(zip(CV_SPLITS, nested_pcr[\"estimator\"], nested_ridge[\"estimator\"]), start=1):\n    pcr_best = pcr_fit.best_estimator_\n    ridge_best = ridge_fit.best_estimator_\n    assert pcr_best.named_steps[\"scale\"].n_samples_seen_ == len(train_pos)\n    assert pcr_best.named_steps[\"pca\"].n_samples_ == len(train_pos)\n    assert ridge_best.named_steps[\"scale\"].n_samples_seen_ == len(train_pos)\n    fold_settings.append({\"Fold\": fold, \"Training patients\": len(train_pos), \"Validation patients\": len(valid_pos),\n                          \"PCR k\": pcr_fit.best_params_[\"pca__n_components\"], \"Ridge alpha\": ridge_fit.best_params_[\"model__alpha\"]})\nfold_settings = pd.DataFrame(fold_settings).set_index(\"Fold\")\nassert np.isfinite(outer_rmse.to_numpy()).all()\ndisplay(fold_settings)"
+        },
+        {
+          "id": "ea2aab94-722b-4e66-bfbe-50faef58bae5",
+          "cell_type": "markdown",
+          "source": "## My conclusion\n\nPredictor spread is not a ranking of predictive usefulness. The first two PCs account for 55.5% of predictor variance, yet their mean validation RMSE is 64.33, compared with 54.91 for OLS. PC4 has a stronger development-sample correlation with the outcome than PC2 does. That correlation is a diagnostic, while the validation comparisons supply the prediction evidence. Dropping PC10 alone did not improve the mean on these folds.\n\nKeeping all ten PCs reproduces OLS predictions to numerical precision. A full rotation changes coordinates without removing information. PCR chooses a cutoff, whereas ridge gradually shrinks coefficients, especially along directions with low predictor spread. I verified both rules against the fitted coefficients in a common development PCA basis. PCA signs may flip without changing these predictions or multipliers.\n\nAfter inner selection within each saved outer training fold, mean RMSE is 54.72 for PCR, 54.91 for OLS, and 54.99 for ridge. The paired fold differences change sign. I can report this ordering on these folds, but I cannot claim a general winner from such small gaps. The final development fit selects six components; the outer fits selected six to eight, so even the preferred cutoff varies with the training sample.\n\nAll investigation and selection used development patients. Scaling, PCA, and tuning stayed within the appropriate training folds, and the reserved test data remain unused. The full-development plots explain a fitted model; they are not a second independent estimate of prediction error. A different inner split or penalty grid could change the selected settings."
+        }
+      ]
+    }
+  ]
+}

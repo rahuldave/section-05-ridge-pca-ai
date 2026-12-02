@@ -23,7 +23,10 @@
       "expected_figures": 5,
       "ai": "notebooks/section05_t2_directions_ai_02.ipynb",
       "student": "notebooks/section05_t2_directions_student_02.ipynb",
-      "dialogue_status": "not_started"
+      "dialogue_status": "complete",
+      "corrected_reference": "notebooks/section05_t2_directions_reference_02.ipynb",
+      "comparison": "validation/t2-comparison-02.json",
+      "dialogue_catalog": "prompts/t2-dialogue-02.json"
     },
     {
       "id": "T3",

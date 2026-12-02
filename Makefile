@@ -19,3 +19,7 @@ presentation-check:
 
 topics:
 	uv run --locked python scripts/run_topics.py
+
+.PHONY: site
+site:
+	uv run --locked python scripts/build_site.py

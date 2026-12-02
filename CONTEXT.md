@@ -13,7 +13,7 @@ The executed notebook, HTML reading copy, and build receipt are in `outputs/`.
 
 `FOLLOW_ON_TOPICS.md` describes six bounded investigations with the same reporting and presentation requirements.
 They cover conditioning sets, principal directions and ridge, sparse selection, expanded features, conditional hypotheses, and prediction intervals.
-The six directly authored references and the T1 and T4 student-role rehearsals are complete. Student starter excerpts follow review of the full rehearsals. Presentations and wiki assembly remain later work.
+The six directly authored references and the T1, T2, and T4 student-role rehearsals are complete. Student starter excerpts follow review of the full rehearsals. Presentations and wiki assembly remain later work.
 
 ## Shared design and software
 
@@ -110,7 +110,7 @@ Full dialogues belong in instructor copies; presentations and notebook-wiki asse
 ## Core wording revision 03
 
 Revision 03 preserves revision 02 and its outputs. It removes an obsolete promise of a simulated null and updates the software introduction for the existing team notebooks.
-The revision keeps the same code cells. The six references and both completed student rehearsals use the corrected twenty-cell prefix.
+The revision keeps the same code cells. The six references and the completed student rehearsals use the corrected twenty-cell prefix.
 
 ## Prototype and TA walkthrough steering
 
@@ -133,3 +133,9 @@ The README records the student workflow, how TAs use the references, and how to 
 T4 preserves the full live dialogue for the TA's five-minute walkthrough. The learner counted the 65 expanded columns, checked their rank, compared validation with apparent training error, and investigated the duplicate sex and sex-squared columns. The corrected reference shows paired fold changes and combines the two duplicate lasso contributions for display.
 
 The live dialogue chose a different inner search recipe from reference 01. An exact recipe replay reproduced the original fold scores. The original and corrected references preserve the original numerical comparison. See `validation/t4-comparison-02.md` and its JSON receipt.
+
+## T2 release and comparison site
+
+T2 completed the authentic PCA and ridge exploration and passed independent review. The corrected reference keeps the original penalty grid and numerical results. A controlled replay reproduces those fold scores after using the original grid. The comparison is recorded in `validation/t2-comparison-02.md` and its JSON receipt.
+
+Build the SmallDocs and Atelier site with `make site`. It reads checked outputs listed in the topic manifest, puts the shared core on its own page, and labels the saved nbinlineai question and reply cells. Each completed topic has a comparison page and full-width reading links. Publish the verified site from `site/_site/` to GitHub Pages.
