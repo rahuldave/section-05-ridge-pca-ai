@@ -1,0 +1,297 @@
+{
+  "status": "PASS",
+  "files_sha256": {
+    "notebooks/section05_common_core_03.ipynb": "e5330f5b3e998f700c9293fcf7a4ec17a43a7bbe56c6242251aaea74ba005e24",
+    "uv.lock": "f920047d2ba63fd2d09953e9a4a346a6d1bd055d040f91c3aa6bc90a818ca38b",
+    "prompts/learning-style-10-lines.txt": "87b88541f99c74a8de97bcf666675957e00320d2b20d7bd29ce0229bd56a5e43",
+    "notebooks/section05_t6_intervals_reference_01.ipynb": "25de5b536f334c6b973d914a2cb96f6f9cc9061ef6fffcee63b6b403d67a6295",
+    "outputs/section05_t6_intervals_reference_01.ipynb": "7e9c052280fc2c6f9112b51f069a4537fd7d7875fcbe32f68483a85316f0b4ea",
+    "outputs/section05_t6_intervals_reference_01.html": "f1ed63525397a2709f534fe606d78baad75d9b8e664f76241e7117c5fd2480df",
+    "notebooks/section05_t6_intervals_ai_02.ipynb": "e9b9dcdad940bad37e351e4641d811dc555241f3ca501b81be571ee1a7741131",
+    "outputs/section05_t6_intervals_ai_02.ipynb": "717c2aaf66c26105b283219316ca0c9e3ab054ae7aec7452890bc6a21df5227f",
+    "outputs/section05_t6_intervals_ai_02.html": "21a32f626fafe665212f74a6fe2ae3cc68ba9abf4ecd71d046071c4c665a95e8",
+    "notebooks/section05_t6_intervals_reference_02.ipynb": "857147e6bff90ac81a8fb7271c87ff266d73dd5aefb95984844e4f1e72b1d4d3",
+    "outputs/section05_t6_intervals_reference_02.ipynb": "276bfce63ba4b65c77d8f7d7987fcec4e98b14cc403318142ea4ddfb49e337c2",
+    "outputs/section05_t6_intervals_reference_02.html": "428e6ad374132fed227c7c57dfb6251f202080581366ddea5a1ca169d1216a08",
+    "prompts/t6-dialogue-02.json": "543a0ff4d84ecf23a008e5d6284abda1b33e0f07cdcb591b495bfe0e04aa1467",
+    "validation/t6-comparison-02.md": "fd639dc3a67ecce04c2f085a2e382d0d70bb35917e1d035f1c0a9dd58ee9e137"
+  },
+  "backend": "openai_codex_subscription",
+  "model": "gpt-6-sol",
+  "style": "learning",
+  "tutor_role": "implementation_hints",
+  "ui_reply_count": 12,
+  "max_fenced_code_hint_lines": 10,
+  "reply_text_order_and_pair_ids_preserved": true,
+  "core_source_prefix_identical": true,
+  "training_patients": 264,
+  "heldout_development_patients": 67,
+  "bootstrap_refits": 500,
+  "test_outcomes_used": false,
+  "execution_errors": 0,
+  "stderr_outputs": 0,
+  "figures_per_new_notebook": 5,
+  "original_reference_files_preserved": true,
+  "live_learner_synthesis": [
+    {
+      "id": "7ca17027-8e7a-4806-8733-07c954014f60",
+      "title": "My plan after checking the rows",
+      "raw_ui_cell_position": 25,
+      "precedes_later_actual_request": true
+    },
+    {
+      "id": "8d90975a-de99-40e0-9494-262d609d77d8",
+      "title": "My first refit and why I will refactor",
+      "raw_ui_cell_position": 34,
+      "precedes_later_actual_request": true
+    },
+    {
+      "id": "2637e4b8-a2b9-45e2-9840-99c6baab2023",
+      "title": "What my first interval leaves out",
+      "raw_ui_cell_position": 44,
+      "precedes_later_actual_request": true
+    },
+    {
+      "id": "6c1dc31c-2cb2-4a27-8f43-e08b03cef36e",
+      "title": "What the residual check changes for me",
+      "raw_ui_cell_position": 54,
+      "precedes_later_actual_request": true
+    },
+    {
+      "id": "d1bab3d5-e7c8-401b-b949-b4c39b0cc27c",
+      "title": "What was added to the uncertainty",
+      "raw_ui_cell_position": 59,
+      "precedes_later_actual_request": true
+    },
+    {
+      "id": "afbdb9e4-8015-4522-ac72-d5cc6f37a1f2",
+      "title": "What I can check with held-out outcomes",
+      "raw_ui_cell_position": 65,
+      "precedes_later_actual_request": true
+    },
+    {
+      "id": "09559e2b-fddd-428c-9eb9-d7282ccdb0d0",
+      "title": "What the held-out result does and does not establish",
+      "raw_ui_cell_position": 70,
+      "precedes_later_actual_request": true
+    },
+    {
+      "id": "ea523a51-c37f-4fb6-9945-01b6d0442592",
+      "title": "How I will present the held-out check",
+      "raw_ui_cell_position": 75,
+      "precedes_later_actual_request": true
+    }
+  ],
+  "statistical_explanations": "Learner-authored in live Markdown; all tutor requests concern code or implementation checks",
+  "implementation_prompt_topics": [
+    "Aligned fold indexing",
+    "Fresh fit and one-row prediction",
+    "Bootstrap positions",
+    "Stacking prediction vectors",
+    "Column quantile axis",
+    "Centered residual arrays",
+    "Training residual bins",
+    "Matching error-draw arrays",
+    "Sample covariance syntax",
+    "Aligned inclusion mask",
+    "Training-defined cut edges",
+    "Sorting all patient columns together"
+  ],
+  "student_refactor": {
+    "helper": "predict_from_training_draw",
+    "first_bootstrap_prediction": 165.28150927321687,
+    "absolute_parity_gap": 0.0
+  },
+  "dialogue_results": {
+    "fixed_row_id": 330,
+    "first_prediction": 172.29571194142358,
+    "included": 63,
+    "inclusion_fraction": 0.9402985074626866,
+    "mean_width_mean": 41.0711569056278,
+    "mean_width_median": 41.11266772911509,
+    "individual_width_mean": 205.0041088382616,
+    "individual_width_median": 204.5689027341486,
+    "fixed_input_comparison": [
+      {
+        "target": "Fitted mean at row 330",
+        "Lower": 149.76852043515936,
+        "Upper": 192.07611827701805,
+        "Width": 42.307597841858694,
+        "Draw SD": 11.070766879567966
+      },
+      {
+        "target": "Individual outcome at row 330",
+        "Lower": 63.526364543269835,
+        "Upper": 273.46007096880624,
+        "Width": 209.9337064255364,
+        "Draw SD": 57.03720217824989
+      }
+    ],
+    "variance_check": {
+      "Fitted-mean variance": 122.56187930173905,
+      "Sampled-error variance": 3105.851599391038,
+      "Twice sample covariance": 24.828953629777633,
+      "Sum of terms": 3253.2424323225546,
+      "Individual-draw variance": 3253.2424323225546
+    }
+  },
+  "dialogue_recipe": {
+    "centered_training_residuals": "Unscaled",
+    "residual_seed": 109,
+    "residual_stream": "Independent of bootstrap stream"
+  },
+  "reference_recipe": {
+    "centered_training_residuals": "OLS degrees-of-freedom scaled",
+    "scale_factor": 1.0215078369104984,
+    "residual_seed": 12345,
+    "residual_stream": "Bootstrap generator after all 500 training draws"
+  },
+  "reference_summary": [
+    {
+      "interval": "Mean-response interval",
+      "mean width": 41.0711569056278,
+      "individual outcomes inside": 18,
+      "held-out patients": 67,
+      "outcome inclusion fraction": 0.26865671641791045
+    },
+    {
+      "interval": "Prediction interval",
+      "mean width": 210.15619743749684,
+      "individual outcomes inside": 66,
+      "held-out patients": 67,
+      "outcome inclusion fraction": 0.9850746268656716
+    }
+  ],
+  "reference_original_illustration_row": 103,
+  "corrected_reference_illustration_row": 330,
+  "corrected_reference_main_numbers_unchanged": true,
+  "mean_prediction_matrix_matches_reference": true,
+  "controlled_reference_individual_matrix_reproduced": true,
+  "controlled_comparison_atol": 1e-09,
+  "controlled_comparison_rtol": 1e-11,
+  "controlled_scale_stream_sensitivity": [
+    {
+      "error_stream": "Independent seed 109",
+      "residual_scale": "Unscaled",
+      "scale_factor": 1.0,
+      "included": 63,
+      "outcome_inclusion_fraction": 0.9402985074626866,
+      "mean_width": 205.0041088382616,
+      "median_width": 204.5689027341486,
+      "row330_limits": [
+        63.526364543269835,
+        273.46007096880624
+      ]
+    },
+    {
+      "error_stream": "Independent seed 109",
+      "residual_scale": "OLS degrees-of-freedom scaled",
+      "scale_factor": 1.0215078369104984,
+      "included": 64,
+      "outcome_inclusion_fraction": 0.9552238805970149,
+      "mean_width": 209.09293312419254,
+      "median_width": 208.40274047688825,
+      "row330_limits": [
+        61.29994732456549,
+        275.2187004415361
+      ]
+    },
+    {
+      "error_stream": "Advanced bootstrap seed 12345",
+      "residual_scale": "Unscaled",
+      "scale_factor": 1.0,
+      "included": 65,
+      "outcome_inclusion_fraction": 0.9701492537313433,
+      "mean_width": 205.98588319291562,
+      "median_width": 205.5355073184005,
+      "row330_limits": [
+        62.215024440202015,
+        279.8813727648473
+      ]
+    },
+    {
+      "error_stream": "Advanced bootstrap seed 12345",
+      "residual_scale": "OLS degrees-of-freedom scaled",
+      "scale_factor": 1.0215078369104984,
+      "included": 66,
+      "outcome_inclusion_fraction": 0.9850746268656716,
+      "mean_width": 210.15619743749684,
+      "median_width": 209.6402101594618,
+      "row330_limits": [
+        59.91716835539966,
+        281.7305807724629
+      ]
+    }
+  ],
+  "mean_coverage_assessed": false,
+  "heldout_bin_diagnostics": [
+    {
+      "bin": 1,
+      "training_count": 66,
+      "training_residual_sd": 32.66490115809731,
+      "heldout_count": 12,
+      "included": 11
+    },
+    {
+      "bin": 2,
+      "training_count": 66,
+      "training_residual_sd": 57.38246459434111,
+      "heldout_count": 22,
+      "included": 21
+    },
+    {
+      "bin": 3,
+      "training_count": 66,
+      "training_residual_sd": 59.774014348456234,
+      "heldout_count": 19,
+      "included": 18
+    },
+    {
+      "bin": 4,
+      "training_count": 66,
+      "training_residual_sd": 59.357614539119986,
+      "heldout_count": 14,
+      "included": 13
+    }
+  ],
+  "independent_checks": {
+    "raw_design_bootstrap_fits": 500,
+    "max_bootstrap_prediction_gap": 4.547473508864641e-12,
+    "max_scaler_mean_gap": 1.4210854715202004e-13,
+    "max_scaler_scale_gap": 3.730349362740526e-14,
+    "bootstrap_predictor_rank": 10,
+    "full_training_design_rank": 11,
+    "training_residual_pool_reproduced": true,
+    "error_draw_array_reproduced": true,
+    "all_quantiles_and_inclusion_flags_reproduced": true,
+    "variance_addition_identity_all_67_inputs": true,
+    "sorted_patient_identity_preserved": true
+  },
+  "raw_ui_sha256": "1cef1b02d06b63918cb6b0dd095e0d645a012ea6188cdbf485f7bdaaaf46f5b8",
+  "visual_qa": {
+    "status": "PASS",
+    "inspected_files_sha256": {
+      "work/t6-authentic/ai_02-figure-3.png": "e61dc3e01c3ea23ebb181d08a81d23c487fd938d381b2280ee210d6d85a1d0be",
+      "work/t6-authentic/ai_02-figure-4.png": "55dfb681ef6c47464b1fdd8c99c7a3004164f106d290188244b8d38439feb1cb",
+      "work/t6-authentic/ai_02-figure-5.png": "869c3a47229e775450a0f349315dbef572f5e8830a43ee1bff2e906f51680e39",
+      "work/t6-authentic/reference_02-figure-3.png": "25f88f67772e22ed61528712a3e276a365563d71d559b1898231114a714e7b70",
+      "work/t6-authentic/reference_02-figure-4.png": "e7e8953cda3d62ef24e144857d83d7c6e51893c1a4454d47f079a6a1a43848c4",
+      "work/t6-authentic/reference_02-figure-5.png": "9ce3f64fa501b955b3750b722ede418a4625bb90d5aa21da8a0eaee0f171a74f"
+    },
+    "checks": [
+      "Residual axes, bin counts and SD labels visible",
+      "Mean and individual histograms use identical bins and axes",
+      "Interval targets and percentile endpoints clearly labelled",
+      "Patient rank display preserves outcome and interval alignment",
+      "Pointwise interpretation and missed outcomes explicit"
+    ]
+  },
+  "prose_qa": {
+    "comparison_report_hard_findings": 0,
+    "notebook_authored_prose_hard_findings": 0,
+    "tutor_requests": "All twelve concern code or implementation checks; no request for substantive statistical reasoning",
+    "live_synthesis": "All eight retained verbatim from raw UI capture",
+    "opening_provenance": "Provided scaffold; distinguished from live-authored synthesis in metadata",
+    "independent_review": "Pending root review"
+  }
+}

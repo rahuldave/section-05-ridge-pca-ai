@@ -84,7 +84,10 @@
       "expected_figures": 5,
       "ai": "notebooks/section05_t6_intervals_ai_02.ipynb",
       "student": "notebooks/section05_t6_intervals_student_02.ipynb",
-      "dialogue_status": "not_started"
+      "dialogue_status": "complete",
+      "corrected_reference": "notebooks/section05_t6_intervals_reference_02.ipynb",
+      "comparison": "validation/t6-comparison-02.json",
+      "dialogue_catalog": "prompts/t6-dialogue-02.json"
     }
   ]
 }

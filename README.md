@@ -7,7 +7,7 @@ It explains the shared concepts and runs the OLS baseline that every team will u
 
 The [notebook site](https://rahuldave.com/section-05-ridge-pca-ai/) links to each latest worked reference and student AI walkthrough. Each notebook opens on its own page, including the shared core.
 The [six selected topics](FOLLOW_ON_TOPICS.md) describe the investigations and section-day format.
-The six worked references are ready. T1 through T5 have complete Learning-mode rehearsals.
+The six worked references are ready. All six Learning-mode rehearsals are complete.
 
 ## Run the common core
 
@@ -59,7 +59,7 @@ Ask one small question at a time. Start with a point you want to understand, the
 
 Keep early attempts. When you see the same calculation twice, consider writing a reusable function and checking it against the first result. Explain why the refactor helps your investigation.
 
-You can also use the tutor mainly for code. The T6 interval walkthrough will demonstrate that approach. The learner will explain the statistical idea and interpret the results in their own Markdown, while asking the tutor for small implementation or debugging hints.
+You can also use the tutor mainly for code. The T6 interval walkthrough demonstrates that approach. The learner explains the statistical idea and interprets the results in their own Markdown, while asking the tutor for small implementation or debugging hints.
 
 The current T1 through T4 walkthroughs include learner synthesis added after the live rehearsal. Their recorded questions, replies, code, and outputs stay in the original order.
 
@@ -77,6 +77,7 @@ The worked references are primarily for TAs judging whether a team has explored 
 - [T4 corrected worked reference](outputs/section05_t4_expansion_reference_02.ipynb) and [HTML](outputs/section05_t4_expansion_reference_02.html)
 - [T4 reference comparison and prompting notes](validation/t4-comparison-02.md)
 - [T5 bootstrap uncertainty and conditional hypotheses](outputs/section05_t5_hypotheses_ai_02.ipynb) and [comparison notes](validation/t5-comparison-02.md)
+- [T6 mean and individual prediction intervals](outputs/section05_t6_intervals_ai_02.ipynb) and [comparison notes](validation/t6-comparison-02.md)
 
 The rehearsal uses GPT-6-Sol through the ChatGPT subscription in nbinlineai Learning mode. To use the same ten-line hint limit, open **Configure AI → Defaults → Edit style instructions → Learning** and paste the [saved Learning instructions](prompts/learning-style-10-lines.txt). JupyterLab saves this text in your user settings.
 

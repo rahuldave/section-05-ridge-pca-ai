@@ -1,0 +1,284 @@
+{
+  "notebook": "notebooks/section05_t6_intervals_ai_02.ipynb",
+  "backend": "openai_codex_subscription",
+  "model": "gpt-6-sol",
+  "response_style": "learning",
+  "hint_ceiling_lines": 10,
+  "tutor_role": "Code, syntax, and implementation checks; no statistical explanation or interpretation requested",
+  "learner_opening": [
+    {
+      "id": "16df0011",
+      "source": "# T6. Intervals for a mean and an individual outcome\n\nI will ask the AI for short code hints and debugging help. The statistical explanations and the interpretation of the output are my own.\n\nI have two targets in mind for the same patient's predictors. One is the average outcome I would estimate at those inputs. The other is the outcome I might observe for that patient. Repeating the fit can show how the estimated mean moves. For an individual outcome, I also need room for variation around that mean.\n\nI will start with the first saved development fold so the patients I check later are held out of the fit. I need to read the training and held-out row positions before I write any resampling code."
+    }
+  ],
+  "learner_synthesis": [
+    {
+      "id": "7ca17027-8e7a-4806-8733-07c954014f60",
+      "title": "My plan after checking the rows",
+      "source": "### My plan after checking the rows\n\nThe split-check cell reports 264 training patients, 67 held-out patients, and ten predictors. Row 330 is the first held-out input. I will keep that existing patient's predictors fixed for the first illustration and resample only the 264 training pairs. A fresh training-only fit will define the interval calculations.\n\nI treat linear regression as a working model for the conditional mean. Repeating its fit can show uncertainty in the estimated mean at that fixed input. An individual outcome also varies around its mean, so I will need a separate source of outcome variation. I will keep the 67 held-out outcomes out of fitting and out of the residual pool used to construct the intervals."
+    },
+    {
+      "id": "8d90975a-de99-40e0-9494-262d609d77d8",
+      "title": "My first refit and why I will refactor",
+      "source": "### My first refit and why I will refactor\n\nThe first two prediction cells keep row 330's input fixed while changing the fitted training sample. The prediction moves from 172.296 to 165.282. The draw contains 163 distinct patients among 264 sampled rows, and the scaler is refitted on those rows. I read that movement as fit sensitivity, not as a draw of a new individual outcome. One refit is not enough to estimate an uncertainty range.\n\nI will now put the repeated fitting and prediction steps in a helper. It will accept training-row positions and a fixed input frame. Returning a prediction vector will let the same code serve row 330 and all 67 held-out inputs without changing their order. I will first check that the helper reproduces `first_bootstrap_prediction` exactly."
+    },
+    {
+      "id": "2637e4b8-a2b9-45e2-9840-99c6baab2023",
+      "title": "What my first interval leaves out",
+      "source": "### What my first interval leaves out\n\nThe `mean_interval_frame` row for patient 330 is [149.769, 192.076], with width 42.308. The earlier draw matrix has fitted-mean SD 11.071. Those numbers come entirely from changing the training sample while holding the patient's inputs fixed. I have not yet added variation in an individual outcome around its mean.\n\nFor the next construction, I will use the working relation outcome = mean response + new error. I will estimate an error pool from the 264 training residuals and center it so the added errors do not shift the fitted mean. The 67 held-out outcomes will remain outside that construction.\n\nPooling residuals treats the new error distribution as comparable across inputs. It needs a useful mean model and roughly similar error behavior; it does not require a Gaussian-shaped pool. Residuals from a fitted model can also understate noise because the same data estimated the model. I will inspect their spread before treating the resulting interval as an approximate prediction interval, and I will not assume nominal conditional coverage from the construction alone."
+    },
+    {
+      "id": "6c1dc31c-2cb2-4a27-8f43-e08b03cef36e",
+      "title": "What the residual check changes for me",
+      "source": "### What the residual check changes for me\n\nThe residual summary gives pooled SD 54.281, compared with fitted-mean SD 11.071 for row 330. The binned table and Figure 1 show residual SDs of 32.665, 57.382, 59.774, and 59.358, with 66 training patients in each bin. One pooled spread does not describe those groups equally well. The pattern could reflect changing noise, mean-model error, or sampling variation; a training-residual plot does not identify which explanation is correct.\n\nI will keep pooled residual resampling as an approximate illustration and carry that limitation into the held-out check. It may not give the same conditional inclusion rate at every input. I am fixing this construction before using the held-out outcomes to assess it.\n\nI will add independently sampled centered residuals to the existing fitted-mean draws, using a separate saved random seed. The resulting draws include both fit variation and added outcome variation. The narrow fitted-mean distribution will remain available so I can show exactly which source of spread was added."
+    },
+    {
+      "id": "d1bab3d5-e7c8-401b-b949-b4c39b0cc27c",
+      "title": "What was added to the uncertainty",
+      "source": "### What was added to the uncertainty\n\nThe `fixed_input_comparison` table widens row 330's interval from 42.308 to 209.934 points after residual augmentation. Its draw SD rises from 11.071 to 57.037. The input row stayed the same, and the added array contains draws from the centered training residual pool. The wider distribution therefore has an explicit additional source of variation.\n\nI want to check that increase numerically before plotting it. For finite arrays, Var(M + E) = Var(M) + Var(E) + 2 Cov(M, E), using the same sample-variance convention. The sampling streams were separate, so their covariance should be near zero on average, but a finite simulation need not give exactly zero. I will calculate all four terms for the first patient column."
+    },
+    {
+      "id": "afbdb9e4-8015-4522-ac72-d5cc6f37a1f2",
+      "title": "What I can check with held-out outcomes",
+      "source": "### What I can check with held-out outcomes\n\nThe `variance_check` cell verifies 122.562 + 3105.852 + 24.829 = 3253.242 for row 330. The sampled-error term dominates the fitted-mean term, and Figure 2 shows the corresponding increase in spread on identical scales. The finite covariance term is small but was included in the arithmetic.\n\nI have now fixed both interval constructions using training data. The next check will compare the individual-outcome intervals with the 67 held-out outcomes. Their inclusion fraction is an empirical check for individual predictions on this fold, not a guarantee of 95% coverage elsewhere or at every input.\n\nI cannot check mean-response interval coverage against those outcomes. The conditional mean is unobserved, and each actual outcome also contains individual variation. Points outside the mean band would not by themselves show a failure of mean coverage. I will compare interval widths for both targets and report observed-outcome inclusion only for the prediction intervals, preserving the held-out row order in every array."
+    },
+    {
+      "id": "09559e2b-fddd-428c-9eb9-d7282ccdb0d0",
+      "title": "What the held-out result does and does not establish",
+      "source": "### What the held-out result does and does not establish\n\nThe evaluation cell gives 63/67 = 0.9403 observed outcomes inside the prediction intervals. One patient changes that fraction by about 1/67 = 0.0149, so this single fold cannot establish a precise 95% inclusion rate. The median widths are 41.113 for the mean intervals and 204.569 for the prediction intervals.\n\nFor row 330, the observed outcome is 244. It lies above the mean interval's upper endpoint of 192.076 but inside the prediction interval ending at 273.460. I read that as a distinction between targets, not as evidence about coverage of the unknown mean response.\n\nThe earlier training bins had different residual spreads. An overall inclusion fraction could hide uneven behavior across fitted-value ranges. I will therefore describe inclusion within bins defined from the training fitted values. I will keep the interval recipe fixed and treat the small groups as a diagnostic, not as proof of conditional coverage."
+    },
+    {
+      "id": "ea523a51-c37f-4fb6-9945-01b6d0442592",
+      "title": "How I will present the held-out check",
+      "source": "### How I will present the held-out check\n\nThe subgroup table has one missed outcome in each range, with group sizes 12, 22, 19, and 14. The inclusion fractions therefore range from 11/12 to 21/22. Those small counts do not resolve conditional calibration, even though the overall fraction is near 0.95. The earlier residual-spread concern remains a limitation.\n\nI will show all 67 held-out outcomes and both interval bands together. Ordering patients by their training-fit prediction will make the display readable, but that horizontal order is a rank of patients, not time or a predictor-response curve. I will sort the single evaluation frame so outcomes, means, bounds, and inclusion flags stay attached to the same patients."
+    }
+  ],
+  "exchanges": [
+    {
+      "question_id": "t6-question-001",
+      "question": "For this notebook, give code, syntax, and debugging hints only; I will write the statistical explanations. Show a short pandas snippet that uses CV_SPLITS[0] to select aligned training and held-out rows from X_dev and y_dev.",
+      "answer_id": "f1de2051-1572-4cbc-9e02-2f036a15e40e",
+      "answer": "```python\ntrain_pos, heldout_pos = CV_SPLITS[0]\nX_train, y_train = X_dev.iloc[train_pos], y_dev.iloc[train_pos]\nX_heldout, y_heldout = X_dev.iloc[heldout_pos], y_dev.iloc[heldout_pos]\n```\n\nWhy is `.iloc` the right choice for these saved positions? Check that each `X`/`y` pair has matching indexes before resampling.",
+      "learner_follow_through": [
+        {
+          "id": "e1af3dfa-c417-4f1f-b3c1-4f765430027f",
+          "cell_type": "code",
+          "source": "train_pos, heldout_pos = CV_SPLITS[0]\nX_train, y_train = X_dev.iloc[train_pos].copy(), y_dev.iloc[train_pos].copy()\nX_heldout, y_heldout = X_dev.iloc[heldout_pos].copy(), y_dev.iloc[heldout_pos].copy()\nassert X_train.index.equals(y_train.index) and X_heldout.index.equals(y_heldout.index)\nassert set(X_train.index).isdisjoint(X_heldout.index)\ndisplay(pd.Series({\"Training patients\": len(X_train), \"Held-out patients\": len(X_heldout),\n    \"Predictors\": X_train.shape[1], \"First held-out row ID\": X_heldout.index[0]}))"
+        },
+        {
+          "id": "7ca17027-8e7a-4806-8733-07c954014f60",
+          "cell_type": "markdown",
+          "source": "### My plan after checking the rows\n\nThe split-check cell reports 264 training patients, 67 held-out patients, and ten predictors. Row 330 is the first held-out input. I will keep that existing patient's predictors fixed for the first illustration and resample only the 264 training pairs. A fresh training-only fit will define the interval calculations.\n\nI treat linear regression as a working model for the conditional mean. Repeating its fit can show uncertainty in the estimated mean at that fixed input. An individual outcome also varies around its mean, so I will need a separate source of outcome variation. I will keep the 67 held-out outcomes out of fitting and out of the residual pool used to construct the intervals."
+        }
+      ]
+    },
+    {
+      "question_id": "1c4d258b-b23f-434e-8c1b-78569a862c5c",
+      "question": "Give a short code hint to fit make_regression(LinearRegression()) on X_train and y_train, then predict the first held-out row while keeping a two-dimensional DataFrame.",
+      "answer_id": "ea00b7b0-4c0f-4d82-bcc0-7f75dda462ac",
+      "answer": "```python\nfit = make_regression(LinearRegression()).fit(X_train, y_train)\nfirst_input = X_heldout.iloc[[0]]  # double brackets preserve a DataFrame\nprediction = fit.predict(first_input)\n```\n\nWhat shapes do `first_input` and `prediction` have?",
+      "learner_follow_through": [
+        {
+          "id": "583ab636-3828-4412-9093-ad268fa05a2a",
+          "cell_type": "code",
+          "source": "training_fit = make_regression(LinearRegression()).fit(X_train, y_train)\nfixed_input = X_heldout.iloc[[0]].copy()\nfirst_prediction = training_fit.predict(fixed_input)\nprint(\"Fixed-input and prediction shapes:\", fixed_input.shape, first_prediction.shape)\nprint(\"Row ID:\", fixed_input.index[0], \"; training-fit prediction:\", first_prediction[0])\nprint(\"Scaler training rows:\", training_fit.named_steps[\"scale\"].n_samples_seen_)\nassert training_fit.named_steps[\"scale\"].n_samples_seen_ == len(X_train)\nnp.testing.assert_allclose(training_fit.named_steps[\"scale\"].mean_, X_train.mean().to_numpy())"
+        }
+      ]
+    },
+    {
+      "question_id": "8c388c0f-428a-498c-81b6-d99cba6ba44b",
+      "question": "Give a NumPy snippet for one bootstrap draw of training-row positions using SEEDS[\"bootstrap\"]. I will use the same positions for X_train and y_train.",
+      "answer_id": "68c19aeb-0ca5-4bdd-946d-3de6e4859568",
+      "answer": "```python\nrng = np.random.default_rng(SEEDS[\"bootstrap\"])\ndraw_pos = rng.integers(0, len(X_train), size=len(X_train))\n```\n\n`draw_pos` contains training-row positions sampled with replacement. Which pandas indexer will let you apply those same positions to both `X_train` and `y_train`?",
+      "learner_follow_through": [
+        {
+          "id": "7523deb0-7076-44ae-b1dd-9716d1e70ff8",
+          "cell_type": "code",
+          "source": "bootstrap_rng = np.random.default_rng(SEEDS[\"bootstrap\"])\nfirst_draw_positions = bootstrap_rng.integers(0, len(X_train), size=len(X_train))\nfirst_bootstrap_fit = make_regression(LinearRegression()).fit(\n    X_train.iloc[first_draw_positions], y_train.iloc[first_draw_positions])\nfirst_bootstrap_prediction = first_bootstrap_fit.predict(fixed_input)\nprint(\"First bootstrap prediction for row 330:\", first_bootstrap_prediction[0])\nprint(\"Unique training patients in the draw:\", len(np.unique(first_draw_positions)))\nprint(\"Resampled scaler count:\", first_bootstrap_fit.named_steps[\"scale\"].n_samples_seen_)\nnp.testing.assert_allclose(first_bootstrap_fit.named_steps[\"scale\"].mean_, X_train.iloc[first_draw_positions].mean().to_numpy())"
+        },
+        {
+          "id": "8d90975a-de99-40e0-9494-262d609d77d8",
+          "cell_type": "markdown",
+          "source": "### My first refit and why I will refactor\n\nThe first two prediction cells keep row 330's input fixed while changing the fitted training sample. The prediction moves from 172.296 to 165.282. The draw contains 163 distinct patients among 264 sampled rows, and the scaler is refitted on those rows. I read that movement as fit sensitivity, not as a draw of a new individual outcome. One refit is not enough to estimate an uncertainty range.\n\nI will now put the repeated fitting and prediction steps in a helper. It will accept training-row positions and a fixed input frame. Returning a prediction vector will let the same code serve row 330 and all 67 held-out inputs without changing their order. I will first check that the helper reproduces `first_bootstrap_prediction` exactly."
+        },
+        {
+          "id": "cf61990c-8d89-4f78-afb3-c7bdd5b67e02",
+          "cell_type": "code",
+          "source": "def predict_from_training_draw(draw_positions: np.ndarray, inputs: pd.DataFrame):\n    \"\"\"Refit on a matched training draw, then predict the supplied fixed rows in order.\"\"\"\n    sample_X, sample_y = X_train.iloc[draw_positions], y_train.iloc[draw_positions]\n    assert sample_X.index.equals(sample_y.index)\n    assert inputs.columns.tolist() == FEATURES\n    fitted = make_regression(LinearRegression()).fit(sample_X, sample_y)\n    return fitted.predict(inputs), fitted\n\nhelper_first_prediction, helper_first_fit = predict_from_training_draw(first_draw_positions, fixed_input)\nnp.testing.assert_allclose(helper_first_prediction, first_bootstrap_prediction, atol=1e-12, rtol=1e-12)\nprint(\"Refactor prediction difference:\", np.max(np.abs(helper_first_prediction - first_bootstrap_prediction)))"
+        }
+      ]
+    },
+    {
+      "question_id": "57fdfe3d-74d8-489e-87b5-aacdf1bd56bd",
+      "question": "My helper returns a prediction vector and a fitted pipeline. Give a short code hint for stacking repeated prediction vectors for X_heldout into a B-by-67 NumPy array.",
+      "answer_id": "62247cea-1cac-4b2d-93c4-515bbd07e3dd",
+      "answer": "Use the existing `bootstrap_rng` and helper; keep only the prediction vector from each call:\n\n```python\nB = 500\npredictions = np.stack([\n    predict_from_training_draw(\n        bootstrap_rng.integers(0, len(X_train), size=len(X_train)), X_heldout\n    )[0]\n    for _ in range(B)\n])\nprint(predictions.shape)\n```\n\nDoes the printed shape match `(B, len(X_heldout))`? Each column should retain the corresponding held-out row’s position.",
+      "learner_follow_through": [
+        {
+          "id": "f597923d-a8e7-4c07-8201-cece82339153",
+          "cell_type": "code",
+          "source": "B = 500\nbootstrap_rng = np.random.default_rng(SEEDS[\"bootstrap\"])\nbootstrap_draw_positions = bootstrap_rng.integers(0, len(X_train), size=(B, len(X_train)))\nbootstrap_runs = [predict_from_training_draw(draw_positions, X_heldout)\n    for draw_positions in bootstrap_draw_positions]\nmean_draws = np.stack([run[0] for run in bootstrap_runs])\nbootstrap_fits = [run[1] for run in bootstrap_runs]\nassert mean_draws.shape == (B, len(X_heldout))\nnp.testing.assert_array_equal(bootstrap_draw_positions[0], first_draw_positions)\nnp.testing.assert_allclose(mean_draws[0, 0], first_bootstrap_prediction[0], atol=1e-10, rtol=1e-12)\nprint(\"Prediction matrix shape:\", mean_draws.shape)\nprint(\"Row 330 fitted-mean draws, mean and SD:\", mean_draws[:, 0].mean(), mean_draws[:, 0].std(ddof=1))"
+        }
+      ]
+    },
+    {
+      "question_id": "85786861-91fc-4991-90d4-8955d6bdb57b",
+      "question": "mean_draws has 500 rows of refits and 67 patient columns. Which np.quantile call returns the 0.025 and 0.975 quantiles separately for each column?",
+      "answer_id": "bf548bee-a900-4bd8-83bd-d4577d62589d",
+      "answer": "```python\nmean_limits = np.quantile(mean_draws, [0.025, 0.975], axis=0)\n```\n\nDoes `mean_limits.shape` equal `(2, 67)`? Which row contains the lower limits?",
+      "learner_follow_through": [
+        {
+          "id": "7b51f1a7-9ee7-4edb-9ffa-4da883225203",
+          "cell_type": "code",
+          "source": "mean_limits = np.quantile(mean_draws, [0.025, 0.975], axis=0)\nassert mean_limits.shape == (2, len(X_heldout))\nmean_interval_frame = pd.DataFrame({\"Lower\": mean_limits[0], \"Upper\": mean_limits[1]}, index=X_heldout.index)\nmean_interval_frame[\"Width\"] = mean_interval_frame.Upper - mean_interval_frame.Lower\nprint(\"Quantile matrix shape:\", mean_limits.shape)\ndisplay(mean_interval_frame.loc[fixed_input.index].round(3))"
+        },
+        {
+          "id": "2637e4b8-a2b9-45e2-9840-99c6baab2023",
+          "cell_type": "markdown",
+          "source": "### What my first interval leaves out\n\nThe `mean_interval_frame` row for patient 330 is [149.769, 192.076], with width 42.308. The earlier draw matrix has fitted-mean SD 11.071. Those numbers come entirely from changing the training sample while holding the patient's inputs fixed. I have not yet added variation in an individual outcome around its mean.\n\nFor the next construction, I will use the working relation outcome = mean response + new error. I will estimate an error pool from the 264 training residuals and center it so the added errors do not shift the fitted mean. The 67 held-out outcomes will remain outside that construction.\n\nPooling residuals treats the new error distribution as comparable across inputs. It needs a useful mean model and roughly similar error behavior; it does not require a Gaussian-shaped pool. Residuals from a fitted model can also understate noise because the same data estimated the model. I will inspect their spread before treating the resulting interval as an approximate prediction interval, and I will not assume nominal conditional coverage from the construction alone."
+        }
+      ]
+    },
+    {
+      "question_id": "07ac6c74-c70a-4093-a9a5-0c6227dbc7c9",
+      "question": "Give code only for training fitted values, residuals, and a centered NumPy residual_pool using training_fit, X_train, and y_train.",
+      "answer_id": "202fd8b7-d474-4d00-bfcd-d6f7529ad455",
+      "answer": "```python\ntraining_fitted = training_fit.predict(X_train)\ntraining_residuals = y_train.to_numpy() - training_fitted\nresidual_pool = training_residuals - training_residuals.mean()\n```",
+      "learner_follow_through": [
+        {
+          "id": "cb3d33a7-4e47-4641-9651-4f63cc7fc7ff",
+          "cell_type": "code",
+          "source": "training_fitted = training_fit.predict(X_train)\ntraining_residuals = y_train.to_numpy() - training_fitted\nresidual_pool = training_residuals - training_residuals.mean()\nassert len(residual_pool) == len(X_train)\ndisplay(pd.Series({\"Training residual count\": len(residual_pool),\n    \"Residual-pool mean\": residual_pool.mean(), \"Training residual SD\": residual_pool.std(ddof=1),\n    \"Smallest residual\": residual_pool.min(), \"Largest residual\": residual_pool.max()}).round(4))"
+        }
+      ]
+    },
+    {
+      "question_id": "5b55aa34-3c64-4fe0-ae05-b9841dc1f2b4",
+      "question": "Show a short pandas hint to put training_fitted into four equal-count bins and report each bin's row count, mean fitted value, and residual standard deviation.",
+      "answer_id": "03f34d58-8f6b-4978-8794-40f635a88d28",
+      "answer": "```python\nresidual_check = pd.DataFrame({\n    \"fitted\": training_fitted,\n    \"residual\": training_residuals,\n    \"bin\": pd.qcut(training_fitted, q=4),\n})\nresidual_check.groupby(\"bin\", observed=True).agg(\n    count=(\"residual\", \"size\"),\n    mean_fitted=(\"fitted\", \"mean\"),\n    residual_sd=(\"residual\", \"std\"),\n)\n```\n\nAre the bin counts close to equal?",
+      "learner_follow_through": [
+        {
+          "id": "4c26c04f-74a1-4658-a932-6c8367ab8d32",
+          "cell_type": "code",
+          "source": "residual_check = pd.DataFrame({\"fitted\": training_fitted, \"residual\": residual_pool,\n    \"bin\": pd.qcut(training_fitted, q=4)}, index=X_train.index)\nresidual_bin_summary = residual_check.groupby(\"bin\", observed=True).agg(\n    count=(\"residual\", \"size\"), mean_fitted=(\"fitted\", \"mean\"), residual_sd=(\"residual\", \"std\"))\ndisplay(residual_bin_summary.round(3))\nassert residual_bin_summary[\"count\"].sum() == len(X_train)"
+        },
+        {
+          "id": "123c6767-5da2-4ae0-92e7-c249063f5ef0",
+          "cell_type": "code",
+          "source": "fig, axes = plt.subplots(1, 2, figsize=(12, 4.5))\naxes[0].scatter(training_fitted, residual_pool, s=18, alpha=0.55, color=\"#326C96\")\naxes[0].axhline(0, color=\"black\", linewidth=0.8)\naxes[0].set(xlabel=\"Training-fit prediction\", ylabel=\"Centered training residual\", title=\"Residuals from the training fit\")\naxes[1].plot(residual_bin_summary.mean_fitted, residual_bin_summary.residual_sd, marker=\"o\", color=\"#BA6130\")\naxes[1].axhline(residual_pool.std(ddof=1), color=\"black\", linestyle=\"--\", label=\"Pooled residual SD\")\nfor _, row in residual_bin_summary.iterrows():\n    axes[1].annotate(f\"n={int(row[\"count\"])}\", (row.mean_fitted, row.residual_sd), xytext=(0, 8), textcoords=\"offset points\", ha=\"center\", fontsize=8)\naxes[1].set(xlabel=\"Mean fitted value in bin\", ylabel=\"Residual SD within bin\", ylim=(0, 75),\n    title=\"Four equal-count training bins\")\naxes[1].legend(fontsize=8)\nfig.suptitle(\"A training-data check before pooling residuals\")\nfig.tight_layout()\nplt.show()"
+        },
+        {
+          "id": "6c1dc31c-2cb2-4a27-8f43-e08b03cef36e",
+          "cell_type": "markdown",
+          "source": "### What the residual check changes for me\n\nThe residual summary gives pooled SD 54.281, compared with fitted-mean SD 11.071 for row 330. The binned table and Figure 1 show residual SDs of 32.665, 57.382, 59.774, and 59.358, with 66 training patients in each bin. One pooled spread does not describe those groups equally well. The pattern could reflect changing noise, mean-model error, or sampling variation; a training-residual plot does not identify which explanation is correct.\n\nI will keep pooled residual resampling as an approximate illustration and carry that limitation into the held-out check. It may not give the same conditional inclusion rate at every input. I am fixing this construction before using the held-out outcomes to assess it.\n\nI will add independently sampled centered residuals to the existing fitted-mean draws, using a separate saved random seed. The resulting draws include both fit variation and added outcome variation. The narrow fitted-mean distribution will remain available so I can show exactly which source of spread was added."
+        }
+      ]
+    },
+    {
+      "question_id": "e7067478-b382-455b-b2f5-7874d15d84b1",
+      "question": "Give a short NumPy hint to sample residual_pool with replacement into an array matching mean_draws.shape, using SEEDS[\"simulation\"], then add the two arrays elementwise.",
+      "answer_id": "45a97d5b-45bf-42e4-917f-ea612cfb3666",
+      "answer": "```python\nresidual_rng = np.random.default_rng(SEEDS[\"simulation\"])\nerror_draws = residual_rng.choice(residual_pool, size=mean_draws.shape, replace=True)\nindividual_draws = mean_draws + error_draws\n```\n\nWhat shape should `individual_draws` have? Check that it matches `mean_draws.shape`. ",
+      "learner_follow_through": [
+        {
+          "id": "682ea0e1-718a-4bf5-b64e-8b3cbd9ff4b7",
+          "cell_type": "code",
+          "source": "residual_rng = np.random.default_rng(SEEDS[\"simulation\"])\nerror_draws = residual_rng.choice(residual_pool, size=mean_draws.shape, replace=True)\nindividual_draws = mean_draws + error_draws\nassert individual_draws.shape == error_draws.shape == mean_draws.shape\nnp.testing.assert_allclose(individual_draws - mean_draws, error_draws, atol=1e-12)\nindividual_limits = np.quantile(individual_draws, [0.025, 0.975], axis=0)\nindividual_interval_frame = pd.DataFrame({\"Lower\": individual_limits[0], \"Upper\": individual_limits[1]}, index=X_heldout.index)\nindividual_interval_frame[\"Width\"] = individual_interval_frame.Upper - individual_interval_frame.Lower\nfixed_input_comparison = pd.DataFrame({\"Lower\": [mean_limits[0, 0], individual_limits[0, 0]],\n    \"Upper\": [mean_limits[1, 0], individual_limits[1, 0]],\n    \"Width\": [mean_interval_frame.Width.iloc[0], individual_interval_frame.Width.iloc[0]],\n    \"Draw SD\": [mean_draws[:, 0].std(ddof=1), individual_draws[:, 0].std(ddof=1)]},\n    index=[\"Fitted mean at row 330\", \"Individual outcome at row 330\"])\ndisplay(fixed_input_comparison.round(3))"
+        },
+        {
+          "id": "d1bab3d5-e7c8-401b-b949-b4c39b0cc27c",
+          "cell_type": "markdown",
+          "source": "### What was added to the uncertainty\n\nThe `fixed_input_comparison` table widens row 330's interval from 42.308 to 209.934 points after residual augmentation. Its draw SD rises from 11.071 to 57.037. The input row stayed the same, and the added array contains draws from the centered training residual pool. The wider distribution therefore has an explicit additional source of variation.\n\nI want to check that increase numerically before plotting it. For finite arrays, Var(M + E) = Var(M) + Var(E) + 2 Cov(M, E), using the same sample-variance convention. The sampling streams were separate, so their covariance should be near zero on average, but a finite simulation need not give exactly zero. I will calculate all four terms for the first patient column."
+        }
+      ]
+    },
+    {
+      "question_id": "53372d38-9631-4988-a55e-884cb1c3f6d6",
+      "question": "For the one-dimensional arrays mean_draws[:, 0] and error_draws[:, 0], give a short NumPy hint for both sample variances and their covariance using ddof=1.",
+      "answer_id": "3ef7822d-33a1-4f3c-a079-901cfd3dfaa4",
+      "answer": "```python\nm = mean_draws[:, 0]\ne = error_draws[:, 0]\nvar_m, var_e = np.var(m, ddof=1), np.var(e, ddof=1)\ncov_me = np.cov(m, e, ddof=1)[0, 1]\n```\n\nHow would you use these three values to check the variance of `individual_draws[:, 0]`? (Note that `np.cov` uses `ddof=1` by default.)",
+      "learner_follow_through": [
+        {
+          "id": "7e9d6940-3df1-4e15-a8f7-54017375b5cd",
+          "cell_type": "code",
+          "source": "m, e = mean_draws[:, 0], error_draws[:, 0]\nvar_m, var_e = np.var(m, ddof=1), np.var(e, ddof=1)\ncov_me = np.cov(m, e, ddof=1)[0, 1]\nvar_individual = np.var(individual_draws[:, 0], ddof=1)\nvariance_identity = var_m + var_e + 2 * cov_me\nnp.testing.assert_allclose(var_individual, variance_identity, atol=1e-10, rtol=1e-12)\nvariance_check = pd.Series({\"Fitted-mean variance\": var_m, \"Sampled-error variance\": var_e,\n    \"Twice sample covariance\": 2 * cov_me, \"Sum of terms\": variance_identity,\n    \"Individual-draw variance\": var_individual})\ndisplay(variance_check.round(4))"
+        },
+        {
+          "id": "fe5507a9-b769-4960-8745-baff03c1e8da",
+          "cell_type": "code",
+          "source": "common_bins = np.linspace(min(mean_draws[:, 0].min(), individual_draws[:, 0].min()),\n    max(mean_draws[:, 0].max(), individual_draws[:, 0].max()), 45)\nfig, axes = plt.subplots(1, 2, figsize=(12, 4.5), sharex=True, sharey=True)\nfor ax, values, limits, title, color in [\n    (axes[0], mean_draws[:, 0], mean_limits[:, 0], \"Refitted means\", \"#326C96\"),\n    (axes[1], individual_draws[:, 0], individual_limits[:, 0], \"Residual-augmented outcomes\", \"#BA6130\")]:\n    ax.hist(values, bins=common_bins, color=color, alpha=0.75)\n    ax.axvline(first_prediction[0], color=\"black\", label=\"Training-fit prediction\")\n    for endpoint_number, endpoint in enumerate(limits):\n        ax.axvline(endpoint, color=color, linestyle=\"--\", linewidth=2, label=\"95% percentile endpoints\" if endpoint_number == 0 else None)\n    ax.set(title=title, xlabel=\"Disease-progression points\")\n    ax.legend(fontsize=8)\naxes[0].set_ylabel(\"Draws, with identical bins and scales\")\nfig.suptitle(\"Existing held-out row 330: two targets at the same input\")\nfig.tight_layout()\nplt.show()"
+        },
+        {
+          "id": "afbdb9e4-8015-4522-ac72-d5cc6f37a1f2",
+          "cell_type": "markdown",
+          "source": "### What I can check with held-out outcomes\n\nThe `variance_check` cell verifies 122.562 + 3105.852 + 24.829 = 3253.242 for row 330. The sampled-error term dominates the fitted-mean term, and Figure 2 shows the corresponding increase in spread on identical scales. The finite covariance term is small but was included in the arithmetic.\n\nI have now fixed both interval constructions using training data. The next check will compare the individual-outcome intervals with the 67 held-out outcomes. Their inclusion fraction is an empirical check for individual predictions on this fold, not a guarantee of 95% coverage elsewhere or at every input.\n\nI cannot check mean-response interval coverage against those outcomes. The conditional mean is unobserved, and each actual outcome also contains individual variation. Points outside the mean band would not by themselves show a failure of mean coverage. I will compare interval widths for both targets and report observed-outcome inclusion only for the prediction intervals, preserving the held-out row order in every array."
+        }
+      ]
+    },
+    {
+      "question_id": "25a9d7b1-b438-45a6-acea-a820a3611e48",
+      "question": "individual_limits has shape (2, 67), and y_heldout has the matching row order. Give a NumPy Boolean mask for lower <= outcome <= upper for each patient.",
+      "answer_id": "29ba207a-5ffa-41dc-bb14-9daea6bbd6c0",
+      "answer": "```python\noutcomes = y_heldout.to_numpy()\ninside = (individual_limits[0] <= outcomes) & (outcomes <= individual_limits[1])\n```\n\nDoes `inside.shape` equal `(67,)`? Each Boolean should correspond to one held-out patient.",
+      "learner_follow_through": [
+        {
+          "id": "1e9fe4c4-c8fa-4839-8604-97b24eeefc98",
+          "cell_type": "code",
+          "source": "assert X_heldout.index.equals(y_heldout.index)\noutcomes = y_heldout.to_numpy()\nindividual_inside = (individual_limits[0] <= outcomes) & (outcomes <= individual_limits[1])\nassert individual_inside.shape == (len(X_heldout),)\nevaluation_frame = pd.DataFrame({\"Training-fit prediction\": training_fit.predict(X_heldout),\n    \"Observed outcome\": outcomes, \"Mean lower\": mean_limits[0], \"Mean upper\": mean_limits[1],\n    \"Individual lower\": individual_limits[0], \"Individual upper\": individual_limits[1],\n    \"Inside individual interval\": individual_inside}, index=X_heldout.index)\ninclusion_count = int(individual_inside.sum())\ninclusion_fraction = float(individual_inside.mean())\ndisplay(pd.Series({\"Held-out patients\": len(X_heldout), \"Observed outcomes inside prediction intervals\": inclusion_count,\n    \"Empirical outcome inclusion fraction\": inclusion_fraction,\n    \"Median mean-interval width\": mean_interval_frame.Width.median(),\n    \"Median prediction-interval width\": individual_interval_frame.Width.median()}).round(4))\ndisplay(evaluation_frame.loc[fixed_input.index].round(3))"
+        },
+        {
+          "id": "09559e2b-fddd-428c-9eb9-d7282ccdb0d0",
+          "cell_type": "markdown",
+          "source": "### What the held-out result does and does not establish\n\nThe evaluation cell gives 63/67 = 0.9403 observed outcomes inside the prediction intervals. One patient changes that fraction by about 1/67 = 0.0149, so this single fold cannot establish a precise 95% inclusion rate. The median widths are 41.113 for the mean intervals and 204.569 for the prediction intervals.\n\nFor row 330, the observed outcome is 244. It lies above the mean interval's upper endpoint of 192.076 but inside the prediction interval ending at 273.460. I read that as a distinction between targets, not as evidence about coverage of the unknown mean response.\n\nThe earlier training bins had different residual spreads. An overall inclusion fraction could hide uneven behavior across fitted-value ranges. I will therefore describe inclusion within bins defined from the training fitted values. I will keep the interval recipe fixed and treat the small groups as a diagnostic, not as proof of conditional coverage."
+        }
+      ]
+    },
+    {
+      "question_id": "0a47edf9-4b31-43e3-87f5-0a17237f6493",
+      "question": "Give a pandas code hint to reuse quartile edges from training_fitted for pd.cut on held-out predictions, with the outer bins covering values beyond the training range.",
+      "answer_id": "a46ed5cc-3c9e-4b70-9868-4dd5a79a5f95",
+      "answer": "```python\nedges = np.quantile(training_fitted, [0.25, 0.50, 0.75])\nbin_edges = np.r_[-np.inf, edges, np.inf]\nheldout_bins = pd.cut(training_fit.predict(X_heldout), bins=bin_edges)\n```\n\nWhy use the *training* quartiles rather than recomputing them from held-out predictions? Check that `len(heldout_bins) == len(X_heldout)`. ",
+      "learner_follow_through": [
+        {
+          "id": "506e47fe-2bf3-4e47-b108-1718e9f713de",
+          "cell_type": "code",
+          "source": "training_quartiles = np.quantile(training_fitted, [0.25, 0.50, 0.75])\ntraining_bin_edges = np.r_[-np.inf, training_quartiles, np.inf]\nevaluation_frame[\"Training-defined bin\"] = pd.cut(evaluation_frame[\"Training-fit prediction\"], bins=training_bin_edges)\nassert evaluation_frame[\"Training-defined bin\"].notna().all()\nheldout_bin_summary = evaluation_frame.groupby(\"Training-defined bin\", observed=False).agg(\n    count=(\"Inside individual interval\", \"size\"), included=(\"Inside individual interval\", \"sum\"))\nheldout_bin_summary[\"Inclusion fraction\"] = heldout_bin_summary.included / heldout_bin_summary[\"count\"]\nheldout_bin_summary[\"Training residual SD\"] = residual_bin_summary.residual_sd.to_numpy()\nassert heldout_bin_summary[\"count\"].sum() == len(X_heldout)\ndisplay(heldout_bin_summary.round(3))"
+        },
+        {
+          "id": "ea523a51-c37f-4fb6-9945-01b6d0442592",
+          "cell_type": "markdown",
+          "source": "### How I will present the held-out check\n\nThe subgroup table has one missed outcome in each range, with group sizes 12, 22, 19, and 14. The inclusion fractions therefore range from 11/12 to 21/22. Those small counts do not resolve conditional calibration, even though the overall fraction is near 0.95. The earlier residual-spread concern remains a limitation.\n\nI will show all 67 held-out outcomes and both interval bands together. Ordering patients by their training-fit prediction will make the display readable, but that horizontal order is a rank of patients, not time or a predictor-response curve. I will sort the single evaluation frame so outcomes, means, bounds, and inclusion flags stay attached to the same patients."
+        }
+      ]
+    },
+    {
+      "question_id": "37824ded-c409-4d6f-9466-f20356a6c8f3",
+      "question": "Give a short pandas/NumPy hint to sort evaluation_frame by \"Training-fit prediction\" while preserving all columns together, then create plotting positions from 0 to 66.",
+      "answer_id": "25d5ee1c-41f6-4d1d-a0f9-47471b05cf73",
+      "answer": "```python\nplot_frame = evaluation_frame.sort_values(\"Training-fit prediction\")\nplot_positions = np.arange(len(plot_frame))\n```\n\nDoes `len(plot_positions)` equal 67, with positions 0 through 66? Use columns from `plot_frame` together so each outcome stays paired with its interval bounds.",
+      "learner_follow_through": [
+        {
+          "id": "d26b5bd8-497e-41c3-a433-9a35d3a5360a",
+          "cell_type": "code",
+          "source": "plot_frame = evaluation_frame.sort_values(\"Training-fit prediction\")\nplot_positions = np.arange(len(plot_frame))\nassert len(plot_positions) == len(X_heldout) and plot_positions[-1] == 66\nfig, ax = plt.subplots(figsize=(12, 5))\nax.fill_between(plot_positions, plot_frame[\"Individual lower\"], plot_frame[\"Individual upper\"],\n    color=\"#BA6130\", alpha=0.22, label=\"Individual-outcome intervals\")\nax.fill_between(plot_positions, plot_frame[\"Mean lower\"], plot_frame[\"Mean upper\"],\n    color=\"#326C96\", alpha=0.45, label=\"Mean-response intervals\")\nax.plot(plot_positions, plot_frame[\"Training-fit prediction\"], color=\"#326C96\", linewidth=1, label=\"Training-fit prediction\")\nax.scatter(plot_positions, plot_frame[\"Observed outcome\"], color=\"black\", s=18, alpha=0.75, label=\"Held-out outcomes\")\noutside = ~plot_frame[\"Inside individual interval\"].to_numpy()\nax.scatter(plot_positions[outside], plot_frame[\"Observed outcome\"].to_numpy()[outside],\n    color=\"#B21F32\", marker=\"x\", s=60, linewidth=2, label=\"Outside prediction interval\", zorder=5)\nax.set(xlabel=\"Held-out patients ordered by training-fit prediction\", ylabel=\"Disease-progression points\",\n    title=f\"Pointwise intervals: {inclusion_count} of {len(X_heldout)} observed outcomes inside prediction intervals\")\nax.legend(loc=\"upper left\", ncol=2, fontsize=8)\nfig.tight_layout()\nplt.show()"
+        },
+        {
+          "id": "8570f733-d444-4177-b26e-0f75e8033cf2",
+          "cell_type": "code",
+          "source": "report_summary = pd.DataFrame({\n    \"Row 330 interval\": [f\"[{mean_limits[0, 0]:.2f}, {mean_limits[1, 0]:.2f}]\",\n        f\"[{individual_limits[0, 0]:.2f}, {individual_limits[1, 0]:.2f}]\"],\n    \"Median width across 67 inputs\": [mean_interval_frame.Width.median(), individual_interval_frame.Width.median()],\n    \"Observed-outcome inclusion\": [\"Not an assessment of mean coverage\", f\"{inclusion_count}/{len(X_heldout)} ({100 * inclusion_fraction:.1f}%)\"]},\n    index=[\"Mean response\", \"Individual outcome\"])\ndisplay(report_summary.round(3))\nprint(\"Prediction interval wider at every current input:\", bool((individual_interval_frame.Width > mean_interval_frame.Width).all()))"
+        },
+        {
+          "id": "670342cf-ff51-49f4-a357-ba2ba92d76cd",
+          "cell_type": "code",
+          "source": "pd.testing.assert_frame_equal(X_train, X_dev.iloc[train_pos])\npd.testing.assert_series_equal(y_train, y_dev.iloc[train_pos])\nassert set(X_train.index).isdisjoint(X_heldout.index)\nassert mean_draws.shape == individual_draws.shape == error_draws.shape == (B, len(X_heldout))\nassert np.isfinite(mean_draws).all() and np.isfinite(individual_draws).all()\nassert all(fitted.named_steps[\"model\"].rank_ == len(FEATURES) for fitted in bootstrap_fits)\nassert all(fitted.named_steps[\"scale\"].n_samples_seen_ == len(X_train) for fitted in bootstrap_fits)\nassert np.isin(error_draws, residual_pool).all()\nnp.testing.assert_allclose(training_fit.predict(X_heldout), cv_result[\"estimator\"][0].predict(X_heldout), atol=1e-10, rtol=1e-12)\nassert int(heldout_bin_summary.included.sum()) == inclusion_count\nnp.testing.assert_allclose(var_individual, variance_identity, atol=1e-10, rtol=1e-12)\nprint(\"Training boundary, model rank, refactor, draw shapes, residual pool, and held-out alignment checked.\")"
+        },
+        {
+          "id": "0794b06b-20bc-4662-90e7-4b1d32328db8",
+          "cell_type": "markdown",
+          "source": "## My conclusion\n\nI kept two targets separate throughout. For existing row 330, the fitted-mean interval is [149.77, 192.08], while the residual-augmented individual-outcome interval is [63.53, 273.46]. Their widths are 42.31 and 209.93. The variance calculation shows where the extra spread came from. Adding outcome variation is a different operation from estimating the same mean more precisely.\n\nThe observed outcome at row 330 is 244. Its position outside the mean interval and inside the prediction interval does not assess coverage of the unknown mean. Across the held-out fold, 63 of 67 outcomes fall inside the prediction intervals. I can report that 94.0% empirical outcome inclusion and the median widths of 41.11 and 204.57, but I cannot claim exact or universal 95% coverage. Figure 3 joins pointwise intervals for display; it is not a simultaneous coverage statement for all patients.\n\nThe pooling assumption remains a limitation. Training residual SD is 32.66 in the lowest fitted-value quartile and about 57 to 60 in the other quartiles. The held-out groups are small and each misses one outcome. Neither result establishes a common conditional error distribution. A useful mean model, representative independent patients, and comparable errors across inputs would support this approximation; mean-model bias, changing noise, or fitted-residual shrinkage can weaken it.\n\nI used only the first fold's 264 training patients for all fitting and for the centered residual pool. Each of the 500 bootstrap fits refitted its scaler, and a separate random stream sampled the added residuals. The 67 held-out outcomes entered only after the interval construction was fixed. Finite simulation and a single held-out fold limit the evidence, and the reserved 111 test patients remain unused.\n\nThe first manual bootstrap prediction remains in the notebook. My later helper reproduced it with zero difference before I used it for all patient columns. Writing the statistical targets and limitations myself kept the tutor requests focused on small implementation tasks, such as indexing, quantile axes, array shapes, grouping, and row alignment. Those code checks support the calculation; they do not establish the statistical assumptions."
+        }
+      ]
+    }
+  ]
+}
