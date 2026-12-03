@@ -1787,6 +1787,20 @@ html[data-theme="atelier"]:where([data-color-mode="dark"]) {
 .slide [data-match-slot="1"] { --_htmpres-match-ink: var(--htmpres-match-1, var(--ink)); }
 .slide [data-match-slot="2"] { --_htmpres-match-ink: var(--htmpres-match-2, var(--ink)); }
 
+.slide table {
+  width: 100%;
+  margin-block: 1rem;
+  border-collapse: collapse;
+  font-size: calc(.76 * var(--htmpres-body-size, 1rem) * var(--htmpres-text-fit-scale, 1));
+}
+
+.slide :is(th, td) {
+  padding: .45em .65em;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
 .slide.code-walkthrough {
   --htmpres-code-size: min(20px, 4vw);
 }
@@ -3290,27 +3304,27 @@ body.presenter-mode .footer-controls {
     <main class="stage-wrap">
       <div class="slide-fit" id="slideFit">
         <div class="slides" id="slides">
-          <section class="slide hero-title active" id="shared-question" data-title="What can we learn from one regression?">
+          <section class="slide hero-title active" id="shared-question" data-title="Can a model predict well when its slopes are unstable?">
 
-            <h2>What can we learn from one regression?</h2>
+            <h2>Can a model predict well when its slopes are unstable?</h2>
 
-            <p><span class="key">The same fit can predict reasonably well and give unstable individual slopes.</span></p>
             <p>We use ten baseline measurements from 442 diabetes patients to predict disease progression one year later.</p>
+            <p><span class="key">We will use the same fit to ask two questions. How accurate are its predictions, and how much can we learn from its individual slopes?</span></p>
           </section>
 
-          <section class="slide htmpres-picture-slide" id="shared-split" data-title="We fit and compare models on development patients">
+          <section class="slide htmpres-picture-slide" id="shared-split" data-title="For prediction, we start by leaving patients out of each fit">
 
-            <h2>We fit and compare models on development patients</h2>
+            <h2>For prediction, we start by leaving patients out of each fit</h2>
 
             <figure>
-            <img src="assets/split.svg" class="ds-fit zoomable" alt="The 442 patients split into 331 for development and 111 reserved for a final test. Each validation round fits on four development folds and checks the fifth." />
-            <figcaption aria-hidden="true">The 442 patients split into 331 for development and 111 reserved for a final test. Each validation round fits on four development folds and checks the fifth.</figcaption>
+            <img src="assets/split.svg" class="ds-fit zoomable" alt="Each round fits on four development folds and checks the fifth. We report root mean squared error, or RMSE, in progression points." />
+            <figcaption aria-hidden="true">Each round fits on four development folds and checks the fifth. We report root mean squared error, or RMSE, in progression points.</figcaption>
             </figure>
           </section>
 
-          <section class="slide" id="shared-vif" data-step-summary="match" data-match-groups="remaining|inflation" data-title="Overlap among predictors inflates slope variance">
+          <section class="slide" id="shared-vif" data-step-summary="match" data-match-groups="remaining|inflation" data-title="For slopes, we ask how much predictor variation is left">
 
-            <h2>Overlap among predictors inflates slope variance</h2>
+            <h2>For slopes, we ask how much predictor variation is left</h2>
 
             <div class="two-col">
             <div class="equation-steps" data-equation-steps="remaining|inflation" data-step-indices="1|2">
@@ -3321,52 +3335,61 @@ body.presenter-mode .footer-controls {
             </div>
             <div>
             <p><span class="fragment" data-match="remaining" data-fragment-index="1">Regress predictor <span class="math inline">j</span> on the others. The fraction <span class="math inline">1-R_j^2</span> is the variation left over.</span></p>
-            <p><span class="fragment" data-match="inflation" data-fragment-index="2">The variance inflation factor compares slope variance at the same predictor spread and error variance.</span></p>
+            <p><span class="fragment" data-match="inflation" data-fragment-index="2">The variance inflation factor tells us how many times larger slope variance is because of predictor overlap.</span></p>
             </div>
             </div>
           </section>
 
-          <section class="slide htmpres-picture-slide" id="shared-pca" data-title="PC2 has less predictor spread than PC1">
+          <section class="slide htmpres-picture-slide" id="shared-pca" data-title="The predictor spread depends on the direction we look">
 
-            <h2>PC2 has less predictor spread than PC1</h2>
+            <h2>The predictor spread depends on the direction we look</h2>
 
             <figure>
-            <img src="assets/core-pca.png" class="ds-fit zoomable" alt="Scores from all ten standardized predictors on the same scale. PC9 and PC10 form the compact middle cloud." />
-            <figcaption aria-hidden="true">Scores from all ten standardized predictors on the same scale. PC9 and PC10 form the compact middle cloud.</figcaption>
+            <img src="assets/core-pca.png" class="ds-fit zoomable" alt="On the same scale, PC2 has less spread than PC1 and PC10 is thinner still. Each team asks what this shared data can tell us about a different modeling choice." />
+            <figcaption aria-hidden="true">On the same scale, PC2 has less spread than PC1 and PC10 is thinner still. Each team asks what this shared data can tell us about a different modeling choice.</figcaption>
             </figure>
           </section>
 
-          <section class="slide hero-title" id="question" data-title="Does lasso reliably pick the same cholesterol predictor?">
+          <section class="slide hero-title" id="question" data-title="Can lasso tell us which cholesterol measurement to keep?">
 
-            <h2>Does lasso reliably pick the same cholesterol predictor?</h2>
+            <h2>Can lasso tell us which cholesterol measurement to keep?</h2>
 
-            <p><span class="key">At our first penalty, lasso kept S1 and zeroed S2. After tuning, it kept all ten predictors.</span></p>
-            <p>S1 is total cholesterol and S2 is LDL cholesterol. Their development-sample correlation is 0.902.</p>
+            <p>Total cholesterol (S1) and LDL cholesterol (S2) have a correlation of <strong>0.902</strong> in our development patients.</p>
+            <p><span class="key">Our first lasso, at penalty 1, kept S1 and set S2 to zero. Would the same choice survive tuning and resampling?</span></p>
           </section>
 
-          <section class="slide htmpres-picture-slide" id="frequency" data-title="Selection frequencies depend on the chosen penalty">
+          <section class="slide" id="tuning" data-title="Tuning made the apparent choice disappear">
 
-            <h2>Selection frequencies depend on the chosen penalty</h2>
+            <h2>Tuning made the apparent choice disappear</h2>
+
+            <p>Our validation search selected a much weaker lasso penalty, <strong>0.0562</strong>. At that setting, the full-development fit kept <strong>all ten predictors</strong>, including both cholesterol measures.</p>
+            <p><span class="key">We stopped trying to name a winner. We fixed the chosen penalties and asked how the fits would change across patient resamples.</span></p>
+            <p>We also tried elastic net, which combines a lasso penalty with a squared-coefficient penalty.</p>
+          </section>
+
+          <section class="slide htmpres-picture-slide" id="frequency" data-title="Both cholesterol measures usually survived resampling">
+
+            <h2>Both cholesterol measures usually survived resampling</h2>
 
             <figure>
-            <img src="assets/study-1.png" class="ds-fit zoomable" alt="Across 200 shared patient resamples at fixed penalties, lasso keeps S1 in 95% and S2 in 89%. Elastic net keeps them in 100% and 99.5%." />
-            <figcaption aria-hidden="true">Across 200 shared patient resamples at fixed penalties, lasso keeps S1 in 95% and S2 in 89%. Elastic net keeps them in 100% and 99.5%.</figcaption>
+            <img src="assets/study-1.png" class="ds-fit zoomable" alt="In 200 shared resamples, lasso keeps S1 in 95% of fits and S2 in 89%. Elastic net keeps them in 100% and 99.5%." />
+            <figcaption aria-hidden="true">In 200 shared resamples, lasso keeps S1 in 95% of fits and S2 in 89%. Elastic net keeps them in 100% and 99.5%.</figcaption>
             </figure>
           </section>
 
-          <section class="slide htmpres-picture-slide" id="scatter" data-title="The two slope estimates tend to offset each other">
+          <section class="slide htmpres-picture-slide" id="scatter" data-title="The weights moved together in opposite directions">
 
-            <h2>The two slope estimates tend to offset each other</h2>
+            <h2>The weights moved together in opposite directions</h2>
 
             <figure>
-            <img src="assets/study-2.png" class="ds-fit zoomable" alt="The two coefficient clouds slope down. In the lasso draws, the correlation between the S1 and S2 coefficients is −0.943. Each dashed line marks a constant coefficient sum." />
-            <figcaption aria-hidden="true">The two coefficient clouds slope down. In the lasso draws, the correlation between the S1 and S2 coefficients is −0.943. Each dashed line marks a constant coefficient sum.</figcaption>
+            <img src="assets/study-2.png" class="ds-fit zoomable" alt="The lasso S1 and S2 coefficients have correlation −0.943 across resamples. The points run along a line of constant coefficient sum." />
+            <figcaption aria-hidden="true">The lasso S1 and S2 coefficients have correlation −0.943 across resamples. The points run along a line of constant coefficient sum.</figcaption>
             </figure>
           </section>
 
-          <section class="slide" id="contrasts" data-step-summary="match" data-match-groups="sum|difference" data-title="Joint changes help explain the coefficient cloud">
+          <section class="slide" id="contrasts" data-step-summary="match" data-match-groups="sum|difference" data-title="A joint increase was easier to estimate than a tradeoff">
 
-            <h2>Joint changes help explain the coefficient cloud</h2>
+            <h2>A joint increase was easier to estimate than a tradeoff</h2>
 
             <div class="two-col">
             <div class="equation-steps" data-equation-steps="sum|difference" data-step-indices="1|2">
@@ -3377,20 +3400,28 @@ body.presenter-mode .footer-controls {
             </span></p>
             </div>
             <div>
-            <p><span class="fragment" data-match="sum" data-fragment-index="1">Both predictors rise by one original development SD. The sum has bootstrap SD 6.96 points.</span></p>
-            <p><span class="fragment" data-match="difference" data-fragment-index="2">S1 rises and S2 falls by that amount. The difference has bootstrap SD 32.98 points.</span></p>
+            <p><span class="fragment" data-match="sum" data-fragment-index="1">Raise both by one original development SD. The sum has bootstrap SD 6.96 points.</span></p>
+            <p><span class="fragment" data-match="difference" data-fragment-index="2">Raise S1 and lower S2 by one original development SD. The difference has bootstrap SD 32.98 points.</span></p>
             </div>
             </div>
           </section>
 
-          <section class="slide htmpres-picture-slide" id="validation" data-title="Tuned validation errors stayed close">
+          <section class="slide htmpres-picture-slide" id="validation" data-title="The tuned methods had similar prediction errors">
 
-            <h2>Tuned validation errors stayed close</h2>
+            <h2>The tuned methods had similar prediction errors</h2>
 
             <figure>
-            <img src="assets/study-3.png" class="ds-fit zoomable" alt="The paired outer-fold RMSE differences change sign. Mean RMSE is 54.91 with OLS, 55.08 with lasso, and 55.11 with elastic net." />
-            <figcaption aria-hidden="true">The paired outer-fold RMSE differences change sign. Mean RMSE is 54.91 with OLS, 55.08 with lasso, and 55.11 with elastic net.</figcaption>
+            <img src="assets/study-3.png" class="ds-fit zoomable" alt="When we tune afresh within each outer training set, mean RMSE is 54.91 for OLS, 55.08 for lasso, and 55.11 for elastic net." />
+            <figcaption aria-hidden="true">When we tune afresh within each outer training set, mean RMSE is 54.91 for OLS, 55.08 for lasso, and 55.11 for elastic net.</figcaption>
             </figure>
+          </section>
+
+          <section class="slide" id="conclusion" data-title="We could explain the pair better than either weight alone">
+
+            <h2>We could explain the pair better than either weight alone</h2>
+
+            <p><span class="key">Which variable survives, how the two slopes move, and how well the model predicts are three different questions.</span></p>
+            <p>For this pair we would report the chosen penalty, the more stable joint contrast, and the held-out errors. The first sparse fit on its own would have told a different story.</p>
           </section>
           <div class="scroll-cue" id="scrollCue" hidden aria-hidden="true"></div>
         </div>
@@ -3400,7 +3431,7 @@ body.presenter-mode .footer-controls {
 
     <footer class="footer-controls">
       <div class="progress" aria-label="Deck progress"><span id="progressBar"></span></div>
-      <div class="counter" id="counter">1 / 9</div>
+      <div class="counter" id="counter">1 / 11</div>
       <button class="nav-btn" id="colorModeBtn" type="button" aria-label="Change color mode">Color mode</button>
       <button class="nav-btn" id="overviewBtn" aria-label="Open overview">O</button>
       <button class="nav-btn" id="prevBtn" aria-label="Previous slide">Prev</button>

@@ -1790,6 +1790,20 @@ html[data-theme="atelier"]:where([data-color-mode="dark"]) {
 .slide [data-match-slot="2"] { --_htmpres-match-ink: var(--htmpres-match-2, var(--ink)); }
 .slide [data-match-slot="3"] { --_htmpres-match-ink: var(--htmpres-match-3, var(--ink)); }
 
+.slide table {
+  width: 100%;
+  margin-block: 1rem;
+  border-collapse: collapse;
+  font-size: calc(.76 * var(--htmpres-body-size, 1rem) * var(--htmpres-text-fit-scale, 1));
+}
+
+.slide :is(th, td) {
+  padding: .45em .65em;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
 .slide.code-walkthrough {
   --htmpres-code-size: min(20px, 4vw);
 }
@@ -3293,27 +3307,27 @@ body.presenter-mode .footer-controls {
     <main class="stage-wrap">
       <div class="slide-fit" id="slideFit">
         <div class="slides" id="slides">
-          <section class="slide hero-title active" id="shared-question" data-title="What can we learn from one regression?">
+          <section class="slide hero-title active" id="shared-question" data-title="Can a model predict well when its slopes are unstable?">
 
-            <h2>What can we learn from one regression?</h2>
+            <h2>Can a model predict well when its slopes are unstable?</h2>
 
-            <p><span class="key">The same fit can predict reasonably well and give unstable individual slopes.</span></p>
             <p>We use ten baseline measurements from 442 diabetes patients to predict disease progression one year later.</p>
+            <p><span class="key">We will use the same fit to ask two questions. How accurate are its predictions, and how much can we learn from its individual slopes?</span></p>
           </section>
 
-          <section class="slide htmpres-picture-slide" id="shared-split" data-title="We fit and compare models on development patients">
+          <section class="slide htmpres-picture-slide" id="shared-split" data-title="For prediction, we start by leaving patients out of each fit">
 
-            <h2>We fit and compare models on development patients</h2>
+            <h2>For prediction, we start by leaving patients out of each fit</h2>
 
             <figure>
-            <img src="assets/split.svg" class="ds-fit zoomable" alt="The 442 patients split into 331 for development and 111 reserved for a final test. Each validation round fits on four development folds and checks the fifth." />
-            <figcaption aria-hidden="true">The 442 patients split into 331 for development and 111 reserved for a final test. Each validation round fits on four development folds and checks the fifth.</figcaption>
+            <img src="assets/split.svg" class="ds-fit zoomable" alt="Each round fits on four development folds and checks the fifth. We report root mean squared error, or RMSE, in progression points." />
+            <figcaption aria-hidden="true">Each round fits on four development folds and checks the fifth. We report root mean squared error, or RMSE, in progression points.</figcaption>
             </figure>
           </section>
 
-          <section class="slide" id="shared-vif" data-step-summary="match" data-match-groups="remaining|inflation" data-title="Overlap among predictors inflates slope variance">
+          <section class="slide" id="shared-vif" data-step-summary="match" data-match-groups="remaining|inflation" data-title="For slopes, we ask how much predictor variation is left">
 
-            <h2>Overlap among predictors inflates slope variance</h2>
+            <h2>For slopes, we ask how much predictor variation is left</h2>
 
             <div class="two-col">
             <div class="equation-steps" data-equation-steps="remaining|inflation" data-step-indices="1|2">
@@ -3324,42 +3338,72 @@ body.presenter-mode .footer-controls {
             </div>
             <div>
             <p><span class="fragment" data-match="remaining" data-fragment-index="1">Regress predictor <span class="math inline">j</span> on the others. The fraction <span class="math inline">1-R_j^2</span> is the variation left over.</span></p>
-            <p><span class="fragment" data-match="inflation" data-fragment-index="2">The variance inflation factor compares slope variance at the same predictor spread and error variance.</span></p>
+            <p><span class="fragment" data-match="inflation" data-fragment-index="2">The variance inflation factor tells us how many times larger slope variance is because of predictor overlap.</span></p>
             </div>
             </div>
           </section>
 
-          <section class="slide htmpres-picture-slide" id="shared-pca" data-title="PC2 has less predictor spread than PC1">
+          <section class="slide htmpres-picture-slide" id="shared-pca" data-title="The predictor spread depends on the direction we look">
 
-            <h2>PC2 has less predictor spread than PC1</h2>
+            <h2>The predictor spread depends on the direction we look</h2>
 
             <figure>
-            <img src="assets/core-pca.png" class="ds-fit zoomable" alt="Scores from all ten standardized predictors on the same scale. PC9 and PC10 form the compact middle cloud." />
-            <figcaption aria-hidden="true">Scores from all ten standardized predictors on the same scale. PC9 and PC10 form the compact middle cloud.</figcaption>
+            <img src="assets/core-pca.png" class="ds-fit zoomable" alt="On the same scale, PC2 has less spread than PC1 and PC10 is thinner still. Each team asks what this shared data can tell us about a different modeling choice." />
+            <figcaption aria-hidden="true">On the same scale, PC2 has less spread than PC1 and PC10 is thinner still. Each team asks what this shared data can tell us about a different modeling choice.</figcaption>
             </figure>
           </section>
 
-          <section class="slide hero-title" id="question" data-title="How much should we trust the smallest principal directions?">
+          <section class="slide hero-title" id="question" data-title="PC10 has little spread. Can we drop it?">
 
-            <h2>How much should we trust the smallest principal directions?</h2>
+            <h2>PC10 has little spread. Can we drop it?</h2>
 
-            <p><span class="key">Keeping all ten PCs reproduces OLS. Dropping PC10 changes the predictions.</span></p>
-            <p>Across five saved validation folds, mean RMSE is 54.905 for all ten PCs and 55.037 for the first nine.</p>
+            <p>The core shows that PC10 has very little predictor variance. We wanted to know how much that direction helps predict progression.</p>
+            <p><span class="key">Keeping all ten PCs reproduced the ordinary least squares predictions. Dropping PC10 changed them.</span></p>
+            <p>Mean RMSE was <strong>54.91</strong> with all ten directions and <strong>55.04</strong> with the first nine.</p>
           </section>
 
-          <section class="slide htmpres-picture-slide" id="curve" data-title="The first two directions explain 55.5% of predictor variance">
+          <section class="slide htmpres-picture-slide" id="curve" data-title="The broadest two directions left out useful information">
 
-            <h2>The first two directions explain 55.5% of predictor variance</h2>
+            <h2>The broadest two directions left out useful information</h2>
 
             <figure>
-            <img src="assets/study-1.png" class="ds-fit zoomable" alt="The first two PCs give a mean validation RMSE of 64.33. The curve reaches its lowest mean RMSE at seven PCs on the tuning folds." />
-            <figcaption aria-hidden="true">The first two PCs give a mean validation RMSE of 64.33. The curve reaches its lowest mean RMSE at seven PCs on the tuning folds.</figcaption>
+            <img src="assets/study-1.png" class="ds-fit zoomable" alt="PC1 and PC2 explain 55.5% of predictor variance, yet their mean validation RMSE is 64.33. The tuning curve reaches its lowest error at seven PCs." />
+            <figcaption aria-hidden="true">PC1 and PC2 explain 55.5% of predictor variance, yet their mean validation RMSE is 64.33. The tuning curve reaches its lowest error at seven PCs.</figcaption>
             </figure>
           </section>
 
-          <section class="slide" id="ridge" data-step-summary="match" data-match-groups="spread|penalty|slope" data-title="Ridge keeps a share of the OLS slope in each direction">
+          <section class="slide" id="outer" data-title="Our tuning curve helped choose a cutoff">
 
-            <h2>Ridge keeps a share of the OLS slope in each direction</h2>
+            <h2>Our tuning curve helped choose a cutoff</h2>
+
+            <p><span class="key">Seven PCs won on the folds we used to compare cutoffs. We needed fresh predictions to judge that selection rule.</span></p>
+            <table>
+            <colgroup>
+            <col style="width: 50%" />
+            <col style="width: 50%" />
+            </colgroup>
+            <thead>
+            <tr>
+            <th>Where</th>
+            <th>What we did</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Inside each outer training set</td>
+            <td>Refit scaling inside each inner fit. For principal component regression, refit PCA there too. Then choose the component count or ridge penalty.</td>
+            </tr>
+            <tr>
+            <td>On the outer validation patients</td>
+            <td>Score the model selected without those outcomes.</td>
+            </tr>
+            </tbody>
+            </table>
+          </section>
+
+          <section class="slide" id="ridge" data-step-summary="match" data-match-groups="spread|penalty|slope" data-title="Could we keep all directions and shrink some more?">
+
+            <h2>Could we keep all directions and shrink some more?</h2>
 
             <div class="two-col">
             <div class="equation-steps" data-equation-steps="spread|penalty|slope" data-step-indices="1|2|3">
@@ -3370,31 +3414,39 @@ body.presenter-mode .footer-controls {
             </span></p>
             </div>
             <div>
-            <p><span class="fragment" data-match="spread" data-fragment-index="1">The squared singular value <span class="math inline">d_j^2</span> measures the total squared spread along direction <span class="math inline">j</span>.</span></p>
-            <p><span class="fragment" data-match="penalty" data-fragment-index="2">At the same penalty <span class="math inline">\alpha</span>, directions with less spread get smaller multipliers.</span></p>
-            <p><span class="fragment" data-match="slope" data-fragment-index="3">Multiply the OLS slope in the PCA basis.</span></p>
+            <p><span class="fragment" data-match="spread" data-fragment-index="1">The squared singular value <span class="math inline">d_j^2</span> measures predictor spread along direction <span class="math inline">j</span>.</span></p>
+            <p><span class="fragment" data-match="penalty" data-fragment-index="2">At the same penalty <span class="math inline">\alpha</span>, less spread means a smaller multiplier.</span></p>
+            <p><span class="fragment" data-match="slope" data-fragment-index="3">The multiplier shrinks the OLS slope in that direction.</span></p>
             </div>
             </div>
           </section>
 
-          <section class="slide htmpres-picture-slide" id="multipliers" data-title="PCR makes a hard cut. Ridge shrinks gradually.">
+          <section class="slide htmpres-picture-slide" id="multipliers" data-title="Our two models used PC10 in different ways">
 
-            <h2>PCR makes a hard cut. Ridge shrinks gradually.</h2>
+            <h2>Our two models used PC10 in different ways</h2>
 
             <figure>
-            <img src="assets/study-3.png" class="ds-fit zoomable" alt="For the full development fits, principal component regression keeps six directions. Ridge with alpha 31.62 keeps about 98% of the PC1 slope and 8% of the PC10 slope." />
-            <figcaption aria-hidden="true">For the full development fits, principal component regression keeps six directions. Ridge with alpha 31.62 keeps about 98% of the PC1 slope and 8% of the PC10 slope.</figcaption>
+            <img src="assets/study-3.png" class="ds-fit zoomable" alt="In the full-development fits, principal component regression keeps six PCs and drops PC10. Ridge keeps 8% of the PC10 OLS slope and 98% of PC1’s." />
+            <figcaption aria-hidden="true">In the full-development fits, principal component regression keeps six PCs and drops PC10. Ridge keeps 8% of the PC10 OLS slope and 98% of PC1’s.</figcaption>
             </figure>
           </section>
 
-          <section class="slide htmpres-picture-slide" id="validation" data-title="The paired comparisons give no clear winner">
+          <section class="slide htmpres-picture-slide" id="validation" data-title="The different shrinkage rules gave similar errors">
 
-            <h2>The paired comparisons give no clear winner</h2>
+            <h2>The different shrinkage rules gave similar errors</h2>
 
             <figure>
-            <img src="assets/study-2.png" class="ds-fit zoomable" alt="Paired RMSE differences change sign across the outer folds. Mean RMSE is 54.72 for PCR, 54.91 for OLS, and 54.99 for ridge." />
-            <figcaption aria-hidden="true">Paired RMSE differences change sign across the outer folds. Mean RMSE is 54.72 for PCR, 54.91 for OLS, and 54.99 for ridge.</figcaption>
+            <img src="assets/study-2.png" class="ds-fit zoomable" alt="Mean outer RMSE is 54.72 for principal component regression, 54.91 for OLS, and 54.99 for ridge. The paired differences change sign across folds." />
+            <figcaption aria-hidden="true">Mean outer RMSE is 54.72 for principal component regression, 54.91 for OLS, and 54.99 for ridge. The paired differences change sign across folds.</figcaption>
             </figure>
+          </section>
+
+          <section class="slide" id="conclusion" data-title="Use prediction error to decide which directions to keep">
+
+            <h2>Use prediction error to decide which directions to keep</h2>
+
+            <p><span class="key">Predictor spread tells us which directions vary most. It did not tell us which directions this prediction needed.</span></p>
+            <p>Our strongest evidence was against using only two PCs. On these five outer folds, we would report the small differences among tuned principal component regression, ridge, and OLS without calling a winner.</p>
           </section>
           <div class="scroll-cue" id="scrollCue" hidden aria-hidden="true"></div>
         </div>
@@ -3404,7 +3456,7 @@ body.presenter-mode .footer-controls {
 
     <footer class="footer-controls">
       <div class="progress" aria-label="Deck progress"><span id="progressBar"></span></div>
-      <div class="counter" id="counter">1 / 9</div>
+      <div class="counter" id="counter">1 / 11</div>
       <button class="nav-btn" id="colorModeBtn" type="button" aria-label="Change color mode">Color mode</button>
       <button class="nav-btn" id="overviewBtn" aria-label="Open overview">O</button>
       <button class="nav-btn" id="prevBtn" aria-label="Previous slide">Prev</button>

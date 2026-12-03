@@ -1787,6 +1787,20 @@ html[data-theme="atelier"]:where([data-color-mode="dark"]) {
 .slide [data-match-slot="1"] { --_htmpres-match-ink: var(--htmpres-match-1, var(--ink)); }
 .slide [data-match-slot="2"] { --_htmpres-match-ink: var(--htmpres-match-2, var(--ink)); }
 
+.slide table {
+  width: 100%;
+  margin-block: 1rem;
+  border-collapse: collapse;
+  font-size: calc(.76 * var(--htmpres-body-size, 1rem) * var(--htmpres-text-fit-scale, 1));
+}
+
+.slide :is(th, td) {
+  padding: .45em .65em;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
 .slide.code-walkthrough {
   --htmpres-code-size: min(20px, 4vw);
 }
@@ -3290,27 +3304,27 @@ body.presenter-mode .footer-controls {
     <main class="stage-wrap">
       <div class="slide-fit" id="slideFit">
         <div class="slides" id="slides">
-          <section class="slide hero-title active" id="shared-question" data-title="What can we learn from one regression?">
+          <section class="slide hero-title active" id="shared-question" data-title="Can a model predict well when its slopes are unstable?">
 
-            <h2>What can we learn from one regression?</h2>
+            <h2>Can a model predict well when its slopes are unstable?</h2>
 
-            <p><span class="key">The same fit can predict reasonably well and give unstable individual slopes.</span></p>
             <p>We use ten baseline measurements from 442 diabetes patients to predict disease progression one year later.</p>
+            <p><span class="key">We will use the same fit to ask two questions. How accurate are its predictions, and how much can we learn from its individual slopes?</span></p>
           </section>
 
-          <section class="slide htmpres-picture-slide" id="shared-split" data-title="We fit and compare models on development patients">
+          <section class="slide htmpres-picture-slide" id="shared-split" data-title="For prediction, we start by leaving patients out of each fit">
 
-            <h2>We fit and compare models on development patients</h2>
+            <h2>For prediction, we start by leaving patients out of each fit</h2>
 
             <figure>
-            <img src="assets/split.svg" class="ds-fit zoomable" alt="The 442 patients split into 331 for development and 111 reserved for a final test. Each validation round fits on four development folds and checks the fifth." />
-            <figcaption aria-hidden="true">The 442 patients split into 331 for development and 111 reserved for a final test. Each validation round fits on four development folds and checks the fifth.</figcaption>
+            <img src="assets/split.svg" class="ds-fit zoomable" alt="Each round fits on four development folds and checks the fifth. We report root mean squared error, or RMSE, in progression points." />
+            <figcaption aria-hidden="true">Each round fits on four development folds and checks the fifth. We report root mean squared error, or RMSE, in progression points.</figcaption>
             </figure>
           </section>
 
-          <section class="slide" id="shared-vif" data-step-summary="match" data-match-groups="remaining|inflation" data-title="Overlap among predictors inflates slope variance">
+          <section class="slide" id="shared-vif" data-step-summary="match" data-match-groups="remaining|inflation" data-title="For slopes, we ask how much predictor variation is left">
 
-            <h2>Overlap among predictors inflates slope variance</h2>
+            <h2>For slopes, we ask how much predictor variation is left</h2>
 
             <div class="two-col">
             <div class="equation-steps" data-equation-steps="remaining|inflation" data-step-indices="1|2">
@@ -3321,42 +3335,42 @@ body.presenter-mode .footer-controls {
             </div>
             <div>
             <p><span class="fragment" data-match="remaining" data-fragment-index="1">Regress predictor <span class="math inline">j</span> on the others. The fraction <span class="math inline">1-R_j^2</span> is the variation left over.</span></p>
-            <p><span class="fragment" data-match="inflation" data-fragment-index="2">The variance inflation factor compares slope variance at the same predictor spread and error variance.</span></p>
+            <p><span class="fragment" data-match="inflation" data-fragment-index="2">The variance inflation factor tells us how many times larger slope variance is because of predictor overlap.</span></p>
             </div>
             </div>
           </section>
 
-          <section class="slide htmpres-picture-slide" id="shared-pca" data-title="PC2 has less predictor spread than PC1">
+          <section class="slide htmpres-picture-slide" id="shared-pca" data-title="The predictor spread depends on the direction we look">
 
-            <h2>PC2 has less predictor spread than PC1</h2>
+            <h2>The predictor spread depends on the direction we look</h2>
 
             <figure>
-            <img src="assets/core-pca.png" class="ds-fit zoomable" alt="Scores from all ten standardized predictors on the same scale. PC9 and PC10 form the compact middle cloud." />
-            <figcaption aria-hidden="true">Scores from all ten standardized predictors on the same scale. PC9 and PC10 form the compact middle cloud.</figcaption>
+            <img src="assets/core-pca.png" class="ds-fit zoomable" alt="On the same scale, PC2 has less spread than PC1 and PC10 is thinner still. Each team asks what this shared data can tell us about a different modeling choice." />
+            <figcaption aria-hidden="true">On the same scale, PC2 has less spread than PC1 and PC10 is thinner still. Each team asks what this shared data can tell us about a different modeling choice.</figcaption>
             </figure>
           </section>
 
-          <section class="slide hero-title" id="question" data-title="What do we know about the conditional S1 slope?">
+          <section class="slide hero-title" id="question" data-title="How much should we trust the negative cholesterol slope?">
 
-            <h2>What do we know about the conditional S1 slope?</h2>
+            <h2>How much should we trust the negative cholesterol slope?</h2>
 
-            <p><span class="key">Our full-model estimate is −32.68 progression points per development standard deviation of total cholesterol.</span></p>
-            <p>We asked how much it moves when we resample patients and what two different null hypotheses would predict.</p>
+            <p>The full model gives an S1 slope of <strong>−32.68</strong> progression points per development standard deviation. S1 is total cholesterol. The slope holds the other nine measurements fixed.</p>
+            <p><span class="key">We started by asking how much that estimate would move if we had sampled different patients.</span></p>
           </section>
 
-          <section class="slide htmpres-picture-slide" id="bootstrap" data-title="Resampling patients gives a wide slope interval">
+          <section class="slide htmpres-picture-slide" id="bootstrap" data-title="The patient bootstrap makes room for both signs">
 
-            <h2>Resampling patients gives a wide slope interval</h2>
+            <h2>The patient bootstrap makes room for both signs</h2>
 
             <figure>
-            <img src="assets/study-1.png" class="ds-fit zoomable" alt="The middle 95% of 2,000 patient-bootstrap slopes lies between −74.18 and 14.69 points per development standard deviation." />
-            <figcaption aria-hidden="true">The middle 95% of 2,000 patient-bootstrap slopes lies between −74.18 and 14.69 points per development standard deviation.</figcaption>
+            <img src="assets/study-1.png" class="ds-fit zoomable" alt="The middle 95% of 2,000 slopes runs from −74.18 to +14.69. We resampled each patient’s predictors and outcome together, then refit." />
+            <figcaption aria-hidden="true">The middle 95% of 2,000 slopes runs from −74.18 to +14.69. We resampled each patient’s predictors and outcome together, then refit.</figcaption>
             </figure>
           </section>
 
-          <section class="slide" id="t-formula" data-step-summary="match" data-match-groups="estimate|standard-error" data-title="The conditional test compares the slope with its own uncertainty">
+          <section class="slide" id="t-formula" data-step-summary="match" data-match-groups="estimate|standard-error" data-title="Next we ask what a zero S1 slope would look like">
 
-            <h2>The conditional test compares the slope with its own uncertainty</h2>
+            <h2>Next we ask what a zero S1 slope would look like</h2>
 
             <div class="two-col">
             <div class="equation-steps" data-equation-steps="estimate|standard-error" data-step-indices="1|2">
@@ -3366,30 +3380,71 @@ body.presenter-mode .footer-controls {
             </span></p>
             </div>
             <div>
-            <p><span class="fragment" data-match="estimate" data-fragment-index="1">Use the fitted S1 slope under the full ten-predictor model.</span></p>
-            <p><span class="fragment" data-match="standard-error" data-fragment-index="2">Take the square root of the coefficient covariance diagonal. It already includes the estimated error variance.</span></p>
+            <p><span class="fragment" data-match="estimate" data-fragment-index="1">Start with the fitted S1 slope. Let the other nine slopes remain free.</span></p>
+            <p><span class="fragment" data-match="standard-error" data-fragment-index="2">Take the square root of the S1 covariance diagonal. It already includes the estimated error variance.</span></p>
             </div>
             </div>
           </section>
 
-          <section class="slide htmpres-picture-slide" id="conditional" data-title="The conditional null leaves the other nine slopes free">
+          <section class="slide htmpres-picture-slide" id="conditional" data-title="The conditional test leaves zero plausible">
 
-            <h2>The conditional null leaves the other nine slopes free</h2>
+            <h2>The conditional test leaves zero plausible</h2>
 
             <figure>
-            <img src="assets/study-2.png" class="ds-fit zoomable" alt="For testing a zero S1 slope, the observed t statistic is −1.39 and the two-sided p-value is 0.165 under the classical model assumptions." />
-            <figcaption aria-hidden="true">For testing a zero S1 slope, the observed t statistic is −1.39 and the two-sided p-value is 0.165 under the classical model assumptions.</figcaption>
+            <img src="assets/study-2.png" class="ds-fit zoomable" alt="The two-sided conditional p-value is 0.165. The t reference uses 320 degrees of freedom and assumes independent Gaussian errors of common variance." />
+            <figcaption aria-hidden="true">The two-sided conditional p-value is 0.165. The t reference uses 320 degrees of freedom and assumes independent Gaussian errors of common variance.</figcaption>
             </figure>
           </section>
 
-          <section class="slide htmpres-picture-slide" id="shuffle" data-title="Shuffling outcomes changes every predictor pairing">
+          <section class="slide htmpres-picture-slide" id="shuffle" data-title="One shuffle changed the other outcome associations too">
 
-            <h2>Shuffling outcomes changes every predictor pairing</h2>
+            <h2>One shuffle changed the other outcome associations too</h2>
 
             <figure>
-            <img src="assets/study-3.png" class="ds-fit zoomable" alt="A shuffle changes outcome associations across the predictor block. In 645 of 2,000 global shuffles, the absolute S1 slope is at least as large as observed." />
-            <figcaption aria-hidden="true">A shuffle changes outcome associations across the predictor block. In 645 of 2,000 global shuffles, the absolute S1 slope is at least as large as observed.</figcaption>
+            <img src="assets/study-3.png" class="ds-fit zoomable" alt="Shuffling moved the BMI outcome correlation from 0.588 to −0.014 on the first draw. The two-sided S1 tail estimate across 2,000 global shuffles was 0.323." />
+            <figcaption aria-hidden="true">Shuffling moved the BMI outcome correlation from 0.588 to −0.014 on the first draw. The two-sided S1 tail estimate across 2,000 global shuffles was 0.323.</figcaption>
             </figure>
+          </section>
+
+          <section class="slide" id="nulls" data-title="The two tests answer different questions">
+
+            <h2>The two tests answer different questions</h2>
+
+            <table>
+            <colgroup>
+            <col style="width: 30%" />
+            <col style="width: 30%" />
+            <col style="width: 40%" />
+            </colgroup>
+            <thead>
+            <tr>
+            <th>Calculation</th>
+            <th>Question</th>
+            <th style="text-align: right;">Result</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Conditional t test</td>
+            <td>How unusual is the S1 slope if its true slope is zero and the other coefficients are free?</td>
+            <td style="text-align: right;">0.165</td>
+            </tr>
+            <tr>
+            <td>Outcome shuffle</td>
+            <td>How often does an S1 slope this extreme arise when the outcomes are exchangeable across the entire predictor matrix?</td>
+            <td style="text-align: right;">0.323</td>
+            </tr>
+            </tbody>
+            </table>
+            <p>We would use the first reference to address the original conditional question under the stated model assumptions.</p>
+          </section>
+
+          <section class="slide" id="conclusion" data-title="We learned that the S1 slope is uncertain">
+
+            <h2>We learned that the S1 slope is uncertain</h2>
+
+            <p><span class="key">The observed slope is negative. The bootstrap range spans zero, and the conditional test leaves both signs plausible.</span></p>
+            <p>The full model still averaged <strong>0.49 validation <span class="math inline">R^2</span></strong>. When reporting the result, we would keep evidence about a single conditional slope separate from evidence about the model’s predictions.</p>
           </section>
           <div class="scroll-cue" id="scrollCue" hidden aria-hidden="true"></div>
         </div>
@@ -3399,7 +3454,7 @@ body.presenter-mode .footer-controls {
 
     <footer class="footer-controls">
       <div class="progress" aria-label="Deck progress"><span id="progressBar"></span></div>
-      <div class="counter" id="counter">1 / 9</div>
+      <div class="counter" id="counter">1 / 11</div>
       <button class="nav-btn" id="colorModeBtn" type="button" aria-label="Change color mode">Color mode</button>
       <button class="nav-btn" id="overviewBtn" aria-label="Open overview">O</button>
       <button class="nav-btn" id="prevBtn" aria-label="Previous slide">Prev</button>

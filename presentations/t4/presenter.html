@@ -1790,6 +1790,20 @@ html[data-theme="atelier"]:where([data-color-mode="dark"]) {
 .slide [data-match-slot="2"] { --_htmpres-match-ink: var(--htmpres-match-2, var(--ink)); }
 .slide [data-match-slot="3"] { --_htmpres-match-ink: var(--htmpres-match-3, var(--ink)); }
 
+.slide table {
+  width: 100%;
+  margin-block: 1rem;
+  border-collapse: collapse;
+  font-size: calc(.76 * var(--htmpres-body-size, 1rem) * var(--htmpres-text-fit-scale, 1));
+}
+
+.slide :is(th, td) {
+  padding: .45em .65em;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
 .slide.code-walkthrough {
   --htmpres-code-size: min(20px, 4vw);
 }
@@ -3293,27 +3307,27 @@ body.presenter-mode .footer-controls {
     <main class="stage-wrap">
       <div class="slide-fit" id="slideFit">
         <div class="slides" id="slides">
-          <section class="slide hero-title active" id="shared-question" data-title="What can we learn from one regression?">
+          <section class="slide hero-title active" id="shared-question" data-title="Can a model predict well when its slopes are unstable?">
 
-            <h2>What can we learn from one regression?</h2>
+            <h2>Can a model predict well when its slopes are unstable?</h2>
 
-            <p><span class="key">The same fit can predict reasonably well and give unstable individual slopes.</span></p>
             <p>We use ten baseline measurements from 442 diabetes patients to predict disease progression one year later.</p>
+            <p><span class="key">We will use the same fit to ask two questions. How accurate are its predictions, and how much can we learn from its individual slopes?</span></p>
           </section>
 
-          <section class="slide htmpres-picture-slide" id="shared-split" data-title="We fit and compare models on development patients">
+          <section class="slide htmpres-picture-slide" id="shared-split" data-title="For prediction, we start by leaving patients out of each fit">
 
-            <h2>We fit and compare models on development patients</h2>
+            <h2>For prediction, we start by leaving patients out of each fit</h2>
 
             <figure>
-            <img src="assets/split.svg" class="ds-fit zoomable" alt="The 442 patients split into 331 for development and 111 reserved for a final test. Each validation round fits on four development folds and checks the fifth." />
-            <figcaption aria-hidden="true">The 442 patients split into 331 for development and 111 reserved for a final test. Each validation round fits on four development folds and checks the fifth.</figcaption>
+            <img src="assets/split.svg" class="ds-fit zoomable" alt="Each round fits on four development folds and checks the fifth. We report root mean squared error, or RMSE, in progression points." />
+            <figcaption aria-hidden="true">Each round fits on four development folds and checks the fifth. We report root mean squared error, or RMSE, in progression points.</figcaption>
             </figure>
           </section>
 
-          <section class="slide" id="shared-vif" data-step-summary="match" data-match-groups="remaining|inflation" data-title="Overlap among predictors inflates slope variance">
+          <section class="slide" id="shared-vif" data-step-summary="match" data-match-groups="remaining|inflation" data-title="For slopes, we ask how much predictor variation is left">
 
-            <h2>Overlap among predictors inflates slope variance</h2>
+            <h2>For slopes, we ask how much predictor variation is left</h2>
 
             <div class="two-col">
             <div class="equation-steps" data-equation-steps="remaining|inflation" data-step-indices="1|2">
@@ -3324,79 +3338,95 @@ body.presenter-mode .footer-controls {
             </div>
             <div>
             <p><span class="fragment" data-match="remaining" data-fragment-index="1">Regress predictor <span class="math inline">j</span> on the others. The fraction <span class="math inline">1-R_j^2</span> is the variation left over.</span></p>
-            <p><span class="fragment" data-match="inflation" data-fragment-index="2">The variance inflation factor compares slope variance at the same predictor spread and error variance.</span></p>
+            <p><span class="fragment" data-match="inflation" data-fragment-index="2">The variance inflation factor tells us how many times larger slope variance is because of predictor overlap.</span></p>
             </div>
             </div>
           </section>
 
-          <section class="slide htmpres-picture-slide" id="shared-pca" data-title="PC2 has less predictor spread than PC1">
+          <section class="slide htmpres-picture-slide" id="shared-pca" data-title="The predictor spread depends on the direction we look">
 
-            <h2>PC2 has less predictor spread than PC1</h2>
+            <h2>The predictor spread depends on the direction we look</h2>
 
             <figure>
-            <img src="assets/core-pca.png" class="ds-fit zoomable" alt="Scores from all ten standardized predictors on the same scale. PC9 and PC10 form the compact middle cloud." />
-            <figcaption aria-hidden="true">Scores from all ten standardized predictors on the same scale. PC9 and PC10 form the compact middle cloud.</figcaption>
+            <img src="assets/core-pca.png" class="ds-fit zoomable" alt="On the same scale, PC2 has less spread than PC1 and PC10 is thinner still. Each team asks what this shared data can tell us about a different modeling choice." />
+            <figcaption aria-hidden="true">On the same scale, PC2 has less spread than PC1 and PC10 is thinner still. Each team asks what this shared data can tell us about a different modeling choice.</figcaption>
             </figure>
           </section>
 
-          <section class="slide hero-title" id="question" data-title="Can more features improve the predictions?">
+          <section class="slide hero-title" id="question" data-title="Do squares and interactions help predict for new patients?">
 
-            <h2>Can more features improve the predictions?</h2>
+            <h2>Do squares and interactions help predict for new patients?</h2>
 
-            <p><span class="key">Adding degree-two terms lowered OLS training RMSE from 53.52 to 47.91. Validation error went up.</span></p>
-            <p>We started with one BMI × blood pressure product, then added every square and two-way product.</p>
+            <p>We started by making one column for BMI times blood pressure. It lets a linear model on the expanded columns represent a joint pattern.</p>
+            <p><span class="key">We added every square and pairwise product, then asked whether the larger model would help on held-out patients.</span></p>
           </section>
 
-          <section class="slide htmpres-picture-slide" id="basis" data-title="Sixty-five columns give only 64 independent directions">
+          <section class="slide htmpres-picture-slide" id="basis" data-title="We counted 65 columns and found 64 independent directions">
 
-            <h2>Sixty-five columns give only 64 independent directions</h2>
+            <h2>We counted 65 columns and found 64 independent directions</h2>
 
             <figure>
-            <img src="assets/expansion.svg" class="ds-fit zoomable" alt="The expanded design contains ten originals, ten squares, and 45 products of distinct predictors. The sex indicator is binary, so it equals its square row for row." />
-            <figcaption aria-hidden="true">The expanded design contains ten originals, ten squares, and 45 products of distinct predictors. The sex indicator is binary, so it equals its square row for row.</figcaption>
+            <img src="assets/expansion.svg" class="ds-fit zoomable" alt="Ten originals, ten squares and 45 products give 65 columns. The binary sex indicator equals its square, so the two columns duplicate each other." />
+            <figcaption aria-hidden="true">Ten originals, ten squares and 45 products give 65 columns. The binary sex indicator equals its square, so the two columns duplicate each other.</figcaption>
             </figure>
           </section>
 
-          <section class="slide code-walkthrough" id="pipeline" data-step-summary="match" data-match-groups="expand|scale|fit" data-title="Fit expansion, scaling, and the model in one pipeline">
+          <section class="slide htmpres-picture-slide" id="errors" data-title="OLS fit the training rows better and the held-out rows worse">
 
-            <h2>Fit expansion, scaling, and the model in one pipeline</h2>
+            <h2>OLS fit the training rows better and the held-out rows worse</h2>
+
+            <figure>
+            <img src="assets/study-1.png" class="ds-fit zoomable" alt="Expanded OLS lowers training RMSE from 53.52 to 47.91. Its outer validation RMSE rises from 54.91 to 64.13." />
+            <figcaption aria-hidden="true">Expanded OLS lowers training RMSE from 53.52 to 47.91. Its outer validation RMSE rises from 54.91 to 64.13.</figcaption>
+            </figure>
+          </section>
+
+          <section class="slide code-walkthrough" id="pipeline" data-step-summary="match" data-match-groups="expand|scale|fit" data-title="Could a penalty keep the extra terms under control?">
+
+            <h2>Could a penalty keep the extra terms under control?</h2>
 
             <div class="two-col">
             <div>
-            <div class="sourceCode" id="slide-7-cb1" data-steps="1-2,4|5|6" data-step-indices="1|2|3" data-line-matches="1-2,4:expand|5:scale|6:fit" data-match-ranges="1-2:1|4-4:1|5-5:2|6-6:3"><pre class="sourceCode python"><code class="sourceCode python"><span id="slide-7-cb1-1"><a href="#slide-7-cb1-1" aria-hidden="true" tabindex="-1"></a>poly <span class="op">=</span> PolynomialFeatures(<span class="dv">2</span>,</span>
-<span id="slide-7-cb1-2"><a href="#slide-7-cb1-2" aria-hidden="true" tabindex="-1"></a>    include_bias<span class="op">=</span><span class="va">False</span>)</span>
-<span id="slide-7-cb1-3"><a href="#slide-7-cb1-3" aria-hidden="true" tabindex="-1"></a>pipe <span class="op">=</span> make_pipeline(</span>
-<span id="slide-7-cb1-4"><a href="#slide-7-cb1-4" aria-hidden="true" tabindex="-1"></a>    poly,</span>
-<span id="slide-7-cb1-5"><a href="#slide-7-cb1-5" aria-hidden="true" tabindex="-1"></a>    StandardScaler(),</span>
-<span id="slide-7-cb1-6"><a href="#slide-7-cb1-6" aria-hidden="true" tabindex="-1"></a>    Ridge(),</span>
-<span id="slide-7-cb1-7"><a href="#slide-7-cb1-7" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div>
+            <div class="sourceCode" id="slide-8-cb1" data-steps="1-2,4|5|6" data-step-indices="1|2|3" data-line-matches="1-2,4:expand|5:scale|6:fit" data-match-ranges="1-2:1|4-4:1|5-5:2|6-6:3"><pre class="sourceCode python"><code class="sourceCode python"><span id="slide-8-cb1-1"><a href="#slide-8-cb1-1" aria-hidden="true" tabindex="-1"></a>poly <span class="op">=</span> PolynomialFeatures(<span class="dv">2</span>,</span>
+<span id="slide-8-cb1-2"><a href="#slide-8-cb1-2" aria-hidden="true" tabindex="-1"></a>    include_bias<span class="op">=</span><span class="va">False</span>)</span>
+<span id="slide-8-cb1-3"><a href="#slide-8-cb1-3" aria-hidden="true" tabindex="-1"></a>pipe <span class="op">=</span> make_pipeline(</span>
+<span id="slide-8-cb1-4"><a href="#slide-8-cb1-4" aria-hidden="true" tabindex="-1"></a>    poly,</span>
+<span id="slide-8-cb1-5"><a href="#slide-8-cb1-5" aria-hidden="true" tabindex="-1"></a>    StandardScaler(),</span>
+<span id="slide-8-cb1-6"><a href="#slide-8-cb1-6" aria-hidden="true" tabindex="-1"></a>    Ridge(),</span>
+<span id="slide-8-cb1-7"><a href="#slide-8-cb1-7" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div>
             </div>
             <div>
-            <p><span class="fragment" data-match="expand" data-fragment-index="1">Build the squares and products. The estimator fits the intercept.</span></p>
-            <p><span class="fragment" data-match="scale" data-fragment-index="2">Fit the scaler to the expanded training rows.</span></p>
-            <p><span class="fragment" data-match="fit" data-fragment-index="3">Choose the ridge penalty using inner validation, then score on separate outer patients.</span></p>
+            <p><span class="fragment" data-match="expand" data-fragment-index="1">Create the new terms. The model fits its own intercept.</span></p>
+            <p><span class="fragment" data-match="scale" data-fragment-index="2">Learn the scales on the expanded training rows.</span></p>
+            <p><span class="fragment" data-match="fit" data-fragment-index="3">Choose the penalty inside the training split. Score on outer patients.</span></p>
             </div>
             </div>
           </section>
 
-          <section class="slide htmpres-picture-slide" id="errors" data-title="Regularization recovers most of the lost accuracy">
+          <section class="slide" id="control" data-title="Ridge recovered the lost accuracy. Did it need the extra terms?">
 
-            <h2>Regularization recovers most of the lost accuracy</h2>
+            <h2>Ridge recovered the lost accuracy. Did it need the extra terms?</h2>
+
+            <p>Expanded ridge scored <strong>55.00</strong> on outer folds, close to the original OLS baseline. That comparison changes both the features and the fitting method.</p>
+            <p><span class="key">We added a degree-one ridge control to isolate what the extra terms bought. It scored 54.92.</span></p>
+          </section>
+
+          <section class="slide htmpres-picture-slide" id="paired" data-title="With the method held fixed, expansion gave no consistent gain">
+
+            <h2>With the method held fixed, expansion gave no consistent gain</h2>
 
             <figure>
-            <img src="assets/study-1.png" class="ds-fit zoomable" alt="Expanded OLS fits the training rows better but has outer RMSE 64.13 versus 54.91 for original OLS. Expanded ridge and lasso bring outer RMSE close to their own degree-one fits." />
-            <figcaption aria-hidden="true">Expanded OLS fits the training rows better but has outer RMSE 64.13 versus 54.91 for original OLS. Expanded ridge and lasso bring outer RMSE close to their own degree-one fits.</figcaption>
+            <img src="assets/study-2.png" class="ds-fit zoomable" alt="The paired degree-two-minus-degree-one errors are large for OLS. For ridge and lasso the changes cluster near zero and vary in sign." />
+            <figcaption aria-hidden="true">The paired degree-two-minus-degree-one errors are large for OLS. For ridge and lasso the changes cluster near zero and vary in sign.</figcaption>
             </figure>
           </section>
 
-          <section class="slide htmpres-picture-slide" id="terms" data-title="Some interaction terms survive the penalty">
+          <section class="slide" id="conclusion" data-title="To justify more features, make them beat the simpler model">
 
-            <h2>Some interaction terms survive the penalty</h2>
+            <h2>To justify more features, make them beat the simpler model</h2>
 
-            <figure>
-            <img src="assets/study-3.png" class="ds-fit zoomable" alt="In a full-development lasso fit, 13 columns have nonzero slopes. Combining the duplicate indicator weights leaves 12 displayed contributions." />
-            <figcaption aria-hidden="true">In a full-development lasso fit, 13 columns have nonzero slopes. Combining the duplicate indicator weights leaves 12 displayed contributions.</figcaption>
-            </figure>
+            <p><span class="key">Regularization made the wider models competitive again. The extra features gave us no clear gain over the same methods using the original predictors.</span></p>
+            <p>We would carry the simpler design forward. The fit can use an interaction even when the wider design has no clear prediction advantage on the held-out patients.</p>
           </section>
           <div class="scroll-cue" id="scrollCue" hidden aria-hidden="true"></div>
         </div>
@@ -3410,7 +3440,7 @@ body.presenter-mode .footer-controls {
 
     <footer class="footer-controls">
       <div class="progress" aria-label="Deck progress"><span id="progressBar"></span></div>
-      <div class="counter" id="counter">1 / 9</div>
+      <div class="counter" id="counter">1 / 11</div>
       <button class="nav-btn" id="colorModeBtn" type="button" aria-label="Change color mode">Color mode</button>
       <button class="nav-btn" id="overviewBtn" aria-label="Open overview">O</button>
       <button class="nav-btn" id="prevBtn" aria-label="Previous slide">Prev</button>
@@ -3429,7 +3459,7 @@ body.presenter-mode .footer-controls {
     </filter>
   </svg>
 
-  <script id="deckNotes" type="application/json">["\u003cp\u003eUse these four opening slides once if the teams present in sequence. Start by naming the prediction target. Ask the room what they would look at to judge a prediction, then what they would look at to judge a slope.\u003c/p\u003e","\u003cp\u003eWe report root mean squared error, or RMSE, in disease-progression points. The same five validation folds let us compare models on the same patients. Each fit learns its centering and scaling from its own training rows. The reserved 111 patients stay out of these investigations.\u003c/p\u003e","\u003cp\u003eAdvance through the two terms. In the shared fit, S1 (total cholesterol) has a positive marginal correlation with the outcome, about 0.25, and a negative partial slope, about minus 32.7 points per development standard deviation. The partial slope holds the other predictors fixed. Its sign alone tells us little about its precision.\u003c/p\u003e","\u003cp\u003eRemind the room that principal component analysis, or PCA, rotates the predictor coordinates. Point to the right panel to make the difference between PC1 and PC10 visible on identical axes. PCA never saw the outcomes. Wide spread does not tell us how strongly that direction predicts progression.\u003c/p\u003e","\u003cp\u003eWe used the same diabetes patients and held-out folds. Show the improvement on the training rows, then ask what evidence would justify keeping the new terms.\u003c/p\u003e","\u003cp\u003eWe checked that the centered design had rank 64. Dropping that one duplicate changed the allocation of OLS coefficients and left the fitted predictions equal to within 2.4 times 10 to the minus 11 points. Rank describes the span of the columns.\u003c/p\u003e","\u003cp\u003eWe wrote a pipeline factory so we could change the degree or estimator without changing the split or the order of the preprocessing. The first ridge search reached its grid edge, so we widened the search using training data only.\u003c/p\u003e","\u003cp\u003eThe degree-one controls were important. Expanded ridge scored about 55.00, compared with 54.92 for degree-one ridge. Expanded lasso scored 55.45, compared with 55.39 for degree-one lasso. Those small differences mix directions across the paired folds. We found no clear benefit from the new terms.\u003c/p\u003e","\u003cp\u003eThe BMI-by-blood pressure weight is 30.81 points per standard deviation of the product column, with other design columns fixed. These terms describe how the fitted predictor uses its chosen representation. We would judge their practical value by new predictions, not by the length of a bar.\u003c/p\u003e"]</script>
+  <script id="deckNotes" type="application/json">["\u003cp\u003eUse these four opening slides once if the teams present in sequence. Start by naming the prediction target. Ask the room what they would look at to judge a prediction, then what they would look at to judge a slope.\u003c/p\u003e","\u003cp\u003eWe report root mean squared error, or RMSE, in disease-progression points. The same five validation folds let us compare models on the same patients. Each fit learns its centering and scaling from its own training rows. The reserved 111 patients stay out of these investigations.\u003c/p\u003e","\u003cp\u003eAdvance through the two terms. The VIF comparison holds total predictor spread and error variance fixed. In the shared fit, S1 (total cholesterol) has a positive marginal correlation with the outcome, about 0.25, and a negative partial slope, about minus 32.7 points per development standard deviation. The partial slope holds the other predictors fixed. Its sign alone tells us little about its precision.\u003c/p\u003e","\u003cp\u003eRemind the room that principal component analysis, or PCA, rotates the predictor coordinates. Point to the right panel to make the difference between PC1 and PC10 visible on identical axes. PCA never saw the outcomes. Wide spread does not tell us how strongly that direction predicts progression.\u003c/p\u003e","\u003cp\u003eThe same ten predictors, patients, and saved development folds carry over from the core. The BMI by blood pressure product is the team’s entry point into the expansion.\u003c/p\u003e","\u003cp\u003eWe checked the centered rank. Removing the duplicate changed where OLS could put the corresponding coefficient weight but kept predictions equal to within 2.4 times 10 to the minus 11 points.\u003c/p\u003e","\u003cp\u003eFollow just the OLS bars first. The larger model had room to match more training detail, despite the duplicate column. We next asked whether shrinking the weights could retain useful flexibility and avoid most of the held-out error. The right-hand groups preview the regularized models.\u003c/p\u003e","\u003cp\u003eWe built a pipeline that let us switch the degree and estimator while keeping the split and preprocessing order. When the first ridge search reached the edge of its grid, we widened it inside the training data.\u003c/p\u003e","\u003cp\u003eOne regularized expansion can look good compared with expanded OLS. We needed the same method on the original feature set to ask whether the extra terms helped. The next chart makes that comparison fold by fold for all three methods.\u003c/p\u003e","\u003cp\u003eThe mean extra error from degree two was 9.23 for OLS, 0.08 for ridge and 0.06 for lasso. The folds share training data, so this describes the saved development experiment.\u003c/p\u003e","\u003cp\u003eIf asked, the full-development lasso kept some interaction terms, including the BMI-by-blood-pressure product. The existence of that term in a fitted model does not change the paired validation result.\u003c/p\u003e"]</script>
 
   <script src="assets/htmpres-math/katex.min.js"></script>
   <script>

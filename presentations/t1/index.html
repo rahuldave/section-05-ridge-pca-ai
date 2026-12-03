@@ -1790,6 +1790,20 @@ html[data-theme="atelier"]:where([data-color-mode="dark"]) {
 .slide [data-match-slot="2"] { --_htmpres-match-ink: var(--htmpres-match-2, var(--ink)); }
 .slide [data-match-slot="3"] { --_htmpres-match-ink: var(--htmpres-match-3, var(--ink)); }
 
+.slide table {
+  width: 100%;
+  margin-block: 1rem;
+  border-collapse: collapse;
+  font-size: calc(.76 * var(--htmpres-body-size, 1rem) * var(--htmpres-text-fit-scale, 1));
+}
+
+.slide :is(th, td) {
+  padding: .45em .65em;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
 .slide.code-walkthrough {
   --htmpres-code-size: min(20px, 4vw);
 }
@@ -3293,27 +3307,27 @@ body.presenter-mode .footer-controls {
     <main class="stage-wrap">
       <div class="slide-fit" id="slideFit">
         <div class="slides" id="slides">
-          <section class="slide hero-title active" id="shared-question" data-title="What can we learn from one regression?">
+          <section class="slide hero-title active" id="shared-question" data-title="Can a model predict well when its slopes are unstable?">
 
-            <h2>What can we learn from one regression?</h2>
+            <h2>Can a model predict well when its slopes are unstable?</h2>
 
-            <p><span class="key">The same fit can predict reasonably well and give unstable individual slopes.</span></p>
             <p>We use ten baseline measurements from 442 diabetes patients to predict disease progression one year later.</p>
+            <p><span class="key">We will use the same fit to ask two questions. How accurate are its predictions, and how much can we learn from its individual slopes?</span></p>
           </section>
 
-          <section class="slide htmpres-picture-slide" id="shared-split" data-title="We fit and compare models on development patients">
+          <section class="slide htmpres-picture-slide" id="shared-split" data-title="For prediction, we start by leaving patients out of each fit">
 
-            <h2>We fit and compare models on development patients</h2>
+            <h2>For prediction, we start by leaving patients out of each fit</h2>
 
             <figure>
-            <img src="assets/split.svg" class="ds-fit zoomable" alt="The 442 patients split into 331 for development and 111 reserved for a final test. Each validation round fits on four development folds and checks the fifth." />
-            <figcaption aria-hidden="true">The 442 patients split into 331 for development and 111 reserved for a final test. Each validation round fits on four development folds and checks the fifth.</figcaption>
+            <img src="assets/split.svg" class="ds-fit zoomable" alt="Each round fits on four development folds and checks the fifth. We report root mean squared error, or RMSE, in progression points." />
+            <figcaption aria-hidden="true">Each round fits on four development folds and checks the fifth. We report root mean squared error, or RMSE, in progression points.</figcaption>
             </figure>
           </section>
 
-          <section class="slide" id="shared-vif" data-step-summary="match" data-match-groups="remaining|inflation" data-title="Overlap among predictors inflates slope variance">
+          <section class="slide" id="shared-vif" data-step-summary="match" data-match-groups="remaining|inflation" data-title="For slopes, we ask how much predictor variation is left">
 
-            <h2>Overlap among predictors inflates slope variance</h2>
+            <h2>For slopes, we ask how much predictor variation is left</h2>
 
             <div class="two-col">
             <div class="equation-steps" data-equation-steps="remaining|inflation" data-step-indices="1|2">
@@ -3324,27 +3338,56 @@ body.presenter-mode .footer-controls {
             </div>
             <div>
             <p><span class="fragment" data-match="remaining" data-fragment-index="1">Regress predictor <span class="math inline">j</span> on the others. The fraction <span class="math inline">1-R_j^2</span> is the variation left over.</span></p>
-            <p><span class="fragment" data-match="inflation" data-fragment-index="2">The variance inflation factor compares slope variance at the same predictor spread and error variance.</span></p>
+            <p><span class="fragment" data-match="inflation" data-fragment-index="2">The variance inflation factor tells us how many times larger slope variance is because of predictor overlap.</span></p>
             </div>
             </div>
           </section>
 
-          <section class="slide htmpres-picture-slide" id="shared-pca" data-title="PC2 has less predictor spread than PC1">
+          <section class="slide htmpres-picture-slide" id="shared-pca" data-title="The predictor spread depends on the direction we look">
 
-            <h2>PC2 has less predictor spread than PC1</h2>
+            <h2>The predictor spread depends on the direction we look</h2>
 
             <figure>
-            <img src="assets/core-pca.png" class="ds-fit zoomable" alt="Scores from all ten standardized predictors on the same scale. PC9 and PC10 form the compact middle cloud." />
-            <figcaption aria-hidden="true">Scores from all ten standardized predictors on the same scale. PC9 and PC10 form the compact middle cloud.</figcaption>
+            <img src="assets/core-pca.png" class="ds-fit zoomable" alt="On the same scale, PC2 has less spread than PC1 and PC10 is thinner still. Each team asks what this shared data can tell us about a different modeling choice." />
+            <figcaption aria-hidden="true">On the same scale, PC2 has less spread than PC1 and PC10 is thinner still. Each team asks what this shared data can tell us about a different modeling choice.</figcaption>
             </figure>
           </section>
 
-          <section class="slide hero-title" id="question" data-title="Changing what we hold fixed flips the S1 slope">
+          <section class="slide hero-title" id="question" data-title="Why does the cholesterol slope start out negative?">
 
-            <h2>Changing what we hold fixed flips the S1 slope</h2>
+            <h2>Why does the cholesterol slope start out negative?</h2>
 
-            <p><span class="key">The slope moves from −32.68 to +46.60 points per development standard deviation.</span></p>
-            <p>We compared all ten predictors with a model that drops S4, S5, and S6. Both fits keep S1, S2, and S3.</p>
+            <p>Taken on its own, total cholesterol (S1) has a positive correlation with progression, about <strong>+0.25</strong>. In the model with all ten predictors, the S1 slope is <strong>−32.68</strong> points per development standard deviation.</p>
+            <p><span class="key">We asked whether the slope would change if we held fewer serum measurements fixed.</span></p>
+          </section>
+
+          <section class="slide" id="first-fit" data-title="We remove three serum predictors and the slope flips">
+
+            <h2>We remove three serum predictors and the slope flips</h2>
+
+            <table>
+            <colgroup>
+            <col style="width: 42%" />
+            <col style="width: 57%" />
+            </colgroup>
+            <thead>
+            <tr>
+            <th>Model on the same 331 patients</th>
+            <th style="text-align: right;">S1 slope</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Control for the other nine predictors</td>
+            <td style="text-align: right;">−32.68</td>
+            </tr>
+            <tr>
+            <td>Drop S4 (total-to-HDL ratio), S5 (log triglycerides), and S6 (blood sugar)</td>
+            <td style="text-align: right;">+46.60</td>
+            </tr>
+            </tbody>
+            </table>
+            <p>Both slopes use points per original development standard deviation of S1. The flip made us ask how much S1 variation each model could use.</p>
           </section>
 
           <section class="slide htmpres-picture-slide" id="variance" data-title="The reduced model has more S1 variation to work with">
@@ -3352,48 +3395,56 @@ body.presenter-mode .footer-controls {
             <h2>The reduced model has more S1 variation to work with</h2>
 
             <figure>
-            <img src="assets/study-2.png" class="ds-fit zoomable" alt="The S1 variance inflation factor falls from 61.58 to 8.47 when S4, S5, and S6 are removed. S2 and S3 also have lower VIFs." />
-            <figcaption aria-hidden="true">The S1 variance inflation factor falls from 61.58 to 8.47 when S4, S5, and S6 are removed. S2 and S3 also have lower VIFs.</figcaption>
+            <img src="assets/study-2.png" class="ds-fit zoomable" alt="The S1 VIF falls from 61.58 to 8.47. That leaves 11.8% of S1 variance after adjusting for the reduced controls, up from 1.6% with all controls." />
+            <figcaption aria-hidden="true">The S1 VIF falls from 61.58 to 8.47. That leaves 11.8% of S1 variance after adjusting for the reduced controls, up from 1.6% with all controls.</figcaption>
             </figure>
           </section>
 
-          <section class="slide code-walkthrough" id="pairing" data-step-summary="match" data-match-groups="patients|fit|difference" data-title="Compare the two slopes on the same patients">
+          <section class="slide code-walkthrough" id="pairing" data-step-summary="match" data-match-groups="patients|fit|difference" data-title="Would the slope increase survive resampling?">
 
-            <h2>Compare the two slopes on the same patients</h2>
+            <h2>Would the slope increase survive resampling?</h2>
 
             <div class="two-col">
             <div>
-            <div class="sourceCode" id="slide-7-cb1" data-steps="1|2-3|4" data-step-indices="1|2|3" data-line-matches="1:patients|2:fit|3:fit|4:difference" data-match-ranges="1-1:1|2-2:2|3-3:2|4-4:3"><pre class="sourceCode python"><code class="sourceCode python"><span id="slide-7-cb1-1"><a href="#slide-7-cb1-1" aria-hidden="true" tabindex="-1"></a>idx <span class="op">=</span> rng.integers(n, size<span class="op">=</span>n)</span>
-<span id="slide-7-cb1-2"><a href="#slide-7-cb1-2" aria-hidden="true" tabindex="-1"></a>full <span class="op">=</span> fit_s1(X_full, y, idx)</span>
-<span id="slide-7-cb1-3"><a href="#slide-7-cb1-3" aria-hidden="true" tabindex="-1"></a>reduced <span class="op">=</span> fit_s1(X_small, y, idx)</span>
-<span id="slide-7-cb1-4"><a href="#slide-7-cb1-4" aria-hidden="true" tabindex="-1"></a>change <span class="op">=</span> reduced <span class="op">-</span> full</span></code></pre></div>
+            <div class="sourceCode" id="slide-8-cb1" data-steps="1|2-3|4" data-step-indices="1|2|3" data-line-matches="1:patients|2:fit|3:fit|4:difference" data-match-ranges="1-1:1|2-2:2|3-3:2|4-4:3"><pre class="sourceCode python"><code class="sourceCode python"><span id="slide-8-cb1-1"><a href="#slide-8-cb1-1" aria-hidden="true" tabindex="-1"></a>idx <span class="op">=</span> rng.integers(n, size<span class="op">=</span>n)</span>
+<span id="slide-8-cb1-2"><a href="#slide-8-cb1-2" aria-hidden="true" tabindex="-1"></a>full <span class="op">=</span> fit_s1(X_full, y, idx)</span>
+<span id="slide-8-cb1-3"><a href="#slide-8-cb1-3" aria-hidden="true" tabindex="-1"></a>reduced <span class="op">=</span> fit_s1(X_small, y, idx)</span>
+<span id="slide-8-cb1-4"><a href="#slide-8-cb1-4" aria-hidden="true" tabindex="-1"></a>change <span class="op">=</span> reduced <span class="op">-</span> full</span></code></pre></div>
             </div>
             <div>
-            <p><span class="fragment" data-match="patients" data-fragment-index="1">Draw patient positions with replacement.</span></p>
-            <p><span class="fragment" data-match="fit" data-fragment-index="2">Refit both models. Measure slopes per original development standard deviation of S1.</span></p>
-            <p><span class="fragment" data-match="difference" data-fragment-index="3">Subtract within that draw. Repeat 200 times.</span></p>
+            <p><span class="fragment" data-match="patients" data-fragment-index="1">Draw one set of patients with replacement.</span></p>
+            <p><span class="fragment" data-match="fit" data-fragment-index="2">Refit both models on those patients. Use the same S1 units.</span></p>
+            <p><span class="fragment" data-match="difference" data-fragment-index="3">Record the change within the draw. Repeat 200 times.</span></p>
             </div>
             </div>
           </section>
 
-          <section class="slide htmpres-picture-slide" id="bootstrap" data-title="The slope difference persists across resamples">
+          <section class="slide htmpres-picture-slide" id="bootstrap" data-title="The paired slope change stayed positive across the middle 95%">
 
-            <h2>The slope difference persists across resamples</h2>
+            <h2>The paired slope change stayed positive across the middle 95%</h2>
 
             <figure>
-            <img src="assets/study-1.png" class="ds-fit zoomable" alt="With 200 paired bootstraps, the central 95% of S1 slope draws runs from −72.25 to 8.35 in the full model and 29.43 to 65.80 in the reduced model." />
-            <figcaption aria-hidden="true">With 200 paired bootstraps, the central 95% of S1 slope draws runs from −72.25 to 8.35 in the full model and 29.43 to 65.80 in the reduced model.</figcaption>
+            <img src="assets/study-1.png" class="ds-fit zoomable" alt="The middle 95% of the reduced-minus-full S1 changes spans +41.30 to +115.65 points per original S1 standard deviation. The full-model interval crosses zero." />
+            <figcaption aria-hidden="true">The middle 95% of the reduced-minus-full S1 changes spans +41.30 to +115.65 points per original S1 standard deviation. The full-model interval crosses zero.</figcaption>
             </figure>
           </section>
 
-          <section class="slide htmpres-picture-slide" id="validation" data-title="Validation error tells a different story">
+          <section class="slide htmpres-picture-slide" id="validation" data-title="The reduced model had slightly higher validation error">
 
-            <h2>Validation error tells a different story</h2>
+            <h2>The reduced model had slightly higher validation error</h2>
 
             <figure>
-            <img src="assets/study-3.png" class="ds-fit zoomable" alt="The reduced model has lower RMSE on two of five folds. Mean RMSE is 54.91 for the full model and 55.59 for the reduced model." />
-            <figcaption aria-hidden="true">The reduced model has lower RMSE on two of five folds. Mean RMSE is 54.91 for the full model and 55.59 for the reduced model.</figcaption>
+            <img src="assets/study-3.png" class="ds-fit zoomable" alt="The reduced model wins two of five folds. Mean validation RMSE rises from 54.91 to 55.59 progression points after dropping the three controls." />
+            <figcaption aria-hidden="true">The reduced model wins two of five folds. Mean validation RMSE rises from 54.91 to 55.59 progression points after dropping the three controls.</figcaption>
             </figure>
+          </section>
+
+          <section class="slide" id="conclusion" data-title="A cholesterol slope belongs to its set of controls">
+
+            <h2>A cholesterol slope belongs to its set of controls</h2>
+
+            <p><span class="key">We changed the comparison when we changed what was held fixed. That explains why the two slopes can point in opposite directions.</span></p>
+            <p>We would name the controls when reporting either slope and report prediction error separately. The sign flip alone gives no evidence of a biological reversal.</p>
           </section>
           <div class="scroll-cue" id="scrollCue" hidden aria-hidden="true"></div>
         </div>
@@ -3403,7 +3454,7 @@ body.presenter-mode .footer-controls {
 
     <footer class="footer-controls">
       <div class="progress" aria-label="Deck progress"><span id="progressBar"></span></div>
-      <div class="counter" id="counter">1 / 9</div>
+      <div class="counter" id="counter">1 / 11</div>
       <button class="nav-btn" id="colorModeBtn" type="button" aria-label="Change color mode">Color mode</button>
       <button class="nav-btn" id="overviewBtn" aria-label="Open overview">O</button>
       <button class="nav-btn" id="prevBtn" aria-label="Previous slide">Prev</button>

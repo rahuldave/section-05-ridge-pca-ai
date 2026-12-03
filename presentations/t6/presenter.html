@@ -1787,6 +1787,20 @@ html[data-theme="atelier"]:where([data-color-mode="dark"]) {
 .slide [data-match-slot="1"] { --_htmpres-match-ink: var(--htmpres-match-1, var(--ink)); }
 .slide [data-match-slot="2"] { --_htmpres-match-ink: var(--htmpres-match-2, var(--ink)); }
 
+.slide table {
+  width: 100%;
+  margin-block: 1rem;
+  border-collapse: collapse;
+  font-size: calc(.76 * var(--htmpres-body-size, 1rem) * var(--htmpres-text-fit-scale, 1));
+}
+
+.slide :is(th, td) {
+  padding: .45em .65em;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
 .slide.code-walkthrough {
   --htmpres-code-size: min(20px, 4vw);
 }
@@ -3290,27 +3304,27 @@ body.presenter-mode .footer-controls {
     <main class="stage-wrap">
       <div class="slide-fit" id="slideFit">
         <div class="slides" id="slides">
-          <section class="slide hero-title active" id="shared-question" data-title="What can we learn from one regression?">
+          <section class="slide hero-title active" id="shared-question" data-title="Can a model predict well when its slopes are unstable?">
 
-            <h2>What can we learn from one regression?</h2>
+            <h2>Can a model predict well when its slopes are unstable?</h2>
 
-            <p><span class="key">The same fit can predict reasonably well and give unstable individual slopes.</span></p>
             <p>We use ten baseline measurements from 442 diabetes patients to predict disease progression one year later.</p>
+            <p><span class="key">We will use the same fit to ask two questions. How accurate are its predictions, and how much can we learn from its individual slopes?</span></p>
           </section>
 
-          <section class="slide htmpres-picture-slide" id="shared-split" data-title="We fit and compare models on development patients">
+          <section class="slide htmpres-picture-slide" id="shared-split" data-title="For prediction, we start by leaving patients out of each fit">
 
-            <h2>We fit and compare models on development patients</h2>
+            <h2>For prediction, we start by leaving patients out of each fit</h2>
 
             <figure>
-            <img src="assets/split.svg" class="ds-fit zoomable" alt="The 442 patients split into 331 for development and 111 reserved for a final test. Each validation round fits on four development folds and checks the fifth." />
-            <figcaption aria-hidden="true">The 442 patients split into 331 for development and 111 reserved for a final test. Each validation round fits on four development folds and checks the fifth.</figcaption>
+            <img src="assets/split.svg" class="ds-fit zoomable" alt="Each round fits on four development folds and checks the fifth. We report root mean squared error, or RMSE, in progression points." />
+            <figcaption aria-hidden="true">Each round fits on four development folds and checks the fifth. We report root mean squared error, or RMSE, in progression points.</figcaption>
             </figure>
           </section>
 
-          <section class="slide" id="shared-vif" data-step-summary="match" data-match-groups="remaining|inflation" data-title="Overlap among predictors inflates slope variance">
+          <section class="slide" id="shared-vif" data-step-summary="match" data-match-groups="remaining|inflation" data-title="For slopes, we ask how much predictor variation is left">
 
-            <h2>Overlap among predictors inflates slope variance</h2>
+            <h2>For slopes, we ask how much predictor variation is left</h2>
 
             <div class="two-col">
             <div class="equation-steps" data-equation-steps="remaining|inflation" data-step-indices="1|2">
@@ -3321,67 +3335,91 @@ body.presenter-mode .footer-controls {
             </div>
             <div>
             <p><span class="fragment" data-match="remaining" data-fragment-index="1">Regress predictor <span class="math inline">j</span> on the others. The fraction <span class="math inline">1-R_j^2</span> is the variation left over.</span></p>
-            <p><span class="fragment" data-match="inflation" data-fragment-index="2">The variance inflation factor compares slope variance at the same predictor spread and error variance.</span></p>
+            <p><span class="fragment" data-match="inflation" data-fragment-index="2">The variance inflation factor tells us how many times larger slope variance is because of predictor overlap.</span></p>
             </div>
             </div>
           </section>
 
-          <section class="slide htmpres-picture-slide" id="shared-pca" data-title="PC2 has less predictor spread than PC1">
+          <section class="slide htmpres-picture-slide" id="shared-pca" data-title="The predictor spread depends on the direction we look">
 
-            <h2>PC2 has less predictor spread than PC1</h2>
+            <h2>The predictor spread depends on the direction we look</h2>
 
             <figure>
-            <img src="assets/core-pca.png" class="ds-fit zoomable" alt="Scores from all ten standardized predictors on the same scale. PC9 and PC10 form the compact middle cloud." />
-            <figcaption aria-hidden="true">Scores from all ten standardized predictors on the same scale. PC9 and PC10 form the compact middle cloud.</figcaption>
+            <img src="assets/core-pca.png" class="ds-fit zoomable" alt="On the same scale, PC2 has less spread than PC1 and PC10 is thinner still. Each team asks what this shared data can tell us about a different modeling choice." />
+            <figcaption aria-hidden="true">On the same scale, PC2 has less spread than PC1 and PC10 is thinner still. Each team asks what this shared data can tell us about a different modeling choice.</figcaption>
             </figure>
           </section>
 
-          <section class="slide hero-title" id="question" data-title="How wide an interval does one patient need?">
+          <section class="slide hero-title" id="question" data-title="Which interval would we give for one patient?">
 
-            <h2>How wide an interval does one patient need?</h2>
+            <h2>Which interval would we give for one patient?</h2>
 
-            <p><span class="key">At the same patient input, our interval for the individual outcome was roughly five times as wide as our interval for the fitted mean.</span></p>
-            <p>We used the first saved development fold, with 264 patients to fit and 67 to check.</p>
+            <p>We set aside <strong>67</strong> development patients in the first saved fold and fit on the other <strong>264</strong>. Before looking at their outcomes, we picked row 330 as our example.</p>
+            <p><span class="key">We wanted to estimate the mean at that patient’s measurements and give a range for one individual outcome.</span></p>
           </section>
 
-          <section class="slide htmpres-picture-slide" id="targets" data-title="Refit the mean and add an error draw for one person">
+          <section class="slide" id="first-draw" data-title="A different training sample moved our fitted mean">
 
-            <h2>Refit the mean and add an error draw for one person</h2>
+            <h2>A different training sample moved our fitted mean</h2>
+
+            <p>Our original fit predicted <strong>172.30</strong> points for row 330. One bootstrap refit gave <strong>165.28</strong> for the same input.</p>
+            <p><span class="key">That change gave us a way to measure uncertainty about the fitted mean. We still needed to represent how individual outcomes vary around it.</span></p>
+          </section>
+
+          <section class="slide htmpres-picture-slide" id="targets" data-title="We used one construction for each target">
+
+            <h2>We used one construction for each target</h2>
 
             <figure>
-            <img src="assets/intervals.svg" class="ds-fit zoomable" alt="Matched training pairs go into a bootstrap fit, which predicts a mean at the fixed patient input. Adding a draw from the centered training residuals gives one individual outcome draw." />
-            <figcaption aria-hidden="true">Matched training pairs go into a bootstrap fit, which predicts a mean at the fixed patient input. Adding a draw from the centered training residuals gives one individual outcome draw.</figcaption>
+            <img src="assets/intervals.svg" class="ds-fit zoomable" alt="For each of 500 training resamples, the refit gives a mean draw at row 330. Adding one centered training residual gives an individual outcome draw." />
+            <figcaption aria-hidden="true">For each of 500 training resamples, the refit gives a mean draw at row 330. Adding one centered training residual gives an individual outcome draw.</figcaption>
             </figure>
           </section>
 
-          <section class="slide htmpres-picture-slide" id="patient" data-title="The two distributions answer different questions">
+          <section class="slide htmpres-picture-slide" id="patient" data-title="Adding the residual draw made the interval about five times wider">
 
-            <h2>The two distributions answer different questions</h2>
+            <h2>Adding the residual draw made the interval about five times wider</h2>
 
             <figure>
-            <img src="assets/study-2.png" class="ds-fit zoomable" alt="For existing patient row 330, the central 95% of fitted-mean draws spans 149.77 to 192.08 points. The individual draws span 63.53 to 273.46 points." />
-            <figcaption aria-hidden="true">For existing patient row 330, the central 95% of fitted-mean draws spans 149.77 to 192.08 points. The individual draws span 63.53 to 273.46 points.</figcaption>
+            <img src="assets/study-2.png" class="ds-fit zoomable" alt="For row 330, the central 95% goes from 149.77 to 192.08 points for the fitted mean and from 63.53 to 273.46 for the individual outcome." />
+            <figcaption aria-hidden="true">For row 330, the central 95% goes from 149.77 to 192.08 points for the fitted mean and from 63.53 to 273.46 for the individual outcome.</figcaption>
             </figure>
           </section>
 
-          <section class="slide htmpres-picture-slide" id="pool" data-title="Residual spread varies across fitted values">
+          <section class="slide" id="observed-outcome" data-title="Row 330 scored 244. What does that tell us?">
 
-            <h2>Residual spread varies across fitted values</h2>
+            <h2>Row 330 scored 244. What does that tell us?</h2>
+
+            <p><span class="key">The observed score of 244 fell inside the individual interval of 63.53 to 273.46 points.</span></p>
+            <p>A single patient’s score lets us check their prediction interval. To check the fitted-mean interval, we would need the unknown expected score at those same measurements.</p>
+          </section>
+
+          <section class="slide htmpres-picture-slide" id="pool" data-title="Could one residual pool describe every patient input?">
+
+            <h2>Could one residual pool describe every patient input?</h2>
 
             <figure>
-            <img src="assets/study-1.png" class="ds-fit zoomable" alt="Training residual standard deviations in four equal-count bins range from about 33 to 60 progression points. The lowest fitted-value bin has the smallest spread." />
-            <figcaption aria-hidden="true">Training residual standard deviations in four equal-count bins range from about 33 to 60 progression points. The lowest fitted-value bin has the smallest spread.</figcaption>
+            <img src="assets/study-1.png" class="ds-fit zoomable" alt="The training residual SD ranges from about 33 to 60 points across fitted-value bins. The low fitted-value bin shows much less spread." />
+            <figcaption aria-hidden="true">The training residual SD ranges from about 33 to 60 points across fitted-value bins. The low fitted-value bin shows much less spread.</figcaption>
             </figure>
           </section>
 
-          <section class="slide htmpres-picture-slide" id="heldout" data-title="Sixty-three of 67 held-out outcomes fall inside">
+          <section class="slide htmpres-picture-slide" id="heldout" data-title="We checked the individual intervals on the 67 held-out patients">
 
-            <h2>Sixty-three of 67 held-out outcomes fall inside</h2>
+            <h2>We checked the individual intervals on the 67 held-out patients</h2>
 
             <figure>
-            <img src="assets/study-3.png" class="ds-fit zoomable" alt="On one development fold, prediction intervals include 63 of 67 individual outcomes. Median widths are 204.57 points for prediction intervals and 41.11 for fitted-mean intervals." />
-            <figcaption aria-hidden="true">On one development fold, prediction intervals include 63 of 67 individual outcomes. Median widths are 204.57 points for prediction intervals and 41.11 for fitted-mean intervals.</figcaption>
+            <img src="assets/study-3.png" class="ds-fit zoomable" alt="The individual intervals contain 63 of 67 observed outcomes. Their median width is 204.57 points, compared with 41.11 for the mean intervals." />
+            <figcaption aria-hidden="true">The individual intervals contain 63 of 67 observed outcomes. Their median width is 204.57 points, compared with 41.11 for the mean intervals.</figcaption>
             </figure>
+          </section>
+
+          <section class="slide" id="conclusion" data-title="Match the interval to the question about the patient">
+
+            <h2>Match the interval to the question about the patient</h2>
+
+            <p><span class="key">For expected progression, report uncertainty in the fitted mean. For an individual outcome, also account for the spread around that mean.</span></p>
+            <p>We would use the wider interval for an individual and report <strong>63 of 67</strong> as a check on this fold. To use the same residual pool at a specific input, we would want evidence that its spread fits patients with similar measurements.</p>
           </section>
           <div class="scroll-cue" id="scrollCue" hidden aria-hidden="true"></div>
         </div>
@@ -3395,7 +3433,7 @@ body.presenter-mode .footer-controls {
 
     <footer class="footer-controls">
       <div class="progress" aria-label="Deck progress"><span id="progressBar"></span></div>
-      <div class="counter" id="counter">1 / 9</div>
+      <div class="counter" id="counter">1 / 12</div>
       <button class="nav-btn" id="colorModeBtn" type="button" aria-label="Change color mode">Color mode</button>
       <button class="nav-btn" id="overviewBtn" aria-label="Open overview">O</button>
       <button class="nav-btn" id="prevBtn" aria-label="Previous slide">Prev</button>
@@ -3414,7 +3452,7 @@ body.presenter-mode .footer-controls {
     </filter>
   </svg>
 
-  <script id="deckNotes" type="application/json">["\u003cp\u003eUse these four opening slides once if the teams present in sequence. Start by naming the prediction target. Ask the room what they would look at to judge a prediction, then what they would look at to judge a slope.\u003c/p\u003e","\u003cp\u003eWe report root mean squared error, or RMSE, in disease-progression points. The same five validation folds let us compare models on the same patients. Each fit learns its centering and scaling from its own training rows. The reserved 111 patients stay out of these investigations.\u003c/p\u003e","\u003cp\u003eAdvance through the two terms. In the shared fit, S1 (total cholesterol) has a positive marginal correlation with the outcome, about 0.25, and a negative partial slope, about minus 32.7 points per development standard deviation. The partial slope holds the other predictors fixed. Its sign alone tells us little about its precision.\u003c/p\u003e","\u003cp\u003eRemind the room that principal component analysis, or PCA, rotates the predictor coordinates. Point to the right panel to make the difference between PC1 and PC10 visible on identical axes. PCA never saw the outcomes. Wide spread does not tell us how strongly that direction predicts progression.\u003c/p\u003e","\u003cp\u003eWe fixed existing patient row 330 before looking at its observed outcome. An interval for the expected progression at this input describes uncertainty about a mean. An interval for an individual outcome also needs to represent how much outcomes vary around that mean.\u003c/p\u003e","\u003cp\u003eWe refit scaling and OLS on each of 500 training-patient draws. Only the training fit supplies the centered residual pool. We first tried one bootstrap, then checked that the reusable helper produced the same answer. The AI helped with small array operations. We decided which quantity each array should represent.\u003c/p\u003e","\u003cp\u003eThe actual progression was 244 points. It falls inside the prediction interval. Its position relative to the mean interval cannot tell us where the unknown expected progression is. In the simulation, sampled error contributed much more variance than refitting the mean.\u003c/p\u003e","\u003cp\u003eWe kept one centered residual pool for this first approach. The strength of the pattern cautions against assuming that the pool describes variation equally well at every input. Varying noise, mean-model error, and sampling can all contribute to this plot.\u003c/p\u003e","\u003cp\u003eThe observed inclusion is 94.0% in one fold. The plot joins separate pointwise intervals to make the comparison legible. It does not give simultaneous coverage or establish coverage at a specific patient profile. We would keep the two interval targets separate when reporting widths or checking future predictions.\u003c/p\u003e"]</script>
+  <script id="deckNotes" type="application/json">["\u003cp\u003eUse these four opening slides once if the teams present in sequence. Start by naming the prediction target. Ask the room what they would look at to judge a prediction, then what they would look at to judge a slope.\u003c/p\u003e","\u003cp\u003eWe report root mean squared error, or RMSE, in disease-progression points. The same five validation folds let us compare models on the same patients. Each fit learns its centering and scaling from its own training rows. The reserved 111 patients stay out of these investigations.\u003c/p\u003e","\u003cp\u003eAdvance through the two terms. The VIF comparison holds total predictor spread and error variance fixed. In the shared fit, S1 (total cholesterol) has a positive marginal correlation with the outcome, about 0.25, and a negative partial slope, about minus 32.7 points per development standard deviation. The partial slope holds the other predictors fixed. Its sign alone tells us little about its precision.\u003c/p\u003e","\u003cp\u003eRemind the room that principal component analysis, or PCA, rotates the predictor coordinates. Point to the right panel to make the difference between PC1 and PC10 visible on identical axes. PCA never saw the outcomes. Wide spread does not tell us how strongly that direction predicts progression.\u003c/p\u003e","\u003cp\u003eThe two targets have the same input. One concerns the expected progression at that input. The other concerns what a particular person might experience.\u003c/p\u003e","\u003cp\u003eWe tried one bootstrap before writing the helper. The helper matched that first prediction exactly. The tutor helped with short implementation questions, while the learner chose what to estimate and how to interpret it.\u003c/p\u003e","\u003cp\u003eWe resample predictors and outcomes together on the training rows and refit scaling and OLS. The residual pool comes from the first training fit. The held-out patient stays fixed in both constructions.\u003c/p\u003e","\u003cp\u003eThe variance calculation in the notebook shows that the sampled residual contributes far more variation than the refitted mean.\u003c/p\u003e","\u003cp\u003eThe observed score falls outside the mean interval, which is expected to be narrower. The mean interval targets the expected progression, so the patient’s score does not count as a miss for that target.\u003c/p\u003e","\u003cp\u003eThis plot uses one training fit, with four equal-count bins. Different noise levels, mean-model error, and sampling all might contribute. This pattern makes us cautious about the pooled intervals at specific inputs.\u003c/p\u003e","\u003cp\u003eThe result is 94.0% observed inclusion on one development fold. The joined bands display separate pointwise intervals. Overall inclusion here does not establish coverage for a subgroup or a specific patient profile.\u003c/p\u003e","\u003cp\u003eReturn to row 330. The same input produced two ranges because each range had a different target. Observed outcomes let us assess the wider individual ranges. The expected response at any one input remains unknown.\u003c/p\u003e"]</script>
 
   <script src="assets/htmpres-math/katex.min.js"></script>
   <script>
