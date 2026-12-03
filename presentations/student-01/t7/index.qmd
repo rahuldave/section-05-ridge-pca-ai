@@ -1,0 +1,161 @@
+---
+pagetitle: "T7 · What changes when ridge and lasso lose three serum controls?"
+deck:
+  theme: atelier
+  color-mode: light
+  text-fit: true
+  overflow: fit-scroll
+---
+
+## If we drop three serum measurements, will ridge and lasso make the same choices? {#question .hero-title}
+
+We removed the cholesterol-to-HDL ratio (S4), the serum measure labeled ltg (S5) and blood sugar (S6) from the original ten measurements. We kept all 331 development patients.
+
+[We wanted to know why the penalties changed their treatment of cholesterol, and which fit we would use for prediction.]{.key}
+
+::: notes
+The appendix compares full and reduced designs. Our first question was how to compare their narrowest directions when the models have different numbers of coordinates.
+:::
+
+## What are we trying to predict for these patients? {#shared-study}
+
+For 442 people with diabetes, we know ten baseline measurements and a score for disease progression one year later.
+
+A fitted model can give a doctor an expected score for a patient. A researcher might read the same model and ask how the score varies with total cholesterol when the other measurements stay fixed. Those questions need different checks.
+
+::: notes
+Teams presenting in sequence can share these four opening slides once and move directly from their question to their own evidence. We report progression points on the study's outcome scale.
+:::
+
+## Cholesterol gives us a reason to look closer {#shared-slope}
+
+| On the 331 development patients | What the fit shows |
+|---|---|
+| Baseline total cholesterol (S1) and one-year progression, without adjustment | Correlation **+0.251** |
+| One development SD higher S1, holding nine measurements fixed | Fitted change **−32.68 progression points** |
+
+The serum measurements overlap. Two patients who differ in cholesterol and match on the other nine measurements can be hard to find.
+
+::: notes
+The correlation is unitless. The slope is in progression points per development standard deviation of total cholesterol. Its magnitude and the magnitude of the correlation cannot be compared directly. Ask which features would stay fixed in the second comparison.
+:::
+
+## Which patients get to judge our predictions? {#shared-patients}
+
+![Of 442 patients, 331 supply the development data. Our five validation folds take turns being held out. The other 111 patients stay reserved.](assets/custom/split.svg){.ds-fit .zoomable}
+
+Ordinary least squares (OLS) on the ten measurements gives mean fold RMSE **54.905 progression points**. We compare prediction methods on the same held-out patients.
+
+::: notes
+RMSE is the square root of the mean squared error on a validation fold. The baseline is the arithmetic mean of the five fold RMSEs. Fit preprocessing on training rows. Teams studying uncertainty can reuse the same patient split to check a different quantity.
+:::
+
+## The same data look different along different directions {#shared-pcs}
+
+![Each panel uses the same axis scale for these 331 patients. PC2 has less spread than PC1. PC10 is much narrower than either one.](assets/notebook/core-pca.png){.ds-fit .zoomable}
+
+Principal component analysis (PCA) uses the ten predictors to choose the directions. We still need the outcomes to see whether a direction helps predict progression.
+
+::: notes
+Read the horizontal and vertical labels before comparing the shapes. The middle panel shows PC9 against PC10. The right panel puts PC1 and PC10 together. Axes use the scores from PCA of standardized measurements.
+:::
+
+## Each design has its own narrowest direction {#weak-directions}
+
+| Standardized design | Cholesterol (S1) loading | LDL (S2) loading | Sum of squared scores on the weakest PC |
+|---|---:|---:|---:|
+| Full, PC10 | +0.715 | −0.568 | 2.761 |
+| Reduced, PC7 | +0.697 | −0.685 | 19.684 |
+
+Both directions contrast S1 with S2. PC10 also includes S5 with loading −0.260. Removing that coordinate changes the direction and the available spread.
+
+::: notes
+PCA can reverse the signs of a whole loading vector. Here S1 and S2 have opposite signs in each vector. Each is the weakest direction of its own standardized design. We multiplied the PCA variance by 330 to get the squared singular value required by the ridge formula.
+:::
+
+## How much of an OLS slope does ridge retain? {#ridge-equation data-step-summary="match"}
+
+:::: {.two-col}
+::: {.equation-steps data-equation-steps="spread|penalty" data-step-indices="1|2"}
+$$
+r_j = \frac{\htmlClass{spread}{d_j^2}}{d_j^2 + \htmlClass{penalty}{\alpha}}
+$$
+:::
+::: {}
+[Hold the penalty at one. The weakest-direction retention rises from 73.4% in the full design to 95.2% in the reduced design.]{.fragment data-match="spread" data-fragment-index="1"}
+
+[Now tune each design. The selected penalty falls from 20.039 to 1.478. What happens if we swap their penalties?]{.fragment data-match="penalty" data-fragment-index="2"}
+:::
+::::
+
+::: notes
+Ridge multiplies the OLS slope by this fraction in the corresponding rotated coordinate. The full-development tuning uses mean validation R². This calculation explains fitted slopes. Later we use nested held-out errors to choose a prediction procedure.
+:::
+
+## Swapping the ridge penalties lets us change one input at a time {#swap}
+
+![Rows are the two designs' own weakest directions. Columns use the penalty selected by either design. Read across a row to hold the data geometry fixed.](assets/notebook/ridge-swap.png){.ds-fit .zoomable}
+
+Full PC10 keeps **12.1%** at its own penalty. Switching just its penalty raises that to **65.1%**. Changing only the geometry at the original penalty gives **49.6%**. Changing both gives **93.0%**.
+
+::: notes
+The two intermediate combinations were our extra check. The gain assigned to each change depends on which change we make first. The off-diagonal entries answer what-if questions about these fits.
+:::
+
+## Would LDL still disappear if we swapped lasso penalties? {#lasso-swap}
+
+| Fitted S2 slope per development SD | Full-design penalty 0.7928 | Reduced-design penalty 0.1686 |
+|---|---:|---:|
+| All ten predictors | **0** | +4.81 |
+| Seven retained predictors | −29.88 | **−40.37** |
+
+Either change alone brought LDL back. Its sign depended on which change we made. A zero describes the penalized fit under a particular design and penalty.
+
+::: notes
+We tested whether the printed minus zero was exactly zero, then reran all four combinations. A removed feature is absent from the input. A feature that lasso sets to zero was available to the fitted model.
+:::
+
+## Compare all six procedures on the same held-out patients {#six-models}
+
+| Mean held-out RMSE in progression points | OLS | Ridge | Lasso |
+|---|---:|---:|---:|
+| Full design | **54.905** | 55.141 | 55.109 |
+| Reduced design | 55.586 | 55.602 | 55.573 |
+
+We tuned each penalty again inside each outer training fold. The differences in ridge retention and lasso selection did not translate into a lower average error for the reduced design.
+
+::: notes
+Five outer folds each supplied one RMSE per procedure. Ridge tuning used mean R², lasso tuning used mean squared error, and the final comparison used the mean of the five held-out RMSEs. The 111 reserved patients stayed outside all six comparisons.
+:::
+
+## Lasso won three folds. Why did OLS have the lower mean? {#folds}
+
+![Each difference compares the same held-out patients with full OLS. On fold five, full lasso's RMSE exceeded full OLS by 2.392 points.](assets/notebook/paired-errors.png){.ds-fit .zoomable}
+
+On the first four folds, full lasso averaged **0.343 points less error** than full OLS. Including fold five put it **0.204 points above** full OLS. A count of fold wins throws away the size of each difference.
+
+::: notes
+Fold five belonged in the comparison from the start. The large fifth difference explains the mean and shows why an independent evaluation could change the ranking.
+:::
+
+## Carry full OLS forward for prediction {#conclusion}
+
+Full OLS had the lowest observed mean error of the six procedures. We would freeze that recipe for the reserved patients and keep the small gap to full lasso in view.
+
+For a scientific comparison involving cholesterol, specify the measurements to hold fixed before choosing the design. The prediction ranking cannot settle that choice.
+
+::: notes
+The five training samples overlap. Our result supports a provisional choice on this split. It gives no evidence that the model has identified a biological effect of dropping a serum measurement.
+:::
+
+## What transfers to another study? {#concepts}
+
+**Changing controls changes geometry.** Compare directions within the design that defines them.
+
+**A penalty and a design act together.** Swap one at a time to explain what happened to a multiplier or a zero.
+
+**Selection and prediction answer separate questions.** Use matched held-out errors and their magnitudes to choose the prediction procedure.
+
+::: notes
+The TA can ask why the full PC10 and reduced PC7 cannot be treated as the same axis. Then ask what the two off-diagonal ridge checks show that the two tuned fits alone do not.
+:::

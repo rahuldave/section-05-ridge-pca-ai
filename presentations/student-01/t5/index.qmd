@@ -1,0 +1,141 @@
+---
+pagetitle: "T5 · Bootstrap uncertainty and conditional hypotheses"
+deck:
+  theme: atelier
+  color-mode: light
+  text-fit: true
+  overflow: fit-scroll
+---
+
+## Is the adjusted total-cholesterol slope different from zero? {#question .hero-title}
+
+We asked about one slope. Could the adjusted total cholesterol (S1) slope be zero while the other nine diabetes predictors still help predict progression?
+
+[We compared a patient bootstrap, two ways of shuffling the data and a test that holds the original predictor measurements fixed.]{.key}
+
+::: notes
+The core's marginal cholesterol correlation and conditional slope have different signs. Our question concerns the conditional slope in a linear model. We use the 331 development patients throughout.
+:::
+
+## What are we trying to predict for these patients? {#shared-study}
+
+For 442 people with diabetes, we know ten baseline measurements and a score for disease progression one year later.
+
+A fitted model can give a doctor an expected score for a patient. A researcher might read the same model and ask how the score varies with total cholesterol when the other measurements stay fixed. Those questions need different checks.
+
+::: notes
+Teams presenting in sequence can share these four opening slides once and move directly from their question to their own evidence. We report progression points on the study's outcome scale.
+:::
+
+## Cholesterol gives us a reason to look closer {#shared-slope}
+
+| On the 331 development patients | What the fit shows |
+|---|---|
+| Baseline total cholesterol (S1) and one-year progression, without adjustment | Correlation **+0.251** |
+| One development SD higher S1, holding nine measurements fixed | Fitted change **−32.68 progression points** |
+
+The serum measurements overlap. Two patients who differ in cholesterol and match on the other nine measurements can be hard to find.
+
+::: notes
+The correlation is unitless. The slope is in progression points per development standard deviation of total cholesterol. Its magnitude and the magnitude of the correlation cannot be compared directly. Ask which features would stay fixed in the second comparison.
+:::
+
+## Which patients get to judge our predictions? {#shared-patients}
+
+![Of 442 patients, 331 supply the development data. Our five validation folds take turns being held out. The other 111 patients stay reserved.](assets/custom/split.svg){.ds-fit .zoomable}
+
+Ordinary least squares (OLS) on the ten measurements gives mean fold RMSE **54.905 progression points**. We compare prediction methods on the same held-out patients.
+
+::: notes
+RMSE is the square root of the mean squared error on a validation fold. The baseline is the arithmetic mean of the five fold RMSEs. Fit preprocessing on training rows. Teams studying uncertainty can reuse the same patient split to check a different quantity.
+:::
+
+## The same data look different along different directions {#shared-pcs}
+
+![Each panel uses the same axis scale for these 331 patients. PC2 has less spread than PC1. PC10 is much narrower than either one.](assets/notebook/core-pca.png){.ds-fit .zoomable}
+
+Principal component analysis (PCA) uses the ten predictors to choose the directions. We still need the outcomes to see whether a direction helps predict progression.
+
+::: notes
+Read the horizontal and vertical labels before comparing the shapes. The middle panel shows PC9 against PC10. The right panel puts PC1 and PC10 together. Axes use the scores from PCA of standardized measurements.
+:::
+
+## One bootstrap draw moved the S1 slope by 27 points {#patient-bootstrap}
+
+The adjusted slope was **−0.912 progression points per mg/dL** of S1. A development standard deviation was 35.845 mg/dL, giving **−32.68 points per SD**.
+
+Our first draw sampled 331 rows from 209 distinct patients. The slope became −59.57 points per development SD. Across 3,000 draws the middle 95% ran from **−74.24 to +16.28**.
+
+::: notes
+Draw whole patient rows with replacement and keep the ten measurements and progression together. We fitted raw-unit slopes and then multiplied by the original development SD on every draw. About 10% of bootstrap slopes were positive. A bootstrap distribution describes sampling uncertainty around the fitted association.
+:::
+
+## What did each shuffle change? {#shuffle-design}
+
+| Operation | What stayed together | What we observed on the first shuffle |
+|---|---|---|
+| Shuffle progression | All ten measurements for each patient | BMI's correlation with progression moved from +0.588 to −0.013. |
+| Shuffle S1 | Each patient's other nine measurements and progression | The share of S1 variance left after adjustment rose from 1.62% to 96.65%. |
+
+The first shuffle breaks outcome associations across the whole design. The second gives the regression much more independent variation in S1.
+
+::: notes
+The outcome shuffle uses a global null of exchangeable outcomes across predictor rows. If the conditional S1 slope were zero, BMI could still predict progression. For the S1 shuffle, we regressed cholesterol on the other nine predictors before and after rearranging cholesterol. The fraction left is one minus that regression's R-squared.
+:::
+
+## The narrow S1-shuffle distribution makes the slope look exceptional {#shuffle-results}
+
+![On the same slope scale, the observed magnitude was reached in 321 of 1,000 outcome shuffles and zero of 1,000 S1 shuffles. The dashed line marks the original adjusted slope.](assets/notebook/shuffle-histograms.png){.ds-fit .zoomable}
+
+::: notes
+The outcome-shuffle slope SD was 33.09 points, compared with 3.01 under the S1 shuffle. The plus-one tail fractions are 322/1,001 and 1/1,001. We cannot use the smaller fraction as the conditional S1 p-value. Permuting S1 as if it were exchangeable across these patients erases its measured overlap with the controls.
+:::
+
+## Little variation in cholesterol remained after adjustment {#partial-regression}
+
+![After removing the variation explained by the other nine measurements, the middle 95% of S1 values spanned −0.17 to +0.31 development SDs. The fitted slope is −32.68.](assets/notebook/partial-regression.png){.ds-fit .zoomable}
+
+::: notes
+The horizontal axis shows residual S1, and the vertical axis shows residual progression after adjustment for the same nine controls. The wide vertical scatter and narrow horizontal range explain why a substantial estimated slope can be imprecise.
+:::
+
+## The conditional test uses the original S1 variation {#conditional-test data-step-summary="match"}
+
+:::: {.two-col}
+::: {.equation-steps data-equation-steps="slope|se" data-step-indices="1|2"}
+$$
+t=\frac{\htmlClass{slope}{-32.68}}{\htmlClass{se}{23.48}}=-1.39
+$$
+:::
+::: {}
+[Estimate S1's slope with nine controls.]{.fragment data-match="slope" data-fragment-index="1"}
+
+[Use its standard error from the same patient design. With 320 residual degrees of freedom, the two-sided $p$ is 0.165.]{.fragment data-match="se" data-fragment-index="2"}
+:::
+::::
+
+The exact test assumes a linear mean and independent Gaussian errors with common variance.
+
+::: notes
+Let u be S1 after regressing it on the nine controls and an intercept. In raw S1 units the standard error is the full model's residual SD divided by the square root of the sum of squared u. Multiply by 35.845 for development units. The full model fits eleven coefficients, so 331 minus 11 gives 320 degrees of freedom. Dropping only S1 gave F = 1.937, the square of t.
+:::
+
+## We would report an uncertain negative association {#conclusion}
+
+[The adjusted estimate is −32.68 progression points per development SD of total cholesterol. Its model-based 95% interval is −78.87 to +13.51 points.]{.key}
+
+At the 5% level we found insufficient evidence for a nonzero adjusted slope. Both a sizeable decrease and a smaller increase are compatible with these patients.
+
+::: notes
+Choose the conditional t test for the original question. The patient bootstrap gives a similar range under a different sampling argument. The fitted relationship is observational, so the result cannot tell us what a cholesterol-lowering treatment would do.
+:::
+
+## What we learned about testing one coefficient {#concepts}
+
+- Resample whole patients to study slope uncertainty. Use a fixed measurement unit to compare draws.
+- Before interpreting a shuffle fraction, name the observation that can move and the relationships the null permits.
+- To test one adjusted slope, keep the observed predictor relationships and allow the remaining slopes to take the values the data support.
+
+::: notes
+Ask the audience what the smaller shuffle fraction of about 0.001 depended on. It came from patients assigned different cholesterol values, with far less overlap between that predictor and the controls.
+:::

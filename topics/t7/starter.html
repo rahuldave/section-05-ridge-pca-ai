@@ -1,0 +1,165 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="generator" content="smalldocs-0.5.13"><meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes"><title>T7 · What changes when ridge and lasso lose three serum controls? · Student starter – Section 5</title><link rel="icon" href="../../site_libs/themes/atelier/logo.svg"><link rel="stylesheet" href="../../site_libs/themes/atelier/atelier.css" data-mode="light" class="quarto-color-scheme" id="quarto-bootstrap-light" media="not all and (prefers-color-scheme: dark)"><link rel="stylesheet" href="../../site_libs/themes/atelier/atelier-dark.css" data-mode="dark" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap-dark" media="(prefers-color-scheme: dark)"><link rel="stylesheet" href="../../site_libs/bootstrap-icons/bootstrap-icons.min.css"><link rel="stylesheet" href="../../site_libs/smalldocs.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" defer></script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" defer></script><meta name="smalldocs:offset" content="../../"><script src="../../site_libs/bootstrap/bootstrap.bundle.min.js"></script><script src="../../site_libs/fuse/fuse.min.js"></script><script src="../../site_libs/smalldocs.js" defer></script><script>(function(){var d=document.documentElement,s=null;try{s=localStorage.getItem('smalldocs-scheme')}catch(e){}var alt=s?s==='alternate':!!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);var ls=document.querySelectorAll('link.quarto-color-scheme');if(alt)d.dataset.scheme='alternate';if(s)ls.forEach(function(l){var on=l.classList.contains('quarto-color-alternate')===alt;if(on)l.setAttribute('blocking','render');l.media=on?'all':'not all'});var on=ls[alt?1:0];if(on&&on.dataset.mode==='dark')d.classList.add('quarto-dark')})();</script></head><body class="nav-fixed"><header id="quarto-header" class="headroom sticky-top"><nav class="navbar navbar-expand-lg sd-navbar-default"><div class="navbar-container container-fluid"><div class="navbar-brand-container mx-auto"><a class="navbar-brand" href="../../index.html"><span class="navbar-title">Section 5</span></a></div><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarCollapse"><ul class="navbar-nav navbar-nav-scroll me-auto"><li class="nav-item"><a class="nav-link" href="../../index.html"><span class="menu-text">Team notebooks</span></a></li><li class="nav-item"><a class="nav-link" href="../../core.html"><span class="menu-text">Shared core</span></a></li><li class="nav-item"><a class="nav-link" href="../../teaching.html"><span class="menu-text">Teaching guide</span></a></li><li class="nav-item"><a class="nav-link" href="../../excursions.html"><span class="menu-text">Assignments</span></a></li><li class="nav-item"><a class="nav-link" href="../../students.html"><span class="menu-text">Student workflow</span></a></li></ul><ul class="navbar-nav navbar-nav-scroll ms-auto"><li class="nav-item"><a class="nav-link" href="https://github.com/rahuldave/section-05-ridge-pca-ai"><i class="bi bi-github" role="img"></i> <span class="menu-text">GitHub</span></a></li><li class="nav-item compact"><a class="quarto-color-scheme-toggle nav-link" href="" title="Toggle dark mode" onclick="window.smalldocsToggleScheme(); return false;"><i class="bi"></i></a></li></ul><div class="quarto-navbar-tools"><div class="smalldocs-search" id="quarto-search"><i class="bi bi-search" aria-hidden="true"></i><input type="search" class="form-control form-control-sm" placeholder="Search" aria-label="Search" autocomplete="off"><div class="smalldocs-search-results dropdown-menu"></div></div></div></div></div></nav></header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article has-margin"><div id="quarto-margin-sidebar" class="sidebar margin-sidebar"><nav id="TOC" role="doc-toc" class="toc-active"><h2 id="toc-title">On this page</h2><ul><li><a href="#t7.-what-changes-when-ridge-and-lasso-lose-three-serum-controls" id="toc-t7.-what-changes-when-ridge-and-lasso-lose-three-serum-controls" class="nav-link" data-scroll-target="#t7.-what-changes-when-ridge-and-lasso-lose-three-serum-controls">T7. What changes when ridge and lasso lose three serum controls?</a></li><li><a href="#continue-your-investigation" id="toc-continue-your-investigation" class="nav-link" data-scroll-target="#continue-your-investigation">Continue your investigation</a></li></ul></nav></div><main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title"><h1 class="title">T7 · What changes when ridge and lasso lose three serum controls? · Student starter</h1></div><div class="quarto-title-meta"></div></header><section id="t7.-what-changes-when-ridge-and-lasso-lose-three-serum-controls" class="level2">
+<h2 class="anchored" data-anchor-id="t7.-what-changes-when-ridge-and-lasso-lose-three-serum-controls">T7. What changes when ridge and lasso lose three serum controls?</h2>
+<p>When you remove S4, S5 and S6, does ridge still shrink the weakest direction as much? Does lasso still keep the same serum predictors? Compare full and reduced designs on the same validation folds and decide which model to use for prediction.</p>
+<div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 1</div></div><div class="callout-body-container callout-body">
+<p>The core calls PC10 the thinnest direction. What happens to that label if I remove three columns?</p>
+</div></div>
+<div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 1</div></div><div class="callout-body-container callout-body">
+<p>PC10 is the thinnest direction <strong>of the full ten-column design</strong>. After removing S4, S5, and S6, you have seven directions: refit scaling and PCA on the reduced development data, then call its thinnest direction <strong>PC7</strong>. It is not necessarily the old PC10 with three weights removed.</p>
+<p>What would you compare to judge whether ridge shrinks the weakest direction <em>less</em> in the reduced design: the PC labels, or the fitted ridge effect along each design’s weakest direction? Kernels and notebooks can handle different shapes, so the term “PC10” should be tied to the design it came from.</p>
+</div></div>
+<div id="cell-4" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy cell-code"><code class="sourceCode python">reduced_z <span class="op">=</span> StandardScaler()<span class="op">.</span>fit_transform(X_dev[REDUCED])
+reduced_pca <span class="op">=</span> PCA(svd_solver<span class="op">=</span><span class="st">&quot;</span><span class="st">full</span><span class="st">&quot;</span>)<span class="op">.</span>fit(reduced_z)
+weak_loadings <span class="op">=</span> pd<span class="op">.</span>DataFrame({
+    <span class="st">&quot;</span><span class="st">full PC10</span><span class="st">&quot;</span>: pd<span class="op">.</span>Series(pca<span class="op">.</span>components_[<span class="op">-</span><span class="dv">1</span>], index<span class="op">=</span>FULL),
+    <span class="st">&quot;</span><span class="st">reduced PC7</span><span class="st">&quot;</span>: pd<span class="op">.</span>Series(reduced_pca<span class="op">.</span>components_[<span class="op">-</span><span class="dv">1</span>], index<span class="op">=</span>REDUCED),
+})
+display(weak_loadings<span class="op">.</span>round(<span class="dv">3</span>))
+<span class="bu">print</span>(<span class="st">&quot;</span><span class="st">Smallest score variance:</span><span class="st">&quot;</span>, <span class="bu">round</span>(pca<span class="op">.</span>explained_variance_[<span class="op">-</span><span class="dv">1</span>], <span class="dv">4</span>),
+      <span class="st">&quot;</span><span class="st">in full,</span><span class="st">&quot;</span>, <span class="bu">round</span>(reduced_pca<span class="op">.</span>explained_variance_[<span class="op">-</span><span class="dv">1</span>], <span class="dv">4</span>), <span class="st">&quot;</span><span class="st">in reduced.</span><span class="st">&quot;</span>)</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>full PC10</th>
+      <th>reduced PC7</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>age</th>
+      <td>0.003</td>
+      <td>-0.011</td>
+    </tr>
+    <tr>
+      <th>bmi</th>
+      <td>0.011</td>
+      <td>-0.046</td>
+    </tr>
+    <tr>
+      <th>bp</th>
+      <td>-0.001</td>
+      <td>-0.060</td>
+    </tr>
+    <tr>
+      <th>s1</th>
+      <td>0.715</td>
+      <td>0.697</td>
+    </tr>
+    <tr>
+      <th>s2</th>
+      <td>-0.568</td>
+      <td>-0.685</td>
+    </tr>
+    <tr>
+      <th>s3</th>
+      <td>-0.301</td>
+      <td>-0.200</td>
+    </tr>
+    <tr>
+      <th>s4</th>
+      <td>-0.090</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>s5</th>
+      <td>-0.260</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>s6</th>
+      <td>0.006</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>sex</th>
+      <td>0.002</td>
+      <td>0.019</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Smallest score variance: 0.0084 in full, 0.0596 in reduced.</code></pre>
+</div>
+</div>
+<p>I can still see the cholesterol contrast. S1 and S2 carry opposite signs in both columns of the loadings table. S5 had a weight of −0.260 in the full fit and has no coordinate at all in the reduced fit. The smallest score variance goes from 0.0084 to 0.0596, so the reduced cloud has more spread even along its thinnest axis. I want a number that says how much of a slope ridge would retain along each axis.</p>
+<div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 2</div></div><div class="callout-body-container callout-body">
+<p>For one PC, how do I turn the score variance from sklearn PCA into ridge’s fraction of the OLS slope that remains?</p>
+</div></div>
+<div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 2</div></div><div class="callout-body-container callout-body">
+<p>The key unit conversion is that scikit-learn’s PCA score variance uses <span class="math inline">\(n-1\)</span> in its denominator. For a centered PC with score variance <span class="math inline">\(v\)</span>, its sum of squared scores is <span class="math inline">\((n-1)v\)</span>.</p>
+<p>Ridge compares that sum with its penalty <span class="math inline">\(\alpha\)</span>. What fraction would you get if you put the sum of squares in the numerator and add <span class="math inline">\(\alpha\)</span> to it in the denominator? Use each design’s own weakest PC variance and the <span class="math inline">\(\alpha\)</span> fitted for that design.</p>
+</div></div>
+<div id="cell-8" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy cell-code"><code class="sourceCode python">weak_ss <span class="op">=</span> pd<span class="op">.</span>Series({
+    <span class="st">&quot;</span><span class="st">full</span><span class="st">&quot;</span>: (<span class="bu">len</span>(X_dev) <span class="op">-</span> <span class="dv">1</span>) <span class="op">*</span> pca<span class="op">.</span>explained_variance_[<span class="op">-</span><span class="dv">1</span>],
+    <span class="st">&quot;</span><span class="st">reduced</span><span class="st">&quot;</span>: (<span class="bu">len</span>(X_dev) <span class="op">-</span> <span class="dv">1</span>) <span class="op">*</span> reduced_pca<span class="op">.</span>explained_variance_[<span class="op">-</span><span class="dv">1</span>],
+})
+np<span class="op">.</span>testing<span class="op">.</span>assert_allclose(weak_ss, [pca<span class="op">.</span>singular_values_[<span class="op">-</span><span class="dv">1</span>]<span class="op">*</span><span class="op">*</span><span class="dv">2</span>,
+                                     reduced_pca<span class="op">.</span>singular_values_[<span class="op">-</span><span class="dv">1</span>]<span class="op">*</span><span class="op">*</span><span class="dv">2</span>])
+pd<span class="op">.</span>DataFrame({<span class="st">&quot;</span><span class="st">weak score sum of squares</span><span class="st">&quot;</span>: weak_ss,
+              <span class="st">&quot;</span><span class="st">fraction retained at alpha=1</span><span class="st">&quot;</span>: weak_ss <span class="op">/</span> (weak_ss <span class="op">+</span> <span class="dv">1</span>)})<span class="op">.</span>round(<span class="dv">3</span>)</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>weak score sum of squares</th>
+      <th>fraction retained at alpha=1</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>full</th>
+      <td>2.761</td>
+      <td>0.734</td>
+    </tr>
+    <tr>
+      <th>reduced</th>
+      <td>19.684</td>
+      <td>0.952</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+</div>
+<p>I picked alpha = 1 so that changing the penalty cannot explain a difference in this check. The sum of squared scores is what competes with sklearn’s alpha. Now I can let each design choose its penalty and ask whether the choice reinforces the geometry.</p>
+</section>
+<section id="continue-your-investigation" class="level2">
+<h2 class="anchored" data-anchor-id="continue-your-investigation">Continue your investigation</h2>
+<p>Read your team’s question above. Ask one small question about what you need to try next. Run the code and write down how the result changes your reasoning. Use your completed notebook to prepare the group presentation.</p>
+</section>
+</main></div><footer class="footer"><div class="nav-footer"><div class="nav-footer-left">Harvard Classes · Section 5</div><div class="nav-footer-center"></div><div class="nav-footer-right">Built with SmallDocs and Atelier</div></div></footer></body></html>

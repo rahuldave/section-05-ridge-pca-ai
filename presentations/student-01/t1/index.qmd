@@ -1,0 +1,150 @@
+---
+pagetitle: "T1 · Changing the conditioning set"
+deck:
+  theme: atelier
+  color-mode: light
+  text-fit: true
+  overflow: fit-scroll
+---
+
+## Why does the cholesterol slope change sign when we remove three controls? {#question .hero-title}
+
+We kept the patients and the outcome fixed. We removed S4, S5 and S6 and asked how much independent cholesterol variation remained.
+
+[If the new slope is easier to estimate, should we also use the smaller model for prediction?]{.key}
+
+::: notes
+Our starting point was the original exercise that removes the total-to-HDL ratio, the serum variable labeled ltg, and blood sugar. We wanted to know whether dropping those controls changed the comparison between patients or simply reduced random variation.
+:::
+
+## What are we trying to predict for these patients? {#shared-study}
+
+For 442 people with diabetes, we know ten baseline measurements and a score for disease progression one year later.
+
+A fitted model can give a doctor an expected score for a patient. A researcher might read the same model and ask how the score varies with total cholesterol when the other measurements stay fixed. Those questions need different checks.
+
+::: notes
+Teams presenting in sequence can share these four opening slides once and move directly from their question to their own evidence. We report progression points on the study's outcome scale.
+:::
+
+## Cholesterol gives us a reason to look closer {#shared-slope}
+
+| On the 331 development patients | What the fit shows |
+|---|---|
+| Baseline total cholesterol (S1) and one-year progression, without adjustment | Correlation **+0.251** |
+| One development SD higher S1, holding nine measurements fixed | Fitted change **−32.68 progression points** |
+
+The serum measurements overlap. Two patients who differ in cholesterol and match on the other nine measurements can be hard to find.
+
+::: notes
+The correlation is unitless. The slope is in progression points per development standard deviation of total cholesterol. Its magnitude and the magnitude of the correlation cannot be compared directly. Ask which features would stay fixed in the second comparison.
+:::
+
+## Which patients get to judge our predictions? {#shared-patients}
+
+![Of 442 patients, 331 supply the development data. Our five validation folds take turns being held out. The other 111 patients stay reserved.](assets/custom/split.svg){.ds-fit .zoomable}
+
+Ordinary least squares (OLS) on the ten measurements gives mean fold RMSE **54.905 progression points**. We compare prediction methods on the same held-out patients.
+
+::: notes
+RMSE is the square root of the mean squared error on a validation fold. The baseline is the arithmetic mean of the five fold RMSEs. Fit preprocessing on training rows. Teams studying uncertainty can reuse the same patient split to check a different quantity.
+:::
+
+## The same data look different along different directions {#shared-pcs}
+
+![Each panel uses the same axis scale for these 331 patients. PC2 has less spread than PC1. PC10 is much narrower than either one.](assets/notebook/core-pca.png){.ds-fit .zoomable}
+
+Principal component analysis (PCA) uses the ten predictors to choose the directions. We still need the outcomes to see whether a direction helps predict progression.
+
+::: notes
+Read the horizontal and vertical labels before comparing the shapes. The middle panel shows PC9 against PC10. The right panel puts PC1 and PC10 together. Axes use the scores from PCA of standardized measurements.
+:::
+
+## The sign flipped when we changed who we were comparing {#two-fits}
+
+| For one development SD higher total cholesterol | Adjusted slope |
+|---|---:|
+| Hold all nine other measurements fixed | −32.68 |
+| Hold age, sex, BMI, blood pressure, LDL and HDL fixed | +46.60 |
+
+Both slopes use the same 331 patients and the same cholesterol unit. Dropping three controls changes the meaning of "holding the rest fixed."
+
+::: notes
+Slope units are progression points per development SD of S1. S4 is itself a total-to-HDL ratio. We next asked how much cholesterol variation was available to fit each partial slope.
+:::
+
+## How much cholesterol variation was left to estimate each slope? {#variation}
+
+![After removing three controls, the S1 variance inflation factor fell from 61.58 to 8.47. Several serum coefficients moved when the comparison changed.](assets/notebook/slopes-vif.png){.ds-fit .zoomable}
+
+Regressing S1 on the other predictors left **1.62%** of its variation in the full design and **11.81%** in the reduced design.
+
+::: notes
+A VIF of 61.58 means 1/61.58 of the original S1 variation remains after adjusting for the controls. We reused the auxiliary regression as a function and compared it with the first calculation before applying it to both designs. Larger residual spread gave us a reason to check if the reduced slope was more precise.
+:::
+
+## To measure the change, draw the same patients for both fits {#paired-resampling .code-walkthrough data-step-summary="match"}
+
+:::: {.two-col}
+::: {}
+```{.python data-steps="1|2-3|4" data-step-indices="1|2|3" data-line-matches="1:patients|2-3:units|4:change"}
+rows = bootstrap_rng.integers(0, len(X_dev), size=len(X_dev))
+slopes = paired_coefficient_row(
+    X_dev.iloc[rows], y_dev.iloc[rows])
+change = slopes["Reduced_s1"] - slopes["Full_s1"]
+```
+:::
+::: {}
+[One set of patient positions per resample.]{.fragment data-match="patients" data-fragment-index="1"}
+
+[Express both fitted S1 slopes per original development SD.]{.fragment data-match="units" data-fragment-index="2"}
+
+[Save the difference from this same patient draw.]{.fragment data-match="change" data-fragment-index="3"}
+:::
+::::
+
+::: notes
+These lines show one pass through the learner's paired loop. The function fits both models and converts their slopes to fixed development units. We sampled 331 patient rows with replacement each time and refitted the models. A shared set of rows keeps sample-to-sample movement in the two fits paired. Comparing two separately reported intervals does not give an interval for their difference.
+:::
+
+## The paired change stayed positive across the central 95% of draws {#bootstrap}
+
+![Across 3,000 paired resamples, the reduced-minus-full S1 change had a percentile interval from +36.51 to +120.30 progression points per development SD.](assets/notebook/paired-slopes.png){.ds-fit .zoomable}
+
+The fitted difference was **+79.28 points**. Extending the simulation from 1,000 to 3,000 draws moved one reported endpoint by about two points.
+
+::: notes
+The full model's S1 percentile interval was −74.24 to +16.28, and the reduced model's was +28.36 to +71.58. The extension checked how much the simulated endpoints moved. Interpretation also depends on whether resampling patients captures the sampling process.
+:::
+
+## Full OLS had the lower average prediction error {#held-out}
+
+![The reduced model had lower error on two folds. Across the five, its mean held-out RMSE was 55.586, compared with 54.905 for full OLS.](assets/notebook/held-out.png){.ds-fit .zoomable}
+
+The reduced slope's bootstrap SD fell from **23.35 to 11.02**. Its model's mean prediction error rose by **0.681 points**.
+
+::: notes
+The right panel is reduced minus full RMSE on the same fold. A positive bar favors the full model. Showing the folds prevents the average from obscuring the two cases favoring the smaller model.
+:::
+
+## Keep full OLS for prediction and choose controls to match the scientific question {#conclusion}
+
+Full OLS had the lower average held-out error. We would carry it forward under that rule. The 0.681-point margin on overlapping development folds leaves uncertainty about which model will perform better on new patients.
+
+For the cholesterol question, first specify which measurements the two patients should match on. That determines which slope answers the question.
+
+::: notes
+Freeze the prediction recipe before evaluation on the 111 reserved patients. Precision is a reason to look at the information available for a particular scientific comparison. The data here do not identify what would happen if someone intervened on cholesterol.
+:::
+
+## Three questions to carry into another regression {#concepts}
+
+**What stays fixed?** A partial slope changes meaning when the controls change.
+
+**How much information remains?** A VIF measures predictor overlap. Paired resampling shows what that overlap means for the precision of a particular estimate.
+
+**What predicts well?** Compare errors on the same held-out patients before choosing a prediction rule.
+
+::: notes
+Ask a teammate to identify the result they would report if asked only about cholesterol. Then ask which number they would report if the task were predicting progression for another patient.
+:::

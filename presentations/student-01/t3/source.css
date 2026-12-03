@@ -1,0 +1,62 @@
+.slide table {
+  width: 100%;
+  margin-block: 1rem;
+  border-collapse: collapse;
+  font-size: calc(.76 * var(--htmpres-body-size, 1rem) * var(--htmpres-text-fit-scale, 1));
+}
+
+.slide :is(th, td) {
+  padding: .45em .65em;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.slide.code-walkthrough {
+  --htmpres-code-size: min(20px, 4vw);
+}
+
+.slide.code-walkthrough .two-col {
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: start;
+}
+
+@media (min-width: 981px) {
+  .slide figure {
+    margin: .35rem 0 .65rem;
+  }
+  .slide figure img.ds-fit {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: min(35vh, 330px);
+    margin-inline: auto;
+    object-fit: contain;
+  }
+  .slide:has(figure + p) figure img.ds-fit {
+    max-height: min(28vh, 260px);
+  }
+  .slide figure figcaption {
+    margin-top: .5rem;
+    font-size: calc(.80 * var(--htmpres-body-size, 1.5rem) * var(--htmpres-text-fit-scale, 1));
+    line-height: 1.25;
+  }
+}
+
+.slide .equation-steps .math.display {
+  font-size: clamp(24px, 3vw, 42px);
+}
+@media (max-width: 980px) {
+  .slide .equation-steps .math.display {
+    font-size: clamp(21px, 6.2vw, 32px);
+  }
+}
+
+/* The phone presenter view has separate scrolling areas for the slide and its
+   notes. Keep slide type readable when notes take part of the screen. */
+@media (max-width: 980px) {
+  body.presenter-mode .slide {
+    --htmpres-text-fit-min: .9;
+  }
+}
