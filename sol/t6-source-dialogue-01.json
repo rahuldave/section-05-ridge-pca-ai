@@ -1,0 +1,43 @@
+{
+  "topic": "T6",
+  "backend": "openai_codex_subscription",
+  "model": "gpt-6-sol",
+  "style": "learning",
+  "dialogue": [
+    {
+      "question_cell": "d9fc2604-62cb-4d17-9b8e-2ed2cb53707f",
+      "question": "CV_SPLITS[0] gives positions. How do I take just the first validation patient from X_dev and keep the two-dimensional shape that predict expects?",
+      "reply_cell": "3b0dc781-e158-4ffe-a0c5-d97fe9c91edd",
+      "reply": "Use `.iloc` with a **one-element list** of positions: `X_dev.iloc[[CV_SPLITS[0][1][0]]]`. The double brackets keep it as a one-row DataFrame rather than a Series, so `predict` receives a two-dimensional input.\n\nWhat shape do you get if you compare that with `X_dev.iloc[CV_SPLITS[0][1][0]]`?",
+      "fenced_hint_lines": 0
+    },
+    {
+      "question_cell": "4b29bf8d-bdcd-48f3-8f45-709a2f0356b0",
+      "question": "My train DataFrame has each patient's measurements and progression in the same row. What pandas call gives one bootstrap sample with 264 draws and seed 0?",
+      "reply_cell": "c569e1a0-c0f7-46c8-81c4-f46e75c17f81",
+      "reply": "Use `train.sample(n=264, replace=True, random_state=0)`. The sampled rows keep each patient’s measurements and progression together.\n\nWhy is `replace=True` important for a bootstrap sample?",
+      "fenced_hint_lines": 0
+    },
+    {
+      "question_cell": "b2cf805b-27d7-4b21-b0a0-9f848f985ace",
+      "question": "I can predict all 67 validation patients in each bootstrap fit. How do I stack those one-dimensional predictions so the rows are resamples and the columns stay in patient order?",
+      "reply_cell": "4347b279-5599-4cb8-b48a-49b5b8232958",
+      "reply": "Keep each fit’s `model.predict(valid_x)` as a one-dimensional array in a list, then use `np.stack(predictions, axis=0)`. Each array follows the same `valid_x` patient order, so stacking puts resamples in rows and patients in columns.\n\nIf you collect five fits, what shape should the stacked array have? How would you select patient 330’s predictions across all five fits?",
+      "fenced_hint_lines": 0
+    },
+    {
+      "question_cell": "44fcd500-8ef3-47a0-8104-bd9e8a4d2c3b",
+      "question": "What size argument should I pass to rng.choice to draw a separate training residual for each entry in my 1000 by 67 array of fitted means?",
+      "reply_cell": "c07b0ac3-e567-4d96-9cff-3d087750d708",
+      "reply": "Pass `size=mean_draws.shape` to `rng.choice(train_residuals, size=mean_draws.shape, replace=True)`. That gives one independently drawn training residual for each fitted mean, in a 1000 × 67 array.\n\nWhat would adding those residuals to `mean_draws` represent that `mean_draws` alone does not?",
+      "fenced_hint_lines": 0
+    },
+    {
+      "question_cell": "58ae4677-faa7-4803-ad64-5208353888d8",
+      "question": "How can I split my training fitted values into four equally populated groups to compare the residual spread in each group?",
+      "reply_cell": "b62224b9-2db4-435f-863c-7629babb0f16",
+      "reply": "Use `pd.qcut(train_fitted, q=4, labels=False)` to assign each training fitted value to a roughly equal-sized group (0–3).\n\nOnce you have those labels, which measure would let you compare the spread of `train_residuals` across the four groups? Do the higher-fitted groups look more variable?",
+      "fenced_hint_lines": 0
+    }
+  ]
+}

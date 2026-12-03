@@ -1,0 +1,86 @@
+{
+  "team": "T6",
+  "summary": "Compare shared residual draws with one residual per patient using the existing 1,000 bootstrap fits. Show when the simulated interval changes a held-out patient's inclusion.",
+  "teaching_benefit": "Students can trace the different pointwise interval endpoints to the assignment of random residual draws while holding the mean fits, data, error pool and residual seed fixed.",
+  "learner": {
+    "path": "notebooks/section05_t6_intervals_source_ai_01.ipynb",
+    "sha256": "9da8fe567bb22e15eacd170b988c97698cd9f6c4426f518ba458620d5729a40e",
+    "status": "COMPLETE",
+    "evidence_cells": [
+      "637d30c8-4fff-4090-9d8d-128b9675a26b",
+      "9d191e09-859d-456e-90f9-9aa8cbf9f8b2",
+      "44fcd500-8ef3-47a0-8104-bd9e8a4d2c3b",
+      "25c28c64-d9e7-4207-bc96-b9b1c6709013",
+      "de8d1409-ee7b-49ee-94ae-d4c3330103fc",
+      "65a2fe99-c5b8-47af-b938-d3e4b8e15f33",
+      "da4458dc-ecce-43a9-8eed-ee25de5a75da",
+      "9a0dcb9f-5d28-4f3f-8f8d-1bfe36f7d41f"
+    ]
+  },
+  "authored": {
+    "source_sha256": "29f604728bcce788319d17379eecf30586abdcac644f3a94962eac29b8e1c5d1",
+    "output_sha256": "8a5970c09ff95726a4d12beb45d2b7d30ffa779c3643c2de682fc1ee76df61cc"
+  },
+  "edits": [
+    {
+      "kind": "insert_after",
+      "cell_id": "source-branch-12",
+      "reason": "Compare the learner's patient-specific draws with the authored shared draws directly after the original interval summary. Reuse the full matrix of fitted means and the training residuals.",
+      "evidence_cells": [
+        "637d30c8-4fff-4090-9d8d-128b9675a26b",
+        "9d191e09-859d-456e-90f9-9aa8cbf9f8b2",
+        "44fcd500-8ef3-47a0-8104-bd9e8a4d2c3b",
+        "25c28c64-d9e7-4207-bc96-b9b1c6709013",
+        "de8d1409-ee7b-49ee-94ae-d4c3330103fc",
+        "65a2fe99-c5b8-47af-b938-d3e4b8e15f33",
+        "da4458dc-ecce-43a9-8eed-ee25de5a75da",
+        "9a0dcb9f-5d28-4f3f-8f8d-1bfe36f7d41f"
+      ],
+      "cells": [
+        {
+          "cell_type": "markdown",
+          "label": "What changes if each patient gets a separate residual?",
+          "source": "The previous calculation adds the same residual to all 67 patients within a bootstrap fit. The learner instead drew an error for each patient within each fit. Either way, each patient's error comes from the same empirical distribution of training residuals. A shared draw makes the simulated errors move together. Simulating several future patients with independent errors calls for separate draws, conditional on the common fitted model.\n\nKeep the same bootstrap fits and seed 0. Compare the two pointwise intervals for patient 330 and inspect any held-out patient whose inclusion changes. Drawing a matrix uses different entries from the random sequence for each patient, so the estimated percentiles can differ with 1,000 fits."
+        },
+        {
+          "cell_type": "code",
+          "label": "Compare both residual draws on the same validation patients",
+          "source": "individual_errors = np.random.default_rng(0).choice(\n    training_residuals, size=fold_mean_predictions.shape, replace=True)\nindividual_lo, individual_hi = np.quantile(\n    fold_mean_predictions + individual_errors, [.025, .975], axis=0)\nholdout_outcomes = y_interval_holdout.to_numpy()\nindividual_contains = (individual_lo <= holdout_outcomes) & (holdout_outcomes <= individual_hi)\n\ndraw_comparison = pd.DataFrame({\n    \"Patient 330 lower endpoint\": [pred_lo[0], individual_lo[0]],\n    \"Patient 330 upper endpoint\": [pred_hi[0], individual_hi[0]],\n    \"Observed outcomes inside (of 67)\": [int(contained.sum()), int(individual_contains.sum())],\n}, index=[\"One residual per fit\", \"One residual per patient in each fit\"])\ndisplay(draw_comparison.round(2))\n\nchanged_inclusion = contained != individual_contains\ndisplay(pd.DataFrame({\n    \"Observed progression\": holdout_outcomes,\n    \"Lower, shared draw\": pred_lo, \"Upper, shared draw\": pred_hi,\n    \"Lower, separate draws\": individual_lo, \"Upper, separate draws\": individual_hi,\n}, index=y_interval_holdout.index).loc[changed_inclusion].round(2))"
+        },
+        {
+          "cell_type": "markdown",
+          "label": "Read the one change in inclusion",
+          "source": "Patient 363 had an observed progression of 58. The shared-draw interval includes 58. The separate-draw interval starts at 58.20. That one change accounts for the difference between 65 and 64 outcomes inside the intervals. Both counts describe the same fold. Neither establishes 95% coverage for each patient profile. To evaluate coverage of the mean intervals, we would also need the true mean at each profile."
+        }
+      ]
+    }
+  ],
+  "allowed_output_changes": [],
+  "educator_review": {
+    "decision": "Add the patient-specific simulation alongside the original shared-draw calculation, using identical fitted bootstrap means and original training residuals.",
+    "native_prompt_reply_pairs": 5,
+    "reference_shared_draw_inclusion": 65,
+    "learner_separate_draw_inclusion": 64,
+    "validation_patients": 67,
+    "only_patient_switching_inclusion": 363,
+    "patient330_mean_interval": [
+      150.58022277,
+      193.78956126
+    ],
+    "patient330_individual_intervals": {
+      "shared": [
+        63.52642136,
+        277.80763736
+      ],
+      "separate": [
+        57.45724331,
+        272.3519286
+      ]
+    },
+    "limits": [
+      "The per-patient marginal residual distribution is the same under both simulations. Their joint simulated errors differ.",
+      "Finite percentile estimates depend on the realized random draws.",
+      "One overall held-out inclusion fraction does not establish conditional coverage. Observed outcomes do not reveal true conditional means."
+    ]
+  }
+}

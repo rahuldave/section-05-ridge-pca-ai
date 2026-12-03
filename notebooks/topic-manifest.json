@@ -101,7 +101,9 @@
       "dialogue_status": "complete",
       "corrected_reference": "notebooks/section05_t6_intervals_reference_02.ipynb",
       "comparison": "validation/t6-comparison-02.json",
-      "dialogue_catalog": "prompts/t6-dialogue-02.json"
+      "dialogue_catalog": "prompts/t6-dialogue-02.json",
+      "source_rehearsal": "validation/t6-source-ai-01.json",
+      "source_correction": "validation/t6-source-correction-01.json"
     },
     {
       "id": "T7",

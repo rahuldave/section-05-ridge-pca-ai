@@ -62,13 +62,16 @@ Keep early attempts. When you see the same calculation twice, consider writing a
 
 You can also use the tutor mainly for code. The T6 interval walkthrough demonstrates that approach. The learner explains the statistical idea and interprets the results in their own Markdown, while asking the tutor for small implementation or debugging hints.
 
-The earlier T1 through T4 walkthroughs include learner synthesis added after the live rehearsal. Their recorded questions, replies, code, and outputs stay in the original order.
-
-The student copies will show a short opening sequence to demonstrate the size of a question and a useful follow-up. The number of later exchanges depends on what the team investigates. The T4 feature-expansion rehearsal keeps the full dialogue. The TA can use it for a five-minute walkthrough alongside the six student teams.
+The student starters show a short opening sequence to demonstrate the size of a question and a useful follow-up. The number of later exchanges depends on what the team investigates. The T4 feature-expansion rehearsal keeps the full dialogue. The TA can use it for a five-minute walkthrough alongside the six student teams.
 
 The worked references are primarily for TAs judging whether a team has explored enough and supported its claims. Students may reach the goal by different routes. Compare each completed rehearsal with its worked reference. When a tutor suggestion or student follow-up improves the evidence, carry the verified change into a corrected revision and retain the original for comparison.
 
-- [Student workflow](prompts/STUDENT_WORKFLOW.md)
+The demonstrations use GPT-6-Sol through the ChatGPT subscription in nbinlineai Learning mode. To use the same ten-line code-hint limit, open **Configure AI → Defaults → Edit style instructions → Learning** and paste the [saved Learning instructions](prompts/learning-style-10-lines.txt). JupyterLab saves this text in your user settings.
+
+## Earlier six-team edition
+
+These notebooks used the earlier core. The T1 through T4 walkthroughs in this edition include learner synthesis added after the live rehearsal. Their recorded questions, replies, code, and outputs stay in the original order.
+
 - [T1 full student-role rehearsal](outputs/section05_t1_conditioning_ai_03.ipynb) and [HTML](outputs/section05_t1_conditioning_ai_03.html)
 - [T1 corrected worked reference](outputs/section05_t1_conditioning_reference_02.ipynb) and [HTML](outputs/section05_t1_conditioning_reference_02.html)
 - [T1 reference comparison and prompting notes](validation/t1-comparison-02.md)
@@ -79,8 +82,6 @@ The worked references are primarily for TAs judging whether a team has explored 
 - [T4 reference comparison and prompting notes](validation/t4-comparison-02.md)
 - [T5 bootstrap uncertainty and conditional hypotheses](outputs/section05_t5_hypotheses_ai_02.ipynb) and [comparison notes](validation/t5-comparison-02.md)
 - [T6 mean and individual prediction intervals](outputs/section05_t6_intervals_ai_02.ipynb) and [comparison notes](validation/t6-comparison-02.md)
-
-The rehearsal uses GPT-6-Sol through the ChatGPT subscription in nbinlineai Learning mode. To use the same ten-line hint limit, open **Configure AI → Defaults → Edit style instructions → Learning** and paste the [saved Learning instructions](prompts/learning-style-10-lines.txt). JupyterLab saves this text in your user settings.
 
 ## Build the Section 5 site
 

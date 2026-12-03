@@ -1,0 +1,185 @@
+{
+  "status": "PASS",
+  "id": "T6",
+  "revision": "03",
+  "notebook": "section05_t6_intervals_source_reference_03.ipynb",
+  "source_sha256": "70c07b15e82bfd2fa115815bd199f97680869768fae08993140551c942d2b57c",
+  "output_sha256": "c749685b69a945a0e7aaed7f4a3cba848fbc90be33a54629545ae41ede5155e5",
+  "core_sha256": "5b6e89de6df57a18a2dbf1eee5e06355b04a4d868a2ffa84f96a3256b94a1c7c",
+  "core_cells": 23,
+  "figures": [
+    "cd417a52",
+    "source-branch-10",
+    "source-branch-14"
+  ],
+  "summary": "Compare shared residual draws with one residual per patient using the existing 1,000 bootstrap fits. Show when the simulated interval changes a held-out patient's inclusion.",
+  "teaching_benefit": "Students can trace the different pointwise interval endpoints to the assignment of random residual draws while holding the mean fits, data, error pool and residual seed fixed.",
+  "educator_review": {
+    "decision": "Add the patient-specific simulation alongside the original shared-draw calculation, using identical fitted bootstrap means and original training residuals.",
+    "native_prompt_reply_pairs": 5,
+    "reference_shared_draw_inclusion": 65,
+    "learner_separate_draw_inclusion": 64,
+    "validation_patients": 67,
+    "only_patient_switching_inclusion": 363,
+    "patient330_mean_interval": [
+      150.58022277,
+      193.78956126
+    ],
+    "patient330_individual_intervals": {
+      "shared": [
+        63.52642136,
+        277.80763736
+      ],
+      "separate": [
+        57.45724331,
+        272.3519286
+      ]
+    },
+    "limits": [
+      "The per-patient marginal residual distribution is the same under both simulations. Their joint simulated errors differ.",
+      "Finite percentile estimates depend on the realized random draws.",
+      "One overall held-out inclusion fraction does not establish conditional coverage. Observed outcomes do not reveal true conditional means."
+    ]
+  },
+  "learner": {
+    "path": "notebooks/section05_t6_intervals_source_ai_01.ipynb",
+    "sha256": "9da8fe567bb22e15eacd170b988c97698cd9f6c4426f518ba458620d5729a40e",
+    "status": "COMPLETE",
+    "evidence_cells": [
+      "637d30c8-4fff-4090-9d8d-128b9675a26b",
+      "9d191e09-859d-456e-90f9-9aa8cbf9f8b2",
+      "44fcd500-8ef3-47a0-8104-bd9e8a4d2c3b",
+      "25c28c64-d9e7-4207-bc96-b9b1c6709013",
+      "de8d1409-ee7b-49ee-94ae-d4c3330103fc",
+      "65a2fe99-c5b8-47af-b938-d3e4b8e15f33",
+      "da4458dc-ecce-43a9-8eed-ee25de5a75da",
+      "9a0dcb9f-5d28-4f3f-8f8d-1bfe36f7d41f"
+    ]
+  },
+  "plan": {
+    "path": "validation/t6-source-correction-01.plan.json",
+    "sha256": "5a3501747e507f0e1722204aaf825daacddfd3acbb40582d58ff204ae4cb0634"
+  },
+  "authored_reference": {
+    "source": "notebooks/section05_t6_intervals_source_reference_02.ipynb",
+    "output": "outputs/section05_t6_intervals_source_reference_02.ipynb",
+    "source_sha256": "29f604728bcce788319d17379eecf30586abdcac644f3a94962eac29b8e1c5d1",
+    "output_sha256": "8a5970c09ff95726a4d12beb45d2b7d30ffa779c3643c2de682fc1ee76df61cc",
+    "release_receipt": "validation/source-topics-02.json",
+    "release_receipt_sha256": "a504b78ba79d2817d2ed007ea23390d7962b0070fbea829dc33cdc0cd1874cce"
+  },
+  "changes": [
+    {
+      "operation": "insert_after",
+      "cell_id": "source-branch-12",
+      "reason": "Compare the learner's patient-specific draws with the authored shared draws directly after the original interval summary. Reuse the full matrix of fitted means and the training residuals.",
+      "evidence_cells": [
+        "637d30c8-4fff-4090-9d8d-128b9675a26b",
+        "9d191e09-859d-456e-90f9-9aa8cbf9f8b2",
+        "44fcd500-8ef3-47a0-8104-bd9e8a4d2c3b",
+        "25c28c64-d9e7-4207-bc96-b9b1c6709013",
+        "de8d1409-ee7b-49ee-94ae-d4c3330103fc",
+        "65a2fe99-c5b8-47af-b938-d3e4b8e15f33",
+        "da4458dc-ecce-43a9-8eed-ee25de5a75da",
+        "9a0dcb9f-5d28-4f3f-8f8d-1bfe36f7d41f"
+      ],
+      "added_cell_ids": [
+        "correction-t6-1-1",
+        "correction-t6-1-2",
+        "correction-t6-1-3"
+      ]
+    }
+  ],
+  "comparison": {
+    "shared_prefix_exact": true,
+    "authored_cell_order_preserved": true,
+    "unchanged_authored_source_cells": [
+      "c05-title",
+      "787211b5",
+      "f9111d9b",
+      "017c9171",
+      "b5cfc0ce",
+      "c05-predictors",
+      "c05-split-heading",
+      "c05-study-protocol",
+      "c377da85",
+      "c05-original-helpers",
+      "10cae8a1",
+      "c05-conditioning-table",
+      "8a43fc99",
+      "c05-overlap",
+      "d2372417",
+      "004469c8",
+      "cd417a52",
+      "c05-branch-interface",
+      "ad1413cf",
+      "28b724a2",
+      "ef7d8639",
+      "c05-continue",
+      "c05-receipt",
+      "source-added-e6675c548e0b",
+      "ad8c3e11",
+      "source-added-bdd9e143788d",
+      "source-branch-01",
+      "source-branch-02",
+      "source-branch-03",
+      "source-branch-04",
+      "source-branch-05",
+      "source-branch-06",
+      "source-branch-07",
+      "source-branch-08",
+      "source-branch-09",
+      "source-branch-10",
+      "source-added-a9491a8e16d2",
+      "source-branch-12",
+      "source-branch-13",
+      "source-branch-14",
+      "source-added-640a6b9f999b"
+    ],
+    "unchanged_authored_output_cells": [
+      "f9111d9b",
+      "017c9171",
+      "c05-predictors",
+      "c05-study-protocol",
+      "c05-original-helpers",
+      "10cae8a1",
+      "c05-conditioning-table",
+      "cd417a52",
+      "c05-branch-interface",
+      "ef7d8639",
+      "c05-receipt",
+      "source-branch-04",
+      "source-branch-05",
+      "source-branch-06",
+      "source-branch-07",
+      "source-branch-08",
+      "source-branch-09",
+      "source-branch-10",
+      "source-branch-12",
+      "source-branch-13",
+      "source-branch-14"
+    ],
+    "declared_output_changes": [],
+    "comparison_scope": "Exact displayed outputs except execution counters and transient display IDs; cell execution metadata may differ."
+  },
+  "locked_environment_sha256": "f920047d2ba63fd2d09953e9a4a346a6d1bd055d040f91c3aa6bc90a818ca38b",
+  "tool_sha256": "4add0f47fed9f869ba7e541edf332dca6c8f0b446dc359c30c67e5234b42218f",
+  "nbconvert_command": [
+    "/Users/rahul/Harvard/Classes/section-05-ridge-pca-ai/.venv/bin/python3",
+    "-m",
+    "nbconvert",
+    "--to",
+    "notebook",
+    "--execute",
+    "--ExecutePreprocessor.kernel_name=section05-source-correction",
+    "--ExecutePreprocessor.timeout=1200",
+    "--output-dir",
+    "/Users/rahul/Harvard/Classes/section-05-ridge-pca-ai/work/student-replays/t6-review/corrected-reference/outputs",
+    "--output",
+    "section05_t6_intervals_source_reference_03.ipynb",
+    "/Users/rahul/Harvard/Classes/section-05-ridge-pca-ai/work/student-replays/t6-review/corrected-reference/notebooks/section05_t6_intervals_source_reference_03.ipynb"
+  ],
+  "promoted": true,
+  "source": "notebooks/section05_t6_intervals_source_reference_03.ipynb",
+  "output": "outputs/section05_t6_intervals_source_reference_03.ipynb"
+}
