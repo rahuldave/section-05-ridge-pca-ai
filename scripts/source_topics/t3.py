@@ -44,7 +44,7 @@ ols_validation_r2 = cross_val_score(
 The OLS bootstrap refits the complete pipeline on each of 3,000 resamples, as in
 the original. A disclosed conversion expresses each resampled coefficient per
 original development standard deviation, so the interval uses fixed units.
-The shared core's fitted ridge coefficients are reused in the original three-method
+The locally restored ridge coefficients are reused in the original three-method
 table. GridSearchCV wraps the whole
 pipeline, because a scaler outside an estimator's internal cross-validation would
 reuse information from that internal validation fold.
@@ -62,7 +62,7 @@ reuse information from that internal validation fold.
     excerpt.take(43)
     excerpt.add(
         "code",
-        """# Added reuse of the common core's full-development ridge fit.
+        """# Added reuse of the locally restored full-development ridge fit.
 assert ridge_search.scoring == "r2"
 # Recompute inner fold positions relative to each outer training split.
 ridge_search = clone(ridge_search).set_params(cv=kfold)

@@ -8,6 +8,7 @@ from pathlib import Path
 import re
 import subprocess
 
+from bs4 import BeautifulSoup
 import nbformat as nb
 
 from build_presentations import build_decks, publishable_decks
@@ -71,7 +72,7 @@ def write_page(book: nb.NotebookNode, path: Path, title: str) -> None:
 
 
 def topic_page(
-    topic: dict, source_core: list, rehearsal_core: list, record: dict
+    topic: dict, source_core: list, rehearsal_core: list, record: dict, has_deck: bool
 ) -> str:
     """Write the topic notebooks and return their direct links for the index."""
     base = SITE / "topics" / topic["id"].lower()
@@ -83,10 +84,33 @@ def topic_page(
     reference = notebook(reference_run)
     assert cell_sources(reference.cells[:len(source_core)]) == source_core, reference_run
     reference.cells = reference.cells[len(source_core):]
+    reference.cells.insert(0, nb.v4.new_markdown_cell(
+        "Start with the [shared core](../../core.ipynb). The team investigation begins here."
+    ))
     title = f"{topic['id']} · {topic['title']}"
     route = base.relative_to(SITE).as_posix()
     write_page(reference, base / "reference.ipynb", f"{title} · Worked source notebook")
     links = [f"- **{title}**", f"  - [Worked source notebook]({route}/reference.ipynb)"]
+    if topic.get("source_rehearsal"):
+        proof = json.loads((ROOT / topic["source_rehearsal"]).read_text())
+        assert proof["status"] == "PASS" and proof["reference_output_sha256"] == record["output_sha256"]
+        verify_hashes(proof["files_sha256"])
+        for key, filename, label, count in (
+            ("notebook", "student-ai", "Student AI exploration", proof["ui_reply_count"]),
+            ("starter", "starter", "Student starter", proof["opening_pairs"]),
+        ):
+            run = ROOT / "outputs" / proof[key]
+            assert str(run.relative_to(ROOT)) in proof["files_sha256"]
+            book = notebook(run)
+            assert cell_sources(book.cells[:len(source_core)]) == source_core
+            book.cells = book.cells[len(source_core):]
+            assert label_dialogue(book.cells) == count
+            write_page(book, base / f"{filename}.ipynb", f"{title} · {label}")
+            download = f"https://github.com/rahuldave/section-05-ridge-pca-ai/raw/refs/heads/main/outputs/{proof[key]}"
+            links.append(f"  - [{label}]({route}/{filename}.ipynb) ([download notebook]({download}))")
+        comparison = f"validation/{topic['id'].lower()}-source-comparison-01.md"
+        assert comparison in proof["files_sha256"]
+        links.append(f"  - [TA comparison](https://github.com/rahuldave/section-05-ridge-pca-ai/blob/main/{comparison})")
     if topic["dialogue_status"] == "complete":
         receipt = json.loads((ROOT / topic.get("synthesis_receipt", topic["comparison"])).read_text())
         assert receipt["status"] == "PASS"
@@ -108,9 +132,11 @@ def topic_page(
         ))
         write_page(dialogue, base / "walkthrough.ipynb", f"{title} · Earlier student AI rehearsal")
         links.append(f"  - [Earlier student AI rehearsal]({route}/walkthrough.ipynb)")
+    if not has_deck:
+        return "\n".join(links)
     deck_route = f"presentations/{topic['id'].lower()}"
     links.append(
-        f"  - [Presentation]({deck_route}/index.html) "
+        f"  - [Earlier presentation]({deck_route}/index.html) "
         f"([presenter notes]({deck_route}/presenter.html))"
     )
     return "\n".join(links)
@@ -135,55 +161,89 @@ def main() -> None:
     assert cell_sources(core.cells) == prefix
     core_figures = sum("image/png" in output.get("data", {}) for cell in core.cells
                        for output in cell.get("outputs", []))
+    # SmallDocs creates an H1 from the page title. Reuse the notebook title there.
+    first = core.cells[0]
+    title_line, _, after_title = first.source.partition("\n")
+    assert first.cell_type == "markdown" and title_line.startswith("# "), core_path
+    first.source = after_title.lstrip("\n")
+    if not first.source:
+        core.cells.pop(0)
     for cell in core.cells:
         if cell.cell_type == "markdown":
-            cell.source = cell.source.replace(
-                "../validation/core-04-source-map.md",
-                "https://github.com/rahuldave/section-05-ridge-pca-ai/blob/main/validation/core-04-source-map.md",
+            cell.source = re.sub(
+                r"\]\(\.\./(validation/[\w.-]+|FOLLOW_ON_TOPICS\.md)\)",
+                r"](https://github.com/rahuldave/section-05-ridge-pca-ai/blob/main/\1)",
+                cell.source,
             )
-    write_page(core, SITE / "core.ipynb", "Shared core")
+    write_page(core, SITE / "core.ipynb", title_line[2:].strip())
 
     rehearsal_prefix = cell_sources(nb.read(ROOT / manifest["rehearsal_core"], 4).cells)
-    topics = [topic_page(topic, prefix, rehearsal_prefix, records[topic["id"]])
+    deck_records = json.loads((ROOT / manifest["presentation_release"]).read_text())
+    deck_ids = {record["id"] for record in deck_records["topics"]}
+    deck_topics = [topic for topic in manifest["topics"] if topic["id"] in deck_ids]
+    topics = [topic_page(topic, prefix, rehearsal_prefix, records[topic["id"]], topic["id"] in deck_ids)
               for topic in manifest["topics"]]
     build_decks(manifest)
-    publishable_decks(manifest["topics"], SITE / "presentations")
+    publishable_decks(deck_topics, SITE / "presentations")
     (SITE / "index.md").write_text(
         "---\ntitle: Section 5 notebooks\ntoc: false\n---\n\n"
-        "Start with the [shared core](core.ipynb), which draws from the original Section 5 master. "
-        "Each team has a worked source notebook and a short presentation. After stating its own question, "
-        "each presentation includes the same four core slides. The earlier AI rehearsals show saved dialogue "
-        "from the previous investigations.\n\n"
+        f"Read the [shared core](core.ipynb), then choose one of the {len(topics)} team questions. "
+        "Each worked notebook opens at the start of its excursion. "
+        "The earlier AI rehearsals and presentations come from previous versions of the exercises.\n\n"
         "[Original master](https://github.com/rahuldave/section-05-ridge-pca-ai/blob/main/cs1090a_sec05.ipynb) "
-        "· [Source map](https://github.com/rahuldave/section-05-ridge-pca-ai/blob/main/validation/source-topics-01.json)\n\n"
+        "· [What each team builds on](https://github.com/rahuldave/section-05-ridge-pca-ai/blob/main/FOLLOW_ON_TOPICS.md) "
+        f"· [Cell sources](https://github.com/rahuldave/section-05-ridge-pca-ai/blob/main/{manifest['source_rebuild']})\n\n"
         + "\n\n".join(topics) + "\n",
         encoding="utf-8",
     )
     subprocess.run([*SMALLDOCS, "check", str(SITE)], check=True, cwd=ROOT)
     subprocess.run([*SMALLDOCS, "render", str(SITE), "--strict"], check=True, cwd=ROOT)
-    verify_rendered(manifest["topics"], records, core_figures)
+    verify_rendered(manifest["topics"], records, core_figures, deck_ids)
 
 
-def verify_rendered(topics: list[dict], records: dict, core_figures: int) -> None:
+def check_heading_levels(path: Path, *, all_sections_are_peers: bool = False) -> None:
+    """Check the visible notebook outline after SmallDocs adds its page title."""
+    page = BeautifulSoup(path.read_text(), "html.parser")
+    headings = page.select("main h1, main h2, main h3, main h4, main h5, main h6")
+    levels = [int(heading.name[1]) for heading in headings]
+    assert levels and levels[0] == 1 and levels.count(1) == 1, (path, levels)
+    for previous, current in zip(levels, levels[1:]):
+        assert current <= previous + 1, (path, levels)
+    if all_sections_are_peers:
+        assert len(levels) > 1 and all(level == 2 for level in levels[1:]), (path, levels)
+
+
+def verify_rendered(topics: list[dict], records: dict, core_figures: int, deck_ids: set[str]) -> None:
     """Verify the index links, notebook figures, and every numbered exchange."""
     output = SITE / "_site"
     image_pattern = r'<img[^>]+src="data:image/png;base64,'
     index = (output / "index.html").read_text()
     assert 'href="core.html"' in index
+    check_heading_levels(output / "core.html", all_sections_are_peers=True)
     assert len(re.findall(image_pattern, (output / "core.html").read_text())) == core_figures
     for staged in (SITE / "presentations").rglob("*"):
         if staged.is_file():
             final = output / staged.relative_to(SITE)
             assert final.read_bytes() == staged.read_bytes(), final
     for topic in topics:
-        for view in ("index.html", "presenter.html"):
-            assert f'href="presentations/{topic["id"].lower()}/{view}"' in index
+        if topic["id"] in deck_ids:
+            for view in ("index.html", "presenter.html"):
+                assert f'href="presentations/{topic["id"].lower()}/{view}"' in index
         base = output / "topics" / topic["id"].lower()
         relative = base.relative_to(output).as_posix()
         assert f'href="{relative}/reference.html"' in index
+        check_heading_levels(base / "reference.html")
         reference = (base / "reference.html").read_text()
         expected_figures = len(records[topic["id"]]["figures"]) - core_figures
         assert len(re.findall(image_pattern, reference)) == expected_figures
+        if topic.get("source_rehearsal"):
+            proof = json.loads((ROOT / topic["source_rehearsal"]).read_text())
+            for filename, length in (("student-ai", proof["ui_reply_count"]), ("starter", proof["opening_pairs"])):
+                rendered = (base / f"{filename}.html").read_text()
+                assert f'href="{relative}/{filename}.html"' in index
+                expected = [str(i) for i in range(1, length + 1)]
+                assert re.findall(r">Learner question (\d+)<", rendered) == expected
+                assert re.findall(r">Tutor reply (\d+)<", rendered) == expected
         if topic["dialogue_status"] != "complete":
             continue
         receipt = json.loads((ROOT / topic.get("synthesis_receipt", topic["comparison"])).read_text())

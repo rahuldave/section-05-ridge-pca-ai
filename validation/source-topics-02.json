@@ -1,0 +1,3202 @@
+{
+  "status": "PASS",
+  "revision": "02",
+  "master_sha256": "86dc2afa5ef4b8ea3dc2ccd2e1044c34e08c4fc3b2d92c1b3a2cd0f1b8e970ae",
+  "core": "notebooks/section05_common_core_05.ipynb",
+  "core_sha256": "5b6e89de6df57a18a2dbf1eee5e06355b04a4d868a2ffa84f96a3256b94a1c7c",
+  "locked_environment_sha256": "f920047d2ba63fd2d09953e9a4a346a6d1bd055d040f91c3aa6bc90a818ca38b",
+  "preserved_source01_sha256": {
+    "validation/source-topics-01.json": "3e2dd19fc91200f67b882d5ff12fa297e9bc60985d5615c1ddbaa30997fb56a0",
+    "notebooks/section05_t4_expansion_source_reference_01.ipynb": "18b33e3a8d2dbceb11f9d5d48625f6c3fe62c4d155085e79cefabcea4d78c143",
+    "notebooks/section05_t2_directions_source_reference_01.ipynb": "ae772587b379a80df0d740cdedbfbbf32b958e07cb5d52f241c6e38b660392d4",
+    "notebooks/section05_t5_hypotheses_source_reference_01.ipynb": "7408a89e5934a8c9a970b7f28ac90029502adce9bd984448ea039083ff081e59",
+    "notebooks/section05_t6_intervals_source_reference_01.ipynb": "9493556e0a46478cc818675b37580f5702d59e2e26318fb6b7fe85cb7f7de8b1",
+    "notebooks/section05_t1_conditioning_source_reference_01.ipynb": "187e543911ec7cb9ee08113fbe0d2bd7c56f03d761306c095fc12d1a6844829d",
+    "notebooks/section05_t3_selection_source_reference_01.ipynb": "d6c7ccd8375e8531990cce49929a177ed765b871400ca73e8925784a6600bd21",
+    "outputs/section05_t4_expansion_source_reference_01.ipynb": "d8d5e9daa1e4d92b9bb618034f38a285e7c331a734b3b2b13d2e649835a2739c",
+    "outputs/section05_t2_directions_source_reference_01.ipynb": "eddd90b66f11192c6b0b39114b47ed2992e832d78406c13e03f807b1da39843f",
+    "outputs/section05_t5_hypotheses_source_reference_01.ipynb": "8fdd916cf24f7a3128ce835a4cd2e1bad32d0c90cbab67d7fd5dd46618fad59d",
+    "outputs/section05_t6_intervals_source_reference_01.ipynb": "1620d7f9f2a0759db46524eef286cb8e59e32dd9d6d8047af9039e43cd81f7ec",
+    "outputs/section05_t1_conditioning_source_reference_01.ipynb": "a7449315498ec2426aa5c48097bc2e1ba55d6b01ac5b1de4d2d73785a4f0e00c",
+    "outputs/section05_t3_selection_source_reference_01.ipynb": "2ed61ccd0c3a8207fa1afc3bee0acd94d82a68f6e3d62ceb5b8ede9ee2538248"
+  },
+  "topics": [
+    {
+      "id": "T1",
+      "notebook": "section05_t1_conditioning_source_reference_02.ipynb",
+      "source_sha256": "990f62d938ed300316f93d5f8a141de49cdbcb8f2284a1906b46e33322faf97a",
+      "output_sha256": "be659cf38888ecbf6876082da83b4a58ab853de787bef9d91a2b52c57dc6dd2b",
+      "core_cells": 23,
+      "core_sha256": "5b6e89de6df57a18a2dbf1eee5e06355b04a4d868a2ffa84f96a3256b94a1c7c",
+      "figures": [
+        "cd417a52",
+        "84fd82f4-44cc-4e38-88cc-317847345866",
+        "69f64128",
+        "6615c8d6-808a-4809-aba2-3c1b5a80f2b0",
+        "8c7a537f-b19e-48e1-89d7-768b265869b7",
+        "d4fa477e-a773-4c6a-8c60-32096432ac55",
+        "source-branch-07",
+        "source-branch-11",
+        "source-branch-17"
+      ],
+      "previous_branch_comparison": {
+        "previous_output": "outputs/section05_t1_conditioning_source_reference_01.ipynb",
+        "previous_output_sha256": "a7449315498ec2426aa5c48097bc2e1ba55d6b01ac5b1de4d2d73785a4f0e00c",
+        "preserved_chart_ids": [
+          {
+            "id": "source-branch-07",
+            "png_bytes_equal": true
+          },
+          {
+            "id": "source-branch-11",
+            "png_bytes_equal": true
+          },
+          {
+            "id": "source-branch-17",
+            "png_bytes_equal": true
+          }
+        ],
+        "displayed_numeric_cells_equal": [
+          "source-branch-05",
+          "source-branch-06",
+          "source-branch-07",
+          "source-branch-09",
+          "source-branch-10",
+          "source-branch-11",
+          "source-branch-14",
+          "source-branch-17"
+        ],
+        "unchanged_code_cells_with_equal_text_outputs": [
+          "source-branch-05",
+          "source-branch-06",
+          "source-branch-07",
+          "source-branch-09",
+          "source-branch-10",
+          "source-branch-11",
+          "source-branch-14",
+          "source-branch-17"
+        ],
+        "scope": "Saved displayed numerical outputs of unchanged previous branch code; no claim of hidden estimator-state equality."
+      },
+      "branch_cells": [
+        {
+          "id": "source-added-0b8db72dde86",
+          "origin": "extension"
+        },
+        {
+          "id": "source-added-a1013da008d4",
+          "origin": "extension"
+        },
+        {
+          "id": "ad8c3e11",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 38,
+          "original_id": "ad8c3e11",
+          "original_sha256": "3a786df27c15869f105213b1892d5abdb5d20378f4b3de06e6943a4142d01440",
+          "exact": false,
+          "replacements": {
+            "## Part 2. The bootstrap": "## The bootstrap"
+          },
+          "reason": "Retain the original heading text while removing obsolete source numbering from the standalone branch."
+        },
+        {
+          "id": "97d2d6f5",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 40,
+          "original_id": "97d2d6f5",
+          "original_sha256": "f4f87b014636cbb14685870180704a8e9f60f283c3763e4b2bfd536c3030036a",
+          "exact": false,
+          "replacements": {
+            "Put the last two steps in a loop.": "Put fitting and coefficient extraction in a loop.",
+            "random_state=b": "rng.integers(0, len(X_dev), len(X_dev))",
+            "coefficients(model)": "coefficients(model, FULL)"
+          },
+          "reason": "Make the original exercise match the saved-generator bootstrap and explicit feature names used below."
+        },
+        {
+          "id": "source-branch-04",
+          "origin": "extension",
+          "preserved_previous_branch_id": "source-branch-04"
+        },
+        {
+          "id": "source-branch-05",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 42,
+          "original_id": "46ae7422-c2e4-4b20-bb13-ce1cb036ed3d",
+          "original_sha256": "60058aebe8901735db09ea14f41edd550b8912674fbeab20da8d2337e9c95bcf",
+          "exact": false,
+          "replacements": {
+            "boot[b] = coefficients(model, features)": "boot[b] = (coefficients(model, features)\n                   / X.iloc[idx][features].std(ddof=0)\n                   * X[features].std(ddof=0))"
+          },
+          "reason": "Convert each resampled standardized slope to fixed development-SD units.",
+          "preserved_previous_branch_id": "source-branch-05"
+        },
+        {
+          "id": "source-added-55b6b03a6de8",
+          "origin": "extension"
+        },
+        {
+          "id": "ddf65bf3-6563-4e02-a215-f72ae1fc94e0",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 41,
+          "original_id": "ddf65bf3-6563-4e02-a215-f72ae1fc94e0",
+          "original_sha256": "2ce8e2dd585f7c974f64f675ba3d1b27ae83304d2729dd6eacd9af2dbff85e67",
+          "exact": true
+        },
+        {
+          "id": "14a31edf",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 46,
+          "original_id": "14a31edf",
+          "original_sha256": "509df7f52dd1e83ce0259b6b6b845e3fc37cec7db3eb70b7c4038081fb1f1139",
+          "exact": true
+        },
+        {
+          "id": "5f8a856e",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 48,
+          "original_id": "5f8a856e",
+          "original_sha256": "9c79ed66df6eb73cd95c3467834da7f0aaaa51bf442aa6a1f7aa7c9724c2698b",
+          "exact": true
+        },
+        {
+          "id": "84fd82f4-44cc-4e38-88cc-317847345866",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 49,
+          "original_id": "84fd82f4-44cc-4e38-88cc-317847345866",
+          "original_sha256": "4c0d4a983f0546c415ffcef80d3b644bb373d3e5fbd8e4b24693b67248daa249",
+          "exact": true
+        },
+        {
+          "id": "2fb28f6d",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 54,
+          "original_id": "2fb28f6d",
+          "original_sha256": "ad8fb5078d1bd8255f687ad877b97a10e273f93aceec210cc3f0c864de60e2dc",
+          "exact": true
+        },
+        {
+          "id": "2147cd7c",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 55,
+          "original_id": "2147cd7c",
+          "original_sha256": "d04988e8d0cba97de59641d366943c2ea48cf7c0096c8c2dd10169cd71fe7b4c",
+          "exact": true
+        },
+        {
+          "id": "d44e73df",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 56,
+          "original_id": "d44e73df",
+          "original_sha256": "9aeb33a2203ec6ff9f5bf190c63f158084a557efe88f079bf0c252c14c5df7be",
+          "exact": false,
+          "replacements": {
+            "### Part 3. Collinearity: Look at the predictors correlations": "## Collinearity: Look at the predictors correlations"
+          },
+          "reason": "Promote Part 3 to the same heading level as Parts 2 and 4.; Retain the original heading text while removing obsolete source numbering from the standalone branch."
+        },
+        {
+          "id": "69f64128",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 57,
+          "original_id": "69f64128",
+          "original_sha256": "096234c5cda04b4f253cdd54aa26ccf5d78a6ca4e602812930e93a61e6254e09",
+          "exact": true
+        },
+        {
+          "id": "89047381",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 58,
+          "original_id": "89047381",
+          "original_sha256": "3eb7e1de062ec8afb5f3e0f738df208ef51ebffdba3cb45dc845dc277324c01c",
+          "exact": true
+        },
+        {
+          "id": "c539364b-7439-47c3-bb7d-56b7dc5d8370",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 59,
+          "original_id": "c539364b-7439-47c3-bb7d-56b7dc5d8370",
+          "original_sha256": "f9b565e31cffe89c7f84d1654b52e4c5e288be2a8c05edc8b8c25d77e47ca29b",
+          "exact": true
+        },
+        {
+          "id": "6615c8d6-808a-4809-aba2-3c1b5a80f2b0",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 60,
+          "original_id": "6615c8d6-808a-4809-aba2-3c1b5a80f2b0",
+          "original_sha256": "797bd3dac768a0410fa6e59ab21237d7df04673b649a2d1c422df717573b979e",
+          "exact": true
+        },
+        {
+          "id": "e21a176f-3d4f-41e3-9802-0e79071e4012",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 61,
+          "original_id": "e21a176f-3d4f-41e3-9802-0e79071e4012",
+          "original_sha256": "85245a3b74d4fe63decbc514008565566309299a39b7098ed68fec7d74026c1c",
+          "exact": true
+        },
+        {
+          "id": "source-added-c5e4d18d055b",
+          "origin": "extension"
+        },
+        {
+          "id": "827b7d18-659e-41f8-9b02-b28dec010325",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 62,
+          "original_id": "827b7d18-659e-41f8-9b02-b28dec010325",
+          "original_sha256": "cd4f037888e934a37196a75e4737540eaccf43fbac4342d813afaa54586a67f5",
+          "exact": true
+        },
+        {
+          "id": "source-branch-09",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 63,
+          "original_id": "75696844",
+          "original_sha256": "8ffde317e92e2ffefc6501967f68c942c6abce7a1cf8a5534849ab3037a64a71",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-09"
+        },
+        {
+          "id": "3495d1fc",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 64,
+          "original_id": "3495d1fc",
+          "original_sha256": "f24463064a3ffc41ff2e4f1fea1c7fd9b9e8f1231cc678390e2370d4b611c4d6",
+          "exact": false,
+          "replacements": {
+            "1.51": "1.56",
+            "VIF_{S1}\\approx59": "VIF_{S1}\\approx61.58",
+            "VIF_{S2}\\approx39": "VIF_{S2}\\approx40.80"
+          },
+          "reason": "Update the original interpretation to the frozen development VIF table."
+        },
+        {
+          "id": "9abac889-3d59-45e5-9d54-d0326c9d91da",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 65,
+          "original_id": "9abac889-3d59-45e5-9d54-d0326c9d91da",
+          "original_sha256": "d445caae091be064724802c98556a5ca26ddc8ddd90d5db759bb04cd5db6e002",
+          "exact": false,
+          "replacements": {
+            "## Part 4. Understanding the geometry of collinearity by reducing dimensions.": "## Understanding the geometry of collinearity by reducing dimensions."
+          },
+          "reason": "Retain the original heading text while removing obsolete source numbering from the standalone branch."
+        },
+        {
+          "id": "8c7a537f-b19e-48e1-89d7-768b265869b7",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 66,
+          "original_id": "8c7a537f-b19e-48e1-89d7-768b265869b7",
+          "original_sha256": "9f035523dfa698566bc59458f0394b1ffbb74bb70a4a16c0bf8da0828fb87a2c",
+          "exact": true
+        },
+        {
+          "id": "417aa44e-3b2e-45e6-9cc0-c5e0a3221992",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 67,
+          "original_id": "417aa44e-3b2e-45e6-9cc0-c5e0a3221992",
+          "original_sha256": "58c5f73387639bfbf5702300484efb9ac93d25ed4beb9381c97bbed31dedef1e",
+          "exact": true
+        },
+        {
+          "id": "d4fa477e-a773-4c6a-8c60-32096432ac55",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 68,
+          "original_id": "d4fa477e-a773-4c6a-8c60-32096432ac55",
+          "original_sha256": "4cc4a5e77e9f09be3ea7df704a6659855a8e7b19ea34e509f955c6e15dc81cd1",
+          "exact": true
+        },
+        {
+          "id": "530457b5",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 69,
+          "original_id": "530457b5",
+          "original_sha256": "8d3911f62f311d64026b60d65e2c6b1f9f2d117a05a7931698da3162bd2a0d7a",
+          "exact": true
+        },
+        {
+          "id": "f17e2f04",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 71,
+          "original_id": "f17e2f04",
+          "original_sha256": "8cad667a497265f73bd79c143a926cbe2935c0f477399b9e4b77086e0b3d1e0e",
+          "exact": true
+        },
+        {
+          "id": "640b72da-2586-4ab6-9501-a9b2fd4efc01",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 70,
+          "original_id": "640b72da-2586-4ab6-9501-a9b2fd4efc01",
+          "original_sha256": "3d489cade4e0a7e0d265e66bade7f7bc740d78555fafc83d1622b05f7a76bb78",
+          "exact": true
+        },
+        {
+          "id": "source-branch-03",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 145,
+          "original_id": "c28a30e2-159c-428e-abc2-3d78742a72f8",
+          "original_sha256": "d791203f6488eb4830f2b1f523946357f88c66493f39dc2d0b4774aac40fc876",
+          "exact": false,
+          "preserved_previous_branch_id": "source-branch-03",
+          "replacements": {
+            "## Appendix 1. The impact of dropping predictors in the serum block": "## The impact of dropping predictors in the serum block"
+          },
+          "reason": "Retain the original heading text while removing obsolete source numbering from the standalone branch."
+        },
+        {
+          "id": "source-branch-06",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 146,
+          "original_id": "059442d9-a8eb-4ecf-8b5d-178dcfc2ab19",
+          "original_sha256": "e8cc24a460a7182f985a07f1bc058b569a8b73c0e7a38ba091833b0e9755125d",
+          "exact": false,
+          "replacements": {
+            "bootstrap_ols(X, y, REDUCED)": "bootstrap_ols(X_dev, y_dev, REDUCED)"
+          },
+          "reason": "Use the same development patients and matched bootstrap draws for both conditioning sets.",
+          "preserved_previous_branch_id": "source-branch-06"
+        },
+        {
+          "id": "source-branch-07",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 147,
+          "original_id": "7a1df600-7962-499b-9f0e-5d0303726d7c",
+          "original_sha256": "162b6dc954bbad69231c1ed062bef6a65f0685a7cf267b5914dc771ec43bc9c2",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-07"
+        },
+        {
+          "id": "source-branch-08",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 148,
+          "original_id": "9454f116",
+          "original_sha256": "5bd3430ea22479e7a0f1803086c02d13d131ad2cc4d1d8666c98fc631090aa0a",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-08"
+        },
+        {
+          "id": "source-branch-10",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 149,
+          "original_id": "bedec7c2-4cb7-4a4e-b4d5-cf4464f8fb5b",
+          "original_sha256": "8e62de75f05fa70b355f0b8f05ddae88321e9be6f84193d02f1f568d9803725b",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-10"
+        },
+        {
+          "id": "source-branch-11",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 150,
+          "original_id": "461b1568-8f08-4e16-9a82-74308bf71258",
+          "original_sha256": "6a8ef1d63f730788957cf1b4ad2ba84af83c30904ad05d1467f43750f3a65d29",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-11"
+        },
+        {
+          "id": "source-branch-12",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 151,
+          "original_id": "50350092",
+          "original_sha256": "46f35fadb580c85c00d6a91b87a3a0deb1aefb1a731b47209794f27c4b2610f4",
+          "exact": false,
+          "replacements": {
+            "60 \\rightarrow 8": "61.58 \\rightarrow 8.47",
+            "40 \\rightarrow 8": "40.80 \\rightarrow 8.26",
+            "- 0.682S2 - 0.206S3": "- 0.685S2 - 0.200S3"
+          },
+          "reason": "Update the VIFs and rounded reduced-direction loadings to this development sample.",
+          "preserved_previous_branch_id": "source-branch-12"
+        },
+        {
+          "id": "source-branch-13",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 152,
+          "original_id": "15d31b24-67d1-4f7c-824f-ff03a2e36c06",
+          "original_sha256": "9747f527fbd7ff133ba656e85b8a10a76b487f66f981ee94c876c873c9403658",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-13"
+        },
+        {
+          "id": "source-branch-14",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 153,
+          "original_id": "9824bd0d-b2e3-4003-9363-bbef953dcf78",
+          "original_sha256": "3bd5157caca815398ff8930435cd7e42ded0226436682f42dad7aa2603eac0a5",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-14"
+        },
+        {
+          "id": "source-branch-15",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 154,
+          "original_id": "4f63f051",
+          "original_sha256": "ed3ca5641a2a26dc7cdd40975fa9f5934ca6bdb04d7b4674457d4b538fad2125",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-15"
+        },
+        {
+          "id": "source-branch-16",
+          "origin": "extension",
+          "preserved_previous_branch_id": "source-branch-16"
+        },
+        {
+          "id": "source-branch-17",
+          "origin": "extension",
+          "preserved_previous_branch_id": "source-branch-17"
+        },
+        {
+          "id": "source-added-824101dc7d82",
+          "origin": "extension"
+        }
+      ],
+      "provenance_replacements_order_independent": true,
+      "post_execution_prose_updates": [
+        {
+          "old_id": "source-added-58b9c9adfac5",
+          "id": "source-added-0b8db72dde86",
+          "old_source_sha256": "868c450ac93ca0de78d1543e59a1a92997779fac97281fdbc9b91f266e0fc37a",
+          "new_source_sha256": "69865da00788767d2d6972050082acbaf1db0f190a345310f43bf85f20848b13",
+          "reason": "Plain-language prose only; every executable cell and its outputs unchanged."
+        }
+      ]
+    },
+    {
+      "id": "T2",
+      "notebook": "section05_t2_directions_source_reference_02.ipynb",
+      "source_sha256": "0c8418e91570b59801646d4499b22c563ce2de3bb93fdd5ff213355482a89faa",
+      "output_sha256": "22c6f9347a32921d41fc87dddd8f16a3882c24c03f6ff3031d8c81f2742ead60",
+      "core_cells": 23,
+      "core_sha256": "5b6e89de6df57a18a2dbf1eee5e06355b04a4d868a2ffa84f96a3256b94a1c7c",
+      "figures": [
+        "cd417a52",
+        "8c7a537f-b19e-48e1-89d7-768b265869b7",
+        "d4fa477e-a773-4c6a-8c60-32096432ac55",
+        "source-branch-07",
+        "source-branch-17",
+        "source-branch-39",
+        "source-branch-43",
+        "source-branch-48"
+      ],
+      "previous_branch_comparison": {
+        "previous_output": "outputs/section05_t2_directions_source_reference_01.ipynb",
+        "previous_output_sha256": "eddd90b66f11192c6b0b39114b47ed2992e832d78406c13e03f807b1da39843f",
+        "preserved_chart_ids": [
+          {
+            "id": "source-branch-07",
+            "png_bytes_equal": true
+          },
+          {
+            "id": "source-branch-17",
+            "png_bytes_equal": true
+          },
+          {
+            "id": "source-branch-39",
+            "png_bytes_equal": true
+          },
+          {
+            "id": "source-branch-43",
+            "png_bytes_equal": true
+          },
+          {
+            "id": "source-branch-48",
+            "png_bytes_equal": true
+          }
+        ],
+        "displayed_numeric_cells_equal": [
+          "source-branch-03",
+          "source-branch-06",
+          "source-branch-07",
+          "source-branch-09",
+          "source-branch-13",
+          "source-branch-17",
+          "source-branch-18",
+          "source-branch-20",
+          "source-branch-21",
+          "source-branch-33",
+          "source-branch-35",
+          "source-branch-37",
+          "source-branch-38",
+          "source-branch-39",
+          "source-branch-42",
+          "source-branch-43",
+          "source-branch-47",
+          "source-branch-48"
+        ],
+        "unchanged_code_cells_with_equal_text_outputs": [
+          "source-branch-02",
+          "source-branch-03",
+          "source-branch-06",
+          "source-branch-07",
+          "source-branch-09",
+          "source-branch-13",
+          "source-branch-14",
+          "source-branch-17",
+          "source-branch-18",
+          "source-branch-20",
+          "source-branch-21",
+          "source-branch-30",
+          "source-branch-33",
+          "source-branch-35",
+          "source-branch-37",
+          "source-branch-38",
+          "source-branch-39",
+          "source-branch-42",
+          "source-branch-43",
+          "source-branch-47",
+          "source-branch-48"
+        ],
+        "scope": "Saved displayed numerical outputs of unchanged previous branch code; no claim of hidden estimator-state equality."
+      },
+      "branch_cells": [
+        {
+          "id": "source-branch-01",
+          "origin": "extension",
+          "preserved_previous_branch_id": "source-branch-01"
+        },
+        {
+          "id": "source-branch-02",
+          "origin": "extension",
+          "preserved_previous_branch_id": "source-branch-02"
+        },
+        {
+          "id": "ad8c3e11",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 38,
+          "original_id": "ad8c3e11",
+          "original_sha256": "3a786df27c15869f105213b1892d5abdb5d20378f4b3de06e6943a4142d01440",
+          "exact": false,
+          "replacements": {
+            "## Part 2. The bootstrap": "## The bootstrap"
+          },
+          "reason": "Retain the original heading text while removing obsolete source numbering from the standalone branch."
+        },
+        {
+          "id": "97d2d6f5",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 40,
+          "original_id": "97d2d6f5",
+          "original_sha256": "f4f87b014636cbb14685870180704a8e9f60f283c3763e4b2bfd536c3030036a",
+          "exact": false,
+          "replacements": {
+            "Put the last two steps in a loop.": "Put fitting and coefficient extraction in a loop.",
+            "random_state=b": "rng.integers(0, len(X_dev), len(X_dev))",
+            "coefficients(model)": "coefficients(model, FULL)"
+          },
+          "reason": "Make the original exercise match the saved-generator bootstrap and explicit feature names used below."
+        },
+        {
+          "id": "source-branch-12",
+          "origin": "extension",
+          "preserved_previous_branch_id": "source-branch-12"
+        },
+        {
+          "id": "source-branch-13",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 42,
+          "original_id": "46ae7422-c2e4-4b20-bb13-ce1cb036ed3d",
+          "original_sha256": "60058aebe8901735db09ea14f41edd550b8912674fbeab20da8d2337e9c95bcf",
+          "exact": false,
+          "replacements": {
+            "boot[b] = coefficients(model, features)": "boot[b] = (coefficients(model, features)\n                   / X.iloc[idx][features].std(ddof=0)\n                   * X[features].std(ddof=0))"
+          },
+          "reason": "Convert each resampled standardized slope to fixed development-SD units.",
+          "preserved_previous_branch_id": "source-branch-13"
+        },
+        {
+          "id": "source-added-55b6b03a6de8",
+          "origin": "extension"
+        },
+        {
+          "id": "ddf65bf3-6563-4e02-a215-f72ae1fc94e0",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 41,
+          "original_id": "ddf65bf3-6563-4e02-a215-f72ae1fc94e0",
+          "original_sha256": "2ce8e2dd585f7c974f64f675ba3d1b27ae83304d2729dd6eacd9af2dbff85e67",
+          "exact": true
+        },
+        {
+          "id": "9abac889-3d59-45e5-9d54-d0326c9d91da",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 65,
+          "original_id": "9abac889-3d59-45e5-9d54-d0326c9d91da",
+          "original_sha256": "d445caae091be064724802c98556a5ca26ddc8ddd90d5db759bb04cd5db6e002",
+          "exact": false,
+          "replacements": {
+            "## Part 4. Understanding the geometry of collinearity by reducing dimensions.": "## Understanding the geometry of collinearity by reducing dimensions."
+          },
+          "reason": "Retain the original heading text while removing obsolete source numbering from the standalone branch."
+        },
+        {
+          "id": "8c7a537f-b19e-48e1-89d7-768b265869b7",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 66,
+          "original_id": "8c7a537f-b19e-48e1-89d7-768b265869b7",
+          "original_sha256": "9f035523dfa698566bc59458f0394b1ffbb74bb70a4a16c0bf8da0828fb87a2c",
+          "exact": true
+        },
+        {
+          "id": "417aa44e-3b2e-45e6-9cc0-c5e0a3221992",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 67,
+          "original_id": "417aa44e-3b2e-45e6-9cc0-c5e0a3221992",
+          "original_sha256": "58c5f73387639bfbf5702300484efb9ac93d25ed4beb9381c97bbed31dedef1e",
+          "exact": true
+        },
+        {
+          "id": "d4fa477e-a773-4c6a-8c60-32096432ac55",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 68,
+          "original_id": "d4fa477e-a773-4c6a-8c60-32096432ac55",
+          "original_sha256": "4cc4a5e77e9f09be3ea7df704a6659855a8e7b19ea34e509f955c6e15dc81cd1",
+          "exact": true
+        },
+        {
+          "id": "530457b5",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 69,
+          "original_id": "530457b5",
+          "original_sha256": "8d3911f62f311d64026b60d65e2c6b1f9f2d117a05a7931698da3162bd2a0d7a",
+          "exact": true
+        },
+        {
+          "id": "source-branch-04",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 71,
+          "original_id": "f17e2f04",
+          "original_sha256": "8cad667a497265f73bd79c143a926cbe2935c0f477399b9e4b77086e0b3d1e0e",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-04"
+        },
+        {
+          "id": "source-branch-03",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 70,
+          "original_id": "640b72da-2586-4ab6-9501-a9b2fd4efc01",
+          "original_sha256": "3d489cade4e0a7e0d265e66bade7f7bc740d78555fafc83d1622b05f7a76bb78",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-03"
+        },
+        {
+          "id": "source-branch-05",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 72,
+          "original_id": "18a8ad91",
+          "original_sha256": "a780070b274d070e394d930f7460d8a63074fb60dcfee18b953f523f461be93a",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-05"
+        },
+        {
+          "id": "source-branch-06",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 73,
+          "original_id": "6f7f2391-3b9d-4f9a-91e1-3f20bbadca48",
+          "original_sha256": "ab9205c0ada9eddb4fa71a1e4489c57f92890fbbf8a8aacac2c3f38846d36527",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-06"
+        },
+        {
+          "id": "source-branch-07",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 74,
+          "original_id": "b2fcf64f-95b8-4fb5-a1ea-3d55fc60a461",
+          "original_sha256": "276c9d5c3aceed1d6ba8a6f1469c44050695145df9d9efd2b5e3f72ba4cef20e",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-07"
+        },
+        {
+          "id": "source-branch-08",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 75,
+          "original_id": "88bc8a8d",
+          "original_sha256": "e20bd8fee8249437d6db27fe07b8bd84fd1b7e3d6117dd716839b26c59b2af39",
+          "exact": false,
+          "replacements": {
+            "0.710S1": "0.715S1",
+            "-0.563S2": "-0.568S2",
+            "-0.317S3": "-0.301S3",
+            "-0.091S4": "-0.090S4",
+            "-0.264S5": "-0.260S5"
+          },
+          "reason": "Update rounded loadings to the frozen development patient matrix.",
+          "preserved_previous_branch_id": "source-branch-08"
+        },
+        {
+          "id": "source-branch-09",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 76,
+          "original_id": "cb304580-ea96-4d3a-99ec-2c9a8e60ad43",
+          "original_sha256": "548ca275cb5d31bd44f128066ae0df146d6c8ab60667693b680b4b02b75ef385",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-09"
+        },
+        {
+          "id": "source-branch-10",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 77,
+          "original_id": "bb9994c9-1a6e-4a9b-bb1d-114da3dfd1e2",
+          "original_sha256": "ebfc59f85936dc64d117f38ee5d9713750ee7b76ece95899927d89816fb59653",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-10"
+        },
+        {
+          "id": "source-branch-11",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 78,
+          "original_id": "cb44f4e8-fc30-49e3-b857-b9503fd1d47e",
+          "original_sha256": "495667634b5dd02fd0b12142ada13ef9878607d87a6febad9c39ac4e47d3f83c",
+          "exact": false,
+          "preserved_previous_branch_id": "source-branch-11",
+          "replacements": {
+            "The VIF measures that we calculated earlier tell us the consequence": "The shared core's S1 conditional-variation example shows the consequence"
+          },
+          "reason": "Tie the geometry to the shared S1 example; the full fitted VIF table belongs only to T1."
+        },
+        {
+          "id": "source-branch-14",
+          "origin": "extension",
+          "preserved_previous_branch_id": "source-branch-14"
+        },
+        {
+          "id": "source-branch-15",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 79,
+          "original_id": "fd024f19",
+          "original_sha256": "34cd343f7d53436a45bbd36c5bacafd1312f86b02b300b63f5aed8204df60f5d",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-15"
+        },
+        {
+          "id": "source-branch-16",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 80,
+          "original_id": "766877b5",
+          "original_sha256": "43b003075e3e5f0121c90d43e32d5d63bbf0b02b8d880d1f3eda6e812ae430f5",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-16"
+        },
+        {
+          "id": "source-branch-17",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 81,
+          "original_id": "90d3b2c6",
+          "original_sha256": "610a31a9ef17846d3f9b40928d36eb0d0d441e201c6451ad88c05298a1adf422",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-17"
+        },
+        {
+          "id": "source-branch-18",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 82,
+          "original_id": "e33f2864",
+          "original_sha256": "8dd0e9b74182d84dd6d2f77f2158ed8a76435d32eeb6720e9f297364f5b1fff5",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-18"
+        },
+        {
+          "id": "source-branch-19",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 83,
+          "original_id": "1c0c8aee",
+          "original_sha256": "630b594b165e746511200f3c779e2275347a7f5af8449eb7afc903f9d02a459a",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-19"
+        },
+        {
+          "id": "source-branch-20",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 84,
+          "original_id": "2eb70121",
+          "original_sha256": "baddba901f63dd5162926d07c75a7fc249f545593a819404423a1e5152978135",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-20"
+        },
+        {
+          "id": "source-branch-21",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 85,
+          "original_id": "d269badd-5b8c-423c-9334-f5d6e521f5a9",
+          "original_sha256": "b5be51b5ee01f2614ea27c6dc334484fb7ed24f4ef94515fc8786e7cb7e6a55a",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-21"
+        },
+        {
+          "id": "source-branch-22",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 86,
+          "original_id": "b82bc007",
+          "original_sha256": "29ef22c7ae540e56522690f27b0d77143157469516068fda78ae386d6b073855",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-22"
+        },
+        {
+          "id": "source-branch-23",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 87,
+          "original_id": "92d91bfe",
+          "original_sha256": "95204f29c6930f1b8be5a3cf5df9dcdeaff6e1df9be3e9ff4fe69e3dc4ac680f",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-23"
+        },
+        {
+          "id": "source-branch-24",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 89,
+          "original_id": "00400bc9",
+          "original_sha256": "b693f326ce01e15c1cd0883ad8dd1083b346360659b4f34ae735af0e81f0987d",
+          "exact": false,
+          "preserved_previous_branch_id": "source-branch-24",
+          "replacements": {
+            "## Part 5. Ridge regression": "## Ridge regression"
+          },
+          "reason": "Retain the original heading text while removing obsolete source numbering from the standalone branch."
+        },
+        {
+          "id": "source-branch-25",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 90,
+          "original_id": "e70d9894-454d-4402-b7d7-ffeeb7773511",
+          "original_sha256": "168694ac9ce9575650e69092bee8d88dfe5f49b1b79e8ced82b4892631f94944",
+          "exact": false,
+          "replacements": {
+            "predictors and response have been centered, like we have done": "predictors and response have been centered for this derivation"
+          },
+          "reason": "Separate the centered mathematical derivation from the fitted unpenalized intercept.",
+          "preserved_previous_branch_id": "source-branch-25"
+        },
+        {
+          "id": "source-branch-26",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 91,
+          "original_id": "a5114d40-2085-46fe-927a-eb7f5b484819",
+          "original_sha256": "ce487489233edd09b70453d1703d5c4a87b72b3cb383ecb1207317b3ba7e23f6",
+          "exact": false,
+          "replacements": {
+            "then we rotate back to the OLS directions": "then we rotate back to the original predictor coordinates"
+          },
+          "reason": "Identify rotation back to original predictor coordinates.",
+          "preserved_previous_branch_id": "source-branch-26"
+        },
+        {
+          "id": "source-branch-27",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 92,
+          "original_id": "bbf14b4b",
+          "original_sha256": "808daefc48ce2d533129b3e45f5ba732e9133909b918edac9e0f7d0ecc5cefd2",
+          "exact": false,
+          "replacements": {
+            "strength $$$\\alpha$": "strength $\\alpha$"
+          },
+          "reason": "Repair the extra dollar signs around alpha.",
+          "preserved_previous_branch_id": "source-branch-27"
+        },
+        {
+          "id": "source-branch-28",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 93,
+          "original_id": "cd7c28e8",
+          "original_sha256": "553c4eba9729a1eadb32f06fc9adecb99877d339fca4eb1f99cc3ee4a3e0908d",
+          "exact": false,
+          "replacements": {
+            "cross_val_score</code> in Part 5": "cross_validate</code> below",
+            "<code style=\"background:rgba(0,0,0,0.06); color:#1F2937;\">RidgeCV</code> and <code style=\"background:rgba(0,0,0,0.06); color:#1F2937;\">LassoCV</code> below choose \\(\\alpha\\) with their own internal folds, and\nthose folds reuse the one scaler fitted on all the training rows, which changes the chosen\n\\(\\alpha\\) very little.": "In this revision, <code>GridSearchCV</code> cross-validates the whole pipeline. Each inner fit therefore learns its own scaler, rather than reusing a scaler fitted before the inner split."
+          },
+          "reason": "Explain training-only preprocessing inside whole-pipeline cross-validation.",
+          "preserved_previous_branch_id": "source-branch-28"
+        },
+        {
+          "id": "source-branch-29",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 94,
+          "original_id": "0c1d8c38",
+          "original_sha256": "0792f0523b799c9e3e59ad921356b7c9b17d6c2e1a6e8f5decfcfe47373c0df9",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-29"
+        },
+        {
+          "id": "source-branch-30",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 95,
+          "original_id": "8e01ce5e",
+          "original_sha256": "f2d552805a833b86d6624267f7a74da8720c0bedf8c23967ee78641285e4c4ac",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-30"
+        },
+        {
+          "id": "source-branch-31",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 96,
+          "original_id": "f2a143d1",
+          "original_sha256": "aa1cbe36c07562ee3b9d18f2dcdbcbd7af0c826b888db493f0d760b8e5ea4f47",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-31"
+        },
+        {
+          "id": "source-branch-32",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 97,
+          "original_id": "96433c2b",
+          "original_sha256": "c951378d801e0eba946427c3ed4f69960a835b51a740448661ce2690f980e29d",
+          "exact": false,
+          "replacements": {
+            "`RidgeCV` fits ridge": "`GridSearchCV` fits the complete ridge pipeline"
+          },
+          "reason": "Name the actual whole-pipeline search used in this revision.",
+          "preserved_previous_branch_id": "source-branch-32"
+        },
+        {
+          "id": "source-branch-33",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 98,
+          "original_id": "81b17004",
+          "original_sha256": "4da85dc06736da0b6395492a1c813168b624de2c4006bfae80abe09f4042d67d",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-33"
+        },
+        {
+          "id": "source-branch-34",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 99,
+          "original_id": "3ee18b05",
+          "original_sha256": "412c792a8739bdbfb888d43bb48c42ff57071bbc9cbaab3c155f3f9ad921f6da",
+          "exact": false,
+          "replacements": {
+            "<code style=\"background:rgba(0,0,0,0.06); color:#1F2937;\">RidgeCV(alphas=ridge_alphas, cv=kfold)</code>": "<code style=\"background:rgba(0,0,0,0.06); color:#1F2937;\">Ridge()</code>",
+            "second, and fit it on the training rows. Then pull out the chosen \\(\\alpha\\): it is an\nattribute of the fitted <code style=\"background:rgba(0,0,0,0.06); color:#1F2937;\">RidgeCV</code> step, <code style=\"background:rgba(0,0,0,0.06); color:#1F2937;\">ridge_cv[-1]</code>, and its name ends in an underscore.": "second. Search <code>model__alpha</code> with <code>GridSearchCV</code> around that pipeline, using the training rows and <code>scoring='r2'</code>. Read the chosen alpha from <code>best_params_</code> and the final pipeline from <code>best_estimator_</code>."
+          },
+          "reason": "Adapt the original exercise to the leakage-free whole-pipeline search.",
+          "preserved_previous_branch_id": "source-branch-34"
+        },
+        {
+          "id": "source-branch-35",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 100,
+          "original_id": "cd93f9a1",
+          "original_sha256": "c40bfb8e555b145ed500b8933b50313a38725b008d7c23cdb157bf5bdd843fe2",
+          "exact": false,
+          "replacements": {
+            "ridge_cv = make_model(RidgeCV(alphas=ridge_alphas, cv=kfold)).fit(X_dev, y_dev)": "ridge_search_full = GridSearchCV(make_model(Ridge()), {'model__alpha': ridge_alphas},\n    cv=kfold, scoring='r2').fit(X_dev[FULL], y_dev)\nridge_cv = ridge_search_full.best_estimator_",
+            "ridge_alpha_full = ridge_cv[-1].alpha_": "ridge_alpha_full = ridge_search_full.best_params_['model__alpha']",
+            "# ridge_cv = make_pipeline(..., RidgeCV(alphas=ridge_alphas, cv=kfold)).fit(..., ...)   # scaler first": "# ridge_search_full = GridSearchCV(make_model(Ridge()), ..., cv=kfold, scoring='r2').fit(..., ...)",
+            "# ridge_alpha = ...                       # the alpha RidgeCV settled on": "# ridge_alpha = ...                       # the whole-pipeline search's selected alpha"
+          },
+          "reason": "Search the entire ridge pipeline with the original mean-R2 criterion and expose its selected estimator.",
+          "preserved_previous_branch_id": "source-branch-35"
+        },
+        {
+          "id": "source-branch-36",
+          "origin": "extension",
+          "preserved_previous_branch_id": "source-branch-36"
+        },
+        {
+          "id": "source-branch-37",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 101,
+          "original_id": "1daa4276",
+          "original_sha256": "7392f09d3ef286cef7cb7af01f705ffca2662c8958dbc3155c9d2b96d23b6681",
+          "exact": false,
+          "replacements": {
+            "# Test R^2: ridge at the chosen alpha against least squares\nridge_test_r2 = r2_score(y_test, ridge_cv.predict(X_test))\npd.Series({\"OLS\": ols_test_r2, \"ridge\": ridge_test_r2}).round(3)": "# Outer development R^2 and RMSE: repeat selection inside each training fold.\nsource_t2_scoring = {'rmse': 'neg_root_mean_squared_error', 'r2': 'r2'}\nsource_t2_outer = {\n    'OLS': cross_validate(standardized_ols(), X_dev[FULL], y_dev, cv=CV_SPLITS,\n        scoring=source_t2_scoring, return_estimator=True, error_score='raise'),\n    'Ridge': cross_validate(clone(ridge_search_full), X_dev[FULL], y_dev, cv=CV_SPLITS,\n        scoring=source_t2_scoring, return_estimator=True, error_score='raise'),\n}\npd.DataFrame({name: {'Mean outer R2': result['test_r2'].mean(),\n    'Mean outer RMSE': (-result['test_rmse']).mean()}\n    for name, result in source_t2_outer.items()}).T.round(3)"
+          },
+          "reason": "Replace reserved-test scoring with nested saved-development-fold evaluation.",
+          "preserved_previous_branch_id": "source-branch-37"
+        },
+        {
+          "id": "source-branch-38",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 102,
+          "original_id": "ee7689ea",
+          "original_sha256": "b20636540178feb2ce274597746e3a20a1a62a848d815ff2b09998988c7a859a",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-38"
+        },
+        {
+          "id": "source-branch-39",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 103,
+          "original_id": "20cfb2d5",
+          "original_sha256": "ea7bbc5ddda27196c276096d44cd4f69c86b72fb142088c1b0152b91aed31e57",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-39"
+        },
+        {
+          "id": "source-branch-40",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 104,
+          "original_id": "abeb3105",
+          "original_sha256": "9b292bce6dca4378e89e380d7604d9aec82cb047216f49c385160f0dd1c64774",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-40"
+        },
+        {
+          "id": "source-branch-41",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 105,
+          "original_id": "c606cb4b",
+          "original_sha256": "2b07912f42c71c006089f13c406d0671ff20ac4300c210abe17c155bc1be2c35",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-41"
+        },
+        {
+          "id": "source-branch-42",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 106,
+          "original_id": "e31fb910",
+          "original_sha256": "14690e8288a32303e59be880162c55c29bef441065d7d473446a63b1f8ed0359",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-42"
+        },
+        {
+          "id": "source-branch-43",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 107,
+          "original_id": "7640832f",
+          "original_sha256": "ca69d3185dd7c8be413a86e3b6e6a9e4f647f5762828901ed13ed40c4fa3cbf1",
+          "exact": false,
+          "replacements": {
+            "{ridge_alpha:.1f}": "{ridge_alpha_full:.1f}"
+          },
+          "reason": "Repair the stale selected-alpha name in the path legend.",
+          "preserved_previous_branch_id": "source-branch-43"
+        },
+        {
+          "id": "source-branch-44",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 108,
+          "original_id": "46b62a77-25cc-4349-9da7-3eb6b58cccaa",
+          "original_sha256": "6e37a976ccb63436b8fd9e32354c6206a518fcda77b76684172ec9d5ad12b03f",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-44"
+        },
+        {
+          "id": "source-branch-45",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 109,
+          "original_id": "0ef107fa",
+          "original_sha256": "2387073b93261b86e13bc0ae7836ccd1f81119b66cd77a698f4e66b82fe7e973",
+          "exact": false,
+          "replacements": {
+            "two test \\(R^2\\) values": "two mean outer-validation \\(R^2\\) values",
+            "which is the Part 2\nscatter plot seen along": "which is the coefficient-bootstrap\nscatter plot seen along",
+            "<code style=\"background:rgba(0,0,0,0.06); color:#1F2937;\">sex</code>, <code style=\"background:rgba(0,0,0,0.06); color:#1F2937;\">s5</code>": "<code style=\"background:rgba(0,0,0,0.06); color:#1F2937;\">sex</code>",
+            "With many rows per coefficient there was little\nvariance to remove": "On these outer folds, ridge did not improve the mean prediction score",
+            "and Part 5 changes that ratio": "and the wider-design investigation changes the number of rows per coefficient"
+          },
+          "reason": "Discuss observed outer validation rather than final test scores and correct unsupported coefficient claims.",
+          "preserved_previous_branch_id": "source-branch-45"
+        },
+        {
+          "id": "source-branch-46",
+          "origin": "extension",
+          "preserved_previous_branch_id": "source-branch-46"
+        },
+        {
+          "id": "source-branch-47",
+          "origin": "extension",
+          "preserved_previous_branch_id": "source-branch-47"
+        },
+        {
+          "id": "source-branch-48",
+          "origin": "extension",
+          "preserved_previous_branch_id": "source-branch-48"
+        }
+      ],
+      "provenance_replacements_order_independent": true
+    },
+    {
+      "id": "T3",
+      "notebook": "section05_t3_selection_source_reference_02.ipynb",
+      "source_sha256": "59faf50b56f4a3eb87dc2cdbc1e8ae291c251d6448863d58408c7958d4cb843c",
+      "output_sha256": "e5c66c1603ed217bd2959a12af28c4845863a2ae25001482a71ed46dc179b682",
+      "core_cells": 23,
+      "core_sha256": "5b6e89de6df57a18a2dbf1eee5e06355b04a4d868a2ffa84f96a3256b94a1c7c",
+      "figures": [
+        "cd417a52",
+        "84fd82f4-44cc-4e38-88cc-317847345866",
+        "source-branch-20",
+        "source-branch-28",
+        "source-branch-29",
+        "source-branch-31"
+      ],
+      "previous_branch_comparison": {
+        "previous_output": "outputs/section05_t3_selection_source_reference_01.ipynb",
+        "previous_output_sha256": "2ed61ccd0c3a8207fa1afc3bee0acd94d82a68f6e3d62ceb5b8ede9ee2538248",
+        "preserved_chart_ids": [
+          {
+            "id": "source-branch-20",
+            "png_bytes_equal": true
+          },
+          {
+            "id": "source-branch-28",
+            "png_bytes_equal": true
+          },
+          {
+            "id": "source-branch-29",
+            "png_bytes_equal": true
+          },
+          {
+            "id": "source-branch-31",
+            "png_bytes_equal": true
+          }
+        ],
+        "displayed_numeric_cells_equal": [
+          "source-branch-04",
+          "source-branch-11",
+          "source-branch-16",
+          "source-branch-18",
+          "source-branch-20",
+          "source-branch-23",
+          "source-branch-24",
+          "source-branch-27",
+          "source-branch-28",
+          "source-branch-29",
+          "source-branch-30",
+          "source-branch-31",
+          "source-branch-33",
+          "source-branch-34",
+          "source-branch-39",
+          "source-branch-40",
+          "source-branch-47",
+          "source-branch-48",
+          "source-branch-49",
+          "source-branch-51"
+        ],
+        "unchanged_code_cells_with_equal_text_outputs": [
+          "source-branch-02",
+          "source-branch-04",
+          "source-branch-05",
+          "source-branch-11",
+          "source-branch-12",
+          "source-branch-15",
+          "source-branch-16",
+          "source-branch-18",
+          "source-branch-19",
+          "source-branch-20",
+          "source-branch-22",
+          "source-branch-23",
+          "source-branch-24",
+          "source-branch-27",
+          "source-branch-28",
+          "source-branch-29",
+          "source-branch-30",
+          "source-branch-31",
+          "source-branch-33",
+          "source-branch-34",
+          "source-branch-39",
+          "source-branch-40",
+          "source-branch-47",
+          "source-branch-48",
+          "source-branch-49",
+          "source-branch-51",
+          "source-branch-52"
+        ],
+        "scope": "Saved displayed numerical outputs of unchanged previous branch code; no claim of hidden estimator-state equality."
+      },
+      "branch_cells": [
+        {
+          "id": "source-branch-01",
+          "origin": "extension",
+          "preserved_previous_branch_id": "source-branch-01",
+          "reason": "Use a peer topic heading below the notebook title."
+        },
+        {
+          "id": "source-branch-02",
+          "origin": "extension",
+          "preserved_previous_branch_id": "source-branch-02"
+        },
+        {
+          "id": "ad8c3e11",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 38,
+          "original_id": "ad8c3e11",
+          "original_sha256": "3a786df27c15869f105213b1892d5abdb5d20378f4b3de06e6943a4142d01440",
+          "exact": false,
+          "replacements": {
+            "## Part 2. The bootstrap": "## The bootstrap"
+          },
+          "reason": "Retain the original heading text while removing obsolete source numbering from the standalone branch."
+        },
+        {
+          "id": "97d2d6f5",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 40,
+          "original_id": "97d2d6f5",
+          "original_sha256": "f4f87b014636cbb14685870180704a8e9f60f283c3763e4b2bfd536c3030036a",
+          "exact": false,
+          "replacements": {
+            "Put the last two steps in a loop.": "Put fitting and coefficient extraction in a loop.",
+            "random_state=b": "rng.integers(0, len(X_dev), len(X_dev))",
+            "coefficients(model)": "coefficients(model, FULL)"
+          },
+          "reason": "Make the original exercise match the saved-generator bootstrap and explicit feature names used below."
+        },
+        {
+          "id": "source-branch-04",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 42,
+          "original_id": "46ae7422-c2e4-4b20-bb13-ce1cb036ed3d",
+          "original_sha256": "60058aebe8901735db09ea14f41edd550b8912674fbeab20da8d2337e9c95bcf",
+          "exact": false,
+          "replacements": {
+            "boot[b] = coefficients(model, features)": "boot[b] = (coefficients(model, features)\n                   / X.iloc[idx][features].std(ddof=0)\n                   * X[features].std(ddof=0))"
+          },
+          "reason": "Convert each resampled standardized slope to fixed development-SD units.",
+          "preserved_previous_branch_id": "source-branch-04"
+        },
+        {
+          "id": "source-added-55b6b03a6de8",
+          "origin": "extension"
+        },
+        {
+          "id": "ddf65bf3-6563-4e02-a215-f72ae1fc94e0",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 41,
+          "original_id": "ddf65bf3-6563-4e02-a215-f72ae1fc94e0",
+          "original_sha256": "2ce8e2dd585f7c974f64f675ba3d1b27ae83304d2729dd6eacd9af2dbff85e67",
+          "exact": true
+        },
+        {
+          "id": "14a31edf",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 46,
+          "original_id": "14a31edf",
+          "original_sha256": "509df7f52dd1e83ce0259b6b6b845e3fc37cec7db3eb70b7c4038081fb1f1139",
+          "exact": true
+        },
+        {
+          "id": "5f8a856e",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 48,
+          "original_id": "5f8a856e",
+          "original_sha256": "9c79ed66df6eb73cd95c3467834da7f0aaaa51bf442aa6a1f7aa7c9724c2698b",
+          "exact": true
+        },
+        {
+          "id": "84fd82f4-44cc-4e38-88cc-317847345866",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 49,
+          "original_id": "84fd82f4-44cc-4e38-88cc-317847345866",
+          "original_sha256": "4c0d4a983f0546c415ffcef80d3b644bb373d3e5fbd8e4b24693b67248daa249",
+          "exact": true
+        },
+        {
+          "id": "2fb28f6d",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 54,
+          "original_id": "2fb28f6d",
+          "original_sha256": "ad8fb5078d1bd8255f687ad877b97a10e273f93aceec210cc3f0c864de60e2dc",
+          "exact": true
+        },
+        {
+          "id": "2147cd7c",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 55,
+          "original_id": "2147cd7c",
+          "original_sha256": "d04988e8d0cba97de59641d366943c2ea48cf7c0096c8c2dd10169cd71fe7b4c",
+          "exact": true
+        },
+        {
+          "id": "source-branch-05",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 43,
+          "original_id": "09f1c403-f0a7-4f48-8c1a-64011becc11e",
+          "original_sha256": "80febaaba4b44d1b8fe7ffa59ae4b0f13b36c4eaf641dda6228ebdaae5aaef30",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-05"
+        },
+        {
+          "id": "00400bc9",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 89,
+          "original_id": "00400bc9",
+          "original_sha256": "b693f326ce01e15c1cd0883ad8dd1083b346360659b4f34ae735af0e81f0987d",
+          "exact": false,
+          "replacements": {
+            "## Part 5. Ridge regression": "## Ridge regression"
+          },
+          "reason": "Retain the original heading text while removing obsolete source numbering from the standalone branch."
+        },
+        {
+          "id": "e70d9894-454d-4402-b7d7-ffeeb7773511",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 90,
+          "original_id": "e70d9894-454d-4402-b7d7-ffeeb7773511",
+          "original_sha256": "168694ac9ce9575650e69092bee8d88dfe5f49b1b79e8ced82b4892631f94944",
+          "exact": false,
+          "replacements": {
+            "predictors and response have been centered, like we have done": "predictors and response have been centered for this derivation"
+          },
+          "reason": "Distinguish the centered algebra from the fitted intercept on uncentered outcomes."
+        },
+        {
+          "id": "8e01ce5e",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 95,
+          "original_id": "8e01ce5e",
+          "original_sha256": "f2d552805a833b86d6624267f7a74da8720c0bedf8c23967ee78641285e4c4ac",
+          "exact": true
+        },
+        {
+          "id": "81b17004",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 98,
+          "original_id": "81b17004",
+          "original_sha256": "4da85dc06736da0b6395492a1c813168b624de2c4006bfae80abe09f4042d67d",
+          "exact": true
+        },
+        {
+          "id": "cd93f9a1",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 100,
+          "original_id": "cd93f9a1",
+          "original_sha256": "c40bfb8e555b145ed500b8933b50313a38725b008d7c23cdb157bf5bdd843fe2",
+          "exact": false,
+          "replacements": {
+            "ridge_cv = make_model(RidgeCV(alphas=ridge_alphas, cv=kfold)).fit(X_dev, y_dev)": "ridge_search = GridSearchCV(make_model(Ridge()), {'model__alpha': ridge_alphas}, cv=kfold, scoring='r2').fit(X_dev[FULL], y_dev)\nridge_cv = ridge_search.best_estimator_",
+            "ridge_alpha_full = ridge_cv[-1].alpha_": "ridge_alpha_full = ridge_search.best_params_['model__alpha']",
+            "# ridge_cv = make_pipeline(..., RidgeCV(alphas=ridge_alphas, cv=kfold)).fit(..., ...)   # scaler first": "# ridge_search = GridSearchCV(make_model(Ridge()), ..., cv=kfold, scoring='r2').fit(..., ...)",
+            "# ridge_alpha = ...                       # the alpha RidgeCV settled on": "# ridge_alpha = ...                       # the whole-pipeline search's selected alpha"
+          },
+          "reason": "Restore the ridge comparison locally with the same original grid and training-only whole-pipeline search."
+        },
+        {
+          "id": "ee7689ea",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 102,
+          "original_id": "ee7689ea",
+          "original_sha256": "b20636540178feb2ce274597746e3a20a1a62a848d815ff2b09998988c7a859a",
+          "exact": true
+        },
+        {
+          "id": "source-added-1acc57eb056b",
+          "origin": "extension"
+        },
+        {
+          "id": "source-added-6c60d253f97d",
+          "origin": "extension"
+        },
+        {
+          "id": "source-branch-07",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 110,
+          "original_id": "3cc336e2",
+          "original_sha256": "fb5a6bed94c407d1f8c83e33dd999cd37d48660ffce7a1061f5e22d478bb2e11",
+          "exact": false,
+          "preserved_previous_branch_id": "source-branch-07",
+          "replacements": {
+            "## Part 6. Lasso regression": "## Lasso regression"
+          },
+          "reason": "Retain the original heading text while removing obsolete source numbering from the standalone branch."
+        },
+        {
+          "id": "source-branch-08",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 111,
+          "original_id": "5e3214f4",
+          "original_sha256": "b7384e235ceb3317ad5449a2f6cde404dbdf097edf53ebbd311b2bebc6be32a8",
+          "exact": false,
+          "replacements": {
+            "$$\\sum_{i=1}^{n}\\bigl(y_i - \\hat y_i\\bigr)^2 \\;+\\; ": "$$\\frac{1}{2n}\\sum_{i=1}^{n}\\bigl(y_i - \\hat y_i\\bigr)^2 \\;+\\; "
+          },
+          "reason": "Apply the recorded execution, statistical, or validation repair while retaining the surrounding original cell.",
+          "preserved_previous_branch_id": "source-branch-08"
+        },
+        {
+          "id": "source-branch-09",
+          "origin": "extension",
+          "preserved_previous_branch_id": "source-branch-09"
+        },
+        {
+          "id": "source-branch-10",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 112,
+          "original_id": "d3a04c42",
+          "original_sha256": "83a6acc01bc03c070b729d344a6b1b130bc472718c378a57890fb747d1d44be4",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-10"
+        },
+        {
+          "id": "source-branch-11",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 113,
+          "original_id": "78c8df79",
+          "original_sha256": "785d8bf73096fcb56d17dbe8bc77bc4f5ed78e0c56d52a34ebc9645ed1d6360a",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-11"
+        },
+        {
+          "id": "source-branch-12",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 114,
+          "original_id": "111e6c2a",
+          "original_sha256": "d9fec021231cbb575c6d15e93df0d3d4dc5b6e66323a65b10e959f04c4967a08",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-12"
+        },
+        {
+          "id": "source-branch-13",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 115,
+          "original_id": "7dc33d3a",
+          "original_sha256": "a6f425ae7a2b7faf3496086f4b45704d0d711897c701cb43a491387faa4d1332",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-13"
+        },
+        {
+          "id": "source-branch-14",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 116,
+          "original_id": "22cdd849",
+          "original_sha256": "964e247c9d9c770640f8507c8b5e03787b696d50a90b1aeeb67d560770cd3fdd",
+          "exact": false,
+          "replacements": {
+            "and the test \\(R^2\\)": "and the mean validation \\(R^2\\)",
+            "fit <code style=\"background:rgba(0,0,0,0.06); color:#1F2937;\">LassoCV</code> the way you fitted <code style=\"background:rgba(0,0,0,0.06); color:#1F2937;\">RidgeCV</code>, with the scaler first.": "fit <code style=\"background:rgba(0,0,0,0.06); color:#1F2937;\">GridSearchCV</code> around the scaler-first lasso pipeline, as for ridge.",
+            "Cross-validation chooses \\(\\alpha\\) from the training rows only. The test column in the\nfirst table shows what each fixed \\(\\alpha\\) would have cost; it is not used to choose.": "Cross-validation chooses \\(\\alpha\\) from the training rows only. The validation column in the\nfirst table compares the fixed penalties. Nested validation below evaluates the complete penalty-selection procedure."
+          },
+          "reason": "Apply the recorded execution, statistical, or validation repair while retaining the surrounding original cell.",
+          "preserved_previous_branch_id": "source-branch-14"
+        },
+        {
+          "id": "source-branch-15",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 117,
+          "original_id": "a269c3e6",
+          "original_sha256": "7f97c1ba2b740b129a00ea54bd04324d1492c4951308feb8f9da272d74c80e80",
+          "exact": false,
+          "replacements": {
+            "lasso = make_pipeline(Lasso(alpha=alpha, max_iter=50_000)).fit(X_dev, y_dev)": "lasso = make_model(Lasso(alpha=alpha, max_iter=50_000)).fit(X_dev, y_dev)",
+            "\"test_r2\": r2_score(y_test, lasso.predict(X_test)),": "\"validation_r2\": cross_val_score(lasso, X_dev, y_dev, cv=CV_SPLITS, scoring=\"r2\").mean(),",
+            "#     \"test_r2\": ...,                          # scored on the test rows": "#     \"validation_r2\": ...,                    # saved development folds"
+          },
+          "reason": "Apply the recorded execution, statistical, or validation repair while retaining the surrounding original cell.",
+          "preserved_previous_branch_id": "source-branch-15"
+        },
+        {
+          "id": "source-branch-16",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 118,
+          "original_id": "a49208b5",
+          "original_sha256": "237d54514a6d6b23e1d6b1a12354920915cefd10ec2c6a23e905e86813139854",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-16"
+        },
+        {
+          "id": "source-branch-17",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 119,
+          "original_id": "fdd6b1f4",
+          "original_sha256": "f6e8a5ed6aefef48b7857aca0724db13bf640eb87ce4679a6dcc3cdf74631e89",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-17"
+        },
+        {
+          "id": "source-branch-18",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 120,
+          "original_id": "a3455a1a",
+          "original_sha256": "82ce16a5d1561c7675dee9f81b15dfc47ec49e2009fb2bb631590cf413cf1aa8",
+          "exact": false,
+          "replacements": {
+            "lasso_cv = make_model(LassoCV(alphas=lasso_alphas, cv=kfold, max_iter=50_000)).fit(X_dev, y_dev)": "lasso_search = GridSearchCV(make_model(Lasso(max_iter=50_000)), {\"model__alpha\": lasso_alphas}, cv=kfold, scoring=\"neg_mean_squared_error\").fit(X_dev, y_dev)\nlasso_cv = lasso_search.best_estimator_",
+            "lasso_alpha_full = lasso_cv[-1].alpha_": "lasso_alpha_full = lasso_cv[-1].alpha",
+            "# lasso_cv = make_pipeline(..., LassoCV(alphas=lasso_alphas, cv=kfold, max_iter=50_000)).fit(..., ...)": "# lasso_search = GridSearchCV(make_model(Lasso(...)), ..., cv=kfold).fit(..., ...)"
+          },
+          "reason": "Search the complete lasso pipeline using mean squared error and expose the selected estimator.",
+          "preserved_previous_branch_id": "source-branch-18"
+        },
+        {
+          "id": "source-branch-19",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 121,
+          "original_id": "809aaab7",
+          "original_sha256": "e665732fcf8f6d8fc79224e2691ec96020d21d28795f5821f3109318c4b2b120",
+          "exact": false,
+          "replacements": {
+            "lasso_cv_coefs_full.index[lasso_cv_coefs == 0]": "lasso_cv_coefs_full.index[lasso_cv_coefs_full == 0]"
+          },
+          "reason": "Repair the stale coefficient vector in the zero mask.",
+          "preserved_previous_branch_id": "source-branch-19"
+        },
+        {
+          "id": "source-branch-20",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 122,
+          "original_id": "7885e32c",
+          "original_sha256": "45f9d47a6ea40fc233c54bc2f7b3c09c385901bc076420f9561794412ee9b383",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-20"
+        },
+        {
+          "id": "source-branch-21",
+          "origin": "extension",
+          "preserved_previous_branch_id": "source-branch-21"
+        },
+        {
+          "id": "source-branch-22",
+          "origin": "extension",
+          "preserved_previous_branch_id": "source-branch-22"
+        },
+        {
+          "id": "source-branch-23",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 123,
+          "original_id": "c19257fc",
+          "original_sha256": "331b84c695ce8af9eafc90a778f5c8ee848c62963f0be85b1a03cd9f775a5270",
+          "exact": false,
+          "replacements": {
+            "lasso_test_r2 = r2_score(y_test, lasso_cv.predict(X_test))": "lasso_validation_r2 = t3_fold_scores[\"lasso\"].R2.mean()",
+            "\"OLS\": ols_test_r2, \"ridge\": ridge_test_r2, \"lasso\": lasso_test_r2": "\"OLS\": ols_validation_r2, \"ridge\": ridge_validation_r2, \"lasso\": lasso_validation_r2"
+          },
+          "reason": "Apply the recorded execution, statistical, or validation repair while retaining the surrounding original cell.",
+          "preserved_previous_branch_id": "source-branch-23"
+        },
+        {
+          "id": "source-branch-24",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 124,
+          "original_id": "cf8ac7fe",
+          "original_sha256": "eed1a15fbfea336408bef4903a5a38cf281b207ccad7aecaa8d7ae9be9959368",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-24"
+        },
+        {
+          "id": "source-branch-25",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 125,
+          "original_id": "17d15819",
+          "original_sha256": "e6584cc30e3ea67556ff1318e83363f93a864d321cc10cf6d7c06f66d608b5f8",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-25"
+        },
+        {
+          "id": "source-branch-26",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 126,
+          "original_id": "3d02c491",
+          "original_sha256": "8a5dfd1878b2b2f900585f95310c7b5a19548bcc5d5fc50f0d3b2676e53b4024",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-26"
+        },
+        {
+          "id": "source-branch-27",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 127,
+          "original_id": "f8e5d0f0",
+          "original_sha256": "876123eb2034e05e59ad851b0cbba36107edd921143f5499c94206d67563aa8f",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-27"
+        },
+        {
+          "id": "source-branch-28",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 128,
+          "original_id": "5dab3afb-9777-4061-bfec-0d72e53be22c",
+          "original_sha256": "e75296be5da8d4ce4ebb8a6ee2b6f71818b644460bfa751a4a32e7fd498609ac",
+          "exact": false,
+          "replacements": {
+            "lasso_cv[-1].alphas_, lasso_cv[-1].mse_path_.mean(axis=1)": "lasso_alphas, -lasso_search.cv_results_[\"mean_test_score\"]"
+          },
+          "reason": "Apply the recorded execution, statistical, or validation repair while retaining the surrounding original cell.",
+          "preserved_previous_branch_id": "source-branch-28"
+        },
+        {
+          "id": "source-branch-29",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 129,
+          "original_id": "ca6f8bc3-70eb-4bea-8298-15ae84d5f962",
+          "original_sha256": "29692db6c372bab4597b2c4b90e3fa3449c94b1c421728f3168eda711408405d",
+          "exact": false,
+          "replacements": {
+            "lasso_cv[-1].alphas_, lasso_cv[-1].mse_path_.mean(axis=1)": "lasso_alphas, -lasso_search.cv_results_[\"mean_test_score\"]"
+          },
+          "reason": "Apply the recorded execution, statistical, or validation repair while retaining the surrounding original cell.",
+          "preserved_previous_branch_id": "source-branch-29"
+        },
+        {
+          "id": "source-branch-30",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 130,
+          "original_id": "8b0e4ee1",
+          "original_sha256": "efafd7082ccd9890e0bdc9b3e56a149754c6627244abc9fc1c75d64da4207c0b",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-30"
+        },
+        {
+          "id": "source-branch-31",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 131,
+          "original_id": "4b25fce8",
+          "original_sha256": "045b84345d538845cbc68efd9eb3ca214c0958a14dd668277c4bd577395b4a6a",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-31"
+        },
+        {
+          "id": "source-branch-32",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 132,
+          "original_id": "4df35580",
+          "original_sha256": "9b029c6f9f146e6fd59e654887329982e5a1eb1a42dc03a693e9142b836f4fdf",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-32"
+        },
+        {
+          "id": "source-branch-33",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 133,
+          "original_id": "d7cb6cc7",
+          "original_sha256": "8e07a15444cc0e7ac3b10b2d9dc3844fbf701ba9a82663c44bb88a11c5fa1044",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-33"
+        },
+        {
+          "id": "source-branch-34",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 134,
+          "original_id": "370ba6dd",
+          "original_sha256": "06da7e2d0a0e9df746ca05bf01efed9c787cd41e1720981a378c731f76b308a0",
+          "exact": false,
+          "replacements": {
+            "is_zero.idxmax().sort_values().round(2)": "is_zero.idxmax().where(is_zero.any()).sort_values().round(2)"
+          },
+          "reason": "Apply the recorded execution, statistical, or validation repair while retaining the surrounding original cell.",
+          "preserved_previous_branch_id": "source-branch-34"
+        },
+        {
+          "id": "source-branch-35",
+          "origin": "extension",
+          "preserved_previous_branch_id": "source-branch-35"
+        },
+        {
+          "id": "source-branch-36",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 135,
+          "original_id": "f0121fa2",
+          "original_sha256": "016fa1b6b6dd3e5c4a98278dbcea79eef7886ea4524d49826413f56eeba06404",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-36"
+        },
+        {
+          "id": "source-branch-37",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 136,
+          "original_id": "8a0be019",
+          "original_sha256": "7877babba2efb158beaa548bf51839c0d3a02484b7cab64c85309f6c31a39b4d",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-37"
+        },
+        {
+          "id": "source-branch-38",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 137,
+          "original_id": "e8fb7a3a",
+          "original_sha256": "14fd9dba17101b3d5686f7c4a5fdf3917131058b558d19956311058c16df0864",
+          "exact": false,
+          "preserved_previous_branch_id": "source-branch-38",
+          "replacements": {
+            "Part 2 flagged": "The local bootstrap above flagged"
+          },
+          "reason": "Point to the bootstrap restored within this branch, rather than a missing source part."
+        },
+        {
+          "id": "source-branch-39",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 138,
+          "original_id": "139de783-ce5c-47da-b4cd-ba8de9c83e81",
+          "original_sha256": "f0bb16d2db81e40aae45e3bcc3268124d5c6895dad21ed6e3fd3e9cf1a61cfaa",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-39"
+        },
+        {
+          "id": "source-branch-40",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 139,
+          "original_id": "b4b3efeb",
+          "original_sha256": "289cfeae4707cf1cf62e36a2ddc5d91a1b3e22da668ddd85b9ac65d483cf6cf0",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-40"
+        },
+        {
+          "id": "source-branch-41",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 140,
+          "original_id": "a3f98eff",
+          "original_sha256": "a15e07b45cc5269821feae33759524c73d88ce5cd23cd0ce55a2d230f87b6247",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-41"
+        },
+        {
+          "id": "source-branch-42",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 141,
+          "original_id": "375f5ef6",
+          "original_sha256": "54281fba741e81d64e963304e9c2bb0804bf2ccd9ee6ed5d3f033589f69c23e9",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-42"
+        },
+        {
+          "id": "source-branch-43",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 142,
+          "original_id": "95622d9b-8c63-4013-a320-1b58c2a75ece",
+          "original_sha256": "dd7e98b9ccaa338454d069d1e1baa5b28a50903c265f0fb649268ba3c97bc398",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-43"
+        },
+        {
+          "id": "source-branch-44",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 205,
+          "original_id": "76b6afc9",
+          "original_sha256": "fe599513dffdff8e5371a85f0b744112f1c2207b5780f32d15cb9dc1b2dd4ad4",
+          "exact": false,
+          "preserved_previous_branch_id": "source-branch-44",
+          "replacements": {
+            "### A3. The elastic net": "## The elastic net"
+          },
+          "reason": "Promote the original appendix opening to a peer investigation heading.; Retain the original heading text while removing obsolete source numbering from the standalone branch."
+        },
+        {
+          "id": "source-branch-45",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 206,
+          "original_id": "d1d72a85",
+          "original_sha256": "2633baee2fed9cc8330e0ca4b9a8ec166f803b97827c03e452df061e7d205a35",
+          "exact": false,
+          "replacements": {
+            "\\(\\alpha \\bigl( \\rho \\sum \\lvert\\beta_j\\rvert + (1-\\rho) \\sum \\beta_j^2 \\bigr)\\)": "\\(\\alpha \\bigl( \\rho \\sum \\lvert\\beta_j\\rvert + \\frac{1-\\rho}{2} \\sum \\beta_j^2 \\bigr)\\)"
+          },
+          "reason": "Apply the recorded execution, statistical, or validation repair while retaining the surrounding original cell.",
+          "preserved_previous_branch_id": "source-branch-45"
+        },
+        {
+          "id": "source-branch-46",
+          "origin": "extension",
+          "preserved_previous_branch_id": "source-branch-46"
+        },
+        {
+          "id": "source-branch-47",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 207,
+          "original_id": "876fb0be",
+          "original_sha256": "ff983ddafe46768600e9b176d8881e321a18ce2647a29a0099f6e19383a0da84",
+          "exact": false,
+          "replacements": {
+            "elastic_cv = make_pipeline(\n    StandardScaler(),\n    ElasticNetCV(l1_ratio=0.5, alphas=np.logspace(-2, 2, 100), cv=kfold, max_iter=50_000),\n).fit(X_dev, y_dev)": "elastic_search = GridSearchCV(make_pipeline(\n    StandardScaler(), ElasticNet(l1_ratio=0.5, max_iter=50_000)),\n    {\"elasticnet__alpha\": np.logspace(-2, 2, 100)},\n    cv=kfold, scoring=\"neg_mean_squared_error\").fit(X_dev, y_dev)\nelastic_cv = elastic_search.best_estimator_",
+            "elastic_cv[-1].alpha_": "elastic_cv[-1].alpha"
+          },
+          "reason": "Apply the recorded execution, statistical, or validation repair while retaining the surrounding original cell.",
+          "preserved_previous_branch_id": "source-branch-47"
+        },
+        {
+          "id": "source-branch-48",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 208,
+          "original_id": "347ca809",
+          "original_sha256": "484ce3e45f8caf42007c81146116ff9179011f622e25c63aba2d76f9e4661dc6",
+          "exact": false,
+          "replacements": {
+            "\"OLS\": ols_coefs,": "\"OLS\": ols_coefs_full,",
+            "coefficients(ridge_cv)": "coefficients(ridge_cv, FULL)",
+            "\"lasso (CV alpha)\": lasso_cv_coefs,": "\"lasso (CV alpha)\": lasso_cv_coefs_full,",
+            "coefficients(elastic_cv)": "coefficients(elastic_cv, FULL)"
+          },
+          "reason": "Apply the recorded execution, statistical, or validation repair while retaining the surrounding original cell.",
+          "preserved_previous_branch_id": "source-branch-48"
+        },
+        {
+          "id": "source-branch-49",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 209,
+          "original_id": "65b0d39f",
+          "original_sha256": "f71780c01e63dcbc569319e41055af1b05989aef0841a27c46558fcb72357871",
+          "exact": false,
+          "replacements": {
+            "# Coefficients set to exactly zero, and the test R^2": "# Coefficients set to exactly zero, and nested validation R^2",
+            "elastic_coefs = coefficients(elastic_cv)": "elastic_coefs = coefficients(elastic_cv, FULL)\nelastic_result = cross_validate(elastic_search, X_dev, y_dev, cv=CV_SPLITS, scoring={\"r2\": \"r2\", \"rmse\": \"neg_root_mean_squared_error\"})",
+            "r2_score(y_test, elastic_cv.predict(X_test))": "elastic_result[\"test_r2\"].mean()"
+          },
+          "reason": "Apply the recorded execution, statistical, or validation repair while retaining the surrounding original cell.",
+          "preserved_previous_branch_id": "source-branch-49"
+        },
+        {
+          "id": "source-branch-50",
+          "origin": "extension",
+          "preserved_previous_branch_id": "source-branch-50"
+        },
+        {
+          "id": "source-branch-51",
+          "origin": "extension",
+          "preserved_previous_branch_id": "source-branch-51"
+        },
+        {
+          "id": "source-branch-52",
+          "origin": "extension",
+          "preserved_previous_branch_id": "source-branch-52"
+        }
+      ],
+      "post_execution_heading_updates": [
+        {
+          "id": "source-branch-44",
+          "old_source_sha256": "fe599513dffdff8e5371a85f0b744112f1c2207b5780f32d15cb9dc1b2dd4ad4",
+          "new_source_sha256": "8a1acb0b5aae7ca7752b49dc9e731798898f7f808869afd326367185430d0ee1",
+          "reason": "Heading level only; all code and executed outputs unchanged."
+        }
+      ],
+      "code_source_unchanged_after_execution": true,
+      "provenance_replacements_order_independent": true
+    },
+    {
+      "id": "T4",
+      "notebook": "section05_t4_expansion_source_reference_02.ipynb",
+      "source_sha256": "d961d9ef491b73d353a3a02e70984a7913edb2313f84aef7cb7e0506a64515dc",
+      "output_sha256": "fc42c1e0b3a5ad60b0bbf00dfabba5304a534f17023a381e69bb467a76c68ce6",
+      "core_cells": 23,
+      "core_sha256": "5b6e89de6df57a18a2dbf1eee5e06355b04a4d868a2ffa84f96a3256b94a1c7c",
+      "figures": [
+        "cd417a52",
+        "source-branch-31"
+      ],
+      "previous_branch_comparison": {
+        "previous_output": "outputs/section05_t4_expansion_source_reference_01.ipynb",
+        "previous_output_sha256": "d8d5e9daa1e4d92b9bb618034f38a285e7c331a734b3b2b13d2e649835a2739c",
+        "preserved_chart_ids": [
+          {
+            "id": "source-branch-31",
+            "png_bytes_equal": true
+          }
+        ],
+        "displayed_numeric_cells_equal": [
+          "source-branch-03",
+          "source-branch-08",
+          "source-branch-09",
+          "source-branch-10",
+          "source-branch-14",
+          "source-branch-17",
+          "source-branch-19",
+          "source-branch-21",
+          "source-branch-24",
+          "source-branch-25",
+          "source-branch-26",
+          "source-branch-31"
+        ],
+        "unchanged_code_cells_with_equal_text_outputs": [
+          "source-branch-02",
+          "source-branch-03",
+          "source-branch-04",
+          "source-branch-08",
+          "source-branch-09",
+          "source-branch-10",
+          "source-branch-13",
+          "source-branch-14",
+          "source-branch-17",
+          "source-branch-19",
+          "source-branch-20",
+          "source-branch-21",
+          "source-branch-24",
+          "source-branch-25",
+          "source-branch-26",
+          "source-branch-31",
+          "source-branch-32"
+        ],
+        "scope": "Saved displayed numerical outputs of unchanged previous branch code; no claim of hidden estimator-state equality."
+      },
+      "branch_cells": [
+        {
+          "id": "source-branch-01",
+          "origin": "extension",
+          "preserved_previous_branch_id": "source-branch-01",
+          "reason": "Use a peer topic heading below the notebook title."
+        },
+        {
+          "id": "source-branch-02",
+          "origin": "extension",
+          "preserved_previous_branch_id": "source-branch-02"
+        },
+        {
+          "id": "00400bc9",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 89,
+          "original_id": "00400bc9",
+          "original_sha256": "b693f326ce01e15c1cd0883ad8dd1083b346360659b4f34ae735af0e81f0987d",
+          "exact": false,
+          "replacements": {
+            "## Part 5. Ridge regression": "## Ridge regression"
+          },
+          "reason": "Retain the original heading text while removing obsolete source numbering from the standalone branch."
+        },
+        {
+          "id": "e70d9894-454d-4402-b7d7-ffeeb7773511",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 90,
+          "original_id": "e70d9894-454d-4402-b7d7-ffeeb7773511",
+          "original_sha256": "168694ac9ce9575650e69092bee8d88dfe5f49b1b79e8ced82b4892631f94944",
+          "exact": false,
+          "replacements": {
+            "predictors and response have been centered, like we have done": "predictors and response have been centered for this derivation"
+          },
+          "reason": "Distinguish the centered algebra from the fitted intercept on uncentered outcomes."
+        },
+        {
+          "id": "source-branch-03",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 98,
+          "original_id": "81b17004",
+          "original_sha256": "4da85dc06736da0b6395492a1c813168b624de2c4006bfae80abe09f4042d67d",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-03"
+        },
+        {
+          "id": "3cc336e2",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 110,
+          "original_id": "3cc336e2",
+          "original_sha256": "fb5a6bed94c407d1f8c83e33dd999cd37d48660ffce7a1061f5e22d478bb2e11",
+          "exact": false,
+          "replacements": {
+            "## Part 6. Lasso regression": "## Lasso regression"
+          },
+          "reason": "Retain the original heading text while removing obsolete source numbering from the standalone branch."
+        },
+        {
+          "id": "5e3214f4",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 111,
+          "original_id": "5e3214f4",
+          "original_sha256": "b7384e235ceb3317ad5449a2f6cde404dbdf097edf53ebbd311b2bebc6be32a8",
+          "exact": false,
+          "replacements": {
+            "$$\\sum_{i=1}^{n}\\bigl(y_i - \\hat y_i\\bigr)^2 \\;+\\; ": "$$\\frac{1}{2n}\\sum_{i=1}^{n}\\bigl(y_i - \\hat y_i\\bigr)^2 \\;+\\; "
+          },
+          "reason": "Match scikit-learn's lasso normalization before the expanded-design comparison."
+        },
+        {
+          "id": "source-branch-04",
+          "origin": "extension",
+          "preserved_previous_branch_id": "source-branch-04"
+        },
+        {
+          "id": "source-branch-05",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 167,
+          "original_id": "3a1b9f17",
+          "original_sha256": "aec0a54f3dd9e7571f6ded15e87ff94a4bca7ae26cfbcf5367202fc70d70397e",
+          "exact": false,
+          "preserved_previous_branch_id": "source-branch-05",
+          "replacements": {
+            "## Appendix 2. Ridge and lasso on a wider design": "## Ridge and lasso on a wider design"
+          },
+          "reason": "Retain the original heading text while removing obsolete source numbering from the standalone branch."
+        },
+        {
+          "id": "source-branch-06",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 168,
+          "original_id": "9422eff5",
+          "original_sha256": "01400fe1fbabfb8253aa6b69f867ef46f2005670f3919b2192ee9a7621d9b39b",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-06"
+        },
+        {
+          "id": "source-branch-07",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 169,
+          "original_id": "d161de47",
+          "original_sha256": "a7d0db9290fd2f5c3c79228b3c3d84f7af9690a1db5753cc5d2826525437604f",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-07"
+        },
+        {
+          "id": "source-branch-08",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 170,
+          "original_id": "6640ab3a",
+          "original_sha256": "ec4001a07e625ea25072c6d3712a5456459f9716ede87a5b3546783ca909cb15",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-08"
+        },
+        {
+          "id": "source-branch-09",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 171,
+          "original_id": "e2652ff5",
+          "original_sha256": "1d75033ad9bde96d0ca414fc5308fcefc87e820bcee2165e5a50d8ff802ab76a",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-09"
+        },
+        {
+          "id": "source-branch-10",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 172,
+          "original_id": "c7a98130",
+          "original_sha256": "eb7e5bb1c1d27ae58e0ea1482c219f460414bf5fc0501995747e400800406e92",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-10"
+        },
+        {
+          "id": "source-branch-11",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 173,
+          "original_id": "d7f40fd2",
+          "original_sha256": "52884ce425d3f01e7e182b61602907e93a9cc2a42a7162605e830e899ade60a3",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-11"
+        },
+        {
+          "id": "source-branch-12",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 174,
+          "original_id": "e08728ce",
+          "original_sha256": "ad9a232a3b312fc54d260b59466347bf715e2583162f74228b5c031f544df80e",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-12"
+        },
+        {
+          "id": "source-branch-13",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 175,
+          "original_id": "98d92148",
+          "original_sha256": "7030a17e210d560fdb924833ba6583e48df5f080e32888be36ce11a161d3ebd8",
+          "exact": false,
+          "replacements": {
+            "cv=kfold": "cv=CV_SPLITS"
+          },
+          "reason": "Apply the recorded execution, statistical, or validation repair while retaining the surrounding original cell.",
+          "preserved_previous_branch_id": "source-branch-13"
+        },
+        {
+          "id": "source-branch-14",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 176,
+          "original_id": "1a9837ac",
+          "original_sha256": "8a68eada35ad6b1d84d87cb4e79df77c50f105a150a969f26d8793cf26eee673",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-14"
+        },
+        {
+          "id": "source-branch-15",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 177,
+          "original_id": "f1120217",
+          "original_sha256": "aa07611e2009f068050970087ff1750c400fc8de8c43025231fea127898995c0",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-15"
+        },
+        {
+          "id": "source-branch-16",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 178,
+          "original_id": "0a6b1f51",
+          "original_sha256": "3a34dc1048cb37d4faa7506b463e43754b3cba61831e8141632ba3a2272f8e50",
+          "exact": false,
+          "replacements": {
+            "build ridge and lasso with the same <code style=\"background:rgba(0,0,0,0.06); color:#1F2937;\">RidgeCV</code> and <code style=\"background:rgba(0,0,0,0.06); color:#1F2937;\">LassoCV</code> calls as before.": "build ridge and lasso with <code style=\"background:rgba(0,0,0,0.06); color:#1F2937;\">GridSearchCV</code> around each complete pipeline so every inner fold refits its expansion and scaler."
+          },
+          "reason": "Apply the recorded execution, statistical, or validation repair while retaining the surrounding original cell.",
+          "preserved_previous_branch_id": "source-branch-16"
+        },
+        {
+          "id": "source-branch-17",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 179,
+          "original_id": "039533c2",
+          "original_sha256": "8f6ca4eb8451562bbeeeb6da938fc1ed1f2b18ce018515fd6c15e6a041d96408",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-17"
+        },
+        {
+          "id": "source-branch-18",
+          "origin": "extension",
+          "preserved_previous_branch_id": "source-branch-18"
+        },
+        {
+          "id": "source-branch-19",
+          "origin": "extension",
+          "preserved_previous_branch_id": "source-branch-19"
+        },
+        {
+          "id": "source-branch-20",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 180,
+          "original_id": "e89596b2",
+          "original_sha256": "f46327f8df4ad028e5282c90e7dca64486155a05841c3bb036b04ddd73f1604e",
+          "exact": false,
+          "replacements": {
+            "expanded_ridge = make_pipeline(PolynomialFeatures(2, include_bias=False), StandardScaler(),\n                               RidgeCV(alphas=ridge_alphas, cv=kfold))": "expanded_ridge = GridSearchCV(make_pipeline(\n    PolynomialFeatures(2, include_bias=False), StandardScaler(), Ridge()),\n    {\"ridge__alpha\": nested_ridge_alphas}, cv=kfold,\n    scoring=\"r2\")",
+            "expanded_lasso = make_pipeline(PolynomialFeatures(2, include_bias=False), StandardScaler(),\n                               LassoCV(alphas=lasso_alphas, cv=kfold, max_iter=100_000))": "expanded_lasso = GridSearchCV(make_pipeline(\n    PolynomialFeatures(2, include_bias=False), StandardScaler(),\n    Lasso(max_iter=100_000)),\n    {\"lasso__alpha\": nested_lasso_alphas}, cv=kfold,\n    scoring=\"neg_mean_squared_error\")",
+            "# expanded_ridge = make_pipeline(..., ..., RidgeCV(alphas=ridge_alphas, cv=kfold))": "# expanded_ridge = GridSearchCV(..., ..., cv=kfold)",
+            "# expanded_lasso = make_pipeline(..., ..., LassoCV(alphas=lasso_alphas, cv=kfold, max_iter=50_000))": "# expanded_lasso = GridSearchCV(..., ..., cv=kfold)"
+          },
+          "reason": "Apply the recorded execution, statistical, or validation repair while retaining the surrounding original cell.",
+          "preserved_previous_branch_id": "source-branch-20"
+        },
+        {
+          "id": "source-branch-21",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 181,
+          "original_id": "1ba2e96e",
+          "original_sha256": "50239a06953ad26edaa7b8ce98a326b6ed44e71c90dccd6a7feaaf0ec01f3d7a",
+          "exact": false,
+          "replacements": {
+            "%%capture --no-stderr\n": ""
+          },
+          "reason": "Apply the recorded execution, statistical, or validation repair while retaining the surrounding original cell.",
+          "preserved_previous_branch_id": "source-branch-21"
+        },
+        {
+          "id": "source-branch-22",
+          "origin": "extension",
+          "preserved_previous_branch_id": "source-branch-22"
+        },
+        {
+          "id": "source-branch-23",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 182,
+          "original_id": "bf70d45f",
+          "original_sha256": "d1114a8424866b6142e17e457e2921b9a4a3b0bcc7a7e832a7e7235b8e95afce",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-23"
+        },
+        {
+          "id": "source-branch-24",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 183,
+          "original_id": "ca928e39",
+          "original_sha256": "b70e7282ec010cf86b855e442cd8858b2ae0161ceda2eff4322d62c44f7d0d78",
+          "exact": false,
+          "replacements": {
+            "# Fit once on all the training rows, with alpha chosen by LassoCV": "# Fit once on all development rows, with alpha chosen inside the search",
+            "expanded_lasso[-1].alpha_": "expanded_lasso.best_estimator_[-1].alpha"
+          },
+          "reason": "Apply the recorded execution, statistical, or validation repair while retaining the surrounding original cell.",
+          "preserved_previous_branch_id": "source-branch-24"
+        },
+        {
+          "id": "source-branch-25",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 184,
+          "original_id": "d09cf8e5",
+          "original_sha256": "0373b25c95f44eeaf6fbc015bd4de6dbd2d3919f67ad83962fa14ed6e9a5a725",
+          "exact": false,
+          "replacements": {
+            "coefficients(expanded_lasso, expanded_lasso[0].get_feature_names_out(predictors))": "coefficients(expanded_lasso.best_estimator_, expanded_lasso.best_estimator_[0].get_feature_names_out(predictors))"
+          },
+          "reason": "Apply the recorded execution, statistical, or validation repair while retaining the surrounding original cell.",
+          "preserved_previous_branch_id": "source-branch-25"
+        },
+        {
+          "id": "source-branch-26",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 185,
+          "original_id": "f8596128",
+          "original_sha256": "6c300ea5a49a72885ade1bc14c7e8994d911d307121a2fc360f0d970ad98becb",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-26"
+        },
+        {
+          "id": "source-branch-27",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 186,
+          "original_id": "bd38cced",
+          "original_sha256": "fbfaf780707a5323900809d28e2c60ff9bfde2cd3560adea7dc263fac6506ec3",
+          "exact": false,
+          "replacements": {
+            "and both recover the score of the original ten-column model": "and can recover much of the score of the original ten-column model",
+            "between Part 3 and Part 5": "between the original ten-column fit and this expanded-design fit"
+          },
+          "reason": "Apply the recorded execution, statistical, or validation repair while retaining the surrounding original cell.; Replace stale part numbers with the two actual designs compared here.",
+          "preserved_previous_branch_id": "source-branch-27"
+        },
+        {
+          "id": "source-branch-28",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 187,
+          "original_id": "c4dfc214",
+          "original_sha256": "1facbfd72bfb3cab028d02254521010b69ae6dec224227675f34f48d2619bfec",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-28"
+        },
+        {
+          "id": "source-branch-29",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 188,
+          "original_id": "9c485e8f",
+          "original_sha256": "6acc304c4726f7a466b8a0e6770b81bba02de02f43aae57d235713e1977b6a21",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-29"
+        },
+        {
+          "id": "source-branch-30",
+          "origin": "extension",
+          "preserved_previous_branch_id": "source-branch-30"
+        },
+        {
+          "id": "source-branch-31",
+          "origin": "extension",
+          "preserved_previous_branch_id": "source-branch-31"
+        },
+        {
+          "id": "source-branch-32",
+          "origin": "extension",
+          "preserved_previous_branch_id": "source-branch-32"
+        }
+      ],
+      "post_execution_heading_updates": [],
+      "code_source_unchanged_after_execution": true,
+      "provenance_replacements_order_independent": true
+    },
+    {
+      "id": "T5",
+      "notebook": "section05_t5_hypotheses_source_reference_02.ipynb",
+      "source_sha256": "4e164cb92c87d2971711a5274f1279f25d4e089d9a8506b05013933106d72496",
+      "output_sha256": "3ea38fa25653fa269766c2f91c7304726f5d6a29187efa1f2583dd0630365373",
+      "core_cells": 23,
+      "core_sha256": "5b6e89de6df57a18a2dbf1eee5e06355b04a4d868a2ffa84f96a3256b94a1c7c",
+      "figures": [
+        "cd417a52",
+        "84fd82f4-44cc-4e38-88cc-317847345866",
+        "source-branch-09",
+        "source-branch-12"
+      ],
+      "previous_branch_comparison": {
+        "previous_output": "outputs/section05_t5_hypotheses_source_reference_01.ipynb",
+        "previous_output_sha256": "8fdd916cf24f7a3128ce835a4cd2e1bad32d0c90cbab67d7fd5dd46618fad59d",
+        "preserved_chart_ids": [
+          {
+            "id": "source-branch-09",
+            "png_bytes_equal": true
+          },
+          {
+            "id": "source-branch-12",
+            "png_bytes_equal": true
+          }
+        ],
+        "displayed_numeric_cells_equal": [
+          "source-branch-04",
+          "source-branch-05",
+          "source-branch-06",
+          "source-branch-07",
+          "source-branch-08",
+          "source-branch-09",
+          "source-branch-11",
+          "source-branch-12"
+        ],
+        "unchanged_code_cells_with_equal_text_outputs": [
+          "source-branch-04",
+          "source-branch-05",
+          "source-branch-06",
+          "source-branch-07",
+          "source-branch-08",
+          "source-branch-09",
+          "source-branch-11",
+          "source-branch-12"
+        ],
+        "scope": "Saved displayed numerical outputs of unchanged previous branch code; no claim of hidden estimator-state equality."
+      },
+      "branch_cells": [
+        {
+          "id": "source-added-43f64e9b6599",
+          "origin": "extension"
+        },
+        {
+          "id": "ad8c3e11",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 38,
+          "original_id": "ad8c3e11",
+          "original_sha256": "3a786df27c15869f105213b1892d5abdb5d20378f4b3de06e6943a4142d01440",
+          "exact": false,
+          "replacements": {
+            "## Part 2. The bootstrap": "## The bootstrap"
+          },
+          "reason": "Retain the original heading text while removing obsolete source numbering from the standalone branch."
+        },
+        {
+          "id": "97d2d6f5",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 40,
+          "original_id": "97d2d6f5",
+          "original_sha256": "f4f87b014636cbb14685870180704a8e9f60f283c3763e4b2bfd536c3030036a",
+          "exact": false,
+          "replacements": {
+            "Put the last two steps in a loop.": "Put fitting and coefficient extraction in a loop.",
+            "random_state=b": "rng.integers(0, len(X_dev), len(X_dev))",
+            "coefficients(model)": "coefficients(model, FULL)"
+          },
+          "reason": "Make the original exercise match the saved-generator bootstrap and explicit feature names used below."
+        },
+        {
+          "id": "46ae7422-c2e4-4b20-bb13-ce1cb036ed3d",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 42,
+          "original_id": "46ae7422-c2e4-4b20-bb13-ce1cb036ed3d",
+          "original_sha256": "60058aebe8901735db09ea14f41edd550b8912674fbeab20da8d2337e9c95bcf",
+          "exact": false,
+          "replacements": {
+            "boot[b] = coefficients(model, features)": "boot[b] = (coefficients(model, features)\n                   / X.iloc[idx][features].std(ddof=0)\n                   * X[features].std(ddof=0))"
+          },
+          "reason": "Refit the original full-model bootstrap and report slopes in fixed original development-SD units."
+        },
+        {
+          "id": "source-added-55b6b03a6de8",
+          "origin": "extension"
+        },
+        {
+          "id": "ddf65bf3-6563-4e02-a215-f72ae1fc94e0",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 41,
+          "original_id": "ddf65bf3-6563-4e02-a215-f72ae1fc94e0",
+          "original_sha256": "2ce8e2dd585f7c974f64f675ba3d1b27ae83304d2729dd6eacd9af2dbff85e67",
+          "exact": true
+        },
+        {
+          "id": "14a31edf",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 46,
+          "original_id": "14a31edf",
+          "original_sha256": "509df7f52dd1e83ce0259b6b6b845e3fc37cec7db3eb70b7c4038081fb1f1139",
+          "exact": true
+        },
+        {
+          "id": "5f8a856e",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 48,
+          "original_id": "5f8a856e",
+          "original_sha256": "9c79ed66df6eb73cd95c3467834da7f0aaaa51bf442aa6a1f7aa7c9724c2698b",
+          "exact": true
+        },
+        {
+          "id": "84fd82f4-44cc-4e38-88cc-317847345866",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 49,
+          "original_id": "84fd82f4-44cc-4e38-88cc-317847345866",
+          "original_sha256": "4c0d4a983f0546c415ffcef80d3b644bb373d3e5fbd8e4b24693b67248daa249",
+          "exact": true
+        },
+        {
+          "id": "2fb28f6d",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 54,
+          "original_id": "2fb28f6d",
+          "original_sha256": "ad8fb5078d1bd8255f687ad877b97a10e273f93aceec210cc3f0c864de60e2dc",
+          "exact": true
+        },
+        {
+          "id": "2147cd7c",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 55,
+          "original_id": "2147cd7c",
+          "original_sha256": "d04988e8d0cba97de59641d366943c2ea48cf7c0096c8c2dd10169cd71fe7b4c",
+          "exact": true
+        },
+        {
+          "id": "source-added-564fe955b361",
+          "origin": "extension"
+        },
+        {
+          "id": "source-added-7ab5855a8260",
+          "origin": "extension"
+        },
+        {
+          "id": "source-branch-01",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 189,
+          "original_id": "eb1817cd",
+          "original_sha256": "0077ce61be363e28039e462ae405a3dba7b5b1ae4ac24cbe769bca1138753694",
+          "exact": false,
+          "preserved_previous_branch_id": "source-branch-01",
+          "replacements": {
+            "### A1. A permutation test for `s1`'s coefficient": "## A permutation test for `s1`'s coefficient"
+          },
+          "reason": "Promote the original appendix opening to a peer investigation heading.; Retain the original heading text while removing obsolete source numbering from the standalone branch."
+        },
+        {
+          "id": "source-branch-02",
+          "origin": "extension",
+          "preserved_previous_branch_id": "source-branch-02"
+        },
+        {
+          "id": "source-branch-03",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 190,
+          "original_id": "3b4e6f30",
+          "original_sha256": "214f9cc5d27d7cf8db4a6b22b51756b0df01d202df1b134cc27afc5e2daf41f7",
+          "exact": false,
+          "replacements": {
+            "Which of the two tests keeps the predictors' relationships with each other intact, which is what holding the other columns fixed requires?": "Which shuffle keeps the predictors' relationships with each other intact?",
+            "so the observed value looks extreme; but that only rejects a model in which total\ncholesterol and LDL are unrelated. The first test is the one that asks about <code style=\"background:rgba(0,0,0,0.06); color:#1F2937;\">s1</code> with the\nother columns held fixed.": "so the observed slope looks extreme against that reference. The second shuffle is a diagnostic: it creates a different design. Keeping the predictors intact in the first shuffle preserves their collinearity, but destroys every association with the outcome. Neither shuffle tests a single zero S1 slope while allowing the other slopes to remain nonzero."
+          },
+          "reason": "Repairs the appendix's interpretation of the two shuffle references.",
+          "preserved_previous_branch_id": "source-branch-03"
+        },
+        {
+          "id": "source-branch-04",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 191,
+          "original_id": "57ed8f92",
+          "original_sha256": "0c158f0cbb9e2c5c6ba46af04ef3ba3fe0edc82940a87d31901c5846d57fdf9e",
+          "exact": false,
+          "replacements": {
+            "ols_coefs[": "ols_coefs_full["
+          },
+          "reason": "Use the named development coefficients in the restored core.",
+          "preserved_previous_branch_id": "source-branch-04"
+        },
+        {
+          "id": "source-branch-05",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 192,
+          "original_id": "7e15bb23",
+          "original_sha256": "71cec13b815da7f62b7e9d5ccfd7d20345f943802b7aec36ec32878c18bf2173",
+          "exact": false,
+          "replacements": {
+            "fit(X_dev, shuffled_y))": "fit(X_dev, shuffled_y), FULL)"
+          },
+          "reason": "Pass the original coefficient helper its column names.",
+          "preserved_previous_branch_id": "source-branch-05"
+        },
+        {
+          "id": "source-branch-06",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 193,
+          "original_id": "0a76d6c3",
+          "original_sha256": "e280bf627586c309ee2f1d6e557855d1d0e2eb6976aaa81a8dc25f48c3c59d17",
+          "exact": false,
+          "replacements": {
+            "fit(X_dev, rng.permutation(y_dev.to_numpy())))": "fit(X_dev, rng.permutation(y_dev.to_numpy())), FULL)"
+          },
+          "reason": "Pass the original coefficient helper its column names.",
+          "preserved_previous_branch_id": "source-branch-06"
+        },
+        {
+          "id": "source-branch-07",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 194,
+          "original_id": "1b0e1095",
+          "original_sha256": "8c298644de46797c58ab4815efce473c296a129bfe0435bc5becd1e41fd6b34f",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-07"
+        },
+        {
+          "id": "source-branch-08",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 195,
+          "original_id": "9e183cc2",
+          "original_sha256": "f58307d67631346c9acb5fd8c8156b31565bd337f3f965c777591603955c8604",
+          "exact": false,
+          "replacements": {
+            "fit(X_shuffled, y_dev))": "fit(X_shuffled, y_dev), FULL)"
+          },
+          "reason": "Pass the original coefficient helper its column names.",
+          "preserved_previous_branch_id": "source-branch-08"
+        },
+        {
+          "id": "source-branch-09",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 196,
+          "original_id": "a6b603d0",
+          "original_sha256": "a9eb0a8264ea8d62130b122d19331ef390509bd24fe70676900a85763d1f4aa0",
+          "exact": false,
+          "replacements": {
+            "\"s1 column shuffled\"": "\"s1 column shuffled (design diagnostic)\"",
+            "title=f\"null distribution, {label}\"": "title=label",
+            "xlabel=\"coefficient on s1 under the null\"": "xlabel=\"coefficient on s1 in shuffled fits\""
+          },
+          "reason": "Label the S1 shuffle as a diagnostic and distinguish the two reference distributions.",
+          "preserved_previous_branch_id": "source-branch-09"
+        },
+        {
+          "id": "source-branch-10",
+          "origin": "extension",
+          "preserved_previous_branch_id": "source-branch-10"
+        },
+        {
+          "id": "source-branch-11",
+          "origin": "extension",
+          "preserved_previous_branch_id": "source-branch-11"
+        },
+        {
+          "id": "source-branch-12",
+          "origin": "extension",
+          "preserved_previous_branch_id": "source-branch-12"
+        },
+        {
+          "id": "source-branch-13",
+          "origin": "extension",
+          "preserved_previous_branch_id": "source-branch-13"
+        }
+      ],
+      "post_execution_heading_updates": [],
+      "code_source_unchanged_after_execution": true,
+      "provenance_replacements_order_independent": true
+    },
+    {
+      "id": "T6",
+      "notebook": "section05_t6_intervals_source_reference_02.ipynb",
+      "source_sha256": "29f604728bcce788319d17379eecf30586abdcac644f3a94962eac29b8e1c5d1",
+      "output_sha256": "8a5970c09ff95726a4d12beb45d2b7d30ffa779c3643c2de682fc1ee76df61cc",
+      "core_cells": 23,
+      "core_sha256": "5b6e89de6df57a18a2dbf1eee5e06355b04a4d868a2ffa84f96a3256b94a1c7c",
+      "figures": [
+        "cd417a52",
+        "source-branch-10",
+        "source-branch-14"
+      ],
+      "previous_branch_comparison": {
+        "previous_output": "outputs/section05_t6_intervals_source_reference_01.ipynb",
+        "previous_output_sha256": "1620d7f9f2a0759db46524eef286cb8e59e32dd9d6d8047af9039e43cd81f7ec",
+        "preserved_chart_ids": [
+          {
+            "id": "source-branch-10",
+            "png_bytes_equal": true
+          },
+          {
+            "id": "source-branch-14",
+            "png_bytes_equal": true
+          }
+        ],
+        "displayed_numeric_cells_equal": [
+          "source-branch-05",
+          "source-branch-06",
+          "source-branch-07",
+          "source-branch-08",
+          "source-branch-09",
+          "source-branch-10",
+          "source-branch-12",
+          "source-branch-13",
+          "source-branch-14"
+        ],
+        "unchanged_code_cells_with_equal_text_outputs": [
+          "source-branch-04",
+          "source-branch-05",
+          "source-branch-06",
+          "source-branch-07",
+          "source-branch-08",
+          "source-branch-09",
+          "source-branch-10",
+          "source-branch-12",
+          "source-branch-13",
+          "source-branch-14"
+        ],
+        "scope": "Saved displayed numerical outputs of unchanged previous branch code; no claim of hidden estimator-state equality."
+      },
+      "branch_cells": [
+        {
+          "id": "source-added-e6675c548e0b",
+          "origin": "extension"
+        },
+        {
+          "id": "ad8c3e11",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 38,
+          "original_id": "ad8c3e11",
+          "original_sha256": "3a786df27c15869f105213b1892d5abdb5d20378f4b3de06e6943a4142d01440",
+          "exact": false,
+          "replacements": {
+            "## Part 2. The bootstrap": "## The bootstrap"
+          },
+          "reason": "Retain the original heading text while removing obsolete source numbering from the standalone branch."
+        },
+        {
+          "id": "source-added-bdd9e143788d",
+          "origin": "extension"
+        },
+        {
+          "id": "source-branch-01",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 197,
+          "original_id": "830e7840",
+          "original_sha256": "36b1b0b0d1ed9764bd0b25910bc47773bdcf91b971da536468dadc09bf7b15cc",
+          "exact": false,
+          "preserved_previous_branch_id": "source-branch-01",
+          "replacements": {
+            "### A2. A confidence interval for a prediction, and a prediction interval": "## A confidence interval for a prediction, and a prediction interval"
+          },
+          "reason": "Promote the original appendix opening to a peer investigation heading.; Retain the original heading text while removing obsolete source numbering from the standalone branch."
+        },
+        {
+          "id": "source-branch-02",
+          "origin": "extension",
+          "preserved_previous_branch_id": "source-branch-02"
+        },
+        {
+          "id": "source-branch-03",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 198,
+          "original_id": "604d89dc",
+          "original_sha256": "b856bebc7f9634aa1767c653123b487839bffa50e17a846773a00307443558c7",
+          "exact": false,
+          "replacements": {
+            "Take one test patient": "Take one held-out development patient"
+          },
+          "reason": "Reserve the original final test patients for later.",
+          "preserved_previous_branch_id": "source-branch-03"
+        },
+        {
+          "id": "source-branch-04",
+          "origin": "extension",
+          "preserved_previous_branch_id": "source-branch-04"
+        },
+        {
+          "id": "source-branch-05",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 199,
+          "original_id": "5bdbf1be",
+          "original_sha256": "7736ed3e608c52d28e9d3381094b5161c7631dcd5ce6d4427a50c28a4cab0c64",
+          "exact": false,
+          "replacements": {
+            "# One test patient": "# One held-out development patient",
+            "X_test.iloc": "X_interval_holdout[FULL].iloc",
+            "y_test.iloc": "y_interval_holdout.iloc",
+            "ols.predict(patient)": "interval_ols.predict(patient)"
+          },
+          "reason": "Use the first saved development fold and its training-only fit.",
+          "preserved_previous_branch_id": "source-branch-05"
+        },
+        {
+          "id": "source-branch-06",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 200,
+          "original_id": "516237b1",
+          "original_sha256": "d7c05301f350758e1c92874c453f165da282d2367eabf6f52c7190f81d5ea44d",
+          "exact": false,
+          "replacements": {
+            "# The patient's prediction from each bootstrap refit (the same resamples as Exercise 1)": "# The patient's prediction from each bootstrap refit of the fold training rows",
+            "bootstrap_predictions = []": "bootstrap_predictions = []\nfold_mean_predictions = []",
+            "    bootstrap_predictions.append(refit.predict(patient)[0])": "    bootstrap_predictions.append(refit.predict(patient)[0])\n    fold_mean_predictions.append(refit.predict(X_interval_holdout[FULL]))"
+          },
+          "reason": "Keep the original resampling loop and also save its predictions for the held-out check.",
+          "preserved_previous_branch_id": "source-branch-06"
+        },
+        {
+          "id": "source-branch-07",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 201,
+          "original_id": "cfb2df81",
+          "original_sha256": "71852bb11bc2dc5845b230f9764fd7fe4f4f1e65425c20d63eb67c53295104bd",
+          "exact": false,
+          "replacements": {
+            "confidence interval for the prediction": "interval for the fitted mean"
+          },
+          "reason": "Name the estimand explicitly.",
+          "preserved_previous_branch_id": "source-branch-07"
+        },
+        {
+          "id": "source-branch-08",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 202,
+          "original_id": "9d44523d",
+          "original_sha256": "2b196b6063ffc49899bed37ee8b34e1125bada6bfe4dbd828c4774e145511693",
+          "exact": false,
+          "replacements": {
+            "(y_dev - ols.predict(X_dev)).to_numpy()": "(y_interval_train - interval_ols.predict(X_interval_train[FULL])).to_numpy()"
+          },
+          "reason": "Construct the error pool from the fold's training patients only.",
+          "preserved_previous_branch_id": "source-branch-08"
+        },
+        {
+          "id": "source-branch-09",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 203,
+          "original_id": "6b849a4b",
+          "original_sha256": "21e1b8d9e4901afaba98c2aa9e286786cddf26295fd2ab7d9affbb8867cf419c",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-09"
+        },
+        {
+          "id": "source-branch-10",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 204,
+          "original_id": "8ac8ba26",
+          "original_sha256": "e766bb7eb67e12e51efd370b2674d7bdf7483d8cd9e27a12ae2cdec05a0bcbf0",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-10"
+        },
+        {
+          "id": "source-added-a9491a8e16d2",
+          "origin": "extension"
+        },
+        {
+          "id": "source-branch-12",
+          "origin": "extension",
+          "preserved_previous_branch_id": "source-branch-12"
+        },
+        {
+          "id": "source-branch-13",
+          "origin": "extension",
+          "preserved_previous_branch_id": "source-branch-13"
+        },
+        {
+          "id": "source-branch-14",
+          "origin": "extension",
+          "preserved_previous_branch_id": "source-branch-14"
+        },
+        {
+          "id": "source-added-640a6b9f999b",
+          "origin": "extension"
+        }
+      ],
+      "post_execution_heading_updates": [],
+      "code_source_unchanged_after_execution": true,
+      "provenance_replacements_order_independent": true,
+      "post_execution_prose_updates": [
+        {
+          "old_id": "source-branch-11",
+          "id": "source-added-a9491a8e16d2",
+          "old_source_sha256": "6c10bc054f4188a5d01553c3bb8c8fa1998a279b2674431568dffeb33036e3ff",
+          "new_source_sha256": "f068c736a550a07ba225ae303f2c0ac0f2e40f69fda393f4ed914fd823c00ada",
+          "reason": "Plain-language prose only; every executable cell and its outputs unchanged."
+        },
+        {
+          "old_id": "source-branch-15",
+          "id": "source-added-640a6b9f999b",
+          "old_source_sha256": "ba92e5a98afaec3639efa99430d542ad13bd642ee04dc1e2ac99f768be40df67",
+          "new_source_sha256": "4df56138e4a2349562a4af50451789a3fbf853fa7b63ba41dc6b738dce579130",
+          "reason": "Plain-language prose only; every executable cell and its outputs unchanged."
+        }
+      ]
+    },
+    {
+      "id": "T7",
+      "notebook": "section05_t7_penalties_controls_source_reference_02.ipynb",
+      "source_sha256": "bc4c1c80cd8ef5b48a0dd0f8aa9f0d735809734d5423288191e692b6ba0bcc7b",
+      "output_sha256": "3331aee8e8f1f58b936a529131295a4e4b50d1f574d730305f63d4cb53faec90",
+      "core_cells": 23,
+      "core_sha256": "5b6e89de6df57a18a2dbf1eee5e06355b04a4d868a2ffa84f96a3256b94a1c7c",
+      "figures": [
+        "cd417a52",
+        "source-branch-23",
+        "source-branch-26",
+        "source-branch-33"
+      ],
+      "previous_branch_comparison": {
+        "previous_output": "outputs/section05_t1_conditioning_source_reference_01.ipynb",
+        "previous_output_sha256": "a7449315498ec2426aa5c48097bc2e1ba55d6b01ac5b1de4d2d73785a4f0e00c",
+        "preserved_chart_ids": [
+          {
+            "id": "source-branch-23",
+            "png_bytes_equal": true
+          },
+          {
+            "id": "source-branch-26",
+            "png_bytes_equal": true
+          },
+          {
+            "id": "source-branch-33",
+            "png_bytes_equal": true
+          }
+        ],
+        "displayed_numeric_cells_equal": [
+          "source-branch-21",
+          "source-branch-22",
+          "source-branch-23",
+          "source-branch-24",
+          "source-branch-26",
+          "source-branch-29",
+          "source-branch-31",
+          "source-branch-32",
+          "source-branch-33",
+          "source-branch-38"
+        ],
+        "unchanged_code_cells_with_equal_text_outputs": [
+          "source-branch-20",
+          "source-branch-21",
+          "source-branch-22",
+          "source-branch-23",
+          "source-branch-24",
+          "source-branch-26",
+          "source-branch-29",
+          "source-branch-30",
+          "source-branch-31",
+          "source-branch-32",
+          "source-branch-33",
+          "source-branch-38"
+        ],
+        "scope": "Saved displayed numerical outputs of unchanged previous branch code; no claim of hidden estimator-state equality."
+      },
+      "branch_cells": [
+        {
+          "id": "source-added-4db543e14e6f",
+          "origin": "extension"
+        },
+        {
+          "id": "source-added-90c468505b18",
+          "origin": "extension"
+        },
+        {
+          "id": "f17e2f04",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 71,
+          "original_id": "f17e2f04",
+          "original_sha256": "8cad667a497265f73bd79c143a926cbe2935c0f477399b9e4b77086e0b3d1e0e",
+          "exact": true
+        },
+        {
+          "id": "640b72da-2586-4ab6-9501-a9b2fd4efc01",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 70,
+          "original_id": "640b72da-2586-4ab6-9501-a9b2fd4efc01",
+          "original_sha256": "3d489cade4e0a7e0d265e66bade7f7bc740d78555fafc83d1622b05f7a76bb78",
+          "exact": true
+        },
+        {
+          "id": "source-branch-03",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 145,
+          "original_id": "c28a30e2-159c-428e-abc2-3d78742a72f8",
+          "original_sha256": "d791203f6488eb4830f2b1f523946357f88c66493f39dc2d0b4774aac40fc876",
+          "exact": false,
+          "preserved_previous_branch_id": "source-branch-03",
+          "replacements": {
+            "## Appendix 1. The impact of dropping predictors in the serum block": "## The impact of dropping predictors in the serum block"
+          },
+          "reason": "Retain the original heading text while removing obsolete source numbering from the standalone branch."
+        },
+        {
+          "id": "bedec7c2-4cb7-4a4e-b4d5-cf4464f8fb5b",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 149,
+          "original_id": "bedec7c2-4cb7-4a4e-b4d5-cf4464f8fb5b",
+          "original_sha256": "8e62de75f05fa70b355f0b8f05ddae88321e9be6f84193d02f1f568d9803725b",
+          "exact": false,
+          "replacements": {
+            "vif_dev_reduced = vif_table(Z_dev_reduced)\n\n": "",
+            "print(\"Full-model VIFs for S1/S2:\")\nprint(vif_dev_full.loc[[\"s1\", \"s2\"], [\"VIF\"]].round(2))\n\nprint(\"\\nReduced-model VIFs for S1/S2:\")\nprint(vif_dev_reduced.loc[[\"s1\", \"s2\"], [\"VIF\"]].round(2))\n\n": ""
+          },
+          "reason": "Retain the original reduced-design standardization and SVD; omit the full VIF investigation assigned to T1."
+        },
+        {
+          "id": "00400bc9",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 89,
+          "original_id": "00400bc9",
+          "original_sha256": "b693f326ce01e15c1cd0883ad8dd1083b346360659b4f34ae735af0e81f0987d",
+          "exact": false,
+          "replacements": {
+            "## Part 5. Ridge regression": "## Ridge regression"
+          },
+          "reason": "Retain the original heading text while removing obsolete source numbering from the standalone branch."
+        },
+        {
+          "id": "e70d9894-454d-4402-b7d7-ffeeb7773511",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 90,
+          "original_id": "e70d9894-454d-4402-b7d7-ffeeb7773511",
+          "original_sha256": "168694ac9ce9575650e69092bee8d88dfe5f49b1b79e8ced82b4892631f94944",
+          "exact": false,
+          "replacements": {
+            "predictors and response have been centered, like we have done": "predictors and response have been centered for this derivation"
+          },
+          "reason": "Distinguish the centered derivation from a fitted intercept."
+        },
+        {
+          "id": "a5114d40-2085-46fe-927a-eb7f5b484819",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 91,
+          "original_id": "a5114d40-2085-46fe-927a-eb7f5b484819",
+          "original_sha256": "ce487489233edd09b70453d1703d5c4a87b72b3cb383ecb1207317b3ba7e23f6",
+          "exact": false,
+          "replacements": {
+            "then we rotate back to the OLS directions": "then we rotate back to the original predictor coordinates"
+          },
+          "reason": "Name the original predictor coordinates correctly."
+        },
+        {
+          "id": "source-added-999d1fcd5cce",
+          "origin": "extension"
+        },
+        {
+          "id": "source-branch-20",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 95,
+          "original_id": "8e01ce5e",
+          "original_sha256": "f2d552805a833b86d6624267f7a74da8720c0bedf8c23967ee78641285e4c4ac",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-20"
+        },
+        {
+          "id": "source-branch-21",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 98,
+          "original_id": "81b17004",
+          "original_sha256": "4da85dc06736da0b6395492a1c813168b624de2c4006bfae80abe09f4042d67d",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-21"
+        },
+        {
+          "id": "source-branch-22",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 100,
+          "original_id": "cd93f9a1",
+          "original_sha256": "c40bfb8e555b145ed500b8933b50313a38725b008d7c23cdb157bf5bdd843fe2",
+          "exact": false,
+          "replacements": {
+            "ridge_cv = make_model(RidgeCV(alphas=ridge_alphas, cv=kfold)).fit(X_dev, y_dev)": "ridge_search_full = GridSearchCV(make_model(Ridge()), {'model__alpha': ridge_alphas},\n    cv=kfold, scoring='r2').fit(X_dev[FULL], y_dev)\nridge_cv = ridge_search_full.best_estimator_",
+            "ridge_alpha_full = ridge_cv[-1].alpha_": "ridge_alpha_full = ridge_search_full.best_params_['model__alpha']",
+            "# ridge_cv = make_pipeline(..., RidgeCV(alphas=ridge_alphas, cv=kfold)).fit(..., ...)   # scaler first": "# ridge_search_full = GridSearchCV(make_model(Ridge()), ..., cv=kfold, scoring='r2').fit(..., ...)",
+            "# ridge_alpha = ...                       # the alpha RidgeCV settled on": "# ridge_alpha = ...                       # the alpha selected by the whole-pipeline search"
+          },
+          "reason": "Search the entire ridge pipeline with the original mean-R2 criterion and expose its selected estimator.",
+          "preserved_previous_branch_id": "source-branch-22"
+        },
+        {
+          "id": "source-branch-23",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 103,
+          "original_id": "20cfb2d5",
+          "original_sha256": "ea7bbc5ddda27196c276096d44cd4f69c86b72fb142088c1b0152b91aed31e57",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-23"
+        },
+        {
+          "id": "source-branch-18",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 155,
+          "original_id": "fa052c6c-7457-4c70-ba8e-597ded29ff7e",
+          "original_sha256": "6cf1c6ae5898e06e22280c1ef21f78648399029f5d18b4d2ce6975e6ff662e4a",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-18"
+        },
+        {
+          "id": "source-branch-24",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 156,
+          "original_id": "aa0bfd67-c459-46f5-be44-8da25d98c7bf",
+          "original_sha256": "f4ea1c5470444f2804438620b6a502c8b84bb0b0334efe792787902474803f22",
+          "exact": false,
+          "replacements": {
+            "ridge_reduced = make_model(RidgeCV(alphas=ridge_alphas, cv=kfold)).fit(X_dev[REDUCED], y_dev)": "ridge_search_reduced = GridSearchCV(make_model(Ridge()), {'model__alpha': ridge_alphas},\n    cv=kfold, scoring='r2').fit(X_dev[REDUCED], y_dev)\nridge_reduced = ridge_search_reduced.best_estimator_",
+            "ridge_alpha_reduced = ridge_reduced[-1].alpha_": "ridge_alpha_reduced = ridge_search_reduced.best_params_['model__alpha']",
+            "# ridge_cv = make_pipeline(..., RidgeCV(alphas=ridge_alphas, cv=kfold)).fit(..., ...)   # scaler first": "# ridge_search_reduced = GridSearchCV(make_model(Ridge()), ..., cv=kfold, scoring='r2').fit(..., ...)",
+            "# ridge_alpha = ...                       # the alpha RidgeCV settled on": "# ridge_alpha = ...                       # the whole-pipeline search's selected alpha"
+          },
+          "reason": "Select reduced ridge alpha with training-only preprocessing in each inner fold.",
+          "preserved_previous_branch_id": "source-branch-24"
+        },
+        {
+          "id": "source-branch-25",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 157,
+          "original_id": "fbe3cd77-80ed-4a6b-a0ad-79c771f2ec48",
+          "original_sha256": "43b6447b3136c104531fa99911f456e8d231fb3a7b5aaee537b27416f441760f",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-25"
+        },
+        {
+          "id": "source-branch-26",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 158,
+          "original_id": "f7707e62-ad40-4ab6-bc02-3384e82583d5",
+          "original_sha256": "7217035558b33e5fa8ec30f66ef440d75b9330a192b32a9a47aad4c35d5b8277",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-26"
+        },
+        {
+          "id": "source-branch-27",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 159,
+          "original_id": "ce63c4cf",
+          "original_sha256": "1caff46a25f1fa98ab05ebf16961c1bbde4587216528847a8cf79549c2683959",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-27"
+        },
+        {
+          "id": "3cc336e2",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 110,
+          "original_id": "3cc336e2",
+          "original_sha256": "fb5a6bed94c407d1f8c83e33dd999cd37d48660ffce7a1061f5e22d478bb2e11",
+          "exact": false,
+          "replacements": {
+            "## Part 6. Lasso regression": "## Lasso regression"
+          },
+          "reason": "Retain the original heading text while removing obsolete source numbering from the standalone branch."
+        },
+        {
+          "id": "5e3214f4",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 111,
+          "original_id": "5e3214f4",
+          "original_sha256": "b7384e235ceb3317ad5449a2f6cde404dbdf097edf53ebbd311b2bebc6be32a8",
+          "exact": false,
+          "replacements": {
+            "$$\\sum_{i=1}^{n}\\bigl(y_i - \\hat y_i\\bigr)^2 \\;+\\; ": "$$\\frac{1}{2n}\\sum_{i=1}^{n}\\bigl(y_i - \\hat y_i\\bigr)^2 \\;+\\; "
+          },
+          "reason": "Match scikit-learn's lasso normalization before fitting."
+        },
+        {
+          "id": "source-branch-28",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 160,
+          "original_id": "1dec9973-187e-463b-b0c7-988c75afb781",
+          "original_sha256": "e127600b9b37e09d9d409bb02784e859ea60defb1c8631404d43983b096341ad",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-28"
+        },
+        {
+          "id": "source-branch-29",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 120,
+          "original_id": "a3455a1a",
+          "original_sha256": "82ce16a5d1561c7675dee9f81b15dfc47ec49e2009fb2bb631590cf413cf1aa8",
+          "exact": false,
+          "replacements": {
+            "lasso_cv = make_model(LassoCV(alphas=lasso_alphas, cv=kfold, max_iter=50_000)).fit(X_dev, y_dev)": "lasso_search_full = GridSearchCV(make_model(Lasso(max_iter=50_000)),\n    {'model__alpha': lasso_alphas}, cv=kfold, scoring='neg_mean_squared_error').fit(X_dev[FULL], y_dev)\nlasso_cv = lasso_search_full.best_estimator_",
+            "lasso_alpha_full = lasso_cv[-1].alpha_": "lasso_alpha_full = lasso_search_full.best_params_['model__alpha']",
+            "# lasso_cv = make_pipeline(..., LassoCV(alphas=lasso_alphas, cv=kfold, max_iter=50_000)).fit(..., ...)": "# lasso_search_full = GridSearchCV(make_model(Lasso(max_iter=50_000)), ..., cv=kfold).fit(..., ...)"
+          },
+          "reason": "Search the complete lasso pipeline using mean squared error and expose the selected estimator.",
+          "preserved_previous_branch_id": "source-branch-29"
+        },
+        {
+          "id": "source-branch-30",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 121,
+          "original_id": "809aaab7",
+          "original_sha256": "e665732fcf8f6d8fc79224e2691ec96020d21d28795f5821f3109318c4b2b120",
+          "exact": false,
+          "replacements": {
+            "lasso_cv_coefs == 0": "lasso_cv_coefs_full == 0"
+          },
+          "reason": "Repair the stale coefficient vector in the zero mask.",
+          "preserved_previous_branch_id": "source-branch-30"
+        },
+        {
+          "id": "source-branch-31",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 161,
+          "original_id": "56dc665e-188e-459d-8704-b2332018cdde",
+          "original_sha256": "8530bbfa269c78746bed59177cdb68a9e5d28fb99daca6c66ceb44eec1d01f0e",
+          "exact": false,
+          "replacements": {
+            "lasso_reduced = make_model(LassoCV(alphas=lasso_alphas, cv=kfold, max_iter=50_000)).fit(X_dev[REDUCED], y_dev)": "lasso_search_reduced = GridSearchCV(make_model(Lasso(max_iter=50_000)),\n    {'model__alpha': lasso_alphas}, cv=kfold, scoring='neg_mean_squared_error').fit(X_dev[REDUCED], y_dev)\nlasso_reduced = lasso_search_reduced.best_estimator_",
+            "lasso_alpha_reduced = lasso_reduced[-1].alpha_": "lasso_alpha_reduced = lasso_search_reduced.best_params_['model__alpha']",
+            "# lasso_cv = make_pipeline(..., LassoCV(alphas=lasso_alphas, cv=kfold, max_iter=50_000)).fit(..., ...)": "# lasso_search_reduced = GridSearchCV(make_model(Lasso(max_iter=50_000)), ..., cv=kfold).fit(..., ...)"
+          },
+          "reason": "Select reduced lasso alpha with training-only preprocessing in each inner fold.",
+          "preserved_previous_branch_id": "source-branch-31"
+        },
+        {
+          "id": "source-branch-32",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 162,
+          "original_id": "0b9c864e-37ce-4cab-8a96-c621ec596232",
+          "original_sha256": "5be4cb0921dcb7f6686e9eaf7f80a34b85b9b45de9ea5dfc8d72e2efecc63651",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-32"
+        },
+        {
+          "id": "source-branch-33",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 163,
+          "original_id": "9cb208f5-c85b-407b-8093-18a43b1669f7",
+          "original_sha256": "20d2cdba69eed28580bcef0a25029d7829ccbe46a20c3b5dbc69339418927e17",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-33"
+        },
+        {
+          "id": "source-branch-34",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 164,
+          "original_id": "fed3ed8f",
+          "original_sha256": "9c5cee251a59dc1c4171b730b43caf66713f50b995ea822919727b0a46b71aee",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-34"
+        },
+        {
+          "id": "source-branch-35",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 165,
+          "original_id": "da0fb976-a749-4ca1-909e-7b433492c19a",
+          "original_sha256": "91d0368f5ebcb29997f19381f02336312b5c9413b379ac0b0ad2e108369b90ae",
+          "exact": true,
+          "preserved_previous_branch_id": "source-branch-35"
+        },
+        {
+          "id": "source-branch-36",
+          "origin": "cs1090a_sec05.ipynb",
+          "original_cell": 166,
+          "original_id": "d847014c-f88d-4a49-b89d-262ec5a0479b",
+          "original_sha256": "0ea067712ded27703536656189e8d540d45cf4d11312bed55f8fe477bf057c66",
+          "exact": false,
+          "preserved_previous_branch_id": "source-branch-36",
+          "replacements": {
+            "We saw that with the decrease of the VIFs for S1 and S2 that much less of the variation of S1 and S2 can be put on the other predictors: the collinearity is much less.": "The reduced SVD above leaves much more spread in the thinnest direction. The separate T1 investigation measures the corresponding reduction in VIF."
+          },
+          "reason": "Replace a missing local VIF table reference with this branch's computed geometry and identify T1's separate calculation."
+        },
+        {
+          "id": "source-branch-37",
+          "origin": "extension",
+          "preserved_previous_branch_id": "source-branch-37"
+        },
+        {
+          "id": "source-branch-38",
+          "origin": "extension",
+          "preserved_previous_branch_id": "source-branch-38"
+        }
+      ],
+      "provenance_replacements_order_independent": true
+    }
+  ],
+  "original_source_manifest_verified": {
+    "cs1090a_sec05.ipynb": "86dc2afa5ef4b8ea3dc2ccd2e1044c34e08c4fc3b2d92c1b3a2cd0f1b8e970ae",
+    "cs1090a_sec05_revised.ipynb": "7edb3b85c4401b51398f44e8c7b99bf14a13361561ac90e162e85d7773aaa919",
+    "cs1090a_sec05_student.ipynb": "aaa3cfb36c433928adfd9471ce200962a195ed8456e586c741c81aede85d9452",
+    "cs1090a_sec05_solutions.ipynb": "05e1bc2f3b6aa655ced1b0d201a499f99b3b2a2de8cf30e4e298ffaf002947ae",
+    "reference-environment/pyproject.toml": "25af9b5fa586ac50b850ed75d45d92d3c97912d8d95b06eead7f099896ec0fae",
+    "reference-environment/uv.lock": "05f00e28b15c52b1fae5911b4403b4814a4afd0e5d5cb2fec164c1e38c8daf66",
+    "diabetes_collinearity_ridge_lasso_teaching.ipynb": "8d20264b52d67924f7ad0e03f21e9de8c57706161ee87926b9f0338b1db9960a"
+  },
+  "core_code_and_source_prefix_verified": true,
+  "final_core_sha256": "5b6e89de6df57a18a2dbf1eee5e06355b04a4d868a2ffa84f96a3256b94a1c7c",
+  "prose_qa": {
+    "section05_t1_conditioning_source_reference_02.ipynb": {
+      "new_markdown_hard": 0,
+      "soft": 11
+    },
+    "section05_t2_directions_source_reference_02.ipynb": {
+      "new_markdown_hard": 0,
+      "soft": 13
+    },
+    "section05_t3_selection_source_reference_02.ipynb": {
+      "new_markdown_hard": 0,
+      "soft": 11
+    },
+    "section05_t4_expansion_source_reference_02.ipynb": {
+      "new_markdown_hard": 0,
+      "soft": 12
+    },
+    "section05_t5_hypotheses_source_reference_02.ipynb": {
+      "new_markdown_hard": 0,
+      "soft": 7
+    },
+    "section05_t6_intervals_source_reference_02.ipynb": {
+      "new_markdown_hard": 0,
+      "soft": 6
+    },
+    "section05_t7_penalties_controls_source_reference_02.ipynb": {
+      "new_markdown_hard": 0,
+      "soft": 6
+    }
+  },
+  "visual_qa": {
+    "path": "work/source-topics-02-final/qa/visual-review.json",
+    "sha256": "af81ac8232f06b2679b737a0a72b2a3ef0739435d806341a0b0b9943c9af7dd8",
+    "retained_previous_chart_count": 20
+  },
+  "promoted_paths": [
+    "notebooks/section05_t1_conditioning_source_reference_02.ipynb",
+    "outputs/section05_t1_conditioning_source_reference_02.ipynb",
+    "notebooks/section05_t2_directions_source_reference_02.ipynb",
+    "outputs/section05_t2_directions_source_reference_02.ipynb",
+    "notebooks/section05_t3_selection_source_reference_02.ipynb",
+    "outputs/section05_t3_selection_source_reference_02.ipynb",
+    "notebooks/section05_t4_expansion_source_reference_02.ipynb",
+    "outputs/section05_t4_expansion_source_reference_02.ipynb",
+    "notebooks/section05_t5_hypotheses_source_reference_02.ipynb",
+    "outputs/section05_t5_hypotheses_source_reference_02.ipynb",
+    "notebooks/section05_t6_intervals_source_reference_02.ipynb",
+    "outputs/section05_t6_intervals_source_reference_02.ipynb",
+    "notebooks/section05_t7_penalties_controls_source_reference_02.ipynb",
+    "outputs/section05_t7_penalties_controls_source_reference_02.ipynb"
+  ]
+}

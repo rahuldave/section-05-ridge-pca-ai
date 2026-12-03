@@ -6,19 +6,26 @@ Rahul requested a small shared core, a working uv environment including nbinline
 He first deferred the team notebooks, then selected the six topics and requested the three notebook sets described below.
 The intended workflow has teams create code and explanations in nbinlineai, present with htmpres, and contribute notebooks to a later TA-assembled wiki.
 
-The canonical core is `notebooks/section05_common_core_04.ipynb`.
-It restores selected text, code, and exercises from the original extended Section 5 master. Earlier notebooks keep the exact core03 they used.
+The canonical core is `notebooks/section05_common_core_05.ipynb`. It provides the study design, the cholesterol slope question, a PCA recap, and the OLS validation baseline. The original worked computations move to the teams that use them. The six earlier source-based notebooks retain core04, and the earlier AI rehearsals retain core03.
 The executed notebook, HTML reading copy, and build receipt are in `outputs/`.
 
-`FOLLOW_ON_TOPICS.md` describes six bounded investigations with the same reporting and presentation requirements.
-They cover conditioning sets, principal directions and ridge, sparse selection, expanded features, conditional hypotheses, and prediction intervals.
-The earlier references, student-role rehearsals, and presentations preceded the source restoration. The restored worked notebooks and decks draw from the original master. Fresh Learning-mode rehearsals on the restored material and their starter excerpts remain open.
+`FOLLOW_ON_TOPICS.md` describes seven investigations with the same reporting and presentation requirements.
+T1 through T6 cover conditioning sets, principal directions and ridge, sparse selection, expanded features, conditional hypotheses, and prediction intervals. T7 follows the second half of Appendix 1 into ridge and lasso after three serum controls are removed.
+The seven revised excursions draw from the original master. The earlier student-role rehearsals and reference-based talks remain identifiable by stage. The new order is shared core, worked excursions, student-role AI reproductions, and presentations made from those reproductions.
+
+## Pulling the common start out of the master
+
+Core 04 made every student read 76 cells. Core 05 keeps 23. T1 owns the full VIF calculation. T2 owns the ridge derivation. The common reading keeps the conditional cholesterol question, a short explanation of patient resampling, the requested PCA recap, and the OLS validation baseline.
+
+The second half of the original reduced-serum appendix is now T7. T1 ends after comparing the two OLS fits. T7 starts again from the core and investigates ridge shrinkage, lasso selection, and held-out prediction after changing the controls. A six-team section can choose six of the seven excursions.
+
+All seven source notebooks executed with their identical core 05 prefix. The topic receipt records each original cell, any changes to its text, and the numerical comparisons against the earlier worked version. The standalone readings use one page title and peer headings for the main sections.
 
 ## Shared design and software
 
 `data/study-design.json` is the authority for feature order, patient membership, fold positions, and random seeds.
 It preserves the earlier 331/111 development/test split and fixes five validation folds within development rows.
-The core uses the hash-checked raw CSV and recodes sex only in memory.
+The core loads scikit-learn's raw measurements, checks them against the frozen CSV, and recodes sex in memory.
 Test outcomes are not used for fitting, selection, or scoring in the core.
 
 Python remains 3.13.3.
@@ -39,10 +46,14 @@ Use `make setup`, `make core`, `make check`, and `make lab` from this folder.
 The check compares the sklearn OLS coefficients and all five fold scores with a NumPy least-squares calculation.
 It also checks disjoint patient membership, complete fold coverage, source/output parity, original hashes, and training-only scaling.
 
-The core executed successfully with no cell errors.
+The current core has one figure with three PCA panels. Its independent numerical check verifies the spectrum, the fitted coefficients, and all five held-out OLS scores. See `validation/core-05-numerical.json`.
+
+### Evidence from the first two core revisions
+
+Those revisions executed successfully with no cell errors.
 nbinlineai's Jupyter server and JupyterLab components are enabled and validate successfully.
 No AI request or account authentication was used during these checks.
-The first phase evidence is under `work/core-r1/`; the current revision evidence is under `work/core-r2/`.
+The first phase evidence is under `work/core-r1/`; revision 02 evidence is under `work/core-r2/`.
 
 Independent content review passed after repairing missing figure outputs and reducing the required scope of T5 and T6.
 The reviewer confirmed both figures, the numerical replay, software registration, and source preservation.
@@ -50,7 +61,7 @@ The rendered HTML was inspected in Safari, including explanations, equations, bo
 Reading and preparation times remain planning estimates that need a student rehearsal.
 
 The first build forced the Agg backend and omitted both figures despite successful numerical execution.
-The repaired core selects the inline notebook backend, and the checker now requires exactly two embedded PNG outputs.
+The repaired core selects the inline notebook backend, and the revision 02 checker required exactly two embedded PNG outputs.
 The review report and separate visual receipt are in `work/core-r1/`.
 
 ## Preserved discovery evidence
@@ -82,7 +93,7 @@ The public remote is `https://github.com/rahuldave/section-05-ridge-pca-ai`.
 Revision 02 passed independent review and numerical checks, and its new three-panel figure was visually inspected.
 The public review summary is in `validation/`.
 
-## Current eighteen-notebook request and correction
+## Historical record of the first eighteen-notebook design
 
 The six directly authored references are complete and checked through nbconvert.
 They use the existing diabetes patients, have identical core03 prefixes, and contain three investigation figures each.
@@ -148,9 +159,9 @@ AI03 adds first-person learner Markdown between turning points in T1 through T4.
 
 During T5 and T6, write the learner's synthesis as the exploration happens. Cite the code output or table that prompted the observation. When a repeated calculation calls for a refactor, write and test it in the learner's notebook.
 
-## T6 implementation-focused rehearsal
+## Earlier T6 implementation-focused rehearsal
 
-Finish T5 before opening T6. Use T6 to demonstrate a learner who asks nbinlineai primarily for implementation hints, debugging, and small checks. The learner authors the statistical explanations, decides what the code should measure, and interprets actual outputs in Markdown throughout the notebook. Preserve the genuine replies and the learner-authored refactor. Use the existing Learning-mode connection and ten-line hint limit.
+The first round scheduled T6 after T5. T6 demonstrates a learner who asks nbinlineai primarily for implementation hints, debugging, and small checks. The learner authors the statistical explanations, decides what the code should measure, and interprets actual outputs in Markdown throughout the notebook. Preserve the genuine replies and the learner-authored refactor. Use the existing Learning-mode connection and ten-line hint limit.
 
 ## Completed T5 rehearsal
 
@@ -166,7 +177,7 @@ The six full walkthroughs and the current worked references have individual page
 
 The first publication used four shared core slides and five team slides. Rahul found that the team slides read as separate results when viewed without the presenter notes.
 The next publication added a visible story, but the initial team questions still came after the common slides and the conclusions did not name practical choices.
-The source-based decks open with each team’s question, then bring in the four core slides. Each ends with a decision and the concepts the study teaches.
+The source-based decks open with each team's question, then bring in the four core slides. Each ends with a decision and the concepts the study teaches.
 The PCA chart comes from the restored core and the team charts come from the restored worked notebooks.
 
 Edit `presentations/source/`, then run `make presentations` or `make site`.

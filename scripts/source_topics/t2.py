@@ -80,6 +80,7 @@ def build(
     excerpt.take(
         93,
         replacements={
+            "cross_val_score</code> in Part 5": "cross_validate</code> below",
             "<code style=\"background:rgba(0,0,0,0.06); color:#1F2937;\">RidgeCV</code> and <code style=\"background:rgba(0,0,0,0.06); color:#1F2937;\">LassoCV</code> below choose \\(\\alpha\\) with their own internal folds, and\nthose folds reuse the one scaler fitted on all the training rows, which changes the chosen\n\\(\\alpha\\) very little.": (
                 "In this revision, <code>GridSearchCV</code> cross-validates the whole pipeline. "
                 "Each inner fit therefore learns its own scaler, rather than reusing a scaler fitted before the inner split."
@@ -159,6 +160,7 @@ def build(
         109,
         replacements={
             "two test \\(R^2\\) values": "two mean outer-validation \\(R^2\\) values",
+            "which is the Part 2\nscatter plot seen along": "which is the coefficient-bootstrap\nscatter plot seen along",
             "<code style=\"background:rgba(0,0,0,0.06); color:#1F2937;\">sex</code>, <code style=\"background:rgba(0,0,0,0.06); color:#1F2937;\">s5</code>": (
                 "<code style=\"background:rgba(0,0,0,0.06); color:#1F2937;\">sex</code>"
             ),

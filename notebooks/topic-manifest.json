@@ -1,7 +1,9 @@
 {
-  "core": "notebooks/section05_common_core_04.ipynb",
+  "core": "notebooks/section05_common_core_05.ipynb",
   "rehearsal_core": "notebooks/section05_common_core_03.ipynb",
-  "source_rebuild": "validation/source-topics-01.json",
+  "source_rebuild": "validation/source-topics-02.json",
+  "presentation_core": "notebooks/section05_common_core_04.ipynb",
+  "presentation_release": "validation/source-topics-01.json",
   "topics": [
     {
       "id": "T1",
@@ -90,6 +92,12 @@
       "corrected_reference": "notebooks/section05_t6_intervals_reference_02.ipynb",
       "comparison": "validation/t6-comparison-02.json",
       "dialogue_catalog": "prompts/t6-dialogue-02.json"
+    },
+    {
+      "id": "T7",
+      "slug": "penalties_controls",
+      "title": "What changes when ridge and lasso lose three serum controls?",
+      "dialogue_status": "none"
     }
   ]
 }

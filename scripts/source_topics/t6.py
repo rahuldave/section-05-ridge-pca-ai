@@ -42,7 +42,7 @@ n_resamples = 1000""")
 
     excerpt.add("markdown", """### Extension: check the same individual-interval rule on the whole fold
 
-Each observed outcome lets us check inclusion in its prediction interval. The true expected progression at a patient's input stays unknown. We reuse the original refits and residual draws above for all 67 held-out inputs. Sharing simulated residual draws keeps the comparisons aligned. These are separate pointwise ranges at each input.""")
+Each observed outcome lets us check inclusion in its prediction interval. The true expected progression at a patient's input stays unknown. We reuse the original refits and residual draws above for all 67 held-out inputs. Sharing simulated residual draws keeps the comparisons aligned. The ranges are separate pointwise intervals at each input.""")
     excerpt.add("code", """fold_mean_predictions = np.asarray(fold_mean_predictions)
 np.testing.assert_allclose(fold_mean_predictions[:, 0], bootstrap_predictions)
 error_draws = with_residual - bootstrap_predictions
@@ -81,7 +81,7 @@ plt.show()""")
 
 For row 330's individual outcome, give the approximate prediction interval **[63.53, 277.81]**. The actual score of 244 falls inside it. For expected progression at the same measurements, give the fitted-mean interval **[150.58, 193.79]**.
 
-The fold check found **65 of 67** observed outcomes inside their individual ranges. Training residual SD was about 33 points in the lowest fitted-value quarter and 57–60 in the others. Report the 65 of 67 as an overall check on this fold. More evidence is needed to rely on a common error pool at a specific patient profile.
+The fold check found **65 of 67** observed outcomes inside their individual ranges. Training residual SD was about 33 points in the lowest fitted-value quarter and 57 to 60 in the others. Report the 65 of 67 as an overall check on this fold. More evidence is needed to rely on a common error pool at a specific patient profile.
 
 - **Two targets at the same input.** A resampled fit varies the estimated mean. An added error draw represents outcome variation around that mean.
 - **Two sources of variation.** More informative training data can improve the mean estimate. Increased sample size does not make individual outcomes deterministic.

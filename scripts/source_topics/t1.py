@@ -10,13 +10,13 @@ def build(
     excerpt.add(
         "markdown",
         "## Added guide to this source-based investigation\n\n"
-        "The following cells retain Appendix 1 of the original master. "
-        "Supporting cells from its bootstrap, VIF, ridge, and lasso sections are included where needed. "
-        "The changes keep both models on the same development patients, express bootstrap slopes in fixed units, "
-        "and choose penalties by cross-validating the whole preprocessing pipeline. "
+        "The following cells retain the first half of Appendix 1 of the original master. "
+        "Supporting bootstrap, VIF, and geometry cells are restored before their use. "
+        "Both models use the same development patients and matched bootstrap draws, with slopes in fixed units. "
         "The reserved test patients remain unused.\n\n"
-        "The original appendix also investigates ridge and lasso after changing the controls. "
-        "Ridge and lasso are additional investigations within this same source appendix.",
+        "Compare the OLS result's sign, its precision, and its validation error. "
+        "The original appendix's ridge and lasso follow-ons now form T7. "
+        "This branch ends with the paired OLS prediction choice.",
     )
     excerpt.add(
         "code",

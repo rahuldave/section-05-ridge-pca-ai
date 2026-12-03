@@ -76,16 +76,16 @@ def prepare_deck(topic: dict, result: dict, opening: str, pca_figure: str) -> Pa
 def build_decks(manifest: dict) -> None:
     """Assemble each deck, then render and check both htmpres views."""
     opening = (SOURCE / "core.md").read_text().rstrip()
-    core = ROOT / "outputs" / Path(manifest["core"]).name
+    core = ROOT / "outputs" / Path(manifest["presentation_core"]).name
     core_receipt = json.loads(core.with_suffix(".receipt.json").read_text())
     verify_hash(core, core_receipt["executed_sha256"])
     [pca_figure] = figure_outputs(core, cell_id="cd417a52")
-    release = json.loads((ROOT / manifest["source_rebuild"]).read_text())
+    release = json.loads((ROOT / manifest["presentation_release"]).read_text())
     assert release["status"] == "PASS"
     assert release["core_sha256"] == core_receipt["source_sha256"]
     results = {topic["id"]: topic for topic in release["topics"]}
     decks = [prepare_deck(topic, results[topic["id"]], opening, pca_figure)
-             for topic in manifest["topics"]]
+             for topic in manifest["topics"] if topic["id"] in results]
     for action in ("render", "verify"):
         subprocess.run([*HTMPRES, action, *decks], cwd=PRESENTATIONS, check=True)
 

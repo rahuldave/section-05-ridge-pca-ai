@@ -39,6 +39,8 @@ def main() -> None:
     env["JUPYTER_PATH"] = os.pathsep.join(filter(None, [str(kernel_root), env.get("JUPYTER_PATH", "")]))
     records = []
     for topic in manifest["topics"]:
+        if "reference" not in topic:
+            continue  # This excursion was added after the historical edition.
         source = ROOT / topic["reference"]
         notebook = nbformat.read(source, as_version=4)
         assert [(c.cell_type, c.source) for c in notebook.cells[:len(prefix)]] == prefix

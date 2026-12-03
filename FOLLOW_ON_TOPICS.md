@@ -1,23 +1,28 @@
 # Team investigations after the common core
 
-The selected design gives six teams a shared core and six distinct investigations.
+The shared core leads to seven investigations. A section with six teams can choose six of them.
 Each team studies one question, supports its explanation with computed evidence, and presents a bounded conclusion.
 The restored worked notebooks keep cells from the corresponding sections of the original master. New checks have their own labels.
 The earlier Learning-mode dialogues remain available for review.
 
 ## What every student reads first
 
-The common core is `notebooks/section05_common_core_04.ipynb`.
-It explains the data, conditional coefficients, scaling, collinearity, regularization, validation, and different sources of uncertainty.
-It fits one OLS baseline and checks preprocessing within every validation fold.
-The common PCA recap uses the actual full ten-predictor diabetes matrix and assumes the earlier PCA class.
-T2 develops the method comparison beyond that recap.
-It leaves the longer experiments to the teams.
+Everyone starts with the same 331 development patients, ten predictors, and five validation folds. The core fits ordinary least squares (OLS) and asks how to read its cholesterol slope. Total cholesterol has a positive marginal correlation with progression. Its fitted slope changes sign when we hold the other nine measurements fixed.
 
-The executed copy and HTML reading copy are in `outputs/`.
-All later team notebooks should begin with the same core cells, in the same order.
-The core source hash in its build receipt will identify that shared version.
-The future notebook-wiki builder can use that identity to retain the core once and combine the team contributions after it.
+That observation gives the teams different questions to pursue. How much independent variation in cholesterol do we have? How much would the slope move in another sample? How well would the model predict progression for another patient? The bootstrap paragraph introduces resampling patients. The short PCA recap uses all ten predictors and the three plots requested after the PCA class.
+
+| What the core supplies | Who uses it and what they do next |
+|---|---|
+| The diabetes measurements, their units, the split, and a standardized OLS fit | All seven teams use the same patients and model as their starting point. |
+| A marginal correlation and a partial slope for total cholesterol (S1) | T1 changes the controls. T2 rotates the predictors. T3 asks which serum slopes survive a penalty. T5 tests one conditional slope. |
+| A short explanation of how the other predictors can account for variation in S1 | T1 works through variance inflation factors (VIFs) and compares full and reduced designs. T2 connects predictor overlap to thin directions. T5 asks what happens to overlap under each shuffle. |
+| Patient resampling and refitting | T1 pairs fits on the same resample. T2 examines the coefficient cloud. T3 counts selections. T5 compares sampling uncertainty with a null distribution. T6 saves predictions at a fixed input. |
+| PCA scores on all ten development predictors | T2 inspects loadings from the singular value decomposition (SVD), derives ridge shrinkage, and compares principal component regression (PCR) with ridge. The other groups can read the shared diagram without fitting either model. |
+| OLS errors on the five saved validation folds | T1 through T4 and T7 compare prediction rules on matched folds. T6 uses the first fold to check individual intervals. T5 uses development patients for inference. |
+
+The full VIF calculation belongs with T1. The ridge derivation and coefficient paths belong with T2, and the lasso path and exact zeros belong with T3. T4 uses both penalties on expanded features. T7 compares the penalties across the original full and reduced designs. The longer bootstrap exercises now sit next to the statistic each team measures.
+
+Run the [shared notebook](outputs/section05_common_core_05.ipynb) before choosing a question below. Every runnable worked notebook begins with the same cells. The reading site shows that shared material once.
 
 ## Give the teams comparable work
 
@@ -26,7 +31,7 @@ A starting planning estimate is about two hours of team work after reading the c
 Rehearsal with students should determine the actual workload.
 
 Each investigation has one central question, two planned comparisons, and one check that could weaken its conclusion.
-Use three investigation figures, one compact summary table, and a short explanation for the main report.
+Choose the plots and calculations that answer the question. Show the comparison and explain what would change the conclusion.
 Put supporting calculations in an appendix when needed.
 The same presentation allowance applies to every topic.
 
@@ -35,16 +40,17 @@ A fourth member can coordinate the presentation and reproduction record.
 Every student should be able to explain the opening question, the result that changed the analysis, and what they would do with the finding. End the slides with the concepts the team learned.
 AI-generated code and prose become evidence only after students check them against executed outputs.
 
-## The six proposed directions
+## The seven team questions
 
 | ID | Central question | Two comparisons | Check that could weaken the conclusion |
 |---|---|---|---|
 | T1. Changing the conditioning set | Why can a cholesterol coefficient change sign when other serum variables are removed? | Full versus S4/S5/S6-reduced OLS on identical development patients; their bootstrap coefficient spreads and VIFs. | Compare prediction error as well as coefficients. A sign change does not establish a biological reversal or a better predictive model. |
 | T2. Directions, PCA, and ridge | Should we keep the directions with the greatest predictor variance, or shrink all directions? | Principal-component regression versus ridge on the diabetes predictors; their directional keep/drop and shrinkage multipliers on the actual diabetes matrix. | High predictor variance may carry little outcome information. Scaling and PCA must be fitted inside each training fold. |
-| T3. Sparse selection and elastic net | Does selecting a variable mean the model consistently needs that particular variable? | Lasso versus elastic net on the serum block; selection frequencies and joint coefficient movement across matched bootstrap resamples. | Compare individual coefficient movement with their sum. Selection identity and prediction stability are distinct. |
+| T3. Sparse selection and elastic net | Does selecting a variable mean the model consistently needs that particular variable? | Lasso versus elastic net on the serum block; how often each keeps S1 and S2 across matched bootstrap resamples. | Check whether keeping a predictor more often improves held-out prediction. |
 | T4. More features and regularization | When do squares and interactions help prediction, and when do they fit noise? | Ten original columns versus the 65-column degree-two expansion; OLS versus ridge and lasso on that shared expansion. | Compare training and validation performance and inspect duplicate expanded columns. A better training fit is insufficient evidence of improvement. |
 | T5. Uncertainty and conditional hypotheses | What does evidence about one conditional coefficient mean? | An S1 bootstrap interval versus a global target-shuffle reference; the global target-shuffle null versus a conditional OLS t calculation on the same patients. | State the different null hypotheses and the conditional t calculation's linear, Gaussian, common-variance assumptions. |
 | T6. Intervals for means and individuals | Why can the expected outcome be estimated more precisely than one patient's actual outcome? | Bootstrap intervals for a fitted mean versus intervals that also include residual variation; their widths and individual-outcome inclusion on one held-out development fold. | Actual outcomes assess prediction-interval coverage, but do not reveal coverage for the unknown mean response. |
+| T7. Penalties and the conditioning set | Does removing the same three controls change what ridge shrinks and what lasso selects? | Full versus reduced weakest-direction shrinkage and serum selection; OLS, ridge and lasso on matched validation folds. | The weakest direction can change when the design changes. Compare the directions as well as their shrinkage factors. |
 
 ## Keep the topics distinct and bounded
 
@@ -79,7 +85,7 @@ Choose one penalty for each method using development data, then hold those selec
 Label the resulting selection frequencies as conditional on those penalty choices.
 Use one fixed elastic-net mixing ratio, such as 0.5, to keep the comparison bounded.
 
-The figures can show selection frequencies and the movement of the S1/S2 coefficient pair.
+The figures can show selection frequencies and the original lasso coefficient paths.
 The table should compare sparsity and prediction performance.
 Keep fixed-penalty stability separate from the nested prediction comparison.
 The source basis is the lasso discussion and the elastic-net appendix, with repeated selection added.
@@ -126,6 +132,12 @@ Explain that pooled residual resampling does not automatically give valid condit
 The source basis is the prediction-interval appendix, with held-out development checks added.
 Keep optional extensions outside the shared workload and presentation requirement.
 
+### T7. Penalties and the conditioning set
+
+The second half of Appendix 1 asks how ridge and lasso behave after removing three serum controls. Begin with the full and reduced designs supplied by the core. Refit both methods on the same development patients. Identify the weakest direction in each design and calculate the fraction ridge retains there. Inspect which serum slopes lasso sets to zero.
+
+Compare both designs with OLS on the saved folds. Report a recommendation for prediction and explain whether it tells you which serum predictors a scientific comparison should hold fixed. The T7 notebook runs directly after the core, so another team can work on T1 at the same time.
+
 ## How section day works
 
 The proposed section has six teams of three or four students, giving 18 to 24 students per TA-led section.
@@ -135,20 +147,18 @@ These counts describe capacity under the proposed group sizes, rather than a mea
 
 A 60-minute starting schedule gives eight minutes to the shared opening, seven minutes to each team, and ten minutes to synthesis.
 Each team's seven minutes comprise five minutes of presentation and two minutes of questions.
-Use the same htmpres presentation structure for every team, with at most five main slides and an optional appendix.
-The five main slides should cover the question, comparison, evidence, interpretation, and limitation.
+Open with the team's question, then use the four shared slides. Keep the whole talk within 20 slides. Close with what the evidence supports and the concepts behind that decision.
 
 After the presentations, the TA checks the notebooks and gathers them for a notebook wiki.
 Retain the shared core once, identify sections by topic and team, and preserve the link between each claim and its code or figure.
 The notebook-combination code is a later task.
 
-## What happens after topic selection
+## From a worked excursion to a presentation
 
-The six references retain the identical core at the beginning.
-Next create six Learning-mode walkthroughs and six student starters with only their first AI question.
-Then write the instructor prompt material for nbinlineai and decide how the `sol` material is separated from student copies.
-The questions should guide students to generate and check code and explanations in the notebook.
-They should not replace the team's interpretation or hide a completed exploration in the student file.
+1. Run the common core. Pick one question and use the worked excursion as the TA's guide to its scope.
+2. Reproduce the investigation in a fresh notebook with nbinlineai in Learning mode. Ask one small question, try the next calculation, then use its result to choose what to ask. Write down what changed your mind.
+3. Compare the completed notebook with the worked reference. Explain differences in the calculations or conclusions and carry verified improvements into a new reference revision.
+4. Keep the full exchange for the TA. For the student starter, keep two to four early exchanges and the small attempts between them. T4 also supplies a complete prompting example.
+5. Build the team's htmpres presentation from the checked exploration. State the investigation, show its evidence, give a decision, and explain the concepts that transfer to another problem.
 
-The directly authored references are the first of the requested three notebook sets.
-Student presentation decks and notebook-wiki assembly remain later work.
+The TA can present the full prompting example in five minutes. The notebook wiki comes after section day.
