@@ -15,7 +15,7 @@ That observation gives the teams different questions to pursue. How much indepen
 |---|---|
 | The diabetes measurements, their units, the split, and a standardized OLS fit | All seven teams use the same patients and model as their starting point. |
 | A marginal correlation and a partial slope for total cholesterol (S1) | T1 changes the controls. T2 rotates the predictors. T3 asks which serum slopes survive a penalty. T5 tests one conditional slope. |
-| A short explanation of how the other predictors can account for variation in S1 | T1 works through variance inflation factors (VIFs) and compares full and reduced designs. T2 connects predictor overlap to thin directions. T5 asks what happens to overlap under each shuffle. |
+| A short explanation of how the other predictors can account for variation in S1 | T1 works through variance inflation factors (VIFs) and compares full and reduced designs. T2 connects predictor overlap to thin directions. T5 compares shuffling outcomes, which keeps predictor overlap fixed, with shuffling S1, which changes that overlap. |
 | Patient resampling and refitting | T1 pairs fits on the same resample. T2 examines the coefficient cloud. T3 counts selections. T5 compares sampling uncertainty with a null distribution. T6 saves predictions at a fixed input. |
 | PCA scores on all ten development predictors | T2 inspects loadings from the singular value decomposition (SVD), derives ridge shrinkage, and compares principal component regression (PCR) with ridge. The other groups can read the shared diagram without fitting either model. |
 | OLS errors on the five saved validation folds | T1 through T4 and T7 compare prediction rules on matched folds. T6 uses the first fold to check individual intervals. T5 uses development patients for inference. |
@@ -46,7 +46,7 @@ AI-generated code and prose become evidence only after students check them again
 |---|---|---|---|
 | T1. Changing the conditioning set | Why can a cholesterol coefficient change sign when other serum variables are removed? | Full versus S4/S5/S6-reduced OLS on identical development patients; their bootstrap coefficient spreads and VIFs. | Compare prediction error as well as coefficients. A sign change does not establish a biological reversal or a better predictive model. |
 | T2. Directions, PCA, and ridge | Should we keep the directions with the greatest predictor variance, or shrink all directions? | Principal-component regression versus ridge on the diabetes predictors; their directional keep/drop and shrinkage multipliers on the actual diabetes matrix. | High predictor variance may carry little outcome information. Scaling and PCA must be fitted inside each training fold. |
-| T3. Sparse selection and elastic net | Does selecting a variable mean the model consistently needs that particular variable? | Lasso versus elastic net on the serum block; how often each keeps S1 and S2 across matched bootstrap resamples. | Check whether keeping a predictor more often improves held-out prediction. |
+| T3. Sparse selection and elastic net | Does selecting a variable mean the model consistently needs that particular variable? | Fit lasso and elastic net on all ten predictors. Count how often each keeps S1 and S2 on the same patient resamples. | Check whether keeping a predictor more often improves held-out prediction. |
 | T4. More features and regularization | When do squares and interactions help prediction, and when do they fit noise? | Ten original columns versus the 65-column degree-two expansion; OLS versus ridge and lasso on that shared expansion. | Compare training and validation performance and inspect duplicate expanded columns. A better training fit is insufficient evidence of improvement. |
 | T5. Uncertainty and conditional hypotheses | What does evidence about one conditional coefficient mean? | An S1 bootstrap interval versus a global target-shuffle reference; the global target-shuffle null versus a conditional OLS t calculation on the same patients. | State the different null hypotheses and the conditional t calculation's linear, Gaussian, common-variance assumptions. |
 | T6. Intervals for means and individuals | Why can the expected outcome be estimated more precisely than one patient's actual outcome? | Bootstrap intervals for a fitted mean versus intervals that also include residual variation; their widths and individual-outcome inclusion on one held-out development fold. | Actual outcomes assess prediction-interval coverage, but do not reveal coverage for the unknown mean response. |
@@ -107,7 +107,7 @@ The source basis is the wider-design appendix.
 Study S1 only, so the project does not become a multiple-testing exercise.
 Explain that a coefficient bootstrap, a global permutation null, and a conditional coefficient null answer different questions.
 Target shuffling preserves the predictor matrix but removes all predictor-outcome association under its null.
-It must not be described as isolating S1 while preserving the other outcome effects.
+The second shuffle reassigns S1 across patients. Measure how much of its variation the other predictors explain before and after that shuffle. Decide whether either shuffle tests a zero S1 slope with the other regression slopes free.
 
 For the conditional comparison, use the full-model OLS t statistic on the same development patients.
 Derive the standard error and degrees of freedom under the linear, Gaussian, common-variance working model.
@@ -153,12 +153,15 @@ After the presentations, the TA checks the notebooks and gathers them for a note
 Retain the shared core once, identify sections by topic and team, and preserve the link between each claim and its code or figure.
 The notebook-combination code is a later task.
 
-## From a worked excursion to a presentation
+## How instructors prepare the exercise
 
-1. Run the common core. Pick one question and use the worked excursion as the TA's guide to its scope.
-2. Reproduce the investigation in a fresh notebook with nbinlineai in Learning mode. Ask one small question, try the next calculation, then use its result to choose what to ask. Write down what changed your mind.
-3. Compare the completed notebook with the worked reference. Explain differences in the calculations or conclusions and carry verified improvements into a new reference revision.
-4. Keep the full exchange for the TA. For the student starter, keep two to four early exchanges and the small attempts between them. T4 also supplies a complete prompting example.
-5. Build the team's htmpres presentation from the checked exploration. State the investigation, show its evidence, give a decision, and explain the concepts that transfer to another problem.
+1. Extract the shared reading and write one worked excursion for each team question. The TA uses the worked excursion to judge the scope of a team's investigation.
+2. Rehearse each investigation as a student in a fresh notebook. Ask small questions in nbinlineai Learning mode, run the code, and write what each result suggests trying next.
+3. Compare that completed rehearsal with the worked excursion. Explain differences in the calculations or conclusions. If the learner found a better check, save a corrected TA reference and keep the first edition.
+4. Give students a starter containing a few opening exchanges and the small attempts between them. Keep the full rehearsal as a teaching example. The TA can use five minutes to present the full T4 questioning sequence.
 
-The TA can present the full prompting example in five minutes. The notebook wiki comes after section day.
+## What students do
+
+Open your team's **Student starter** from the [notebook collection](https://rahuldave.com/section-05-ridge-pca-ai/). Run the common core and the example code. Continue below the opening exchanges with your own questions, code, checks, and notes. You can pursue a different line of inquiry if it answers the assigned question.
+
+Build your htmpres presentation from the evidence your team produced. State what you investigated, show which result changed your thinking, and close with the decision and the concepts behind it. The TA collects the notebooks after section day.

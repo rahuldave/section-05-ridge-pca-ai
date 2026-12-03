@@ -31,7 +31,9 @@ You will use that understanding in your section presentation.
 
 ## Set up Learning mode
 
-Open your team's notebook in JupyterLab and run the shared core. In **Configure AI**, choose the ChatGPT subscription and an available Sol model. Apply the choice to this notebook. Choose the **Learning** response style and keep answers so you can point to the exchange that informed a calculation.
+Download your team's **Student starter** from the [notebook collection](https://rahuldave.com/section-05-ridge-pca-ai/). Open it in JupyterLab inside the Section 5 project. Run the shared core and the saved example code in order. Read the example questions and replies, then use **Continue your investigation** as the starting point for your own work.
+
+In **Configure AI**, choose the ChatGPT subscription and an available Sol model. Apply the choice to this notebook. Choose the **Learning** response style and keep answers so you can point to the exchange that informed a calculation.
 
 The demonstration uses a ten-line limit on example code in a tutor reply. Open **Configure AI → Defaults → Edit style instructions → Learning** to see the setting for your JupyterLab account. The instructor's [saved style instructions](learning-style-10-lines.txt) give the exact wording. Students can edit this user setting. The limits on what the tutor writes leave room for you to choose the next step.
 
