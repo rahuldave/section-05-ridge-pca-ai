@@ -27,6 +27,8 @@ T1's native Learning-mode exploration has sixteen prompt and reply pairs. It rep
 
 T2's full student notebook reproduces the ridge and PCR tuning curves and all fifteen held-out fold errors. Its starter keeps two exchanges about PC loadings and their contribution to the fitted predictions. The TA comparison explains why the fraction of predictor variance on a direction can differ from its share of fitted outcome variation.
 
+T3 counts how often S1 and S2 are kept together or separately. Its comparison checks the original 200 matched draws and a 3,000-draw extension. The student starter leaves the resampling loop to the students.
+
 ## Shared design and software
 
 `data/study-design.json` is the authority for feature order, patient membership, fold positions, and random seeds.

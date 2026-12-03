@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "topic": "T3",
+  "core_sha256": "5b6e89de6df57a18a2dbf1eee5e06355b04a4d868a2ffa84f96a3256b94a1c7c",
+  "reference_source_sha256": "59faf50b56f4a3eb87dc2cdbc1e8ae291c251d6448863d58408c7958d4cb843c",
+  "reference_output_sha256": "e5c66c1603ed217bd2959a12af28c4845863a2ae25001482a71ed46dc179b682",
+  "source_run_sha256": "207d23904673ae4d382dfeb18dcbb94e7133933d302b78b15ede6c3d9f16719f",
+  "backend": "openai_codex_subscription",
+  "model": "gpt-6-sol",
+  "style": "learning",
+  "ui_reply_count": 7,
+  "opening_pairs": 2,
+  "max_fenced_hint_lines": 0,
+  "notebook": "section05_t3_selection_source_ai_01.ipynb",
+  "starter": "section05_t3_selection_source_starter_01.ipynb",
+  "files_sha256": {
+    "notebooks/section05_t3_selection_source_ai_01.ipynb": "207d23904673ae4d382dfeb18dcbb94e7133933d302b78b15ede6c3d9f16719f",
+    "outputs/section05_t3_selection_source_ai_01.ipynb": "7720b535ee7c6a52add9a8a2f45487caed3ab051645baaf8fd829779286675a9",
+    "notebooks/section05_t3_selection_source_starter_01.ipynb": "ae3b221553a36932b739d975d396c46a7287a1a86cca2b61e3e55c070353d8f0",
+    "outputs/section05_t3_selection_source_starter_01.ipynb": "8e7c56b9d4cb284da1c47fc3a100f9e733234b94c5507892057509e1af924d9a",
+    "sol/t3-source-dialogue-01.json": "bb76fc5e098c8cb281831454a35de056fa621ead8b3c091d1b8a931df529ef33",
+    "validation/t3-source-comparison-01.md": "1d630cde0d9cb489dacbb9e7b7df66b0934515e012ecaa1133e38763c4e4df09"
+  }
+}

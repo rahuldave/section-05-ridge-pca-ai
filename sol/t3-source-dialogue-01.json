@@ -1,0 +1,57 @@
+{
+  "topic": "T3",
+  "backend": "openai_codex_subscription",
+  "model": "gpt-6-sol",
+  "style": "learning",
+  "dialogue": [
+    {
+      "question_cell": "09989016-eb78-406b-9955-1cf485173791",
+      "question": "The core gives S1 a negative OLS slope even though its marginal association is positive. How could I tell whether S1 and S2 trade off across patient resamples?",
+      "reply_cell": "c0e9e4c2-4ac2-4ca8-99ff-acde293ad332",
+      "reply": "Try drawing bootstrap samples from the **development patients**, then refitting lasso on each sample. For every refit, record whether `s1` and `s2` have nonzero coefficients. How often do you see **s1 only**, **s2 only**, **both**, or **neither**? Frequent switches between the first two would be evidence of a trade-off.\n\nWhat would you need to refit *inside each resample* so the selection counts reflect the full fitting procedure, rather than a model with preprocessing fixed from the original patients? Keep the 111 reserved patients out of this check.",
+      "fenced_hint_lines": 0
+    },
+    {
+      "question_cell": "ebfa33d1-f148-4211-ac5a-40973f95fb9d",
+      "question": "For my OLS check, I want the bootstrap slopes in the same units as the core's point estimates. After refitting the scaler in each resample, how do I get back to coefficients per development SD?",
+      "reply_cell": "6d44f6e4-eac7-4ebf-af11-667d0e163937",
+      "reply": "Refit the scaler and OLS together in each bootstrap sample. The resulting coefficient is **per bootstrap SD**, so convert it to the core’s units by multiplying by $\\text{development SD}/\\text{bootstrap SD}$ for that predictor. The fitted scalers’ `scale_` arrays provide both SDs; keep the feature order aligned.\n\nOnce you have paired `s1` and `s2` slopes across resamples, what would a scatterplot—or their correlation—look like if the two slopes trade off? Keep this OLS slope check separate from lasso’s four *selection* outcomes.",
+      "fenced_hint_lines": 0
+    },
+    {
+      "question_cell": "8ea33f55-3a33-4f92-bf29-b7a305970dbc",
+      "question": "I want to choose one lasso penalty by mean squared error on the saved folds. Where does the search go relative to StandardScaler so a validation patient's measurements never influence the scaling?",
+      "reply_cell": "344f82be-0181-48da-9bd2-b8bdf26ed39f",
+      "reply": "Put `StandardScaler` **inside** the pipeline, then give that whole pipeline to `GridSearchCV`. On each saved fold, the search will fit the scaler only on that fold’s training patients before scoring its validation patients. Search `model__alpha` with `scoring=\"neg_mean_squared_error\"`, using `CV_SPLITS` and only `X_dev, y_dev`; leave the 111 reserved patients untouched.\n\nYour OLS bootstrap refit the scaler for each draw. What would go wrong if you scaled all 331 development patients *before* searching over lasso penalties?",
+      "fenced_hint_lines": 0
+    },
+    {
+      "question_cell": "6308681e-9954-4c5b-8154-9e60cdd7cd08",
+      "question": "Can I use lasso_path on the full development data to see when S1 and S2 drop out? What do I pass for X and y so that its coefficients match my pipeline at the chosen alpha?",
+      "reply_cell": "342410d0-7a5e-4df7-a1d4-ad430d293a15",
+      "reply": "Yes—use `lasso_path` on **development data only** to inspect how S1 and S2 change with $\\alpha$. Pass it `X_dev` transformed by the scaler fitted in `lasso_search.best_estimator_`, with columns in `FULL` order. Center `y_dev` by subtracting its mean; `lasso_path` does not fit an intercept. Include `lasso_alpha` explicitly in the path’s `alphas`, and use the same `tol` and `max_iter` as your `Lasso` fit when checking the coefficients.\n\nAt the chosen $\\alpha$, do the path’s S1 and S2 coefficients match `lasso_slopes`? As you move toward stronger penalties, which reaches zero first? This path describes the full development sample—not selection stability across resamples.",
+      "fenced_hint_lines": 0
+    },
+    {
+      "question_cell": "163be572-15e2-44e9-a3a0-71374f8223dd",
+      "question": "At a fixed l1_ratio of 0.5, what part of elastic net's objective could encourage two correlated serum measurements to stay together? Does that guarantee S2 survives?",
+      "reply_cell": "0b18a5e8-963c-4e65-8118-920d08584ce0",
+      "reply": "The **squared ($L_2$) penalty** discourages putting a large coefficient on just one of two highly correlated predictors, so it can favor sharing weight between S1 and S2. But the **$L_1$ penalty** still allows exact zeros: S2 is not guaranteed to survive.\n\nAt `l1_ratio=0.5`, what would you compare after choosing elastic net’s *own* $\\alpha$ on the saved folds: the S1/S2 coefficients, or how often each is selected across matched patient resamples? What would each comparison tell you? ",
+      "fenced_hint_lines": 0
+    },
+    {
+      "question_cell": "433e74c5-902a-4d77-8791-462343b5bf00",
+      "question": "I want to count S1 only, S2 only, both and neither across the same patient draws. How do I define a selected coefficient and keep these percentages conditional on my chosen penalties?",
+      "reply_cell": "234b054b-78c8-45d7-928e-da3124076e40",
+      "reply": "Use the same `draws` for both models. For each draw, refit the **scaler and model** on those development patients, holding lasso at `lasso_alpha` and elastic net at `net_alpha`. Define “selected” as an absolute fitted coefficient above a small, stated numerical cutoff (for example, $10^{-6}$); changing coefficient units does not change whether it is zero.\n\nFor each model, classify every draw into exactly one outcome—S1 only, S2 only, both, or neither—and divide each count by the number of draws. These are selection frequencies **conditional on the penalties chosen from the original development sample**, not frequencies for a procedure that re-tunes $\\alpha$ in every resample.\n\nWhich outcome would you expect elastic net’s $L_2$ component to make more common than lasso—and would that alone establish better held-out prediction? ",
+      "fenced_hint_lines": 0
+    },
+    {
+      "question_cell": "1ffbe5b4-09c3-4d1e-9e45-89c2b1cf1824",
+      "question": "How do I compare validation errors fairly when both penalties were chosen using these development patients? I want to use the five saved folds, with OLS on the same held-out patients.",
+      "reply_cell": "df0b124c-f855-44fe-8ed2-73824b89a01a",
+      "reply": "Use the five saved folds as **outer** validation folds, so OLS, lasso, and elastic net predict the same held-out patients. Within each outer training set, fit OLS and separately choose each penalty by **inner** cross-validation of the entire scaler-plus-model pipeline. Then score all three on that outer validation fold. Don’t carry over `lasso_alpha` or `net_alpha`: those were chosen using patients who would now be in outer validation folds. Keep the reserved 111 patients out of this comparison.\n\nHow will you define inner folds using *only* each outer training set? And when you compare paired fold RMSEs, what result would support the claim that elastic net’s greater selection stability also improves prediction?",
+      "fenced_hint_lines": 0
+    }
+  ]
+}

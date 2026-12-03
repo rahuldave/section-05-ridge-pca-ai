@@ -51,7 +51,8 @@
       "synthesis_receipt": "validation/t3-synthesis-03.json",
       "corrected_reference": "notebooks/section05_t3_selection_reference_02.ipynb",
       "comparison": "validation/t3-comparison-02.json",
-      "dialogue_catalog": "prompts/t3-dialogue-02.json"
+      "dialogue_catalog": "prompts/t3-dialogue-02.json",
+      "source_rehearsal": "validation/t3-source-ai-01.json"
     },
     {
       "id": "T4",

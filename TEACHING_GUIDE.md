@@ -30,6 +30,10 @@ At that point the student has a choice. They could ask how much independent chol
 
 Ask students to keep useful early attempts. A student who has fitted an auxiliary regression twice has a reason to write a function. Have them show that the function reproduces their first calculation. A student who already understands the statistics may ask the tutor mainly for implementation help and write the explanations themselves.
 
+In the [completed T1 rehearsal](https://rahuldave.com/section-05-ridge-pca-ai/topics/t1/student-ai.html), look for the point where the learner extends a bootstrap from 1,000 patient draws to 3,000. An interval endpoint moves by about two progression points. The [corrected T1 reference](https://rahuldave.com/section-05-ridge-pca-ai/topics/t1/corrected-reference.html) keeps that check so a TA can discuss how many decimal places to report.
+
+The [completed T2 rehearsal](https://rahuldave.com/section-05-ridge-pca-ai/topics/t2/student-ai.html) shows another kind of student judgment. The tutor suggested root mean squared error for tuning. The learner checked the course recipe, kept its mean fold R² tuning rule, and used held-out prediction errors to compare the three fitted procedures.
+
 The [earlier feature-expansion rehearsal](https://rahuldave.com/section-05-ridge-pca-ai/topics/t4/walkthrough.html) keeps the full dialogue. The TA can use five minutes to show how one result led the learner to the next question. The [earlier interval rehearsal](https://rahuldave.com/section-05-ridge-pca-ai/topics/t6/walkthrough.html) shows the tutor helping with code while the learner interprets the intervals.
 
 ## Compare a rehearsal with the worked excursion
