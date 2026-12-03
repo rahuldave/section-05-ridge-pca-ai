@@ -78,7 +78,7 @@ def topic_page(
     reference_source = Path(topic.get("corrected_reference", topic["reference"]))
     reference_run = ROOT / "outputs" / reference_source.name
     if complete:
-        receipt = json.loads((ROOT / topic["comparison"]).read_text())
+        receipt = json.loads((ROOT / topic.get("synthesis_receipt", topic["comparison"])).read_text())
         assert receipt["status"] == "PASS"
         files = receipt["files_sha256"]
         assert str(reference_run.relative_to(ROOT)) in files
@@ -104,6 +104,9 @@ def topic_page(
         assert cell_sources(dialogue.cells[:len(source_core)]) == source_core, dialogue_run
         dialogue.cells = dialogue.cells[len(source_core):]
         assert label_dialogue(dialogue.cells) == receipt["ui_reply_count"]
+        if "synthesis_receipt" in topic:
+            notes = [c for c in dialogue.cells if c.metadata.get("section05", {}).get("learner_synthesis")]
+            assert len(notes) == receipt["added_markdown_cells"]
         ai_revision = dialogue_source.stem.rsplit("_", 1)[1]
         write_page(dialogue, base / "walkthrough.ipynb", f"{title} · Student AI walkthrough")
         links.append(f"  - [Student AI walkthrough · revision {ai_revision}]({route}/walkthrough.ipynb)")
@@ -155,7 +158,7 @@ def verify_rendered(topics: list[dict]) -> None:
         assert len(re.findall(image_pattern, reference)) == topic["expected_figures"] - 2
         if topic["dialogue_status"] != "complete":
             continue
-        receipt = json.loads((ROOT / topic["comparison"]).read_text())
+        receipt = json.loads((ROOT / topic.get("synthesis_receipt", topic["comparison"])).read_text())
         assert f'href="{relative}/walkthrough.html"' in index
         walkthrough = (base / "walkthrough.html").read_text()
         assert len(re.findall(image_pattern, walkthrough)) == topic["expected_figures"] - 2

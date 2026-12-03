@@ -8,11 +8,12 @@
       "reference": "notebooks/section05_t1_conditioning_reference_01.ipynb",
       "core_cells": 20,
       "expected_figures": 5,
-      "ai": "notebooks/section05_t1_conditioning_ai_02.ipynb",
+      "ai": "notebooks/section05_t1_conditioning_ai_03.ipynb",
       "student": "notebooks/section05_t1_conditioning_student_02.ipynb",
       "dialogue_status": "complete",
       "corrected_reference": "notebooks/section05_t1_conditioning_reference_02.ipynb",
-      "comparison": "validation/t1-comparison-02.json"
+      "comparison": "validation/t1-comparison-02.json",
+      "synthesis_receipt": "validation/t1-synthesis-03.json"
     },
     {
       "id": "T2",
@@ -21,12 +22,13 @@
       "reference": "notebooks/section05_t2_directions_reference_01.ipynb",
       "core_cells": 20,
       "expected_figures": 5,
-      "ai": "notebooks/section05_t2_directions_ai_02.ipynb",
+      "ai": "notebooks/section05_t2_directions_ai_03.ipynb",
       "student": "notebooks/section05_t2_directions_student_02.ipynb",
       "dialogue_status": "complete",
       "corrected_reference": "notebooks/section05_t2_directions_reference_02.ipynb",
       "comparison": "validation/t2-comparison-02.json",
-      "dialogue_catalog": "prompts/t2-dialogue-02.json"
+      "dialogue_catalog": "prompts/t2-dialogue-02.json",
+      "synthesis_receipt": "validation/t2-synthesis-03.json"
     },
     {
       "id": "T3",
@@ -35,9 +37,13 @@
       "reference": "notebooks/section05_t3_selection_reference_01.ipynb",
       "core_cells": 20,
       "expected_figures": 5,
-      "ai": "notebooks/section05_t3_selection_ai_02.ipynb",
+      "ai": "notebooks/section05_t3_selection_ai_03.ipynb",
       "student": "notebooks/section05_t3_selection_student_02.ipynb",
-      "dialogue_status": "not_started"
+      "dialogue_status": "complete",
+      "synthesis_receipt": "validation/t3-synthesis-03.json",
+      "corrected_reference": "notebooks/section05_t3_selection_reference_02.ipynb",
+      "comparison": "validation/t3-comparison-02.json",
+      "dialogue_catalog": "prompts/t3-dialogue-02.json"
     },
     {
       "id": "T4",
@@ -46,13 +52,14 @@
       "reference": "notebooks/section05_t4_expansion_reference_01.ipynb",
       "core_cells": 20,
       "expected_figures": 5,
-      "ai": "notebooks/section05_t4_expansion_ai_02.ipynb",
+      "ai": "notebooks/section05_t4_expansion_ai_03.ipynb",
       "student": "notebooks/section05_t4_expansion_student_02.ipynb",
       "dialogue_status": "complete",
       "teaching_role": "TA full-prompt example",
       "corrected_reference": "notebooks/section05_t4_expansion_reference_02.ipynb",
       "comparison": "validation/t4-comparison-02.json",
-      "dialogue_catalog": "prompts/t4-dialogue-02.json"
+      "dialogue_catalog": "prompts/t4-dialogue-02.json",
+      "synthesis_receipt": "validation/t4-synthesis-03.json"
     },
     {
       "id": "T5",

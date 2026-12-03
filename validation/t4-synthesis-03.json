@@ -1,0 +1,51 @@
+{
+  "status": "PASS",
+  "comparison_receipt": "validation/t4-comparison-02.json",
+  "source_rehearsal": "notebooks/section05_t4_expansion_ai_02.ipynb",
+  "synthesis_source": "notebooks/section05_t4_expansion_ai_03.ipynb",
+  "synthesis_cells": [
+    {
+      "id": "learner-synthesis-01",
+      "after_cell_id": "584d2a9a-804f-4e6b-afcb-8790e7276349"
+    },
+    {
+      "id": "learner-synthesis-02",
+      "after_cell_id": "be777c96-ae41-4346-a79b-231a6416eeb4"
+    },
+    {
+      "id": "learner-synthesis-03",
+      "after_cell_id": "f6386ee8-2a74-424f-9564-c810def685ed"
+    },
+    {
+      "id": "learner-synthesis-04",
+      "after_cell_id": "80a2b13c-5ffb-47ff-8bc2-49ede98d622e"
+    },
+    {
+      "id": "learner-synthesis-05",
+      "after_cell_id": "fbb9622a-17a8-4931-8b57-f8d2b415a90e"
+    }
+  ],
+  "added_markdown_cells": 5,
+  "added_code_cells": 0,
+  "all_existing_cells_and_outputs_exact": true,
+  "ui_reply_count": 20,
+  "synthesis_written_after_live_rehearsal": true,
+  "files_sha256": {
+    "notebooks/section05_common_core_03.ipynb": "e5330f5b3e998f700c9293fcf7a4ec17a43a7bbe56c6242251aaea74ba005e24",
+    "uv.lock": "f920047d2ba63fd2d09953e9a4a346a6d1bd055d040f91c3aa6bc90a818ca38b",
+    "prompts/learning-style-10-lines.txt": "87b88541f99c74a8de97bcf666675957e00320d2b20d7bd29ce0229bd56a5e43",
+    "notebooks/section05_t4_expansion_reference_01.ipynb": "dffeb4295b39cfbaa186985ed0d75d82458ae1f1ef9791ccfa6f69645594c9cf",
+    "outputs/section05_t4_expansion_reference_01.ipynb": "413dedd95bf626d091d73552f5fdd82252df918ed8c4eb017a541cc06633a4ef",
+    "outputs/section05_t4_expansion_reference_01.html": "6c50c97d013542652d8e063bc3b828402f53a9c483a2fd33040cbb5f877c1a5e",
+    "notebooks/section05_t4_expansion_reference_02.ipynb": "ea56e9ae1687d74d77e068d6f74d5c6bef3438e60e534c68a0b62d333953c13a",
+    "outputs/section05_t4_expansion_reference_02.ipynb": "98a586d883de9140a1419c7b8264f377eb12ce1db9f46ec6587666ba634589be",
+    "outputs/section05_t4_expansion_reference_02.html": "d4a93b886523f330864c9ad9e6c9e82e713acc3cdbc5917bc1d0f33fdcb8d86a",
+    "notebooks/section05_t4_expansion_ai_02.ipynb": "efdd6e38fbc07950dd8d4f8626769250afbb838370964157105dba39b1b71a38",
+    "outputs/section05_t4_expansion_ai_02.ipynb": "d1ac42363292531f0d7df4cfc06491208ad48228f224fed5521bd13dc131e4bb",
+    "outputs/section05_t4_expansion_ai_02.html": "782b9902549fe5968d2a10ada52bbdf4ca4cbab0f79cbf0143254afdae429bf7",
+    "validation/t4-comparison-02.json": "9417186168a8af9ada7c885a3ab4f5f3c045be3f8a7e3be8e4aec3fbd975be2e",
+    "notebooks/section05_t4_expansion_ai_03.ipynb": "5a649278d4b59ee25205359c22414f9d6b96756471ac21b0e28815577814f21a",
+    "outputs/section05_t4_expansion_ai_03.ipynb": "dbfd087f67acd64f7a5fa0bc9ff9bb2430c24bd362fece2a43e90a1e54d73b9d",
+    "outputs/section05_t4_expansion_ai_03.html": "d01c480ca238d02eb710ca1df55c13a8d1a9df8deeb39db3324a3eda02024e30"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "status": "PASS",
+  "comparison_receipt": "validation/t1-comparison-02.json",
+  "source_rehearsal": "notebooks/section05_t1_conditioning_ai_02.ipynb",
+  "synthesis_source": "notebooks/section05_t1_conditioning_ai_03.ipynb",
+  "synthesis_cells": [
+    {
+      "id": "learner-synthesis-01",
+      "after_cell_id": "e6244d5f-451c-45d3-8e4e-1ebe8dfe8993"
+    },
+    {
+      "id": "learner-synthesis-02",
+      "after_cell_id": "d746b9c2-12f9-4286-8529-040ebdcecced"
+    },
+    {
+      "id": "learner-synthesis-03",
+      "after_cell_id": "6d1a32ce-7ee6-4bca-902f-26457323211c"
+    },
+    {
+      "id": "learner-synthesis-04",
+      "after_cell_id": "48af3bdb-59ed-40da-a8a2-c528582d9de2"
+    },
+    {
+      "id": "learner-synthesis-05",
+      "after_cell_id": "55cbb74f-d4e4-4ff6-b634-e9d4add76dd3"
+    }
+  ],
+  "added_markdown_cells": 5,
+  "added_code_cells": 0,
+  "all_existing_cells_and_outputs_exact": true,
+  "ui_reply_count": 17,
+  "synthesis_written_after_live_rehearsal": true,
+  "files_sha256": {
+    "notebooks/section05_common_core_03.ipynb": "e5330f5b3e998f700c9293fcf7a4ec17a43a7bbe56c6242251aaea74ba005e24",
+    "uv.lock": "f920047d2ba63fd2d09953e9a4a346a6d1bd055d040f91c3aa6bc90a818ca38b",
+    "notebooks/section05_t1_conditioning_reference_01.ipynb": "a98bf434877ef59617e22700f079d0907964472266fc8a023a7bd14ba3f2bd29",
+    "outputs/section05_t1_conditioning_reference_01.ipynb": "c5c7b0657e6e3bba4c6158cc169da693da0cdd4527ca86733cbbbe22a01590dc",
+    "outputs/section05_t1_conditioning_reference_01.html": "1ec9dc1a9c0baaad558f0f634d014de088564ba67e830ed699f31f7b56a71759",
+    "notebooks/section05_t1_conditioning_reference_02.ipynb": "5650b39990e801f3a3d971ffe44aa425645df789b0550b0ed5e60896f3dbeccd",
+    "outputs/section05_t1_conditioning_reference_02.ipynb": "058a4d130146ab568ffa8f10e6f87d81eb1a97175fcf6b2cff7f4e9cc4e6b068",
+    "outputs/section05_t1_conditioning_reference_02.html": "b6d6fabe3f4291b7ab8c1e6f297b372bc9f166602d9c345c52a11f45f8c56746",
+    "notebooks/section05_t1_conditioning_ai_02.ipynb": "ca12cd435341e894f2551dd6ca2db90a2a90d75b04c6f0378c9cefa7a2190e98",
+    "outputs/section05_t1_conditioning_ai_02.ipynb": "5e9d3509f388d25ec8a783abbe96b73ba87f1566ff0adcc42c5888ab23666c15",
+    "outputs/section05_t1_conditioning_ai_02.html": "4a67abce9ef5fe1625b07ae001b51dbc46f12d023aba83e07bdc02fe409dcd7d",
+    "validation/t1-comparison-02.json": "1b5b2119e04d6d838da573fd767140baf4e9e5bad51770779df80a0ff7640dda",
+    "notebooks/section05_t1_conditioning_ai_03.ipynb": "0b1bba89ce56fcbf2d0d121bbc6515021bdacccb56ae4abb0ac5cda232d1a04e",
+    "outputs/section05_t1_conditioning_ai_03.ipynb": "9a5122112752c49518b348ec97f6c9641a985e399ed8552ca34036d426538348",
+    "outputs/section05_t1_conditioning_ai_03.html": "ae281b8870528cf085ad004dc3fefc85e14bfcff3a3183bd4ca0bb3f4a96ecec"
+  }
+}

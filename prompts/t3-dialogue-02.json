@@ -1,0 +1,247 @@
+{
+  "notebook": "notebooks/section05_t3_selection_ai_02.ipynb",
+  "backend": "openai_codex_subscription",
+  "model": "gpt-6-sol",
+  "response_style": "learning",
+  "hint_ceiling_lines": 10,
+  "exchanges": [
+    {
+      "question_id": "b3c6b9fc-bab5-4ed4-aa04-5d97b39ef71d",
+      "question": "If lasso sets S1 to zero but keeps the correlated S2 predictor, does that mean S1 has no useful information?",
+      "answer_id": "70cb95aa-0225-4ecf-9159-c4adf43656a3",
+      "answer": "Not necessarily. A lasso zero means S1 was not selected **in that fitted model at that penalty**; S2 may carry much of the same predictive information.\n\nWhat happens to S1’s selection if you refit on resampled development patients? And does leaving out S1 change validation predictions when S2 remains? Those checks help separate a stable lack of *additional* predictive value from an arbitrary choice between correlated predictors.",
+      "learner_follow_through": []
+    },
+    {
+      "question_id": "11f5f9ad-4c96-46e2-ba27-f6f4fa49b733",
+      "question": "Before resampling, how do I fit lasso at alpha=1 with the core's scaling pipeline?",
+      "answer_id": "5727996c-4668-4ecf-82d3-52ab3526fca9",
+      "answer": "Use `Lasso(alpha=1)` as the estimator passed to the core’s `make_regression`, then call `.fit(X_dev, y_dev)` on the resulting pipeline. This fits the scaler on development patients only.\n\nWhich pipeline step would you inspect to see whether S1’s fitted coefficient is zero? (`FEATURES` gives the coefficient order.)",
+      "learner_follow_through": [
+        {
+          "id": "b78fd00a-117a-48bf-8de3-398c28dc780b",
+          "cell_type": "code",
+          "source": "from sklearn.linear_model import Lasso\nlasso_one = make_regression(Lasso(alpha=1, max_iter=100_000)).fit(X_dev, y_dev)\nlasso_one_coefficients = pd.Series(lasso_one.named_steps[\"model\"].coef_, index=FEATURES)\ndisplay(lasso_one_coefficients.round(4))\nprint(\"Selected coefficients:\", (lasso_one_coefficients != 0).sum())\nprint(\"S1/S2 correlation:\", X_dev[[\"s1\", \"s2\"]].corr().iloc[0, 1])"
+        }
+      ]
+    },
+    {
+      "question_id": "5d9aa022-c651-4bbc-9ac2-d3aebfc59649",
+      "question": "The actual alpha=1 fit keeps S1 and zeros S2; their correlation is 0.902. How should I choose alpha before studying selection stability?",
+      "answer_id": "24dc9910-888a-429e-b31a-f263fe3c045d",
+      "answer": "Good catch: at $\\alpha=1$, **S1 is retained and S2 is zero**, not the reverse. Their correlation of 0.902 makes that choice worth checking for stability.\n\nHow would you use the saved development folds to compare candidate alpha values while refitting the **whole scaling-and-lasso pipeline** in each fold? After choosing alpha without touching the test set, would your stability question be about selection at that *fixed* alpha, or about a procedure that *reselects* alpha for every resample? Those answer different questions.",
+      "learner_follow_through": []
+    },
+    {
+      "question_id": "ae009f03-8937-44e1-bf72-b069cb5fa70f",
+      "question": "I want stability conditional on one fixed alpha. How do I search np.logspace(-2, 1, 13) using the whole pipeline and our saved development folds?",
+      "answer_id": "62b7b111-efa2-48c1-8e70-567f8cc9fed0",
+      "answer": "Use `GridSearchCV` on the **whole pipeline**, not on a separately scaled matrix. Give it `cv=CV_SPLITS`, `scoring=\"neg_root_mean_squared_error\"`, and an alpha grid keyed by the pipeline step: `{\"model__alpha\": np.logspace(-2, 1, 13)}`. Start with `make_regression(Lasso(max_iter=100_000))` and fit the search on `X_dev, y_dev` only.\n\nAfter fitting, which attributes would you check for the chosen alpha and its validation score? Remember that the reported score is *negative* RMSE, so higher is better.",
+      "learner_follow_through": [
+        {
+          "id": "e67d3b0c-0646-4118-bb7f-461dc32269b6",
+          "cell_type": "code",
+          "source": "from sklearn.model_selection import GridSearchCV\nlasso_alphas = np.logspace(-2, 1, 13)\nlasso_search = GridSearchCV(make_regression(Lasso(max_iter=100_000)),\n    {\"model__alpha\": lasso_alphas}, cv=CV_SPLITS, scoring=\"neg_root_mean_squared_error\")\nlasso_search.fit(X_dev, y_dev)\nchosen_lasso_alpha = lasso_search.best_params_[\"model__alpha\"]\nfinal_lasso = lasso_search.best_estimator_\nprint(\"Selected alpha:\", chosen_lasso_alpha)\nprint(\"Selection CV RMSE:\", -lasso_search.best_score_)\ndisplay(pd.Series(final_lasso.named_steps[\"model\"].coef_, index=FEATURES).round(4))"
+        }
+      ]
+    },
+    {
+      "question_id": "c80ae93b-e954-474f-900f-877344fe3253",
+      "question": "The selected alpha is 0.0562 and all ten coefficients survive. Can a bootstrap still tell me anything useful about selection stability?",
+      "answer_id": "d0a8b35a-7ca9-4e53-8011-0018f5f55149",
+      "answer": "Yes. All ten surviving in the full development fit does not guarantee they survive every resample. At the **fixed** $\\alpha=0.0562$, resampling development patients and refitting the whole scaling-and-lasso pipeline can show how often S1 or S2 becomes zero, and how much their coefficients vary. It would not measure stability of the *alpha-selection procedure*.\n\nWhat would the S1/S2 selection frequencies tell you if both remain nonzero almost every time? Would that answer the separate question of whether lasso switches between them at a stronger penalty, such as $\\alpha=1$? Remember that neither a zero nor a nonzero coefficient proves whether S1 contains unique information.",
+      "learner_follow_through": []
+    },
+    {
+      "question_id": "70d109c6-0935-472d-82c1-411347f56e24",
+      "question": "How do I draw one patient bootstrap using the saved bootstrap seed and refit the lasso at its selected fixed alpha?",
+      "answer_id": "8dbc88f5-f038-42a7-a785-644fd3a6ebbb",
+      "answer": "First inspect `SEEDS` to find the saved bootstrap seed—I can’t see its key here. Once you’ve assigned that value to `bootstrap_seed`, one resample-and-refit looks like this:\n\n```python\nrng = np.random.default_rng(bootstrap_seed)\npositions = rng.integers(0, len(X_dev), size=len(X_dev))\nbootstrap_fit = make_regression(\n    Lasso(alpha=chosen_lasso_alpha, max_iter=100_000)\n).fit(X_dev.iloc[positions], y_dev.iloc[positions])\n```\n\nWhy use the **same `positions`** for `X_dev` and `y_dev`, and why create a new pipeline rather than reuse `final_lasso`?",
+      "learner_follow_through": [
+        {
+          "id": "1a618379-f963-4f17-a787-88a865282f79",
+          "cell_type": "code",
+          "source": "print(SEEDS)\nbootstrap_seed = SEEDS[\"bootstrap\"]\nrng = np.random.default_rng(bootstrap_seed)\npositions = rng.integers(0, len(X_dev), size=len(X_dev))\nbootstrap_fit = make_regression(Lasso(alpha=chosen_lasso_alpha, max_iter=100_000)).fit(\n    X_dev.iloc[positions], y_dev.iloc[positions])\nprint(\"Unique resampled patients:\", len(np.unique(positions)))\ndisplay(pd.DataFrame({\"Full development\": final_lasso.named_steps[\"model\"].coef_,\n    \"One bootstrap\": bootstrap_fit.named_steps[\"model\"].coef_}, index=FEATURES).round(4))\nprint(\"S1 scales, full and bootstrap:\", final_lasso.named_steps[\"scale\"].scale_[4], bootstrap_fit.named_steps[\"scale\"].scale_[4])"
+        }
+      ]
+    },
+    {
+      "question_id": "b48a00bc-b7a1-4976-be45-dd1e66c1f186",
+      "question": "The bootstrap changed S1's scaler from 35.84 to 35.26. How can I compare coefficient sizes across resamples in one fixed set of units?",
+      "answer_id": "7ce46b7b-3c7d-483b-8a24-9181b328448f",
+      "answer": "Good observation: each pipeline’s coefficient is per **that resample’s** standard deviation, so the units shift slightly. For S1, what do you get if you divide each fitted coefficient by its own scaler’s `scale_` for S1? That puts both slopes in **outcome points per one raw S1 unit**.\n\nIf you’d rather report effects per *one fixed development-set SD*, what constant could you multiply those raw-unit slopes by? Keep that reference SD fixed across every bootstrap fit.",
+      "learner_follow_through": [
+        {
+          "id": "3656290e-e09f-434b-9f00-e6e9953be58e",
+          "cell_type": "code",
+          "source": "reference_scales = final_lasso.named_steps[\"scale\"].scale_.copy()\ndef coefficients_in_fixed_sd(fitted: Pipeline) -> pd.Series:\n    \"\"\"Express slopes per one original development SD, after fitting with resampled scaling.\"\"\"\n    raw_slopes = fitted.named_steps[\"model\"].coef_ / fitted.named_steps[\"scale\"].scale_\n    return pd.Series(raw_slopes * reference_scales, index=FEATURES)\n\ndisplay(pd.DataFrame({\"Full development\": coefficients_in_fixed_sd(final_lasso),\n    \"One bootstrap\": coefficients_in_fixed_sd(bootstrap_fit)}).loc[[\"s1\", \"s2\"]].round(4))"
+        }
+      ]
+    },
+    {
+      "question_id": "40b28484-46ec-4f6a-adb9-0ec407b664bd",
+      "question": "How can I repeat this for 200 matched patient resamples while keeping the selected alpha fixed? I want to save the coefficient vectors, not overwrite earlier fits.",
+      "answer_id": "5ce98cf4-6986-4d4e-959e-6f7ab423557e",
+      "answer": "You already have the two pieces for one resample: matched `positions` for `X_dev` and `y_dev`, and `coefficients_in_fixed_sd(bootstrap_fit)` for a comparable coefficient vector.\n\nFor 200 draws, could you create an empty list, then **append** each newly fitted vector rather than replacing the previous fit? Keep `chosen_lasso_alpha` unchanged and create a fresh pipeline for each draw. Afterward, how would you turn the list into a DataFrame with `FEATURES` as columns?\n\nFor a reproducible 200-draw run, reinitialize the generator with `SEEDS[\"bootstrap\"]` first; the `rng` used for your single draw has already advanced.",
+      "learner_follow_through": [
+        {
+          "id": "de4b2d52-fd3f-495a-ad82-030be9ef88e6",
+          "cell_type": "code",
+          "source": "import warnings\nB = 200\nrng = np.random.default_rng(SEEDS[\"bootstrap\"])\nbootstrap_positions = rng.integers(0, len(X_dev), size=(B, len(X_dev)))\nnp.testing.assert_array_equal(bootstrap_positions[0], positions)\nlasso_bootstrap_vectors, lasso_bootstrap_fits = [], []\nwith warnings.catch_warnings(record=True) as lasso_bootstrap_messages:\n    warnings.simplefilter(\"always\")\n    for sample_positions in bootstrap_positions:\n        fitted = make_regression(Lasso(alpha=chosen_lasso_alpha, max_iter=100_000)).fit(\n            X_dev.iloc[sample_positions], y_dev.iloc[sample_positions])\n        lasso_bootstrap_vectors.append(coefficients_in_fixed_sd(fitted))\n        lasso_bootstrap_fits.append(fitted)\nlasso_bootstrap = pd.DataFrame(lasso_bootstrap_vectors).reset_index(drop=True)\nselection_threshold = 1e-8\nlasso_selection_frequency = lasso_bootstrap.abs().gt(selection_threshold).mean()\nprint(\"Bootstrap warnings:\", len(lasso_bootstrap_messages))\ndisplay(lasso_selection_frequency.rename(\"Lasso selection frequency\").to_frame())\ndisplay(lasso_bootstrap[[\"s1\", \"s2\"]].describe().round(3))"
+        }
+      ]
+    },
+    {
+      "question_id": "eb736cee-04f8-47d2-b2ec-e5d53856e719",
+      "question": "S1 and S2 are selected in 95% and 89% of draws, yet their coefficient SDs are 18.8 and 14.7. Why might elastic net make their allocation less variable?",
+      "answer_id": "bbd2be19-11e3-4f59-a4f4-7020651f60ad",
+      "answer": "Your results separate two ideas: S1 and S2 are **usually selected** at the fixed alpha, but their coefficient sizes vary substantially. Elastic net adds an $L_2$ penalty to lasso’s $L_1$ penalty; for correlated predictors, that can favor sharing predictive weight rather than assigning it unevenly to one of them. It does **not** guarantee more stable coefficients.\n\nHow would you compare lasso and elastic net on the *same 200 resamples*, using a penalty chosen from development data only? Would you compare just selection frequencies, or also the spread of the S1 and S2 coefficients in your fixed SD units?",
+      "learner_follow_through": []
+    },
+    {
+      "question_id": "2e033862-79a1-4aac-a1b3-a4d9afb83dd9",
+      "question": "I will reuse the same resamples and compare coefficient spreads too. How do I adapt the pipeline search to ElasticNet with l1_ratio fixed at 0.5?",
+      "answer_id": "76ab796e-c9a5-4589-af56-1a6f02527249",
+      "answer": "Adapt your lasso search by replacing `Lasso` with `ElasticNet(l1_ratio=0.5, max_iter=100_000)`. Keep `make_regression(...)` around the estimator, search the pipeline parameter `model__alpha` with `cv=CV_SPLITS`, and fit on `X_dev, y_dev` only. Use negative RMSE again, but don’t compare lasso and elastic-net alpha values directly—their penalties differ.\n\nOnce you have the selected elastic-net alpha, which parts of your bootstrap loop need to change to refit it on the **same `bootstrap_positions`** and express its coefficients in your fixed SD units? Leave alpha fixed in each resample so the comparison matches your lasso analysis.",
+      "learner_follow_through": [
+        {
+          "id": "1014c4d8-d122-43db-b699-d73154048539",
+          "cell_type": "code",
+          "source": "from sklearn.linear_model import ElasticNet\nelastic_alphas = lasso_alphas.copy()\nelastic_search = GridSearchCV(make_regression(ElasticNet(l1_ratio=0.5, max_iter=100_000)),\n    {\"model__alpha\": elastic_alphas}, cv=CV_SPLITS, scoring=\"neg_root_mean_squared_error\")\nelastic_search.fit(X_dev, y_dev)\nchosen_elastic_alpha = elastic_search.best_params_[\"model__alpha\"]\nfinal_elastic = elastic_search.best_estimator_\nprint(\"Selected elastic-net alpha:\", chosen_elastic_alpha)\nprint(\"Selection CV RMSE:\", -elastic_search.best_score_)\nprint(\"Grid endpoint selected:\", chosen_elastic_alpha in elastic_alphas[[0, -1]])\ndisplay(pd.DataFrame({\"Lasso\": coefficients_in_fixed_sd(final_lasso),\n    \"Elastic net\": coefficients_in_fixed_sd(final_elastic)}).round(4))"
+        }
+      ]
+    },
+    {
+      "question_id": "1c645e48-f2f8-4762-b1cc-313a3c19bf3d",
+      "question": "Elastic net chose the lowest grid value, 0.01. How should I check whether the grid cut off the best region before freezing alpha?",
+      "answer_id": "446a02c0-efc6-4f52-9b40-47483709c922",
+      "answer": "Because $0.01$ is the **lower grid boundary**, you haven’t checked whether weaker penalties validate better. Extend the elastic-net alpha grid below $0.01$, keeping `l1_ratio=0.5`, the whole pipeline, and the same development folds. Inspect the mean validation RMSE across the expanded grid, including how it changes near the minimum; check for convergence warnings too. Keep the test set untouched.\n\nDoes RMSE continue to fall below $0.01$, or is the minimum effectively flat? That will tell you whether to extend the search again or freeze an alpha for the matched bootstrap comparison.",
+      "learner_follow_through": [
+        {
+          "id": "67059f3c-68cd-44d9-9883-da4adfcad212",
+          "cell_type": "code",
+          "source": "from sklearn.base import clone\ninitial_elastic_search = elastic_search\nelastic_alphas = np.logspace(-4, 1, 21)\nelastic_search = clone(initial_elastic_search).set_params(param_grid={\"model__alpha\": elastic_alphas})\nwith warnings.catch_warnings(record=True) as elastic_search_messages:\n    warnings.simplefilter(\"always\")\n    elastic_search.fit(X_dev, y_dev)\nchosen_elastic_alpha = elastic_search.best_params_[\"model__alpha\"]\nfinal_elastic = elastic_search.best_estimator_\nelastic_grid_scores = pd.DataFrame({\"alpha\": elastic_search.cv_results_[\"param_model__alpha\"],\n    \"Mean validation RMSE\": -elastic_search.cv_results_[\"mean_test_score\"]}).set_index(\"alpha\")\nprint(\"Expanded-grid alpha:\", chosen_elastic_alpha, \"; warnings:\", len(elastic_search_messages))\nprint(\"Grid endpoint selected:\", chosen_elastic_alpha in elastic_alphas[[0, -1]])\ndisplay(elastic_grid_scores.loc[elastic_grid_scores.index <= 0.0317].round(6))"
+        },
+        {
+          "id": "038c7558-430a-446a-a56b-db531259981d",
+          "cell_type": "markdown",
+          "source": "### A flat penalty minimum\n\nThe expanded elastic-net grid has an interior minimum at alpha 0.00316. Its score differs from alpha 0.00562 by only about 0.00001 RMSE. I will freeze the grid minimum for this comparison and report the flatness. This choice does not identify a uniquely correct penalty. The bootstrap will condition on the two selected penalties and the fixed mixing ratio.\n\nI will now refactor the repeated-fit loop so the estimator can change while the patient draws and coefficient units stay the same."
+        },
+        {
+          "id": "0f6df2f1-ae0c-48be-8473-0f3060b97c48",
+          "cell_type": "code",
+          "source": "def matched_bootstrap(estimator: BaseEstimator):\n    \"\"\"Refit a fixed estimator on saved patient draws and retain comparable slopes.\"\"\"\n    vectors, fits = [], []\n    with warnings.catch_warnings(record=True) as messages:\n        warnings.simplefilter(\"always\")\n        for sample_positions in bootstrap_positions:\n            fitted = make_regression(clone(estimator)).fit(X_dev.iloc[sample_positions], y_dev.iloc[sample_positions])\n            vectors.append(coefficients_in_fixed_sd(fitted))\n            fits.append(fitted)\n    return pd.DataFrame(vectors).reset_index(drop=True), fits, list(messages)\n\nelastic_bootstrap, elastic_bootstrap_fits, elastic_bootstrap_messages = matched_bootstrap(\n    ElasticNet(alpha=chosen_elastic_alpha, l1_ratio=0.5, max_iter=100_000))\nselection_frequencies = pd.DataFrame({\"Lasso\": lasso_selection_frequency,\n    \"Elastic net\": elastic_bootstrap.abs().gt(selection_threshold).mean()})\nprint(\"Elastic-net bootstrap warnings:\", len(elastic_bootstrap_messages))\ndisplay(selection_frequencies.round(3))\nprint(\"Mean retained coefficients:\", lasso_bootstrap.abs().gt(selection_threshold).sum(axis=1).mean(),\n      elastic_bootstrap.abs().gt(selection_threshold).sum(axis=1).mean())"
+        },
+        {
+          "id": "6cbc2645-0143-47ce-b77b-df67f1581d9a",
+          "cell_type": "code",
+          "source": "fig, ax = plt.subplots(figsize=(10, 4.5))\nx_positions = np.arange(len(FEATURES))\nax.bar(x_positions - 0.18, selection_frequencies[\"Lasso\"], width=0.36,\n       label=f\"Lasso, alpha={chosen_lasso_alpha:.4g}\", color=\"#326C96\")\nax.bar(x_positions + 0.18, selection_frequencies[\"Elastic net\"], width=0.36,\n       label=f\"Elastic net, alpha={chosen_elastic_alpha:.4g}, ratio=0.5\", color=\"#BA6130\")\nax.set(xticks=x_positions, xticklabels=FEATURES, ylim=(0, 1.08),\n       ylabel=\"Fraction selected in 200 matched draws\", xlabel=\"Predictor\",\n       title=\"Selection frequency conditional on fixed penalties\")\nax.legend(loc=\"lower left\")\nfig.tight_layout()\nplt.show()"
+        },
+        {
+          "id": "e6d12a75-5002-4787-82cc-9ece6e6bbb70",
+          "cell_type": "code",
+          "source": "bootstrap_tables = {\"Lasso\": lasso_bootstrap, \"Elastic net\": elastic_bootstrap}\ncoefficient_spreads = pd.DataFrame({name: {\n    \"S1 coefficient SD\": values.s1.std(), \"S2 coefficient SD\": values.s2.std(),\n    \"S1+S2 coefficient SD\": (values.s1 + values.s2).std(),\n    \"S1/S2 coefficient correlation\": values[[\"s1\", \"s2\"]].corr().iloc[0, 1]}\n    for name, values in bootstrap_tables.items()}).T\ndisplay(coefficient_spreads.round(3))"
+        }
+      ]
+    },
+    {
+      "question_id": "23850409-25fc-408b-90e5-3490e3ebee40",
+      "question": "The lasso S1/S2 coefficient correlation is -0.943, and their sum has SD 6.96. In our fixed-SD units, what change in predictors does that sum describe?",
+      "answer_id": "d5197b09-9df7-4ad9-8204-53098f23adda",
+      "answer": "In your fixed-SD units, the sum is the fitted change in outcome for **simultaneously increasing S1 and S2 by one original development SD each**, while holding the other predictors fixed. It is not the effect of changing S1 alone.\n\nThe strong negative correlation suggests their fitted slopes often offset each other, making that *particular combined change* less variable across resamples. Would the same sum describe increasing S1 by one SD while decreasing S2 by one SD? What coefficient combination would describe that change? ",
+      "learner_follow_through": [
+        {
+          "id": "9aae190e-2931-4003-a373-502bd1063b96",
+          "cell_type": "code",
+          "source": "coefficient_spreads[\"S1-S2 coefficient SD\"] = [\n    (values.s1 - values.s2).std() for values in bootstrap_tables.values()]\ndisplay(coefficient_spreads.round(3))\nx_limits = (min(values.s1.min() for values in bootstrap_tables.values()) - 5,\n            max(values.s1.max() for values in bootstrap_tables.values()) + 5)\ny_limits = (min(values.s2.min() for values in bootstrap_tables.values()) - 5,\n            max(values.s2.max() for values in bootstrap_tables.values()) + 5)\nfig, axes = plt.subplots(1, 2, figsize=(12, 5), sharex=True, sharey=True)\nfor ax, (name, values), color in zip(axes, bootstrap_tables.items(), [\"#326C96\", \"#BA6130\"]):\n    ax.scatter(values.s1, values.s2, s=18, alpha=0.5, color=color)\n    line_x = np.array(x_limits)\n    ax.plot(line_x, (values.s1 + values.s2).mean() - line_x, linestyle=\"--\", color=\"black\", label=\"Mean S1+S2 sum\")\n    ax.axhline(0, color=\"0.7\", linewidth=0.7); ax.axvline(0, color=\"0.7\", linewidth=0.7)\n    ax.set(title=name, xlabel=\"S1 coefficient per original development SD\", xlim=x_limits, ylim=y_limits)\n    ax.set_aspect(\"equal\", adjustable=\"box\"); ax.legend(fontsize=9)\naxes[0].set_ylabel(\"S2 coefficient per original development SD\")\nfig.suptitle(\"Matched resamples: offsetting coefficient allocations\")\nfig.tight_layout()\nplt.show()"
+        }
+      ]
+    },
+    {
+      "question_id": "93a8c9ba-de8a-48a0-973c-1b99626bfa38",
+      "question": "A less variable S1+S2 sum only checks one joint change. How can I inspect prediction stability across these bootstrap fits for the existing development patients?",
+      "answer_id": "2074e292-cf50-432f-8515-b777b9419433",
+      "answer": "Use each saved pipeline in `lasso_bootstrap_fits` and `elastic_bootstrap_fits` to predict the **same ordered `X_dev` rows**. For each patient, calculate the SD of their 200 predictions across fits, then compare the distributions of those patient-level SDs between methods. That checks whether shifting S1/S2 coefficients translates into shifting fitted outcomes for the patients you have.\n\nWhich patients have the largest prediction SDs? These are **descriptive in-sample stability** measures: bootstrap fits often trained on those patients, so they are not held-out prediction-error estimates.",
+      "learner_follow_through": [
+        {
+          "id": "99773e27-87cb-4cba-95c5-939fb17d9faf",
+          "cell_type": "code",
+          "source": "bootstrap_prediction_matrices = {\n    \"Lasso\": np.vstack([fitted.predict(X_dev) for fitted in lasso_bootstrap_fits]),\n    \"Elastic net\": np.vstack([fitted.predict(X_dev) for fitted in elastic_bootstrap_fits])}\nprediction_stability = pd.DataFrame({name: values.std(axis=0, ddof=1)\n    for name, values in bootstrap_prediction_matrices.items()}, index=X_dev.index)\nassert all(values.shape == (B, len(X_dev)) for values in bootstrap_prediction_matrices.values())\ndisplay(prediction_stability.agg([\"median\", \"max\"]).round(3))\nprint(\"90th percentile prediction SD:\")\ndisplay(prediction_stability.quantile(0.9).round(3))"
+        }
+      ]
+    },
+    {
+      "question_id": "17e0dbab-7039-44c5-9b76-a86104d27fab",
+      "question": "Both selected CV scores are about 54.90 RMSE. Can I use those two minima to compare prediction accuracy?",
+      "answer_id": "be041d83-ae14-4e38-ae19-f63ec2f451ee",
+      "answer": "You can say the **best observed validation RMSEs are nearly identical** on the saved folds. But each minimum was also used to choose its penalty, so comparing those minima is not an unbiased comparison of tuned prediction accuracy; the roughly 0.001-point difference is especially weak evidence.\n\nHow would you put each *whole tuning search* inside an outer development-data fold, then compare the two methods on the **same outer held-out patients**? What would you report alongside the average difference to show its variation across folds? Keep the reserved test set for the final check.",
+      "learner_follow_through": []
+    },
+    {
+      "question_id": "b49379b4-ee8e-46f5-89dc-822580e1a5c4",
+      "question": "I want five inner folds with the saved shuffle seed 0, but CV_SPLITS indexes all 331 rows. How do I define valid inner folds on each smaller outer-training set?",
+      "answer_id": "6f1aadfa-54c2-4ed0-bcc5-fdb41b8bcfd8",
+      "answer": "`CV_SPLITS` positions refer to all 331 development rows, so don’t reuse them inside a smaller outer-training set. For each outer fold, give the tuning search a fresh `KFold(n_splits=5, shuffle=True, random_state=0)` and fit it on `X_dev.iloc[outer_train_positions]` and the matching `y_dev` rows. The inner splitter will generate positions relative to that smaller set; the outer validation rows stay out of tuning.\n\nWhen you score the tuned pipeline, which rows should you pass to `.predict()`—the inner validation rows or the **outer** validation rows?",
+      "learner_follow_through": [
+        {
+          "id": "3fa70b56-a778-4b75-b68b-ab26918f14b4",
+          "cell_type": "code",
+          "source": "from sklearn.model_selection import KFold\nprint({key: value for key, value in STUDY[\"cross_validation\"].items() if key != \"folds\"})\ninner_cv = KFold(n_splits=5, shuffle=True, random_state=STUDY[\"cross_validation\"][\"random_state\"])\nnested_lasso_search = clone(lasso_search).set_params(cv=inner_cv)\nnested_elastic_search = clone(elastic_search).set_params(cv=inner_cv)\nouter_train_positions, outer_validation_positions = CV_SPLITS[0]\nfirst_outer_lasso = clone(nested_lasso_search).fit(\n    X_dev.iloc[outer_train_positions], y_dev.iloc[outer_train_positions])\nfirst_outer_predictions = first_outer_lasso.predict(X_dev.iloc[outer_validation_positions])\nprint(\"First outer RMSE:\", np.sqrt(np.mean((y_dev.iloc[outer_validation_positions] - first_outer_predictions) ** 2)))\nprint(\"First selected alpha:\", first_outer_lasso.best_params_[\"model__alpha\"])\nprint(\"Scaler training count:\", first_outer_lasso.best_estimator_.named_steps[\"scale\"].n_samples_seen_)"
+        }
+      ]
+    },
+    {
+      "question_id": "122c3c29-5c7d-4a98-aa65-857ee5d8502c",
+      "question": "The first outer fit chose alpha=1.778 and used 264 training rows. How do I repeat the whole search with cross_validate and retain the fitted searches for checking?",
+      "answer_id": "30cb0a6b-17d2-476d-8317-63b071194c95",
+      "answer": "You’ve checked one outer fold. For all five, pass `nested_lasso_search` itself to `cross_validate` with `X_dev, y_dev`, `cv=CV_SPLITS`, negative RMSE scoring, and `return_estimator=True`. Repeat with `nested_elastic_search` using the **same outer folds**. `cross_validate` clones and fits the entire search separately on each outer-training set; its `estimator` result holds the five fitted searches.\n\nWhich attributes of each retained search would you inspect to check its selected alpha and that its final scaler saw only that fold’s outer-training rows? Remember to negate the outer test scores to report RMSE.",
+      "learner_follow_through": [
+        {
+          "id": "8b741705-6fbd-448f-8155-be2c266757d3",
+          "cell_type": "code",
+          "source": "scoring = {\"rmse\": \"neg_root_mean_squared_error\", \"r2\": \"r2\"}\nwith warnings.catch_warnings(record=True) as nested_messages:\n    warnings.simplefilter(\"always\")\n    nested_lasso = cross_validate(nested_lasso_search, X_dev, y_dev, cv=CV_SPLITS,\n        scoring=scoring, return_estimator=True, error_score=\"raise\")\n    nested_elastic = cross_validate(nested_elastic_search, X_dev, y_dev, cv=CV_SPLITS,\n        scoring=scoring, return_estimator=True, error_score=\"raise\")\nouter_rmse = pd.DataFrame({\"OLS\": cv_fold_scores.RMSE, \"Lasso\": -nested_lasso[\"test_rmse\"],\n    \"Elastic net\": -nested_elastic[\"test_rmse\"]})\nprint(\"Nested-search warnings:\", len(nested_messages))\ndisplay(outer_rmse.round(4))\ndisplay(outer_rmse.mean().rename(\"Mean outer RMSE\").round(4))"
+        },
+        {
+          "id": "00aeb423-ca28-4167-9b27-12f2d63c5053",
+          "cell_type": "code",
+          "source": "outer_settings = []\nfor name, result, grid in [(\"Lasso\", nested_lasso, lasso_alphas), (\"Elastic net\", nested_elastic, elastic_alphas)]:\n    for fold, (search, (train_pos, valid_pos)) in enumerate(zip(result[\"estimator\"], CV_SPLITS, strict=True), 1):\n        fitted_scale = search.best_estimator_.named_steps[\"scale\"]\n        assert fitted_scale.n_samples_seen_ == len(train_pos)\n        np.testing.assert_allclose(fitted_scale.mean_, X_dev.iloc[train_pos].mean().to_numpy())\n        alpha = search.best_params_[\"model__alpha\"]\n        outer_settings.append({\"Model\": name, \"Fold\": fold, \"alpha\": alpha,\n            \"At grid edge\": alpha in grid[[0, -1]], \"Training rows\": len(train_pos)})\nouter_settings = pd.DataFrame(outer_settings).set_index([\"Model\", \"Fold\"])\ndisplay(outer_settings)"
+        }
+      ]
+    },
+    {
+      "question_id": "9d645b40-6dd6-4ba2-90ba-14c152bd8721",
+      "question": "With l1_ratio=0.5, elastic net retains almost every coefficient. What does the 0.5 actually weight in its objective?",
+      "answer_id": "30032285-2d7a-4d87-ad6d-64be64b9ee69",
+      "answer": "In scikit-learn’s `ElasticNet`, `l1_ratio=0.5` splits the penalty between an $L_1$ term, which can produce zeros, and an $L_2$ term, which shrinks coefficients:\n\n$$\n\\frac{1}{2n}\\|y-\\hat y\\|_2^2+\\alpha(0.5)\\|\\beta\\|_1+\\frac{\\alpha(0.5)}{2}\\|\\beta\\|_2^2.\n$$\n\nIt does **not** mean half the coefficients should be zero, or that the two terms contribute equal numerical amounts. Given your selected elastic-net alpha of about $0.00316$, how strong do you expect either penalty to be?",
+      "learner_follow_through": []
+    },
+    {
+      "question_id": "01f509a0-e714-4b25-964d-4d5013d3ef05",
+      "question": "Can I describe S1's 95% lasso selection frequency as a 95% chance that its population coefficient is nonzero?",
+      "answer_id": "af69eb15-855d-49e9-9274-bc4772187e99",
+      "answer": "No. The 95% is the fraction of your **200 bootstrap refits** that retained S1, conditional on the chosen alpha, development sample, and resampling procedure. It is not a probability that a population coefficient is nonzero; with correlated S1 and S2, selection also reflects how lasso allocates their shared signal.\n\nWhat would change about the question your bootstrap answers if you reselected alpha within every resample instead of holding it fixed? ",
+      "learner_follow_through": [
+        {
+          "id": "7d6916c8-0188-4ce9-b61a-96e881210208",
+          "cell_type": "markdown",
+          "source": "## Read the evidence in three parts\n\nFigure 1 counts coefficients with absolute value above $10^{-8}$ in 200 matched bootstrap refits. Each refit repeats scaling but keeps its method's selected alpha fixed. The frequencies describe this development sample and fitting recipe. They are not probabilities that population coefficients are nonzero. Retuning within each draw would study the stability of a different procedure.\n\nFigure 2 shows the same resamples in fixed coefficient units. An S1+S2 coefficient sum describes increasing both predictors by one original development SD, with other predictors fixed. Opposite changes use S1 minus S2 instead, whose spread is much larger. The dashed lines mark each method's mean sum. The scales are identical across panels.\n\nElastic net's mixing ratio weights penalty terms; it does not specify a fraction of coefficients to retain. At these chosen weak penalties, both methods usually retain nearly all predictors. Elastic net has slightly smaller individual S1/S2 coefficient spreads, but a slightly larger spread of their sum. The prediction SDs on the same development inputs are almost equal and are descriptive stability diagnostics. Held-out accuracy requires the separate nested comparison below."
+        },
+        {
+          "id": "5b0599a5-2620-4b4d-bda2-b6c1b05e821b",
+          "cell_type": "code",
+          "source": "model_summary = pd.DataFrame({\n    \"Mean outer RMSE\": outer_rmse.mean(),\n    \"Mean outer R2\": [cv_fold_scores.R2.mean(), nested_lasso[\"test_r2\"].mean(), nested_elastic[\"test_r2\"].mean()],\n    \"Fixed bootstrap alpha\": [np.nan, chosen_lasso_alpha, chosen_elastic_alpha],\n    \"Full-development nonzeros\": [np.count_nonzero(ols.named_steps[\"model\"].coef_),\n        np.count_nonzero(final_lasso.named_steps[\"model\"].coef_), np.count_nonzero(final_elastic.named_steps[\"model\"].coef_)],\n    \"Mean bootstrap nonzeros\": [np.nan, lasso_bootstrap.abs().gt(selection_threshold).sum(axis=1).mean(),\n        elastic_bootstrap.abs().gt(selection_threshold).sum(axis=1).mean()],\n    \"Median bootstrap prediction SD\": [np.nan, prediction_stability.Lasso.median(), prediction_stability[\"Elastic net\"].median()]})\ndisplay(model_summary.round(4))\npaired_accuracy_changes = pd.DataFrame({\"Lasso minus OLS\": outer_rmse.Lasso - outer_rmse.OLS,\n    \"Elastic net minus OLS\": outer_rmse[\"Elastic net\"] - outer_rmse.OLS,\n    \"Elastic net minus Lasso\": outer_rmse[\"Elastic net\"] - outer_rmse.Lasso})\nfig, ax = plt.subplots(figsize=(9.5, 4.5))\nfor fold, (_, row) in enumerate(paired_accuracy_changes.iterrows(), 1):\n    ax.scatter(range(3), row.to_numpy(), s=45, label=f\"Fold {fold}\")\nax.scatter(range(3), paired_accuracy_changes.mean(), color=\"black\", marker=\"D\", s=65, label=\"Mean\", zorder=4)\nax.axhline(0, color=\"0.5\", linewidth=1)\nax.set(xticks=range(3), xticklabels=paired_accuracy_changes.columns,\n       ylabel=\"Paired outer-fold RMSE difference\", title=\"Nested accuracy comparison on the same held-out patients\")\nax.legend(ncol=3, fontsize=9)\nfig.tight_layout()\nplt.show()"
+        },
+        {
+          "id": "1e3190bb-673e-4c7d-9ba6-89e21e806d28",
+          "cell_type": "code",
+          "source": "assert X_dev.shape == (331, 10) and X_dev.columns.tolist() == FEATURES\nassert list(lasso_bootstrap.columns) == list(elastic_bootstrap.columns) == FEATURES\nassert len(lasso_bootstrap_fits) == len(elastic_bootstrap_fits) == B\nnp.testing.assert_allclose(reference_scales, X_dev.std(ddof=0).to_numpy())\nfor saved_split, rebuilt_split in zip(CV_SPLITS, inner_cv.split(X_dev), strict=True):\n    for saved_positions, rebuilt_positions in zip(saved_split, rebuilt_split, strict=True):\n        np.testing.assert_array_equal(saved_positions, rebuilt_positions)\nall_penalized_fits = [lasso_one, bootstrap_fit, final_lasso, final_elastic] + lasso_bootstrap_fits + elastic_bootstrap_fits\nall_penalized_fits += [search.best_estimator_ for result in [nested_lasso, nested_elastic] for search in result[\"estimator\"]]\nassert all(fitted.named_steps[\"model\"].n_iter_ < fitted.named_steps[\"model\"].max_iter for fitted in all_penalized_fits)\nassert len(lasso_bootstrap_messages) + len(elastic_bootstrap_messages) + len(elastic_search_messages) + len(nested_messages) == 0\nassert np.isfinite(outer_rmse.to_numpy()).all()\nprint(\"Feature order, matched draws, fixed units, fold recipe, and solver-iteration checks passed.\")"
+        },
+        {
+          "id": "7dbe372a-a1ee-4920-86a3-524d16aef57f",
+          "cell_type": "markdown",
+          "source": "## My conclusion\n\nA lasso zero belongs to a fitted representation at a chosen penalty. At alpha 1, S2 is zero in the full development fit. After tuning, lasso chooses alpha 0.0562 and retains all ten coefficients. Across 200 matched refits at that fixed alpha, S1 and S2 survive in 95% and 89% of draws. Those frequencies do not establish whether either population coefficient is zero.\n\nSelection identity and coefficient size tell different stories. Lasso usually retains both serum variables, yet their coefficient SDs are 18.78 and 14.67 points per original development SD. Their coefficient correlation is -0.943. The sum has SD 6.96, while the difference has SD 32.98. The sum represents increasing both predictors by one original development SD, with the other predictors fixed. It does not describe a causal intervention or every possible change in predictors.\n\nElastic net at ratio 0.5 selects a weak penalty and retains nearly every variable. It slightly reduces the individual S1/S2 spreads, but slightly increases the spread of their sum. Median bootstrap prediction SDs are almost equal at 8.42 and 8.45 points. I cannot claim that elastic net makes every aspect of this fitted model more stable. The prediction SDs describe sensitivity on fixed development inputs, not prediction error.\n\nFigure 3 compares accuracy after repeating tuning inside each outer training fold. Negative differences favor the first named method. Mean outer RMSE is 54.905 for OLS, 55.083 for lasso, and 55.113 for elastic net. The fold differences have mixed signs, and the small mean gaps do not establish a general winner. The overlapping training sets do not supply five independent replications.\n\nAll new work used development patients and the original ten predictors. The bootstrap repeats scaling while holding each selected alpha and the mixing ratio fixed. It excludes uncertainty from reselecting penalties. The nested comparison repeats penalty selection with training-only inner folds and evaluates on matched omitted patients. Finite grids, 200 bootstrap draws, and this one development sample limit the conclusions. The reserved 111 test patients remain unused."
+        }
+      ]
+    }
+  ]
+}

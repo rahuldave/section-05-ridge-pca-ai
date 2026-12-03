@@ -7,7 +7,7 @@ It explains the shared concepts and runs the OLS baseline that every team will u
 
 The [notebook site](https://rahuldave.com/section-05-ridge-pca-ai/) links to each latest worked reference and student AI walkthrough. Each notebook opens on its own page, including the shared core.
 The [six selected topics](FOLLOW_ON_TOPICS.md) describe the investigations and section-day format.
-The six worked references are ready. T1, T2, and T4 have complete Learning-mode rehearsals.
+The six worked references are ready. T1 through T4 have complete Learning-mode rehearsals.
 
 ## Run the common core
 
@@ -55,18 +55,23 @@ Comparable scope means three figures and one main table; equal preparation time 
 
 ## How teams work with the tutor
 
-Ask one small question at a time. Start with a point you want to understand, then ask how to implement the next step. Run the suggested code and use its output to decide what to ask next. Keep early attempts and label later corrections or refactors. Explore useful suggestions and pursue your own questions when a result surprises you.
+Ask one small question at a time. Start with a point you want to understand, then ask how to implement the next step. Run the suggested code and use its output to decide what to ask next. When a result changes your understanding, pause and write a short Markdown note. Point to the calculation, table, or figure behind your claim. Connect it to what you already knew and use it to decide what to try next.
+
+Keep early attempts. When you see the same calculation twice, consider writing a reusable function and checking it against the first result. Explain why the refactor helps your investigation.
+
+The current T1 through T4 walkthroughs include learner synthesis added after the live rehearsal. Their recorded questions, replies, code, and outputs stay in the original order.
 
 The student copies will show a short opening sequence to demonstrate the size of a question and a useful follow-up. The number of later exchanges depends on what the team investigates. The T4 feature-expansion rehearsal keeps the full dialogue. The TA can use it for a five-minute walkthrough alongside the six student teams.
 
 The worked references are primarily for TAs judging whether a team has explored enough and supported its claims. Students may reach the goal by different routes. Compare each completed rehearsal with its worked reference. When a tutor suggestion or student follow-up improves the evidence, carry the verified change into a corrected revision and retain the original for comparison.
 
 - [Student workflow](prompts/STUDENT_WORKFLOW.md)
-- [T1 full student-role rehearsal](outputs/section05_t1_conditioning_ai_02.ipynb) and [HTML](outputs/section05_t1_conditioning_ai_02.html)
+- [T1 full student-role rehearsal](outputs/section05_t1_conditioning_ai_03.ipynb) and [HTML](outputs/section05_t1_conditioning_ai_03.html)
 - [T1 corrected worked reference](outputs/section05_t1_conditioning_reference_02.ipynb) and [HTML](outputs/section05_t1_conditioning_reference_02.html)
 - [T1 reference comparison and prompting notes](validation/t1-comparison-02.md)
-- [T2 PCA and ridge rehearsal](outputs/section05_t2_directions_ai_02.ipynb) and [comparison notes](validation/t2-comparison-02.md)
-- [T4 full TA demonstration](outputs/section05_t4_expansion_ai_02.ipynb) and [HTML](outputs/section05_t4_expansion_ai_02.html)
+- [T2 PCA and ridge rehearsal](outputs/section05_t2_directions_ai_03.ipynb) and [comparison notes](validation/t2-comparison-02.md)
+- [T3 lasso and elastic net rehearsal](outputs/section05_t3_selection_ai_03.ipynb) and [comparison notes](validation/t3-comparison-02.md)
+- [T4 full TA demonstration](outputs/section05_t4_expansion_ai_03.ipynb) and [HTML](outputs/section05_t4_expansion_ai_03.html)
 - [T4 corrected worked reference](outputs/section05_t4_expansion_reference_02.ipynb) and [HTML](outputs/section05_t4_expansion_reference_02.html)
 - [T4 reference comparison and prompting notes](validation/t4-comparison-02.md)
 

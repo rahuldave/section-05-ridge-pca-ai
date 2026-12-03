@@ -1,0 +1,57 @@
+{
+  "status": "PASS",
+  "comparison_receipt": "validation/t3-comparison-02.json",
+  "source_rehearsal": "notebooks/section05_t3_selection_ai_02.ipynb",
+  "synthesis_source": "notebooks/section05_t3_selection_ai_03.ipynb",
+  "synthesis_cells": [
+    {
+      "id": "learner-synthesis-01",
+      "after_cell_id": "e67d3b0c-0646-4118-bb7f-461dc32269b6"
+    },
+    {
+      "id": "learner-synthesis-02",
+      "after_cell_id": "de4b2d52-fd3f-495a-ad82-030be9ef88e6"
+    },
+    {
+      "id": "learner-synthesis-03",
+      "after_cell_id": "67059f3c-68cd-44d9-9883-da4adfcad212"
+    },
+    {
+      "id": "learner-synthesis-04",
+      "after_cell_id": "9aae190e-2931-4003-a373-502bd1063b96"
+    },
+    {
+      "id": "learner-synthesis-05",
+      "after_cell_id": "99773e27-87cb-4cba-95c5-939fb17d9faf"
+    },
+    {
+      "id": "learner-synthesis-06",
+      "after_cell_id": "00aeb423-ca28-4167-9b27-12f2d63c5053"
+    }
+  ],
+  "added_markdown_cells": 6,
+  "added_code_cells": 0,
+  "all_existing_cells_and_outputs_exact": true,
+  "ui_reply_count": 18,
+  "synthesis_written_after_live_rehearsal": true,
+  "files_sha256": {
+    "notebooks/section05_common_core_03.ipynb": "e5330f5b3e998f700c9293fcf7a4ec17a43a7bbe56c6242251aaea74ba005e24",
+    "uv.lock": "f920047d2ba63fd2d09953e9a4a346a6d1bd055d040f91c3aa6bc90a818ca38b",
+    "prompts/learning-style-10-lines.txt": "87b88541f99c74a8de97bcf666675957e00320d2b20d7bd29ce0229bd56a5e43",
+    "prompts/t3-dialogue-02.json": "536901e87d86e4ab1992e54e6e2490603453d04d463e0210b91d543c540fd314",
+    "notebooks/section05_t3_selection_reference_01.ipynb": "0bdc70344d410ad74d9d7b2b813632043b3cb9a19432ba483ee7d7c3b447c1bc",
+    "outputs/section05_t3_selection_reference_01.ipynb": "9b05ed7155e2f3f38e6a5f1e2660bee3bf26be8226834baa7a491d4e860b0cba",
+    "outputs/section05_t3_selection_reference_01.html": "fe9dc7dbf4f0d0d7f3492375f0c5b92edfca70f494e246019f45740151ff357a",
+    "notebooks/section05_t3_selection_reference_02.ipynb": "c941eefa7c38f007f30a8af835f3e3b8158876b2842918a01d3dae8a5fea7f6c",
+    "outputs/section05_t3_selection_reference_02.ipynb": "b34bd2b7157b8424947ddf51b77ea676b38971b79a96e61cb4946da442fb2d8e",
+    "outputs/section05_t3_selection_reference_02.html": "4be30e107fb28d6040ead4876a9fdf193cfec83bea67f328a8b04faea695c65c",
+    "notebooks/section05_t3_selection_ai_02.ipynb": "be3773ceff489c6672c04fc51f76f18606bf3d30ced39cc8d48240002183c81d",
+    "outputs/section05_t3_selection_ai_02.ipynb": "feb6a72da27cc7292c18593abc9cf5ff83d331e2771603051d6c52e376dd1f3c",
+    "outputs/section05_t3_selection_ai_02.html": "5208e885e449c79d02602c5e61f7f9dec0541becea4bff1ad8c5fa4d8bc61198",
+    "validation/t3-comparison-02.md": "4cb9103dfb62a0d608dbe21061ff1cacb54d824b30a7df318c68c87cd0c5d568",
+    "validation/t3-comparison-02.json": "696ca9b09fc597c81870ec32b0ee79144681122ef9d296467aa60503357d4ff6",
+    "notebooks/section05_t3_selection_ai_03.ipynb": "e8a5a0dd975417081454c6c7650d40fd43c41611cf5eb908b8ae36d7a1e3f50d",
+    "outputs/section05_t3_selection_ai_03.ipynb": "ecf6a9e0fcad45639368977469a72935dd543a98f42bba75b91736dff8582972",
+    "outputs/section05_t3_selection_ai_03.html": "179d5e75ccb7da18c2ecee9ea6778e5e21a899ec8e1cbd932d4fc8217d332242"
+  }
+}

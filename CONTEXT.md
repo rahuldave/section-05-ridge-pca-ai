@@ -13,7 +13,7 @@ The executed notebook, HTML reading copy, and build receipt are in `outputs/`.
 
 `FOLLOW_ON_TOPICS.md` describes six bounded investigations with the same reporting and presentation requirements.
 They cover conditioning sets, principal directions and ridge, sparse selection, expanded features, conditional hypotheses, and prediction intervals.
-The six directly authored references and the T1, T2, and T4 student-role rehearsals are complete. Student starter excerpts follow review of the full rehearsals. Presentations and wiki assembly remain later work.
+The six directly authored references and the T1 through T4 student-role rehearsals are complete. Student starter excerpts follow review of the full rehearsals. Presentations and wiki assembly remain later work.
 
 ## Shared design and software
 
@@ -98,7 +98,8 @@ Do not preload the completed reference code or replace exploration with a model 
 
 Use nbinlineai Learning mode, the ChatGPT subscription, the available GPT-6-Sol model, and the saved ten-line code-hint ceiling.
 Global Learning instructions were saved through JupyterLab; the exact text remains in `prompts/learning-style-10-lines.txt`.
-T1 is complete at `notebooks/section05_t1_conditioning_ai_02.ipynb`. The notebook retains the full dialogue and executed learner attempts.
+T1 is complete. Its recorded dialogue is in `notebooks/section05_t1_conditioning_ai_02.ipynb` and its reading revision is AI03. The notebook retains the full dialogue and executed learner attempts.
+
 Proceed one notebook at a time, adapting one question and code attempt at a time.
 JupyterLab remains on local port 8893, with runtime and logs under `work/ai-stage/`.
 
@@ -139,3 +140,11 @@ The live dialogue chose a different inner search recipe from reference 01. An ex
 T2 completed the authentic PCA and ridge exploration and passed independent review. The corrected reference keeps the original penalty grid and numerical results. A controlled replay reproduces those fold scores after using the original grid. The comparison is recorded in `validation/t2-comparison-02.md` and its JSON receipt.
 
 Build the SmallDocs and Atelier site with `make site`. It reads checked outputs listed in the topic manifest, puts the shared core on its own page, and labels the saved nbinlineai question and reply cells. The index links directly to the worked references and completed walkthroughs. Each opens as its own SmallDocs notebook page. Publish the verified site from `site/_site/` to GitHub Pages.
+
+## Learner synthesis and T3 release
+
+T3 completed its live exploration and passed independent comparison review. The controlled replay matches the original recipe. The student found that a coefficient can survive selection while its magnitude changes substantially, and that the sum and difference of the two serum coefficients vary by different amounts.
+
+AI03 adds first-person learner Markdown between turning points in T1 through T4. The notes link reported numbers to their calculations and connect each finding to the next check. Every prior cell, output, and authentic reply remains exact. The per-topic synthesis receipts bind the current reading copies to the original comparison receipts.
+
+During T5 and T6, write the learner's synthesis as the exploration happens. Cite the code output or table that prompted the observation. When a repeated calculation calls for a refactor, write and test it in the learner's notebook.
