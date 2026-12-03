@@ -1,0 +1,211 @@
+{
+  "status": "PASS",
+  "id": "T5",
+  "revision": "03",
+  "notebook": "section05_t5_hypotheses_source_reference_03.ipynb",
+  "source_sha256": "15e91bc47fabf0cfea25f272eb7f5a8c8169316b228cb1c651fe4ea3ac7fac96",
+  "output_sha256": "c3faf1ef3535a3ecacb99c41a29e1b1a0ecf04aad719de968758b018e1fe0504",
+  "core_sha256": "5b6e89de6df57a18a2dbf1eee5e06355b04a4d868a2ffa84f96a3256b94a1c7c",
+  "core_cells": 23,
+  "figures": [
+    "cd417a52",
+    "84fd82f4-44cc-4e38-88cc-317847345866",
+    "source-branch-09",
+    "source-branch-12"
+  ],
+  "summary": "Correct the patient-bootstrap exercise to use a common S1 unit. Measure what the two shuffles change and report the finite count behind the S1-shuffle tail.",
+  "teaching_benefit": "Students can reproduce the worked interval from the exercise and use observed changes in the predictor and outcome relationships to choose the conditional test.",
+  "educator_review": {
+    "decision": "Correct the exercise wording and add the learner's two shuffle diagnostics before interpreting the conditional model.",
+    "native_prompt_reply_pairs": 6,
+    "fixed_sd_interval": [
+      -74.23601705,
+      16.2750906
+    ],
+    "draw_sd_interval": [
+      -74.39774974,
+      16.38989194
+    ],
+    "largest_unit_change_on_one_draw": 9.751682243780294,
+    "comparison_scope": "The two interval calculations use identical bootstrap row draws. The shuffles use the same generator stream as revision 02."
+  },
+  "learner": {
+    "path": "notebooks/section05_t5_hypotheses_source_ai_01.ipynb",
+    "sha256": "5c4dbfae0795eac5a5a85707d9d552e8e66fdcfdddb8675c511eed26f06bc74a",
+    "status": "COMPLETE",
+    "evidence_cells": [
+      "c4b86cc6-c5c9-446c-93a7-5bf2715cc775",
+      "18099b54-e514-4fb9-9b23-8759da7028ab",
+      "796befa7-d057-4ab3-9235-43a459480318",
+      "920a88c9-fb57-4d94-819b-a4f840cf8ae8",
+      "57bd03b2-9eb9-4ac6-ad6a-266f5cd52c51",
+      "b06ef930-3c65-47c0-8676-dfa1ba234ea5",
+      "df6f4a8c-d6f2-445a-9730-4ec5e97baebe",
+      "4ddfd9b1-f083-4c2b-a8e0-627cb2aee93e",
+      "2ccb182d-f32c-4277-a952-d39299636c4d"
+    ]
+  },
+  "plan": {
+    "path": "validation/t5-source-correction-01.plan.json",
+    "sha256": "ae4a103907b7d0c1d11b7eeced778d07032739d324681cb2cccf19cf4d2b5f9c"
+  },
+  "authored_reference": {
+    "source": "notebooks/section05_t5_hypotheses_source_reference_02.ipynb",
+    "output": "outputs/section05_t5_hypotheses_source_reference_02.ipynb",
+    "source_sha256": "4e164cb92c87d2971711a5274f1279f25d4e089d9a8506b05013933106d72496",
+    "output_sha256": "3ea38fa25653fa269766c2f91c7304726f5d6a29187efa1f2583dd0630365373",
+    "release_receipt": "validation/source-topics-02.json",
+    "release_receipt_sha256": "a504b78ba79d2817d2ed007ea23390d7962b0070fbea829dc33cdc0cd1874cce"
+  },
+  "changes": [
+    {
+      "operation": "replace",
+      "cell_id": "97d2d6f5",
+      "reason": "Match the printed bootstrap exercise to the fixed development units used in its worked loop and the learner's two equivalent fits.",
+      "evidence_cells": [
+        "c4b86cc6-c5c9-446c-93a7-5bf2715cc775",
+        "18099b54-e514-4fb9-9b23-8759da7028ab",
+        "796befa7-d057-4ab3-9235-43a459480318",
+        "920a88c9-fb57-4d94-819b-a4f840cf8ae8"
+      ],
+      "before_sha256": "07d1efb21f5df14ff5073d4a0b3822cd88e4a9e97e260cb5423182fcb0d67462",
+      "after_sha256": "a056d878faebae1de8057359248c30da839426e00bb7384676a3b0cf8b4f26f5",
+      "replacements": [
+        {
+          "old": "Put fitting and coefficient extraction in a loop. On each pass, draw a resample with <code style=\"background:rgba(0,0,0,0.06); color:#1F2937;\">rng.integers(0, len(X_dev), len(X_dev))</code>,\nfit <code style=\"background:rgba(0,0,0,0.06); color:#1F2937;\">standardized_ols()</code> on it, and append <code style=\"background:rgba(0,0,0,0.06); color:#1F2937;\">coefficients(model, FULL)</code> to the list. The cell after\nthe loop turns the list into a table with one row per resample.",
+          "new": "Draw 331 development patients with replacement using <code>rng.integers(0, len(X_dev), len(X_dev))</code>. Use the same positions for the measurements and outcomes. Fit <code>standardized_ols()</code> on those rows. Each fitted slope is in progression points per standard deviation of its predictor in that draw.<br><br>\nBefore saving the slopes, divide each by its predictor's standard deviation in this draw, then multiply by that predictor's original development standard deviation. Use <code>ddof=0</code> for both. Store one row of converted slopes per draw. Use the 2.5th and 97.5th percentiles of the S1 column to estimate its interval."
+        }
+      ]
+    },
+    {
+      "operation": "insert_after",
+      "cell_id": "source-branch-07",
+      "reason": "Measure how outcome shuffling changes the BMI association and how S1 shuffling changes the cholesterol variation available after adjustment.",
+      "evidence_cells": [
+        "57bd03b2-9eb9-4ac6-ad6a-266f5cd52c51",
+        "b06ef930-3c65-47c0-8676-dfa1ba234ea5",
+        "df6f4a8c-d6f2-445a-9730-4ec5e97baebe"
+      ],
+      "added_cell_ids": [
+        "correction-t5-2-1",
+        "correction-t5-2-2",
+        "correction-t5-2-3"
+      ]
+    },
+    {
+      "operation": "insert_after",
+      "cell_id": "source-branch-08",
+      "reason": "State the Monte Carlo resolution of the S1 shuffle and identify the null assumption needed to interpret its tail.",
+      "evidence_cells": [
+        "4ddfd9b1-f083-4c2b-a8e0-627cb2aee93e",
+        "2ccb182d-f32c-4277-a952-d39299636c4d"
+      ],
+      "added_cell_ids": [
+        "correction-t5-3-1",
+        "correction-t5-3-2"
+      ]
+    }
+  ],
+  "comparison": {
+    "shared_prefix_exact": true,
+    "authored_cell_order_preserved": true,
+    "unchanged_authored_source_cells": [
+      "c05-title",
+      "787211b5",
+      "f9111d9b",
+      "017c9171",
+      "b5cfc0ce",
+      "c05-predictors",
+      "c05-split-heading",
+      "c05-study-protocol",
+      "c377da85",
+      "c05-original-helpers",
+      "10cae8a1",
+      "c05-conditioning-table",
+      "8a43fc99",
+      "c05-overlap",
+      "d2372417",
+      "004469c8",
+      "cd417a52",
+      "c05-branch-interface",
+      "ad1413cf",
+      "28b724a2",
+      "ef7d8639",
+      "c05-continue",
+      "c05-receipt",
+      "source-added-43f64e9b6599",
+      "ad8c3e11",
+      "46ae7422-c2e4-4b20-bb13-ce1cb036ed3d",
+      "source-added-55b6b03a6de8",
+      "ddf65bf3-6563-4e02-a215-f72ae1fc94e0",
+      "14a31edf",
+      "5f8a856e",
+      "84fd82f4-44cc-4e38-88cc-317847345866",
+      "2fb28f6d",
+      "2147cd7c",
+      "source-added-564fe955b361",
+      "source-added-7ab5855a8260",
+      "source-branch-01",
+      "source-branch-02",
+      "source-branch-03",
+      "source-branch-04",
+      "source-branch-05",
+      "source-branch-06",
+      "source-branch-07",
+      "source-branch-08",
+      "source-branch-09",
+      "source-branch-10",
+      "source-branch-11",
+      "source-branch-12",
+      "source-branch-13"
+    ],
+    "unchanged_authored_output_cells": [
+      "f9111d9b",
+      "017c9171",
+      "c05-predictors",
+      "c05-study-protocol",
+      "c05-original-helpers",
+      "10cae8a1",
+      "c05-conditioning-table",
+      "cd417a52",
+      "c05-branch-interface",
+      "ef7d8639",
+      "c05-receipt",
+      "46ae7422-c2e4-4b20-bb13-ce1cb036ed3d",
+      "source-added-55b6b03a6de8",
+      "ddf65bf3-6563-4e02-a215-f72ae1fc94e0",
+      "84fd82f4-44cc-4e38-88cc-317847345866",
+      "source-added-7ab5855a8260",
+      "source-branch-04",
+      "source-branch-05",
+      "source-branch-06",
+      "source-branch-07",
+      "source-branch-08",
+      "source-branch-09",
+      "source-branch-11",
+      "source-branch-12"
+    ],
+    "declared_output_changes": [],
+    "comparison_scope": "Exact displayed outputs except execution counters and transient display IDs; cell execution metadata may differ."
+  },
+  "locked_environment_sha256": "f920047d2ba63fd2d09953e9a4a346a6d1bd055d040f91c3aa6bc90a818ca38b",
+  "tool_sha256": "4add0f47fed9f869ba7e541edf332dca6c8f0b446dc359c30c67e5234b42218f",
+  "nbconvert_command": [
+    "/Users/rahul/Harvard/Classes/section-05-ridge-pca-ai/.venv/bin/python3",
+    "-m",
+    "nbconvert",
+    "--to",
+    "notebook",
+    "--execute",
+    "--ExecutePreprocessor.kernel_name=section05-source-correction",
+    "--ExecutePreprocessor.timeout=1200",
+    "--output-dir",
+    "/Users/rahul/Harvard/Classes/section-05-ridge-pca-ai/work/student-replays/t5-review/corrected-reference/outputs",
+    "--output",
+    "section05_t5_hypotheses_source_reference_03.ipynb",
+    "/Users/rahul/Harvard/Classes/section-05-ridge-pca-ai/work/student-replays/t5-review/corrected-reference/notebooks/section05_t5_hypotheses_source_reference_03.ipynb"
+  ],
+  "promoted": true,
+  "source": "notebooks/section05_t5_hypotheses_source_reference_03.ipynb",
+  "output": "outputs/section05_t5_hypotheses_source_reference_03.ipynb"
+}

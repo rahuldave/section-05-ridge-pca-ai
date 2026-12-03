@@ -1,0 +1,136 @@
+{
+  "topic": "T5",
+  "status": "PASS",
+  "files": {
+    "notebooks/section05_t5_hypotheses_source_ai_01.ipynb": "5c4dbfae0795eac5a5a85707d9d552e8e66fdcfdddb8675c511eed26f06bc74a",
+    "notebooks/section05_t5_hypotheses_source_reference_02.ipynb": "4e164cb92c87d2971711a5274f1279f25d4e089d9a8506b05013933106d72496",
+    "outputs/section05_t5_hypotheses_source_reference_02.ipynb": "3ea38fa25653fa269766c2f91c7304726f5d6a29187efa1f2583dd0630365373",
+    "notebooks/section05_common_core_05.ipynb": "5b6e89de6df57a18a2dbf1eee5e06355b04a4d868a2ffa84f96a3256b94a1c7c",
+    "data/study-design.json": "70b6b62976be6612b707076c11f0c2eab6b7eaf1770bd00400e8cafa24e168b2",
+    "data/diabetes_raw.csv": "2365fc77f87c803ad10adbd7b5b1009d66de3b59e19276bcbbedc936ff9e769b"
+  },
+  "method": "In separate namespaces, replay every learner and reference code cell with the locked Python environment. Skip the inline display magic. Compare each paired slope, both SE derivations and nested-model tests.",
+  "model": {
+    "backend": "openai_codex_subscription",
+    "keepAnswers": true,
+    "model": "gpt-6-sol",
+    "promptMode": "learning",
+    "reasoningEffort": "default"
+  },
+  "core_cells": 23,
+  "development_patients": 331,
+  "reserved_patients": 111,
+  "test_used_in_tail": false,
+  "dialogue_pairs": 6,
+  "starter_pairs": 2,
+  "starter_end_cell": "1086db3a-bd43-4496-b333-2f50344f3c5d",
+  "learner_code_cells_in_tail": 10,
+  "figures": [
+    {
+      "cell": "b5bd05fb-b62d-4f58-af67-d69f7b8b83ac",
+      "sha256": "2d1d7c1b29a1a0c2c6b98dc3c2ad57879da2d982eb9c88d57e3c65be50f0934c"
+    },
+    {
+      "cell": "b3e4f93a-953a-4f37-ae68-bbae175a44ed",
+      "sha256": "be6a0b7e25158f386ce9f6596c6c96a615e3ea314db994168441a6a460d2f6b2"
+    }
+  ],
+  "figure_histogram_samples_outside_bins": [
+    0,
+    0,
+    0
+  ],
+  "learner_vs_reference_maximum_absolute_difference": {
+    "observed": 0.0,
+    "all_3000_bootstrap_draws": 1.6271428648906294e-12,
+    "all_1000_outcome_shuffles": 7.460698725481052e-13,
+    "all_1000_s1_shuffles": 2.6911806116913795e-13,
+    "conditional_se": 1.5276668818842154e-13,
+    "conditional_t": 9.103828801926284e-15,
+    "conditional_p": 2.8033131371785203e-15,
+    "conditional_interval": 3.055333763768431e-13,
+    "partial_F": 3.9968028886505635e-14
+  },
+  "bootstrap": {
+    "seed": 12345,
+    "draws": 3000,
+    "first_distinct_patients": 209,
+    "first_fixed_sd_slope": -59.56997966441733,
+    "point_raw": -0.9116667527064883,
+    "development_sd": 35.84460334982679,
+    "point_fixed_sd": -32.678333137988965,
+    "percentile_025_50_975": [
+      -74.23601704704299,
+      -30.72868908464243,
+      16.27509060317562
+    ],
+    "fraction_positive": 0.09966666666666667,
+    "independent_unit": "patient row (X and y together)"
+  },
+  "literal_exercise_control": {
+    "changed": "per-draw SD instead of the original development SD",
+    "percentile_025_50_975": [
+      -74.39774973823324,
+      -30.76084703456307,
+      16.389891937684084
+    ],
+    "maximum_draw_slope_discrepancy": 9.751682243780294,
+    "first_literal_slope": -58.60527590129503,
+    "first_draw_s1_sd": 35.26411928832459,
+    "fresh_scaler_checked_draw_positions": [
+      0,
+      1,
+      1199,
+      2999
+    ]
+  },
+  "shuffles": {
+    "seed": 109,
+    "order": "one demonstration outcome shuffle, then 1000 outcome shuffles, then 1000 S1 shuffles",
+    "outcome": {
+      "n": 1000,
+      "exceedances": 321,
+      "raw_tail": 0.321,
+      "plus_one_tail": 0.32167832167832167,
+      "sd_ddof_0": 33.070731216442105,
+      "sd_ddof_1": 33.08727899391819
+    },
+    "s1": {
+      "n": 1000,
+      "exceedances": 0,
+      "raw_tail": 0.0,
+      "plus_one_tail": 0.000999000999000999,
+      "sd_ddof_0": 3.007964678800093,
+      "sd_ddof_1": 3.0094697900670595
+    },
+    "bmi_y_correlation_original": 0.5877504351457621,
+    "bmi_y_correlation_demo_outcome_shuffle": -0.013475855792868209,
+    "fraction_of_s1_variance_left_original": 0.016238846393624273,
+    "fraction_of_s1_variance_left_first_s1_shuffle": 0.9664506755751379,
+    "outcome_residual_norm_after_nine_controls_original_and_s1_shuffle": 976.6762510328301,
+    "outcome_residual_norm_after_nine_controls_demo_outcome_shuffle": 1401.044556111121
+  },
+  "conditional_test": {
+    "full_rank": 11,
+    "df": 320,
+    "residual_sd": 54.43334850410939,
+    "slope": -32.678333137988965,
+    "se": 23.47866867917898,
+    "t": -1.3918307543122452,
+    "p": 0.1649402891748246,
+    "ci": [
+      -78.87038267438548,
+      13.513716398407553
+    ],
+    "residual_s1_middle_95_development_sd": [
+      -0.1687312997142552,
+      0.3087015783132735
+    ],
+    "full_rss": 948156.6173983449,
+    "restricted_rss": 953896.4993315438,
+    "rss_increase": 5739.8819331988925,
+    "f": 1.9371928486493646,
+    "f_p": 0.16494028917482778
+  },
+  "transcript_note": "The last native reply contains U+0000 immediately before RSS. The learner's calculation and axes render separately. Preserve original transcript."
+}

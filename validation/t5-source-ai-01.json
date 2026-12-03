@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "topic": "T5",
+  "core_sha256": "5b6e89de6df57a18a2dbf1eee5e06355b04a4d868a2ffa84f96a3256b94a1c7c",
+  "reference_source_sha256": "4e164cb92c87d2971711a5274f1279f25d4e089d9a8506b05013933106d72496",
+  "reference_output_sha256": "3ea38fa25653fa269766c2f91c7304726f5d6a29187efa1f2583dd0630365373",
+  "source_run_sha256": "5c4dbfae0795eac5a5a85707d9d552e8e66fdcfdddb8675c511eed26f06bc74a",
+  "backend": "openai_codex_subscription",
+  "model": "gpt-6-sol",
+  "style": "learning",
+  "ui_reply_count": 6,
+  "opening_pairs": 2,
+  "max_fenced_hint_lines": 0,
+  "notebook": "section05_t5_hypotheses_source_ai_01.ipynb",
+  "starter": "section05_t5_hypotheses_source_starter_01.ipynb",
+  "files_sha256": {
+    "notebooks/section05_t5_hypotheses_source_ai_01.ipynb": "5c4dbfae0795eac5a5a85707d9d552e8e66fdcfdddb8675c511eed26f06bc74a",
+    "outputs/section05_t5_hypotheses_source_ai_01.ipynb": "8216d55b782682b5e7e1570df1a9a032e2c79dbd3c1466d297e099fd3837b49e",
+    "notebooks/section05_t5_hypotheses_source_starter_01.ipynb": "5c037fee10732b69b8709846a12036b16e72eacc132234f338b626576f8d3578",
+    "outputs/section05_t5_hypotheses_source_starter_01.ipynb": "4a238e1ec867267867d08c44b5b3fca86051b46d736d2b87d70da83af1880c56",
+    "sol/t5-source-dialogue-01.json": "ab34b630402e383f19039e5d27dad87ada1e823efc025b57dd7c702ab25c1b77",
+    "validation/t5-source-comparison-01.md": "31e528eadf5a8241a0f3823697825ed26f52a3141b8912a2e7e2de07c04dc2cb"
+  }
+}

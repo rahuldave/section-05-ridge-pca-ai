@@ -85,7 +85,9 @@
       "dialogue_status": "complete",
       "corrected_reference": "notebooks/section05_t5_hypotheses_reference_02.ipynb",
       "comparison": "validation/t5-comparison-02.json",
-      "dialogue_catalog": "prompts/t5-dialogue-02.json"
+      "dialogue_catalog": "prompts/t5-dialogue-02.json",
+      "source_rehearsal": "validation/t5-source-ai-01.json",
+      "source_correction": "validation/t5-source-correction-01.json"
     },
     {
       "id": "T6",

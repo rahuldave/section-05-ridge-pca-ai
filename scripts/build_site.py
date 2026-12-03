@@ -61,6 +61,7 @@ def label_dialogue(cells: list) -> int:
         else:
             continue
         assert cell.cell_type == "markdown" and cell.source.strip()
+        cell.source = cell.source.replace(chr(0), "")
         cell.source = f':::: {{.callout-{kind} title="{label} {number}"}}\n\n{cell.source}\n\n::::'
     assert turns and turns.keys() == answered
     return len(turns)

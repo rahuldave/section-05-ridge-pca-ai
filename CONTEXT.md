@@ -31,6 +31,8 @@ T3 counts how often S1 and S2 are kept together or separately. Its comparison ch
 
 T4 reproduces all 30 held-out fold scores for the ten-measurement and expanded designs. Its full dialogue serves as the TA prompting example. After finding two different slopes attached to identical columns, the student combines them and checks the predictions. The corrected reference adds the same check on all 331 development patients.
 
+T5 checks all 3,000 patient resamples and both sets of 1,000 shuffles against the authored reference. The student measured the independent variation in S1 before and after a column shuffle. The corrected reference includes that diagnostic and fixes the bootstrap exercise wording so that every draw uses the same cholesterol unit. The starter ends after one patient resample.
+
 ## Shared design and software
 
 `data/study-design.json` is the authority for feature order, patient membership, fold positions, and random seeds.

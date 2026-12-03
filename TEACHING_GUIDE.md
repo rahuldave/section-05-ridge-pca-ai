@@ -22,6 +22,8 @@ Give each team [one excursion](FOLLOW_ON_TOPICS.md) and the [student workflow](p
 
 The [notebook collection](https://rahuldave.com/section-05-ridge-pca-ai/) labels each stage. The seven worked excursions form the current instructor set. Links labeled *earlier* lead to a previous edition. Read those dialogues for the questioning process. For a numerical comparison, use the matching edition, patients, units, folds, and tuning rule.
 
+To adapt a course you already teach, follow one exercise back to its source. The [outline of the original notebook](https://github.com/rahuldave/section-05-ridge-pca-ai/blob/main/OUTLINE.md) lists its sections, appendices, and ideas for later work by cell number. The [shared-core source map](https://github.com/rahuldave/section-05-ridge-pca-ai/blob/main/validation/core-05-source-map.md) shows which passages everyone reads and why others moved to a team. Both paths start from the same [original notebook](https://github.com/rahuldave/section-05-ridge-pca-ai/blob/main/cs1090a_sec05.ipynb).
+
 ## Watch what the student does between replies
 
 Consider the first excursion. After dropping three serum controls, a student might ask which patients the new cholesterol slope compares. Once they can say what stays fixed, they can ask how to fit the reduced model. Ask them to run it and write a sentence that accounts for the sign they see.

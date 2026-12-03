@@ -1,0 +1,50 @@
+{
+  "topic": "T5",
+  "backend": "openai_codex_subscription",
+  "model": "gpt-6-sol",
+  "style": "learning",
+  "dialogue": [
+    {
+      "question_cell": "e438977b-7302-4269-aa4c-8203cf81dc0b",
+      "question": "The core reports an S1 slope per development SD. How can I check that scale with a raw-unit fit before I start resampling patients?",
+      "reply_cell": "29394a9f-24ed-4993-b0f8-ee9a70377f4a",
+      "reply": "Fit OLS with an intercept on `X_dev[FULL]` and `y_dev`, but **without** the scaler. Before looking at the result, what units should its `s1` coefficient have?\n\nFor a check, find the development-set S1 scale in `ols.named_steps[\"preprocess\"]`. Would you multiply or divide the reported −32.678 points per SD by that scale to get points per mg/dL? Keep the same patients and all nine other predictors so only the units change.",
+      "fenced_hint_lines": 0
+    },
+    {
+      "question_cell": "c6dc7c58-c43e-4dc2-ab60-d15d75fd3453",
+      "question": "What should I sample together for one bootstrap fit if I want to keep each patient's measurements and outcome paired?",
+      "reply_cell": "437436e0-689c-45f5-95d9-82885480f7c5",
+      "reply": "Sample **331 development-row positions with replacement**, then use those *same positions* to select both `X_dev[FULL]` and `y_dev`. That keeps each patient’s measurements paired with their outcome; don’t sample the two separately.\n\nFor each refit, what would you multiply its raw `s1` slope by to keep every slope in points per **original development-set S1 SD**, rather than a changing bootstrap SD? (Your cell above already computed that SD.)",
+      "fenced_hint_lines": 0
+    },
+    {
+      "question_cell": "5a2766a5-5fb9-465d-9ed4-23b342dc1e63",
+      "question": "If I shuffle progression across patients but keep the ten-column design, what hypothesis lets me treat those shuffled outcomes as equally likely?",
+      "reply_cell": "4c3c2688-8490-404e-bff4-03650fc528eb",
+      "reply": "Shuffling progression across patients treats the outcomes as **exchangeable across the fixed ten-column design**. That requires a strong null: progression is unrelated to *any* of the ten predictors, not just that the adjusted S1 slope is zero.\n\nSuppose BMI still predicts progression but S1 adds nothing after adjustment. Would shuffled outcomes preserve the BMI relationship? What does that imply about using this shuffle to test the one-slope question? ",
+      "fenced_hint_lines": 0
+    },
+    {
+      "question_cell": "3e0b2ceb-6f60-4512-9950-6e2066a72f5a",
+      "question": "If I shuffle S1 alone, what could I measure to see whether that has changed how much S1 variation is available for the adjusted slope?",
+      "reply_cell": "e592fc9b-4463-4118-8dff-905e7bfa3e24",
+      "reply": "Regress S1 on the **other nine development predictors** before and after shuffling S1. Compare the two $R^2$ values—or, more directly, $1-R^2$, the fraction of S1 variation left for estimating its adjusted slope.\n\nIf shuffling breaks S1’s overlap with LDL (`s2`), which way would you expect $1-R^2$ to move? Would the shuffled slope then be estimated from the same kind of S1 variation as the observed slope? ",
+      "fenced_hint_lines": 0
+    },
+    {
+      "question_cell": "5015e2f9-4c30-42ea-a7aa-21651d1ffaf3",
+      "question": "Can I use the S1 residuals from its regression on the other nine to get the standard error of the adjusted S1 slope?",
+      "reply_cell": "ce3dd221-2bba-4b2f-84da-2d64b0ea9de2",
+      "reply": "Yes—but the S1 residuals supply only the **available S1 variation**, not the whole standard error. Keep the original S1 values and regress them on the other nine predictors. A small sum of squared residuals means the adjusted S1 slope is less precise.\n\nWhat residuals from the **full outcome model** would you use to estimate the remaining outcome noise? With 331 patients, ten slopes, and an intercept, how many residual degrees of freedom would that leave? Once you have a raw-slope standard error, use the fixed `dev_sd` to put it on the same scale as your reported slope.",
+      "fenced_hint_lines": 0
+    },
+    {
+      "question_cell": "4868bce5-37ee-46ef-af44-f78144b13b58",
+      "question": "How should the extra sum of squares from dropping only S1 relate to the t statistic I just computed?",
+      "reply_cell": "50639deb-e020-4224-b8cb-c252d6756842",
+      "reply": "Fit the **restricted model** with the same 331 patients and nine controls, but no S1. Its RSS should be at least the full model’s RSS.\n\nHow many degrees of freedom does dropping just S1 impose? Divide the RSS increase by that number, then divide by the full model’s residual mean square, $\u0000RSS_{\\mathrm{full}}/320$. Compare the result with your $t$ statistic **squared**. Why would the square remove the sign of the S1 slope?",
+      "fenced_hint_lines": 0
+    }
+  ]
+}

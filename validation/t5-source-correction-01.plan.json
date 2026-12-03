@@ -1,0 +1,108 @@
+{
+  "team": "T5",
+  "summary": "Correct the patient-bootstrap exercise to use a common S1 unit. Measure what the two shuffles change and report the finite count behind the S1-shuffle tail.",
+  "teaching_benefit": "Students can reproduce the worked interval from the exercise and use observed changes in the predictor and outcome relationships to choose the conditional test.",
+  "learner": {
+    "path": "notebooks/section05_t5_hypotheses_source_ai_01.ipynb",
+    "sha256": "5c4dbfae0795eac5a5a85707d9d552e8e66fdcfdddb8675c511eed26f06bc74a",
+    "status": "COMPLETE",
+    "evidence_cells": [
+      "c4b86cc6-c5c9-446c-93a7-5bf2715cc775",
+      "18099b54-e514-4fb9-9b23-8759da7028ab",
+      "796befa7-d057-4ab3-9235-43a459480318",
+      "920a88c9-fb57-4d94-819b-a4f840cf8ae8",
+      "57bd03b2-9eb9-4ac6-ad6a-266f5cd52c51",
+      "b06ef930-3c65-47c0-8676-dfa1ba234ea5",
+      "df6f4a8c-d6f2-445a-9730-4ec5e97baebe",
+      "4ddfd9b1-f083-4c2b-a8e0-627cb2aee93e",
+      "2ccb182d-f32c-4277-a952-d39299636c4d"
+    ]
+  },
+  "authored": {
+    "source_sha256": "4e164cb92c87d2971711a5274f1279f25d4e089d9a8506b05013933106d72496",
+    "output_sha256": "3ea38fa25653fa269766c2f91c7304726f5d6a29187efa1f2583dd0630365373"
+  },
+  "edits": [
+    {
+      "kind": "replace",
+      "cell_id": "97d2d6f5",
+      "before_sha256": "07d1efb21f5df14ff5073d4a0b3822cd88e4a9e97e260cb5423182fcb0d67462",
+      "reason": "Match the printed bootstrap exercise to the fixed development units used in its worked loop and the learner's two equivalent fits.",
+      "evidence_cells": [
+        "c4b86cc6-c5c9-446c-93a7-5bf2715cc775",
+        "18099b54-e514-4fb9-9b23-8759da7028ab",
+        "796befa7-d057-4ab3-9235-43a459480318",
+        "920a88c9-fb57-4d94-819b-a4f840cf8ae8"
+      ],
+      "replacements": [
+        {
+          "old": "Put fitting and coefficient extraction in a loop. On each pass, draw a resample with <code style=\"background:rgba(0,0,0,0.06); color:#1F2937;\">rng.integers(0, len(X_dev), len(X_dev))</code>,\nfit <code style=\"background:rgba(0,0,0,0.06); color:#1F2937;\">standardized_ols()</code> on it, and append <code style=\"background:rgba(0,0,0,0.06); color:#1F2937;\">coefficients(model, FULL)</code> to the list. The cell after\nthe loop turns the list into a table with one row per resample.",
+          "new": "Draw 331 development patients with replacement using <code>rng.integers(0, len(X_dev), len(X_dev))</code>. Use the same positions for the measurements and outcomes. Fit <code>standardized_ols()</code> on those rows. Each fitted slope is in progression points per standard deviation of its predictor in that draw.<br><br>\nBefore saving the slopes, divide each by its predictor's standard deviation in this draw, then multiply by that predictor's original development standard deviation. Use <code>ddof=0</code> for both. Store one row of converted slopes per draw. Use the 2.5th and 97.5th percentiles of the S1 column to estimate its interval."
+        }
+      ]
+    },
+    {
+      "kind": "insert_after",
+      "cell_id": "source-branch-07",
+      "reason": "Measure how outcome shuffling changes the BMI association and how S1 shuffling changes the cholesterol variation available after adjustment.",
+      "evidence_cells": [
+        "57bd03b2-9eb9-4ac6-ad6a-266f5cd52c51",
+        "b06ef930-3c65-47c0-8676-dfa1ba234ea5",
+        "df6f4a8c-d6f2-445a-9730-4ec5e97baebe"
+      ],
+      "cells": [
+        {
+          "cell_type": "markdown",
+          "label": "What survives each shuffle?",
+          "source": "Regress S1 on the other nine predictors. The fraction of its variation left after that regression is $1-R^2$. Compare that fraction for the original S1 column and for the first S1 shuffle. In the outcome shuffle, each predictor stays in place. Check what happened to the association between BMI and progression in the demonstration draw."
+        },
+        {
+          "cell_type": "code",
+          "label": "Measure S1 variation and the BMI association",
+          "source": "from copy import deepcopy\n\n# Preview the first S1 permutation without advancing the generator used for the experiment.\nfirst_shuffled_s1 = deepcopy(rng).permutation(X_dev[\"s1\"].to_numpy())\nother_nine = X_dev.drop(columns=\"s1\")\ndef remaining_s1_fraction(s1_values):\n    r_squared = LinearRegression().fit(other_nine, s1_values).score(other_nine, s1_values)\n    return 1 - r_squared\n\nleft_original = remaining_s1_fraction(X_dev[\"s1\"])\nleft_shuffled = remaining_s1_fraction(first_shuffled_s1)\nprint(f\"S1 variation left after fitting nine controls: {left_original:.2%} originally, {left_shuffled:.2%} after one S1 shuffle.\")\nbmi = X_dev[\"bmi\"].to_numpy()\nprint(f\"BMI–progression correlation: {np.corrcoef(bmi, y_dev)[0, 1]:.3f} originally, {np.corrcoef(bmi, shuffled_y)[0, 1]:.3f} after one outcome shuffle.\")"
+        },
+        {
+          "cell_type": "markdown",
+          "label": "Read the changed relationships",
+          "source": "The nine controls leave 1.62% of S1 variation in the original design and 96.65% in the first S1 shuffle. The shuffled design gives the fit much more independent variation in total cholesterol. Shuffling progression leaves the original predictor relationships intact. It moves the BMI–progression correlation from 0.588 to −0.013 in the demonstration draw. The conditional S1 question allows that BMI association to persist."
+        }
+      ]
+    },
+    {
+      "kind": "insert_after",
+      "cell_id": "source-branch-08",
+      "reason": "State the Monte Carlo resolution of the S1 shuffle and identify the null assumption needed to interpret its tail.",
+      "evidence_cells": [
+        "4ddfd9b1-f083-4c2b-a8e0-627cb2aee93e",
+        "2ccb182d-f32c-4277-a952-d39299636c4d"
+      ],
+      "cells": [
+        {
+          "cell_type": "code",
+          "label": "Count extreme S1 shuffles",
+          "source": "column_hits = int(np.sum(np.abs(null_shuffled_column) >= abs(observed)))\ncolumn_tail = (column_hits + 1) / (n_permutations + 1)\nprint(f\"S1 shuffle: {column_hits} of {n_permutations} slopes reached the observed magnitude.\")\nprint(f\"Plus-one tail fraction: {column_tail:.6f}.\")"
+        },
+        {
+          "cell_type": "markdown",
+          "label": "Which exchangeability assumption does the S1 shuffle use?",
+          "source": "Zero of the 1,000 S1 shuffles reached the magnitude of the observed slope. Including the observed arrangement gives a plus-one tail fraction of 1/1,001. To use this as a randomization test, S1 assignments would have to be exchangeable across patients given their other nine predictors and outcomes. The contrast in residual S1 variation shows what unrestricted shuffling changes. The conditional test below keeps the observed predictor relationships and leaves all nine other slopes free."
+        }
+      ]
+    }
+  ],
+  "allowed_output_changes": [],
+  "educator_review": {
+    "decision": "Correct the exercise wording and add the learner's two shuffle diagnostics before interpreting the conditional model.",
+    "native_prompt_reply_pairs": 6,
+    "fixed_sd_interval": [
+      -74.23601705,
+      16.2750906
+    ],
+    "draw_sd_interval": [
+      -74.39774974,
+      16.38989194
+    ],
+    "largest_unit_change_on_one_draw": 9.751682243780294,
+    "comparison_scope": "The two interval calculations use identical bootstrap row draws. The shuffles use the same generator stream as revision 02."
+  }
+}
