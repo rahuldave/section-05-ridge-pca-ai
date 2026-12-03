@@ -94,13 +94,12 @@ def topic_page(
         assert cell_sources(reference.cells[:len(source_core)]) == source_core
         reference.cells = reference.cells[len(source_core):]
         first = reference.cells[0]
-        heading, _, opening_text = first.source.partition("\n")
-        if heading == f"## {topic['id']}. {topic['title']}":
-            first.source = opening_text.lstrip("\n")
+        heading = first.source.partition("\n")[0]
+        page_title = topic["id"] if heading == f"## {topic['id']}. {topic['title']}" else title
         reference.cells.insert(0, nb.v4.new_markdown_cell(
             "Start with the [shared core](../../core.ipynb). The team investigation begins here."
         ))
-        write_page(reference, base / f"{filename}.ipynb", f"{title} · {label}")
+        write_page(reference, base / f"{filename}.ipynb", f"{page_title} · {label}")
         links.append(f"  - [{label}]({route}/{filename}.ipynb)")
     if topic.get("source_rehearsal"):
         proof = json.loads((ROOT / topic["source_rehearsal"]).read_text())
