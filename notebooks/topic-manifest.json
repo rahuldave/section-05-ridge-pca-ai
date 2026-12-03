@@ -52,7 +52,8 @@
       "corrected_reference": "notebooks/section05_t3_selection_reference_02.ipynb",
       "comparison": "validation/t3-comparison-02.json",
       "dialogue_catalog": "prompts/t3-dialogue-02.json",
-      "source_rehearsal": "validation/t3-source-ai-01.json"
+      "source_rehearsal": "validation/t3-source-ai-01.json",
+      "source_correction": "validation/t3-source-correction-01.json"
     },
     {
       "id": "T4",
@@ -68,7 +69,9 @@
       "corrected_reference": "notebooks/section05_t4_expansion_reference_02.ipynb",
       "comparison": "validation/t4-comparison-02.json",
       "dialogue_catalog": "prompts/t4-dialogue-02.json",
-      "synthesis_receipt": "validation/t4-synthesis-03.json"
+      "synthesis_receipt": "validation/t4-synthesis-03.json",
+      "source_correction": "validation/t4-source-correction-01.json",
+      "source_rehearsal": "validation/t4-source-ai-01.json"
     },
     {
       "id": "T5",

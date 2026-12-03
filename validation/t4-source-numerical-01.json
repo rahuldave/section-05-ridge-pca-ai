@@ -1,0 +1,474 @@
+{
+  "status": "PASS",
+  "topic": "T4",
+  "verification": "Explicit array-based inner and outer loops. Compared 30 saved learner R² values (4 decimals), 15 published paired RMSEs (3 decimals), all six mean scores, and three unrounded paired mean R² changes.",
+  "development_patients": 331,
+  "reserved_patients": 111,
+  "rank": 64,
+  "alpha_grid": {
+    "ridge": [
+      0.001,
+      0.0033752184532845697,
+      0.011392099607392688,
+      0.04194126347923942,
+      0.14156092644919915,
+      0.5211720682918038,
+      1.7590695822349824,
+      6.476207491984753,
+      21.858615034246696,
+      80.47488733750887,
+      271.6203247675567,
+      1000.0
+    ],
+    "lasso": [
+      0.10394574653722626,
+      0.18574090746385738,
+      0.3319008795914681,
+      0.6533201459593777,
+      1.1674193588234587,
+      2.297970969046965,
+      4.106249917244302,
+      8.082822192522723,
+      14.44321464727282,
+      28.43030459302665,
+      50.80218046913023,
+      100.0
+    ]
+  },
+  "inner_seed": 0,
+  "tuning": {
+    "ridge": "mean R²",
+    "lasso": "mean MSE"
+  },
+  "outer": [
+    {
+      "degree": 1,
+      "method": "OLS",
+      "fold": 1,
+      "alpha": null,
+      "training_r2": 0.5278465653151478,
+      "validation_r2": 0.4956417847267106,
+      "validation_rmse": 51.59512176796401
+    },
+    {
+      "degree": 1,
+      "method": "OLS",
+      "fold": 2,
+      "alpha": null,
+      "training_r2": 0.5623645393574987,
+      "validation_r2": 0.3587465424514821,
+      "validation_rmse": 62.31191316809257
+    },
+    {
+      "degree": 1,
+      "method": "OLS",
+      "fold": 3,
+      "alpha": null,
+      "training_r2": 0.5214217989472427,
+      "validation_r2": 0.5279538463000395,
+      "validation_rmse": 54.86304836411939
+    },
+    {
+      "degree": 1,
+      "method": "OLS",
+      "fold": 4,
+      "alpha": null,
+      "training_r2": 0.5374798141826314,
+      "validation_r2": 0.44435266235029813,
+      "validation_rmse": 55.07711085990636
+    },
+    {
+      "degree": 1,
+      "method": "OLS",
+      "fold": 5,
+      "alpha": null,
+      "training_r2": 0.4908680074782632,
+      "validation_r2": 0.6258316749488235,
+      "validation_rmse": 50.67785256851839
+    },
+    {
+      "degree": 1,
+      "method": "ridge",
+      "fold": 1,
+      "alpha": 0.001,
+      "training_r2": 0.5278465644791518,
+      "validation_r2": 0.49564504655274255,
+      "validation_rmse": 51.59495492763276
+    },
+    {
+      "degree": 1,
+      "method": "ridge",
+      "fold": 2,
+      "alpha": 21.858615034246696,
+      "training_r2": 0.557008801567747,
+      "validation_r2": 0.3795659645932534,
+      "validation_rmse": 61.29203385339807
+    },
+    {
+      "degree": 1,
+      "method": "ridge",
+      "fold": 3,
+      "alpha": 21.858615034246696,
+      "training_r2": 0.5178752891250823,
+      "validation_r2": 0.5283574125620228,
+      "validation_rmse": 54.839591325625925
+    },
+    {
+      "degree": 1,
+      "method": "ridge",
+      "fold": 4,
+      "alpha": 21.858615034246696,
+      "training_r2": 0.5343708366915558,
+      "validation_r2": 0.43978328884875273,
+      "validation_rmse": 55.30311087092473
+    },
+    {
+      "degree": 1,
+      "method": "ridge",
+      "fold": 5,
+      "alpha": 21.858615034246696,
+      "training_r2": 0.4876944627857476,
+      "validation_r2": 0.6090849077294611,
+      "validation_rmse": 51.79954115212875
+    },
+    {
+      "degree": 1,
+      "method": "lasso",
+      "fold": 1,
+      "alpha": 1.1674193588234587,
+      "training_r2": 0.5235262325969854,
+      "validation_r2": 0.5041127046801313,
+      "validation_rmse": 51.16000556057396
+    },
+    {
+      "degree": 1,
+      "method": "lasso",
+      "fold": 2,
+      "alpha": 1.1674193588234587,
+      "training_r2": 0.5579244984585252,
+      "validation_r2": 0.3701526121096126,
+      "validation_rmse": 61.755251117542045
+    },
+    {
+      "degree": 1,
+      "method": "lasso",
+      "fold": 3,
+      "alpha": 1.1674193588234587,
+      "training_r2": 0.517576843540503,
+      "validation_r2": 0.5360990498797672,
+      "validation_rmse": 54.387655008051354
+    },
+    {
+      "degree": 1,
+      "method": "lasso",
+      "fold": 4,
+      "alpha": 2.297970969046965,
+      "training_r2": 0.5300728382982163,
+      "validation_r2": 0.4401265350565541,
+      "validation_rmse": 55.28616609645753
+    },
+    {
+      "degree": 1,
+      "method": "lasso",
+      "fold": 5,
+      "alpha": 2.297970969046965,
+      "training_r2": 0.4826743645694497,
+      "validation_r2": 0.5865743336885185,
+      "validation_rmse": 53.27008764511215
+    },
+    {
+      "degree": 2,
+      "method": "OLS",
+      "fold": 1,
+      "alpha": null,
+      "training_r2": 0.6240376877806805,
+      "validation_r2": 0.48433469918819094,
+      "validation_rmse": 52.170265446592346
+    },
+    {
+      "degree": 2,
+      "method": "OLS",
+      "fold": 2,
+      "alpha": null,
+      "training_r2": 0.675882585598018,
+      "validation_r2": 0.21659043250681598,
+      "validation_rmse": 68.87326336847973
+    },
+    {
+      "degree": 2,
+      "method": "OLS",
+      "fold": 3,
+      "alpha": null,
+      "training_r2": 0.6401036649334202,
+      "validation_r2": 0.4201908542834294,
+      "validation_rmse": 60.803731674561014
+    },
+    {
+      "degree": 2,
+      "method": "OLS",
+      "fold": 4,
+      "alpha": null,
+      "training_r2": 0.6551845551335376,
+      "validation_r2": 0.05274481429766176,
+      "validation_rmse": 71.91260606036131
+    },
+    {
+      "degree": 2,
+      "method": "OLS",
+      "fold": 5,
+      "alpha": null,
+      "training_r2": 0.6141663889328423,
+      "validation_r2": 0.34797752279117933,
+      "validation_rmse": 66.89843798832182
+    },
+    {
+      "degree": 2,
+      "method": "ridge",
+      "fold": 1,
+      "alpha": 80.47488733750887,
+      "training_r2": 0.5323920000662294,
+      "validation_r2": 0.5106990676749155,
+      "validation_rmse": 50.81911688335955
+    },
+    {
+      "degree": 2,
+      "method": "ridge",
+      "fold": 2,
+      "alpha": 21.858615034246696,
+      "training_r2": 0.582420014786581,
+      "validation_r2": 0.37956280438429757,
+      "validation_rmse": 61.29218995007927
+    },
+    {
+      "degree": 2,
+      "method": "ridge",
+      "fold": 3,
+      "alpha": 80.47488733750887,
+      "training_r2": 0.5316493935202127,
+      "validation_r2": 0.5211166864580952,
+      "validation_rmse": 55.25894069800538
+    },
+    {
+      "degree": 2,
+      "method": "ridge",
+      "fold": 4,
+      "alpha": 21.858615034246696,
+      "training_r2": 0.5667895823691533,
+      "validation_r2": 0.42349972779656253,
+      "validation_rmse": 56.10108881436731
+    },
+    {
+      "degree": 2,
+      "method": "ridge",
+      "fold": 5,
+      "alpha": 80.47488733750887,
+      "training_r2": 0.4987997538618085,
+      "validation_r2": 0.6128581678072704,
+      "validation_rmse": 51.548940597796715
+    },
+    {
+      "degree": 2,
+      "method": "lasso",
+      "fold": 1,
+      "alpha": 2.297970969046965,
+      "training_r2": 0.5261072638213701,
+      "validation_r2": 0.5153786377708987,
+      "validation_rmse": 50.57552144526711
+    },
+    {
+      "degree": 2,
+      "method": "lasso",
+      "fold": 2,
+      "alpha": 0.6533201459593777,
+      "training_r2": 0.5775856134804216,
+      "validation_r2": 0.37800468771610896,
+      "validation_rmse": 61.36910385902633
+    },
+    {
+      "degree": 2,
+      "method": "lasso",
+      "fold": 3,
+      "alpha": 2.297970969046965,
+      "training_r2": 0.5246506294472203,
+      "validation_r2": 0.5308986449928674,
+      "validation_rmse": 54.69165263340891
+    },
+    {
+      "degree": 2,
+      "method": "lasso",
+      "fold": 4,
+      "alpha": 2.297970969046965,
+      "training_r2": 0.5416898800168043,
+      "validation_r2": 0.42850819253987327,
+      "validation_rmse": 55.85686233871472
+    },
+    {
+      "degree": 2,
+      "method": "lasso",
+      "fold": 5,
+      "alpha": 2.297970969046965,
+      "training_r2": 0.4947830126436439,
+      "validation_r2": 0.5892661956406304,
+      "validation_rmse": 53.09638060013533
+    }
+  ],
+  "development_fits": [
+    {
+      "degree": 1,
+      "method": "OLS",
+      "alpha": null,
+      "training_rmse": 53.52122478712565
+    },
+    {
+      "degree": 1,
+      "method": "ridge",
+      "alpha": 21.858615034246696,
+      "training_rmse": 53.70315498886471
+    },
+    {
+      "degree": 1,
+      "method": "lasso",
+      "alpha": 0.6533201459593777,
+      "training_rmse": 53.665275242409535
+    },
+    {
+      "degree": 2,
+      "method": "OLS",
+      "alpha": null,
+      "training_rmse": 47.90591906031778
+    },
+    {
+      "degree": 2,
+      "method": "ridge",
+      "alpha": 80.47488733750887,
+      "training_rmse": 53.06049231640683
+    },
+    {
+      "degree": 2,
+      "method": "lasso",
+      "alpha": 0.6533201459593777,
+      "training_rmse": 52.73303968252801
+    }
+  ],
+  "pooled_development_lasso": {
+    "sex": -18.798608268177144,
+    "s1": -0.8066631015517636,
+    "s5": 21.21794616131591,
+    "age sex": 11.472923867614982,
+    "age s2": -2.4268305978902944,
+    "age s3": -0.06341840195600508,
+    "sex s2": -4.928200592366106,
+    "bmi bp": 31.255289595477542,
+    "bmi s3": -6.290714688530278,
+    "bmi s5": 2.6088386239558248,
+    "bmi s6": 10.559386268494375,
+    "s3 s6": -5.003858504019016
+  },
+  "pooled_outer_lasso_terms": [
+    [
+      "sex",
+      "s3",
+      "s5",
+      "sex s2",
+      "sex s3",
+      "bmi bp",
+      "bmi s5",
+      "bmi s6",
+      "bp s5",
+      "s2 s3"
+    ],
+    [
+      "sex",
+      "s1",
+      "s5",
+      "age sex",
+      "age s1",
+      "age s2",
+      "sex s4",
+      "bmi bp",
+      "bmi s3",
+      "bmi s5",
+      "bp s5"
+    ],
+    [
+      "s3",
+      "s5",
+      "sex s2",
+      "bmi bp",
+      "bmi s5",
+      "bmi s6",
+      "bp s5",
+      "s2 s3",
+      "s3 s6",
+      "s5 s6"
+    ],
+    [
+      "s3",
+      "s5",
+      "sex s2",
+      "sex s3",
+      "bmi bp",
+      "bmi s3",
+      "bmi s5",
+      "s3 s6",
+      "s4 s6",
+      "s5 s6"
+    ],
+    [
+      "sex",
+      "s3",
+      "s5",
+      "age^2",
+      "sex s3",
+      "bmi bp",
+      "bmi s5",
+      "s2 s3",
+      "s5 s6"
+    ]
+  ],
+  "max_absolute_pooled_prediction_changes": [
+    1.4210854715202004e-14,
+    2.842170943040401e-14,
+    0.0,
+    0.0,
+    2.842170943040401e-14
+  ],
+  "dialogue": [
+    {
+      "question_cell": "a63c71fe-f388-4e81-b3e3-cdeeb7f78331",
+      "reply_cell": "eefaf62c-1491-4e52-b5d1-a9685ee61d00",
+      "fenced_code_lines": 0
+    },
+    {
+      "question_cell": "6e17a38e-012c-499a-b1be-6d76dd85a096",
+      "reply_cell": "b100cc55-723f-4564-a847-a57330f08923",
+      "fenced_code_lines": 2
+    },
+    {
+      "question_cell": "93b7ece2-c094-4c17-8ac6-364b2a024516",
+      "reply_cell": "ecc2145b-f84b-43a2-b4c2-876384977e2b",
+      "fenced_code_lines": 0
+    },
+    {
+      "question_cell": "efa5f268-624e-4b76-8f8c-950a6a165ffd",
+      "reply_cell": "5eaf4055-67b0-4f70-b205-96acd422a42f",
+      "fenced_code_lines": 0
+    },
+    {
+      "question_cell": "84e98bd0-a3c3-4dbe-b145-b6a147c07bd5",
+      "reply_cell": "7aaae03e-54b3-445c-bf7b-332033727c75",
+      "fenced_code_lines": 0
+    },
+    {
+      "question_cell": "02eac572-0cfa-4e96-bc34-51e56e8e2c51",
+      "reply_cell": "ab86c9ea-1714-4f80-97d8-07091a761132",
+      "fenced_code_lines": 0
+    }
+  ],
+  "opening_pairs": 2,
+  "starter_end_cell": "fc056a36-fdb2-4476-a1e4-07431fd147eb",
+  "decision_cell": "c3290ea3-7aa0-47d9-8b64-73744c036a87",
+  "plot_cell": "24da7463-2cab-436d-9fb8-41659f678c52",
+  "plot_sha256": "02301d6f4bfe4119a5fd8e6b28d5f214764efab9729fc3cbe523c40f119ebbe7",
+  "corrected_reference_recommendation": "Pool sex and its square for the coefficient display, and show prediction equality."
+}

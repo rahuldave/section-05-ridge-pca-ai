@@ -372,6 +372,7 @@
     "independent_review": "Parent relayed an independent reader review; explicit predictor-variance and fitted-OLS-variance denominators now resolve its finding.",
     "manual_guide_rules": "50 to 55; declaude skill is absent.",
     "numerical_and_inner_outer_distinctions": "Independent review passed.",
-    "new_curve_image_inspected": true
+    "new_curve_image_inspected": true,
+    "denominator_fix_reviewed": true
   }
 }

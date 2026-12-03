@@ -1,0 +1,65 @@
+{
+  "team": "T4",
+  "summary": "Show how 13 nonzero lasso coefficients describe 12 distinct terms and verify that pooling the duplicate leaves the development predictions equal to numerical precision.",
+  "teaching_benefit": "Students can check why two different lists of coefficients can give the same predictions, using the model already fitted above.",
+  "learner": {
+    "path": "notebooks/section05_t4_expansion_source_ai_01.ipynb",
+    "sha256": "b8c2dcded8b45aa1bfd880eaf1bd1411f0cd23301c17e25c574ad3eb4c98e9c2",
+    "status": "COMPLETE",
+    "evidence_cells": [
+      "884fc2be-a2e4-46b8-b581-a15ef41e2736",
+      "54b3c59b-d848-493d-bb26-ceefb42ac759",
+      "305e36be-4dd1-44fb-b10b-e701b1643108",
+      "0523d6b0-f47b-4fcd-952a-8676b4b4e284",
+      "f8cc6528-80aa-495b-a2ea-8809aeaba8aa",
+      "339ed2aa-6545-4cde-b127-c7d6f3c7bc1f"
+    ]
+  },
+  "authored": {
+    "source_sha256": "d961d9ef491b73d353a3a02e70984a7913edb2313f84aef7cb7e0506a64515dc",
+    "output_sha256": "fc42c1e0b3a5ad60b0bbf00dfabba5304a534f17023a381e69bb467a76c68ce6"
+  },
+  "edits": [
+    {
+      "kind": "insert_after",
+      "cell_id": "source-branch-26",
+      "reason": "Place the pooled display next to the original list of selected columns and compare predictions from the two coefficient lists.",
+      "evidence_cells": [
+        "884fc2be-a2e4-46b8-b581-a15ef41e2736",
+        "54b3c59b-d848-493d-bb26-ceefb42ac759",
+        "305e36be-4dd1-44fb-b10b-e701b1643108",
+        "0523d6b0-f47b-4fcd-952a-8676b4b4e284",
+        "f8cc6528-80aa-495b-a2ea-8809aeaba8aa",
+        "339ed2aa-6545-4cde-b127-c7d6f3c7bc1f"
+      ],
+      "cells": [
+        {
+          "cell_type": "markdown",
+          "label": "How many distinct terms did lasso keep?",
+          "source": "The first table counts nonzero coefficients. Here the binary sex measurement equals its square, so both columns have the same mean and standard deviation. After scaling, each patient has the same value $z$ in both columns. Their contribution to the fitted score is $z b_{\\rm sex} + z b_{\\rm sex^2} = z(b_{\\rm sex} + b_{\\rm sex^2})$.\n\nAdd the two slopes and compare the predictions with those of the existing development fit. The absolute difference measures agreement between two ways of writing that fit."
+        },
+        {
+          "cell_type": "code",
+          "label": "Pool the duplicate slopes and check all fitted predictions",
+          "source": "lasso_pipeline = expanded_lasso.best_estimator_\nstandardized_terms = pd.DataFrame(\n    lasso_pipeline[:-1].transform(X_dev),\n    index=X_dev.index, columns=expanded_coefs.index,\n)\nnp.testing.assert_array_equal(standardized_terms[\"sex\"], standardized_terms[\"sex^2\"])\n\npooled_coefs = expanded_coefs.copy()\npooled_coefs[\"sex\"] += pooled_coefs.pop(\"sex^2\")\npooled_kept = pooled_coefs[pooled_coefs != 0].sort_values(key=np.abs, ascending=False)\nprint(f\"{len(kept)} nonzero columns represent {len(pooled_kept)} distinct terms.\")\ndisplay(pooled_kept.round(2).rename(\"Slope per expanded-column SD\").to_frame())\n\npooled_predictions = lasso_pipeline[-1].intercept_ + standardized_terms[pooled_coefs.index] @ pooled_coefs\noriginal_predictions = lasso_pipeline.predict(X_dev)\nmax_change = np.max(np.abs(pooled_predictions - original_predictions))\nnp.testing.assert_allclose(pooled_predictions, original_predictions, rtol=0, atol=1e-10)\nprint(f\"Largest change across {len(X_dev)} development predictions: {max_change:.2e} progression points.\")"
+        }
+      ]
+    }
+  ],
+  "allowed_output_changes": [],
+  "educator_review": {
+    "decision": "Keep the original coefficient display and add the pooled display and equivalence calculation directly after it.",
+    "native_prompt_reply_pairs": 6,
+    "learner_displayed_results": {
+      "fold_one_max_prediction_change": 1.4210854715202004e-14,
+      "fold_one_pooled_sex_slope": -0.6141034855106763,
+      "development_pooled_sex_slope_rounded": -18.8,
+      "development_distinct_terms": 12,
+      "reference_development_nonzero_coefficients": 13
+    },
+    "limits": [
+      "Equality of fitted predictions follows from these two columns being identical after preprocessing.",
+      "The check compares two representations of the existing fit. It does not estimate a new validation error or a biological interaction."
+    ]
+  }
+}

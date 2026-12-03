@@ -299,5 +299,14 @@
     "source_sha256": "c01b7362f1ce2a8d8bdd10e1d149cd22d62a1f11b0d44954f8718b50ed5e43ae",
     "output_sha256": "fb2e43882ec62976f130dfd76b55c78e008963f1019ba323ea7d8be00b78766e",
     "learner_sha256": "277e8b71f2ac472a3bcfa719a86350b209da056115ea6acd3d38171af8163f3c"
+  },
+  "prose_qa": {
+    "status": "PASS",
+    "independent_reader": "Original T1 investigator; result relayed by root.",
+    "new_notebook_prose_hard_findings": 0,
+    "public_note_hard_findings": 0,
+    "reader_checked": "Largest endpoint movement, sign and cross-zero judgments, and absence of claims about convergence, error bounds or coverage.",
+    "reader_maximum_endpoint_movement": 2.1416609,
+    "manual_guide_rules": "50 to 55; declaude skill is absent."
   }
 }

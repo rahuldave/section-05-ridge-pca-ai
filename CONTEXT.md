@@ -27,7 +27,9 @@ T1's native Learning-mode exploration has sixteen prompt and reply pairs. It rep
 
 T2's full student notebook reproduces the ridge and PCR tuning curves and all fifteen held-out fold errors. Its starter keeps two exchanges about PC loadings and their contribution to the fitted predictions. The TA comparison explains why the fraction of predictor variance on a direction can differ from its share of fitted outcome variation.
 
-T3 counts how often S1 and S2 are kept together or separately. Its comparison checks the original 200 matched draws and a 3,000-draw extension. The student starter leaves the resampling loop to the students.
+T3 counts how often S1 and S2 are kept together or separately. Its comparison checks the original 200 matched draws and a 3,000-draw extension. The student starter leaves the resampling loop to the students. The corrected T3 reference shows what the individual selection percentages hid. Across the original 200 patient samples, lasso selected both serum measures 22 times and elastic net selected both 183 times.
+
+T4 reproduces all 30 held-out fold scores for the ten-measurement and expanded designs. Its full dialogue serves as the TA prompting example. After finding two different slopes attached to identical columns, the student combines them and checks the predictions. The corrected reference adds the same check on all 331 development patients.
 
 ## Shared design and software
 

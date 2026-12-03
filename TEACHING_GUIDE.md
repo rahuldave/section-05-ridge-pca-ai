@@ -34,7 +34,7 @@ In the [completed T1 rehearsal](https://rahuldave.com/section-05-ridge-pca-ai/to
 
 The [completed T2 rehearsal](https://rahuldave.com/section-05-ridge-pca-ai/topics/t2/student-ai.html) shows another kind of student judgment. The tutor suggested root mean squared error for tuning. The learner checked the course recipe, kept its mean fold R² tuning rule, and used held-out prediction errors to compare the three fitted procedures.
 
-The [earlier feature-expansion rehearsal](https://rahuldave.com/section-05-ridge-pca-ai/topics/t4/walkthrough.html) keeps the full dialogue. The TA can use five minutes to show how one result led the learner to the next question. The [earlier interval rehearsal](https://rahuldave.com/section-05-ridge-pca-ai/topics/t6/walkthrough.html) shows the tutor helping with code while the learner interprets the intervals.
+For a five-minute TA demonstration, open the [full T4 rehearsal](https://rahuldave.com/section-05-ridge-pca-ai/topics/t4/student-ai.html). Start where the learner discovers that squaring a binary measurement repeats the same column. Ask the room what would happen if the two fitted slopes were combined. Then show the learner's check on held-out patients and the [corrected worked excursion](https://rahuldave.com/section-05-ridge-pca-ai/topics/t4/corrected-reference.html). Students can see the question, their own possible answer, and a way to test it. The [earlier interval rehearsal](https://rahuldave.com/section-05-ridge-pca-ai/topics/t6/walkthrough.html) shows the tutor helping with code while the learner interprets the intervals.
 
 ## Compare a rehearsal with the worked excursion
 

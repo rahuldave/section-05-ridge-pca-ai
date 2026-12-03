@@ -1,0 +1,50 @@
+{
+  "topic": "T4",
+  "backend": "openai_codex_subscription",
+  "model": "gpt-6-sol",
+  "style": "learning",
+  "dialogue": [
+    {
+      "question_cell": "a63c71fe-f388-4e81-b3e3-cdeeb7f78331",
+      "question": "With bmi and bp alone, what columns would a degree-two expansion give me if my regression already fits an intercept?",
+      "reply_cell": "eefaf62c-1491-4e52-b5d1-a9685ee61d00",
+      "reply": "With the intercept handled by your regression, the degree-two columns are `bmi`, `bp`, `bmi²`, `bmi × bp`, and `bp²`—no separate constant column.\n\nWhich three columns are new compared with your original two-predictor model? ",
+      "fenced_hint_lines": 0
+    },
+    {
+      "question_cell": "6e17a38e-012c-499a-b1be-6d76dd85a096",
+      "question": "What one NumPy calculation can compare the number of expanded columns to their number of independent directions, with the intercept handled separately?",
+      "reply_cell": "b100cc55-723f-4564-a847-a57330f08923",
+      "reply": "Use `np.linalg.matrix_rank` on the expanded development matrix (with `include_bias=False`) and compare its result with the 65 columns. The regression handles the intercept separately:\n\n```python\nexpanded = two.fit_transform(X_dev[FULL])\nexpanded.shape[1], np.linalg.matrix_rank(expanded.to_numpy())\n```\nBefore running it, what do you predict for the `sex²` column, given that `sex` is coded 0 or 1? Why might that affect the rank? ",
+      "fenced_hint_lines": 2
+    },
+    {
+      "question_cell": "93b7ece2-c094-4c17-8ac6-364b2a024516",
+      "question": "If bmi squared is much larger than bmi in raw units, where should StandardScaler go in a pipeline that fits the expanded columns?",
+      "reply_cell": "ecc2145b-f84b-43a2-b4c2-876384977e2b",
+      "reply": "Put `StandardScaler` **after** `PolynomialFeatures` so it scales the expanded columns, including `bmi²` and `bmi bp`, before the regression. Keep both steps inside the pipeline so scaling is refitted on each training fold.\n\nIf you scaled only `bmi` and `bp` *before* expansion, would that ensure their squares and product have comparable scales?",
+      "fenced_hint_lines": 0
+    },
+    {
+      "question_cell": "efa5f268-624e-4b76-8f8c-950a6a165ffd",
+      "question": "I have the first outer training fold. How can I tune ridge on just those rows and make the scaler refit for each inner split?",
+      "reply_cell": "5eaf4055-67b0-4f70-b205-96acd422a42f",
+      "reply": "Wrap `feature_model(2, Ridge())` in `GridSearchCV`, with a grid for `model__alpha`, and fit the search **only** on `X_dev.iloc[train]` and `y_dev.iloc[train]`. Because expansion and scaling are inside the pipeline, each inner split refits them on its own training rows.\n\nWhich rows should you leave untouched until after the search selects an alpha? What score would you compute on those rows? ",
+      "fenced_hint_lines": 0
+    },
+    {
+      "question_cell": "84e98bd0-a3c3-4dbe-b145-b6a147c07bd5",
+      "question": "For the lasso search the assignment asks for minimum inner mean squared error. Which scikit-learn scoring name makes GridSearchCV choose that minimum?",
+      "reply_cell": "7aaae03e-54b3-445c-bf7b-332033727c75",
+      "reply": "Use `scoring=\"neg_mean_squared_error\"`. `GridSearchCV` maximizes scores, so the **highest negative MSE** corresponds to the lowest MSE.\n\nAfter selecting alpha on the inner folds, which rows would you use to evaluate the tuned lasso?",
+      "fenced_hint_lines": 0
+    },
+    {
+      "question_cell": "02eac572-0cfa-4e96-bc34-51e56e8e2c51",
+      "question": "How do I match the expanded lasso coefficients from fold 1 to the original term names after GridSearchCV has chosen its alpha?",
+      "reply_cell": "ab86c9ea-1714-4f80-97d8-07091a761132",
+      "reply": "Start with `fold_fits[\"lasso\", 2][0]`, the fitted search for outer fold 1. Its `best_estimator_` contains both the `expand` step (which can provide term names via `get_feature_names_out(FULL)`) and the `model` step (which has `coef_`). Match those two arrays by position.\n\nBefore deciding which terms lasso *used*, what would you check in the matched coefficients? How might you handle coefficients that are extremely close to zero? ",
+      "fenced_hint_lines": 0
+    }
+  ]
+}
