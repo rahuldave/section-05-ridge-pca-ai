@@ -1,0 +1,332 @@
+{
+  "schema": 1,
+  "source_sha256": "86dc2afa5ef4b8ea3dc2ccd2e1044c34e08c4fc3b2d92c1b3a2cd0f1b8e970ae",
+  "recap_sha256": "e5330f5b3e998f700c9293fcf7a4ec17a43a7bbe56c6242251aaea74ba005e24",
+  "destination": "notebooks/section05_common_core_05.ipynb",
+  "destination_sha256": "5b6e89de6df57a18a2dbf1eee5e06355b04a4d868a2ffa84f96a3256b94a1c7c",
+  "cells": [
+    {
+      "destination_cell": 1,
+      "destination_id": "c05-title",
+      "cell_type": "markdown",
+      "mode": "bridge",
+      "destination_text_sha256": "67b455ad7d4231335728d1f29252f0703f883649a4de207b6be0bc3e2ad5fc16",
+      "reason": "title"
+    },
+    {
+      "destination_cell": 2,
+      "destination_id": "787211b5",
+      "cell_type": "markdown",
+      "source_file": "cs1090a_sec05.ipynb",
+      "source_cell": 5,
+      "source_id": "787211b5",
+      "source_text_sha256": "8ed9cc67be88b580080ce1f8842781f0f92a07f14b13cdb72acfcc8a7298db3b",
+      "destination_text_sha256": "bf45a106e341757665096963c2fb92174da33b30d9113cf1962ded7edf99a6e8",
+      "mode": "adapted",
+      "reason": "Add a meaningful peer-level heading; retain the original data paragraph.",
+      "diff": "--- original-cell-5\n+++ core05-cell-2\n@@ -1,3 +1,5 @@\n+## Data and units\n+\n **The data.** 442 diabetes patients were measured once at the start of a study: age, sex,\n body mass index, blood pressure, and six blood-serum measurements. One year later, each\n patient's disease progression was scored. The data ships with scikit-learn, so it loads\n"
+    },
+    {
+      "destination_cell": 3,
+      "destination_id": "f9111d9b",
+      "cell_type": "code",
+      "source_file": "cs1090a_sec05.ipynb",
+      "source_cell": 10,
+      "source_id": "f9111d9b",
+      "source_text_sha256": "787c61150260964a100dc325e0ee128b0f6518c25dc04955fceeaf2a21787b2f",
+      "destination_text_sha256": "787c61150260964a100dc325e0ee128b0f6518c25dc04955fceeaf2a21787b2f",
+      "mode": "exact",
+      "reason": "Original cell retained verbatim."
+    },
+    {
+      "destination_cell": 4,
+      "destination_id": "017c9171",
+      "cell_type": "code",
+      "source_file": "cs1090a_sec05.ipynb",
+      "source_cell": 11,
+      "source_id": "017c9171",
+      "source_text_sha256": "26ef0b1ca379bef5e033843b8160f80db655053e58cb6163049fa7d59e1aa70a",
+      "destination_text_sha256": "26ef0b1ca379bef5e033843b8160f80db655053e58cb6163049fa7d59e1aa70a",
+      "mode": "exact",
+      "reason": "Original cell retained verbatim."
+    },
+    {
+      "destination_cell": 5,
+      "destination_id": "b5cfc0ce",
+      "cell_type": "markdown",
+      "source_file": "cs1090a_sec05.ipynb",
+      "source_cell": 12,
+      "source_id": "b5cfc0ce",
+      "source_text_sha256": "988e45b8af56773bf4ee67e69a25ee39b2f0c865267e749959ec49a4a7b1776d",
+      "destination_text_sha256": "988e45b8af56773bf4ee67e69a25ee39b2f0c865267e749959ec49a4a7b1776d",
+      "mode": "exact",
+      "reason": "Original cell retained verbatim."
+    },
+    {
+      "destination_cell": 6,
+      "destination_id": "c05-predictors",
+      "cell_type": "code",
+      "mode": "bridge",
+      "destination_text_sha256": "b9e8d0c75436bc5276a1402259cac8afcd02c42e7af89fee99e6277466c343a7",
+      "reason": "predictors",
+      "verbatim_segments": [
+        {
+          "source_file": "cs1090a_sec05.ipynb",
+          "source_cell": 14,
+          "source_id": "08450ca2",
+          "source_text_sha256": "20b27fccae333e46993c41fc06fa6f54ef37d862d85aee62f9b1e5adcb7aa3c3"
+        },
+        {
+          "source_file": "cs1090a_sec05.ipynb",
+          "source_cell": 15,
+          "source_id": "bcb9b7f8-b4d1-4197-a18b-fd9c8189ea92",
+          "source_text_sha256": "22b2a9064b254316a102cb16a1ce80ca969728610c62306ce523ae801dd3e3b9"
+        },
+        {
+          "source_file": "cs1090a_sec05.ipynb",
+          "source_cell": 18,
+          "source_id": "09693f03-0c3b-4b19-8eff-d7b051811950",
+          "source_text_sha256": "6b2837836e1a9d5860b52fc51b47b9b3b06be2d4ef6f43d4f3eae5b817915dc4"
+        }
+      ]
+    },
+    {
+      "destination_cell": 7,
+      "destination_id": "c05-split-heading",
+      "cell_type": "markdown",
+      "mode": "bridge",
+      "destination_text_sha256": "6a23a75b4d96c3aeb3e7c9e51c899a41fa7e6b7513af79a13e27d516b19d4224",
+      "reason": "split-heading"
+    },
+    {
+      "destination_cell": 8,
+      "destination_id": "c05-study-protocol",
+      "cell_type": "code",
+      "mode": "bridge",
+      "destination_text_sha256": "2131f4d7cc7e9c829f96e8a66f22cd925bfd11574550f55783f3a13d278a7ae0",
+      "reason": "study-protocol",
+      "adapted_segments": [
+        {
+          "source_file": "cs1090a_sec05.ipynb",
+          "source_cell": 19,
+          "source_id": "3e2b79a9",
+          "source_text_sha256": "c481fa3107c890c54dc7d80ca5881d62a3e75d1da0180a9efc8cbc640045530c",
+          "reason": "Original split retained; comment now states that reserved outcomes are unused."
+        }
+      ]
+    },
+    {
+      "destination_cell": 9,
+      "destination_id": "c377da85",
+      "cell_type": "markdown",
+      "source_file": "cs1090a_sec05.ipynb",
+      "source_cell": 36,
+      "source_id": "c377da85",
+      "source_text_sha256": "eebb587637e6c5ce4758689d5d36f05109c7c4d53a343e1ff379c97263ae0c70",
+      "destination_text_sha256": "74d2f7e947fadbaa7cf6c086bd57a77582c00fd47296f8f403228fe7a222fe0f",
+      "mode": "adapted",
+      "reason": "Add a peer-level heading; retain the original standardization explanation.",
+      "diff": "--- original-cell-36\n+++ core05-cell-9\n@@ -1,3 +1,5 @@\n+## Fit and read a conditional coefficient\n+\n Before fitting, we **standardize** each column: subtract its training mean and divide by\n its training standard deviation. Every coefficient is then in the same units: the change in\n the target for a one-standard-deviation increase in that column, with the other nine held\n"
+    },
+    {
+      "destination_cell": 10,
+      "destination_id": "c05-original-helpers",
+      "cell_type": "code",
+      "mode": "bridge",
+      "destination_text_sha256": "22dca617c51f929f2e55ec8fc711b68d7ddbc1b73e7253e2c2b0b41351e058f0",
+      "reason": "original-helpers",
+      "verbatim_segments": [
+        {
+          "source_file": "cs1090a_sec05.ipynb",
+          "source_cell": 21,
+          "source_id": "8c9d73e0-d19f-4533-be6c-4f8e0021a54e",
+          "source_text_sha256": "18cbde470e74ed61278d1cebaa5fbabd81b792dbbba04bcfd6ec72d4a4f345c9"
+        },
+        {
+          "source_file": "cs1090a_sec05.ipynb",
+          "source_cell": 25,
+          "source_id": "9ee1fa1b",
+          "source_text_sha256": "946eb3c9c444c1e74c3d45469ae98bcfcb3a5d5d2ab12c0ac7048c35f2c1100d"
+        },
+        {
+          "source_file": "cs1090a_sec05.ipynb",
+          "source_cell": 28,
+          "source_id": "ea585fc3",
+          "source_text_sha256": "ee1dad67d0248cb50a95dbaaf132abff756f23763e9d5a9581601dfd82e5b764"
+        }
+      ]
+    },
+    {
+      "destination_cell": 11,
+      "destination_id": "10cae8a1",
+      "cell_type": "code",
+      "source_file": "cs1090a_sec05.ipynb",
+      "source_cell": 26,
+      "source_id": "10cae8a1",
+      "source_text_sha256": "5cd6f24f8e9eb4605657c6c7db4c599f16c7f91761eb19384b9f5218a40f7aa4",
+      "destination_text_sha256": "6feedc7a9ca084a539c094b5a3761122db149e853f5efc628ea2c4fdda78748f",
+      "mode": "adapted",
+      "reason": "Use raw predictors as the input to the original scaling pipeline; avoid double standardization.",
+      "diff": "--- original-cell-26\n+++ core05-cell-11\n@@ -1,2 +1,2 @@\n-ols = standardized_ols().fit(Z_dev_full, y_dev)\n+ols = standardized_ols().fit(X_dev[FULL], y_dev)\n ols"
+    },
+    {
+      "destination_cell": 12,
+      "destination_id": "c05-conditioning-table",
+      "cell_type": "code",
+      "mode": "bridge",
+      "destination_text_sha256": "fa8cad77e72cd7fe24d0ab13e7fba2a945680d53c4d93f18171da13b4d92c4e4",
+      "reason": "conditioning-table",
+      "adapted_segments": [
+        {
+          "source_file": "cs1090a_sec05.ipynb",
+          "source_cell": 29,
+          "source_id": "31bebdec",
+          "source_text_sha256": "394dfa1506c7ae498822164030ff5cf2e90c31eff359c2497ba30a0bf7e0fbda",
+          "reason": "Retain original coefficient assignment and show the marginal-correlation comparison alongside it."
+        },
+        {
+          "source_file": "cs1090a_sec05.ipynb",
+          "source_cell": 33,
+          "source_id": "8b8c2719",
+          "source_text_sha256": "2bbe87b9b4b00fb0258c9c21d34770bfe15049fe175258a68123862302eb6e41",
+          "reason": "Keep the original marginal correlations, displayed in feature order beside the slopes rather than sorted separately."
+        }
+      ]
+    },
+    {
+      "destination_cell": 13,
+      "destination_id": "8a43fc99",
+      "cell_type": "markdown",
+      "source_file": "cs1090a_sec05.ipynb",
+      "source_cell": 31,
+      "source_id": "8a43fc99",
+      "source_text_sha256": "994ab8ac270880615ec558b2c02b920153546689e9fbd456dac3591e1ff8e15e",
+      "destination_text_sha256": "973e0375e7be45995e0305602fcf4974d6284fbab6af1940c76f9c8f4cccca48",
+      "mode": "adapted",
+      "reason": "Repair the historical Part 2 cross-reference for the short shared start.",
+      "diff": "--- original-cell-31\n+++ core05-cell-13\n@@ -14,7 +14,7 @@\n coefficient compares two patients with the same LDL and the same other eight measurements,\n and because <code style=\"background:rgba(0,0,0,0.06); color:#1F2937;\">s1</code> and <code style=\"background:rgba(0,0,0,0.06); color:#1F2937;\">s2</code> move together the data contains few such pairs. To judge the\n coefficient you need to know how much it would change on a different sample of patients,\n-which Part 2 measures.\n+which the team investigations measure.\n </div>\n </details>\n </div>"
+    },
+    {
+      "destination_cell": 14,
+      "destination_id": "c05-overlap",
+      "cell_type": "markdown",
+      "mode": "bridge",
+      "destination_text_sha256": "e17dd0cbb28de362f010e0ae7400d3c1568489343f3609f0fc978cc865baf603",
+      "reason": "overlap",
+      "derived_from": {
+        "source_file": "cs1090a_sec05.ipynb",
+        "source_cell": 62,
+        "source_id": "827b7d18-659e-41f8-9b02-b28dec010325",
+        "source_text_sha256": "cd4f037888e934a37196a75e4737540eaccf43fbac4342d813afaa54586a67f5",
+        "reason": "Keep the original auxiliary-regression and leftover-fraction definitions in compact inline form; omit the derivation, table, and feature comparisons."
+      }
+    },
+    {
+      "destination_cell": 15,
+      "destination_id": "d2372417",
+      "cell_type": "markdown",
+      "source_file": "cs1090a_sec05.ipynb",
+      "source_cell": 39,
+      "source_id": "d2372417",
+      "source_text_sha256": "300ac3b0fdf08ef1243e19d1ddfa7089a67de93fc4bd1133c91a8719d0089bef",
+      "destination_text_sha256": "1c3ee3edaa326344a3e33c180ed4caee60ed2e254c7f38c122b198eca297488d",
+      "mode": "adapted",
+      "reason": "Keep the original patient-bootstrap principle; add a short instruction about the repeated procedure and units. No bootstrap fit belongs in the shared core.",
+      "diff": "--- original-cell-39\n+++ core05-cell-15\n@@ -1,4 +1,8 @@\n+## Patient resampling and coefficient stability\n+\n We cannot enrol a second group of patients to see how much a coefficient would change. The\n **bootstrap** imitates that: draw a new training set of the same size from our own training\n rows **with replacement**, so that some patients appear more than once and others not at\n-all, and refit the model. Repeating this many times shows how far each coefficient moves.+all, and refit the model. Repeating this many times shows how far each coefficient moves.\n+\n+A coefficient's size and its sample-to-sample stability are different. A team must state which fitting procedure it repeats, including scaling and any penalty selection. Keep the coefficient units fixed or explain why they vary between resamples."
+    },
+    {
+      "destination_cell": 16,
+      "destination_id": "004469c8",
+      "cell_type": "markdown",
+      "source_file": "notebooks/section05_common_core_03.ipynb",
+      "source_cell": 11,
+      "source_id": "004469c8",
+      "source_text_sha256": "f87a0e49f7b310e975cbb1a76e31615fd4c45959b10b26cea8d2e808822939c6",
+      "destination_text_sha256": "034085b85e2063931940300581a4393fae8dd0a437d73a424756983624cd8987",
+      "mode": "adapted",
+      "reason": "Retain the requested recap; make its heading a peer of the other common sections.",
+      "diff": "--- original-cell-11\n+++ core05-cell-16\n@@ -1,4 +1,4 @@\n-### PCA recap using the same patients and all ten predictors\n+## PCA recap using the same patients and all ten predictors\n \n Recall the PCA class. A principal direction $v_j$ is a unit vector of weights on the original predictors.\n A patient's coordinate, or score, along that direction is its centered standardized row projected onto $v_j$:\n"
+    },
+    {
+      "destination_cell": 17,
+      "destination_id": "cd417a52",
+      "cell_type": "code",
+      "source_file": "notebooks/section05_common_core_03.ipynb",
+      "source_cell": 12,
+      "source_id": "cd417a52",
+      "source_text_sha256": "deed6430873501771bee7152033db3b508c1b1f5b38bb722c41ef43b9a466e7b",
+      "destination_text_sha256": "7c6650fba9e661f61c8e38c876fd0c8dd2e095050d8b3377952d259dcc558853",
+      "mode": "adapted",
+      "reason": "Change only the scaler lookup to the original OLS pipeline name. Keep plot id cd417a52 and every plotting line.",
+      "diff": "--- original-cell-12\n+++ core05-cell-17\n@@ -1,5 +1,5 @@\n Z_dev = pd.DataFrame(\n-    ols.named_steps[\"scale\"].transform(X_dev), index=X_dev.index, columns=FEATURES\n+    ols.named_steps[\"preprocess\"].transform(X_dev), index=X_dev.index, columns=FEATURES\n )\n pca = PCA(svd_solver=\"full\").fit(Z_dev)\n pca_scores = pd.DataFrame(\n"
+    },
+    {
+      "destination_cell": 18,
+      "destination_id": "c05-branch-interface",
+      "cell_type": "code",
+      "mode": "bridge",
+      "destination_text_sha256": "c2ec864c8f37abb67db71b75b24fee2681817b535aae253edeb305f7696171d3",
+      "reason": "branch-interface"
+    },
+    {
+      "destination_cell": 19,
+      "destination_id": "ad1413cf",
+      "cell_type": "markdown",
+      "source_file": "notebooks/section05_common_core_03.ipynb",
+      "source_cell": 13,
+      "source_id": "ad1413cf",
+      "source_text_sha256": "0a0bc38597185102420ec23882edd71268f7eea508e4d307771f5d555249dd84",
+      "destination_text_sha256": "6338c2e8164651ab45d2455c1dbc1a979708208d6e83e45a02a9ffc7f48ff02f",
+      "mode": "adapted",
+      "reason": "Keep the predictor-spread distinction and name T2 as the owner of PCR/ridge comparisons.",
+      "diff": "--- original-cell-13\n+++ core05-cell-19\n@@ -5,4 +5,4 @@\n \n Here \"weaker\" means less spread among the predictors, not less association with the outcome.\n A thin predictor direction can produce a highly variable estimated slope along it.\n-The team investigation will compare keeping selected principal directions with shrinking them through ridge.\n+T2 will compare keeping selected principal directions with shrinking them through ridge.\n"
+    },
+    {
+      "destination_cell": 20,
+      "destination_id": "28b724a2",
+      "cell_type": "markdown",
+      "source_file": "notebooks/section05_common_core_03.ipynb",
+      "source_cell": 15,
+      "source_id": "28b724a2",
+      "source_text_sha256": "7ede5c4a7899d4e96bef43506e3e2d1ca905e8bb309f4f734b7fc50a2880f093",
+      "destination_text_sha256": "026345cafb577b1412bffaf169fcecd874bf5b412beecd924941e3a5d4f722b2",
+      "mode": "adapted",
+      "reason": "Retain the checked fold definitions and guidance; remove the old section number.",
+      "diff": "--- original-cell-15\n+++ core05-cell-20\n@@ -1,4 +1,4 @@\n-## 6. Measure prediction with data left out of fitting\n+## Measure prediction on patients left out of fitting\n \n Training error measures fit on rows already used to estimate the model.\n Cross-validation instead leaves out one development fold, fits on the other folds, and predicts the omitted outcomes.\n"
+    },
+    {
+      "destination_cell": 21,
+      "destination_id": "ef7d8639",
+      "cell_type": "code",
+      "source_file": "notebooks/section05_common_core_03.ipynb",
+      "source_cell": 16,
+      "source_id": "ef7d8639",
+      "source_text_sha256": "0256f0e167fb0af3d040e9225634e5a2f617f85b5b2a078b768a7e0b1588c056",
+      "destination_text_sha256": "0256f0e167fb0af3d040e9225634e5a2f617f85b5b2a078b768a7e0b1588c056",
+      "mode": "exact",
+      "reason": "Keep the same five-fold OLS baseline and actual fitted-scaler checks."
+    },
+    {
+      "destination_cell": 22,
+      "destination_id": "c05-continue",
+      "cell_type": "markdown",
+      "mode": "bridge",
+      "destination_text_sha256": "e23d3f67dfae0c8b4b5464e00afcded2a9892657f1633bff25a773d22c5fccba",
+      "reason": "continue"
+    },
+    {
+      "destination_cell": 23,
+      "destination_id": "c05-receipt",
+      "cell_type": "code",
+      "mode": "bridge",
+      "destination_text_sha256": "c04f8ade5d02c43567585951cc3e2b72be6c71f79df4f4099eb6f5183e38e11a",
+      "reason": "receipt"
+    }
+  ],
+  "specialized_results_excluded": [
+    "fitted bootstrap arrays/distributions",
+    "full VIF table and standard-error derivation",
+    "SVD singular values/loadings",
+    "ridge/lasso tuning and paths"
+  ]
+}

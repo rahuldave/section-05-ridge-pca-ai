@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "source_sha256": "5b6e89de6df57a18a2dbf1eee5e06355b04a4d868a2ffa84f96a3256b94a1c7c",
+  "source_map_sha256": "3faa466c39ff5da51a80d13bbfa8ea3997936b697a9296f3083f53e2814d3526",
+  "figures": [
+    {
+      "cell_id": "cd417a52",
+      "cell_position": 17,
+      "output_position": 0,
+      "png_sha256": "ad2099c7f39b7105f7ff620554af013657cb1fbbdb76e571871bc1827f8c1cd6"
+    }
+  ],
+  "checks": [
+    "All frozen original, data, study-design and lock hashes preserved",
+    "Exact/adapted source cells and joined original segments verified",
+    "Source/output parity and all code cells executed without errors or stderr",
+    "Single H1 with meaningful peer H2 headings; no old Part numbering",
+    "Only requested three-panel actual-data PCA figure embedded",
+    "No specialized fitted bootstrap/VIF/SVD/ridge/lasso results in the core",
+    "Original patient split and order preserved; reserved outcomes unused",
+    "OLS coefficients and conditioning sign example replayed independently with NumPy",
+    "PCA spectrum and directions replayed by covariance eigendecomposition",
+    "All five OLS fold scores and actual fitted-scaler means/counts checked",
+    "Nested staging path finds the same project data root"
+  ],
+  "s1_slope": -32.67833313798874,
+  "s1_marginal_correlation": 0.25140850466705567,
+  "cv_rmse": [
+    51.595121767964024,
+    62.31191316809257,
+    54.86304836411938,
+    55.07711085990638,
+    50.677852568518375
+  ],
+  "cv_r2": [
+    0.4956417847267105,
+    0.3587465424514821,
+    0.5279538463000397,
+    0.444352662350298,
+    0.6258316749488236
+  ],
+  "ai_requests": 0
+}

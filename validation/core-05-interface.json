@@ -1,0 +1,82 @@
+{
+  "provided_symbols": [
+    "PROJECT_ROOT",
+    "STUDY",
+    "design",
+    "raw",
+    "data_path",
+    "FEATURES",
+    "FULL",
+    "REDUCED",
+    "predictors",
+    "X",
+    "y",
+    "X_dev",
+    "y_dev",
+    "X_test",
+    "y_test",
+    "DEV_IDS",
+    "TEST_IDS",
+    "CV_SPLITS",
+    "saved_cv",
+    "SEEDS",
+    "make_preprocessor",
+    "make_model",
+    "standardized_ols",
+    "coefficients",
+    "make_regression",
+    "ols",
+    "ols_coefs_full",
+    "ols_coefficients",
+    "coefficient_comparison",
+    "full_prep",
+    "Z_dev_full",
+    "Z_dev",
+    "pca",
+    "pca_scores",
+    "pca_variance",
+    "cv_result",
+    "cv_fold_scores",
+    "np",
+    "pd",
+    "plt",
+    "display",
+    "LinearRegression",
+    "StandardScaler",
+    "Pipeline",
+    "PCA",
+    "cross_validate"
+  ],
+  "ols_pipeline_steps": [
+    "preprocess",
+    "model"
+  ],
+  "make_model_steps": [
+    "preprocess",
+    "model"
+  ],
+  "make_regression_steps": [
+    "scale",
+    "model"
+  ],
+  "PCA_cell_id": "cd417a52",
+  "PCA_transform_lookup": "ols.named_steps[\"preprocess\"]",
+  "not_provided": [
+    "d",
+    "U",
+    "Vt",
+    "direction_variance",
+    "full_boot",
+    "full_boot_summary",
+    "vif_dev_full",
+    "ridge_cv",
+    "ridge_alpha_full",
+    "lasso"
+  ],
+  "branch_repairs_required": {
+    "T1": "Compute its own SVD before using d.",
+    "T3": "Fit or remove the stale ridge_cv coefficient comparison."
+  },
+  "root_discovery": "First of cwd and all parents with data/study-design.json",
+  "reserved_outcomes_used_for_analysis": false
+}

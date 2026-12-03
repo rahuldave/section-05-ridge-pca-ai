@@ -15,7 +15,7 @@ import nbformat
 
 
 ROOT = Path(__file__).resolve().parents[1]
-STEM = "section05_common_core_04"
+STEM = "section05_common_core_05"
 SOURCE = ROOT / "notebooks" / f"{STEM}.ipynb"
 OUTPUTS = ROOT / "outputs"
 
@@ -115,7 +115,7 @@ def main() -> None:
         "code_cells": sum(cell.cell_type == "code" for cell in executed.cells),
         "execution_errors": len(errors),
         "ai_requests": 0,
-        "source_map_sha256": sha256(ROOT / "validation" / "core-04-source-map.json"),
+        "source_map_sha256": sha256(ROOT / "validation" / "core-05-source-map.json"),
         "figures": [
             {
                 "cell_id": cell.id,
