@@ -2,12 +2,12 @@
 
 The selected design gives six teams a shared core and six distinct investigations.
 Each team studies one question, supports its explanation with computed evidence, and presents a bounded conclusion.
-The six directly authored reference notebooks are now implemented.
-The next sets will contain genuine Learning-mode dialogues and answer-free student starters.
+The restored worked notebooks keep cells from the corresponding sections of the original master. New checks have their own labels.
+The earlier Learning-mode dialogues remain available for review.
 
 ## What every student reads first
 
-The common core is `notebooks/section05_common_core_03.ipynb`.
+The common core is `notebooks/section05_common_core_04.ipynb`.
 It explains the data, conditional coefficients, scaling, collinearity, regularization, validation, and different sources of uncertainty.
 It fits one OLS baseline and checks preprocessing within every validation fold.
 The common PCA recap uses the actual full ten-predictor diabetes matrix and assumes the earlier PCA class.
@@ -32,7 +32,7 @@ The same presentation allowance applies to every topic.
 
 For a team of three, rotate responsibility for coding, explaining, and checking.
 A fourth member can coordinate the presentation and reproduction record.
-Every student should be able to explain the central result and at least one limitation.
+Every student should be able to explain the opening question, the result that changed the analysis, and what they would do with the finding. End the slides with the concepts the team learned.
 AI-generated code and prose become evidence only after students check them against executed outputs.
 
 ## The six proposed directions

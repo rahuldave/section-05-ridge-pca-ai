@@ -25,7 +25,7 @@ def digest(
 def main() -> None:
     """Run each reference, require the exact core prefix, and reject missing figures."""
     manifest = json.loads((ROOT / "notebooks" / "topic-manifest.json").read_text())
-    core_path = ROOT / manifest["core"]
+    core_path = ROOT / manifest.get("rehearsal_core", manifest["core"])
     core = nbformat.read(core_path, as_version=4)
     prefix = [(cell.cell_type, cell.source) for cell in core.cells]
     kernel_root = ROOT / "work" / "jupyter"

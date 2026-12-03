@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import base64
 import hashlib
 import importlib.metadata
 import json
@@ -14,7 +15,7 @@ import nbformat
 
 
 ROOT = Path(__file__).resolve().parents[1]
-STEM = "section05_common_core_03"
+STEM = "section05_common_core_04"
 SOURCE = ROOT / "notebooks" / f"{STEM}.ipynb"
 OUTPUTS = ROOT / "outputs"
 
@@ -56,7 +57,7 @@ def main() -> None:
         "notebook",
         "--execute",
         "--ExecutePreprocessor.kernel_name=section05-core",
-        "--ExecutePreprocessor.timeout=180",
+        "--ExecutePreprocessor.timeout=300",
         "--output-dir",
         str(OUTPUTS),
         "--output",
@@ -114,6 +115,20 @@ def main() -> None:
         "code_cells": sum(cell.cell_type == "code" for cell in executed.cells),
         "execution_errors": len(errors),
         "ai_requests": 0,
+        "source_map_sha256": sha256(ROOT / "validation" / "core-04-source-map.json"),
+        "figures": [
+            {
+                "cell_id": cell.id,
+                "cell_position": position,
+                "output_position": output_position,
+                "png_sha256": hashlib.sha256(
+                    base64.b64decode(output["data"]["image/png"])
+                ).hexdigest(),
+            }
+            for position, cell in enumerate(executed.cells, 1)
+            for output_position, output in enumerate(cell.get("outputs", []))
+            if "image/png" in output.get("data", {})
+        ],
     }
     (OUTPUTS / f"{STEM}.receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
     print(f"Executed core and HTML: {executed_path.relative_to(ROOT)}")

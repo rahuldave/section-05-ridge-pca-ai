@@ -2,12 +2,11 @@
 
 Public repository: [rahuldave/section-05-ridge-pca-ai](https://github.com/rahuldave/section-05-ridge-pca-ai).
 
-Start with the [executed common core](outputs/section05_common_core_03.ipynb) or its [HTML reading copy](outputs/section05_common_core_03.html).
-It explains the shared concepts and runs the OLS baseline that every team will use.
+Start with the [restored common core](outputs/section05_common_core_04.ipynb) or its [HTML reading copy](outputs/section05_common_core_04.html).
+The core brings together selected prose, code, and exercises from the [original master](cs1090a_sec05.ipynb).
+Each team works from the same core and a branch taken from the original material.
 
-The [notebook site](https://rahuldave.com/section-05-ridge-pca-ai/) links to each latest worked reference and student AI walkthrough. Each notebook opens on its own page, including the shared core.
-The [six selected topics](FOLLOW_ON_TOPICS.md) describe the investigations and section-day format.
-The six worked references are ready. All six Learning-mode rehearsals are complete.
+The [Section 5 site](https://rahuldave.com/section-05-ridge-pca-ai/) links to the core, the worked source notebooks, and the group presentations. It also keeps the earlier Learning-mode rehearsals accessible and labels them by stage.
 
 ## Run the common core
 
@@ -24,7 +23,7 @@ The lock includes the scientific Python packages, JupyterLab, nbconvert, nbforma
 `make core` executes the notebook through nbconvert, exports HTML, and independently checks the numerical results.
 `make lab` starts JupyterLab with the same environment and its installed nbinlineai extension.
 
-Edit [notebooks/section05_common_core_03.ipynb](notebooks/section05_common_core_03.ipynb), then rebuild.
+Edit [notebooks/section05_common_core_04.ipynb](notebooks/section05_common_core_04.ipynb), then rebuild.
 The executed notebook, HTML, and hash receipt are in `outputs/`.
 Use `make check` to verify an existing build without executing it again.
 The runner creates a project kernel specification bound to its actual uv interpreter.
@@ -36,22 +35,18 @@ No account or provider selection has been saved into the common core.
 
 ## Six worked investigations
 
-Run `make topics` to execute all six references through nbconvert and export their HTML copies.
-Every reference contains the exact shared core, three additional figures, and a summary table.
-The build rejects cell errors, missing figures, and unconverged fits.
+Run `make source-topics` to assemble and replay the six notebooks in `work/source-topics-01/`. It uses the [preserved master](cs1090a_sec05.ipynb), the topic recipes in `scripts/source_topics/`, and the restored core. The [source map and execution receipt](validation/source-topics-01.json) gives each copied cell's position in the master and records changes and added cells. Each notebook runs on the saved development split and leaves the final test outcomes reserved.
 
-| Topic | Worked reference | Reading copy |
+| Topic | Source in the master | Executed notebook |
 |---|---|---|
-| T1. Changing the conditioning set | [Notebook](outputs/section05_t1_conditioning_reference_01.ipynb) | [HTML](outputs/section05_t1_conditioning_reference_01.html) |
-| T2. Principal directions, truncation, and ridge | [Notebook](outputs/section05_t2_directions_reference_01.ipynb) | [HTML](outputs/section05_t2_directions_reference_01.html) |
-| T3. Lasso, elastic net, and selection stability | [Notebook](outputs/section05_t3_selection_reference_01.ipynb) | [HTML](outputs/section05_t3_selection_reference_01.html) |
-| T4. Feature expansion and regularization | [Notebook](outputs/section05_t4_expansion_reference_01.ipynb) | [HTML](outputs/section05_t4_expansion_reference_01.html) |
-| T5. Bootstrap uncertainty and conditional hypotheses | [Notebook](outputs/section05_t5_hypotheses_reference_01.ipynb) | [HTML](outputs/section05_t5_hypotheses_reference_01.html) |
-| T6. Intervals for a mean and an individual outcome | [Notebook](outputs/section05_t6_intervals_reference_01.ipynb) | [HTML](outputs/section05_t6_intervals_reference_01.html) |
+| T1. Changing the conditioning set | Appendix 1, dropping serum predictors | [T1 notebook](outputs/section05_t1_conditioning_source_reference_01.ipynb) |
+| T2. Principal directions, truncation, and ridge | Parts 4 and 5, with a new PCR comparison | [T2 notebook](outputs/section05_t2_directions_source_reference_01.ipynb) |
+| T3. Lasso, elastic net, and selection stability | Part 6 and appendix A3 on elastic net | [T3 notebook](outputs/section05_t3_selection_source_reference_01.ipynb) |
+| T4. Feature expansion and regularization | Appendix 2, ridge and lasso on a wider design | [T4 notebook](outputs/section05_t4_expansion_source_reference_01.ipynb) |
+| T5. Bootstrap uncertainty and conditional hypotheses | Appendix A1 on the two shuffles, with a conditional test | [T5 notebook](outputs/section05_t5_hypotheses_source_reference_01.ipynb) |
+| T6. Intervals for a mean and an individual outcome | Appendix A2, the one-patient exercise | [T6 notebook](outputs/section05_t6_intervals_source_reference_01.ipynb) |
 
-The [execution receipt](validation/references-01.json) and [independent review](validation/references-01-review.md) record the checks.
-All investigations use the existing diabetes patients and leave the reserved test outcomes untouched.
-Comparable scope means three figures and one main table; equal preparation time still needs a student rehearsal.
+The earlier references and AI rehearsals keep their revision 03 core and original outputs. Use `make topics` for the first set of historical references.
 
 ## How teams work with the tutor
 
@@ -61,7 +56,7 @@ Keep early attempts. When you see the same calculation twice, consider writing a
 
 You can also use the tutor mainly for code. The T6 interval walkthrough demonstrates that approach. The learner explains the statistical idea and interprets the results in their own Markdown, while asking the tutor for small implementation or debugging hints.
 
-The current T1 through T4 walkthroughs include learner synthesis added after the live rehearsal. Their recorded questions, replies, code, and outputs stay in the original order.
+The earlier T1 through T4 walkthroughs include learner synthesis added after the live rehearsal. Their recorded questions, replies, code, and outputs stay in the original order.
 
 The student copies will show a short opening sequence to demonstrate the size of a question and a useful follow-up. The number of later exchanges depends on what the team investigates. The T4 feature-expansion rehearsal keeps the full dialogue. The TA can use it for a five-minute walkthrough alongside the six student teams.
 
@@ -86,7 +81,7 @@ The rehearsal uses GPT-6-Sol through the ChatGPT subscription in nbinlineai Lear
 Run `make site` to build the SmallDocs site with Atelier in `site/_site/`.
 The build uses the completed entries in the topic manifest and checks the saved artifact hashes.
 It puts the common core on its own page and labels each saved AI exchange in the walkthroughs.
-Each team entry links to its worked reference, full student walkthrough, audience deck, and presenter notes.
+Each team entry links to its restored worked notebook, earlier AI rehearsal, audience deck, and presenter notes.
 Open `site/_site/index.html` to read it locally.
 
 After checking the build, publish it with `uvx --quiet --python 3.13.3 smalldocs@0.5.13 publish gh-pages site --no-render`.
@@ -94,12 +89,11 @@ The [Section 5 home page](https://rahuldave.com/section-05-ridge-pca-ai/) serves
 
 ## What the core shares
 
-The core contains 20 cells, including seven code cells.
-It covers conditional coefficients, standardization, collinearity, principal directions, ridge and lasso, validation, and uncertainty definitions.
+The core retains the master’s examples of conditional slopes, patient bootstrapping, collinearity, rotations, and penalties.
+The source map records which parts were copied and where the execution repairs were needed.
 The PCA recap follows a PCA class and uses all ten existing diabetes predictors.
 Its three views compare PC1/PC2, PC9/PC10, and PC1/PC10 on identical scales.
-Revisions 01 and 02 remain preserved beside the current revision 03.
-Revision 03 corrects future-work wording; its calculations are unchanged from revision 02.
+Revisions 01 through 03 remain available alongside the restored revision 04.
 
 It fits OLS and computes five-fold RMSE and R², with the scaler refitted inside every fold.
 The reading estimate is 20 to 25 minutes and still needs a student rehearsal.
@@ -116,9 +110,9 @@ The source CSV keeps sex codes 1/2, and the core converts them to 0/1 in memory.
 
 ## Build the group presentations
 
-The six decks open with the same four core slides. Use that opening once when the teams present in sequence.
-Each team then has seven or eight slides that follow its notebook from the first question through the checks that changed its interpretation to a final conclusion.
-The audience slides carry that story. Presenter notes give extra detail for speaking.
+Each team opens with its own question. The next four slides share the core, which the teams can recap once when they present in sequence.
+The team slides explain the original calculation, the result that led to the next check, and what the team would do with the finding.
+The last slide names the concepts students should carry forward. Presenter notes add speaking cues.
 Use the slide list to jump to slide 5. Use Right or Space to step through code and equations, and click a figure to zoom.
 
 Edit the [shared opening](presentations/source/core.md) or the team Markdown in `presentations/source/`.

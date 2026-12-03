@@ -1,5 +1,7 @@
 {
-  "core": "notebooks/section05_common_core_03.ipynb",
+  "core": "notebooks/section05_common_core_04.ipynb",
+  "rehearsal_core": "notebooks/section05_common_core_03.ipynb",
+  "source_rebuild": "validation/source-topics-01.json",
   "topics": [
     {
       "id": "T1",

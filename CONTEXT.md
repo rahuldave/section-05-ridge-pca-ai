@@ -6,14 +6,13 @@ Rahul requested a small shared core, a working uv environment including nbinline
 He first deferred the team notebooks, then selected the six topics and requested the three notebook sets described below.
 The intended workflow has teams create code and explanations in nbinlineai, present with htmpres, and contribute notebooks to a later TA-assembled wiki.
 
-The canonical new core is `notebooks/section05_common_core_03.ipynb`.
-It has 20 cells, including seven code cells, and a planning estimate of 20 to 25 minutes to read and run.
-It provides explanations and a checked OLS baseline without completing a team investigation.
+The canonical core is `notebooks/section05_common_core_04.ipynb`.
+It restores selected text, code, and exercises from the original extended Section 5 master. Earlier notebooks keep the exact core03 they used.
 The executed notebook, HTML reading copy, and build receipt are in `outputs/`.
 
 `FOLLOW_ON_TOPICS.md` describes six bounded investigations with the same reporting and presentation requirements.
 They cover conditioning sets, principal directions and ridge, sparse selection, expanded features, conditional hypotheses, and prediction intervals.
-The six directly authored references, all six student-role rehearsals, and the six group presentations are complete. Student starter excerpts and wiki assembly remain open.
+The earlier references, student-role rehearsals, and presentations preceded the source restoration. The restored worked notebooks and decks draw from the original master. Fresh Learning-mode rehearsals on the restored material and their starter excerpts remain open.
 
 ## Shared design and software
 
@@ -166,12 +165,19 @@ The six full walkthroughs and the current worked references have individual page
 ## Group presentations
 
 The first publication used four shared core slides and five team slides. Rahul found that the team slides read as separate results when viewed without the presenter notes.
-The revised talks keep four shared core slides and use seven or eight team slides. The audience slides state the investigation question, show how a result led to the next check, and close with what the team would report.
-The shared opening uses the exact PCA chart from the executed core. Team charts come from each team's executed walkthrough.
-Where a corrected reference and student walkthrough use different recipes, the talk reports the walkthrough values.
-The marked code examples condense the learner's fitting steps for the talk. The notebooks preserve the executed code.
+The next publication added a visible story, but the initial team questions still came after the common slides and the conclusions did not name practical choices.
+The source-based decks open with each team’s question, then bring in the four core slides. Each ends with a decision and the concepts the study teaches.
+The PCA chart comes from the restored core and the team charts come from the restored worked notebooks.
 
 Edit `presentations/source/`, then run `make presentations` or `make site`.
 The SmallDocs build carries the complete htmpres bundles and links both views directly from the home page.
-Each team can advance to slide 5 if the section has already seen the common start.
+A team can state its question on slide 1 and advance to slide 6 if the section has already seen the common material.
 The T4 notebook keeps the full dialogue for the separate TA prompting demonstration.
+
+## Source restoration and notebook review
+
+Rahul asked to keep the text, code, and exercises he wrote and split them into a shared core and team branches. Earlier versions used the same data but replaced much of that material. The source-based release restores the actual cells and marks new investigations and execution repairs.
+
+The rerun of all twelve earlier learner and corrected reference notebooks reproduced all saved figures, displayed results, and text outputs. The review found gaps in the decisions. T2's learner and reference ranked ridge differently against OLS because the penalty grids differed. T3's learner and reference reversed the small penalized-versus-OLS mean RMSE differences. T6 described two interval targets but needed to return to the actual patient and explain the remaining calibration question.
+
+The active work keeps five branches tied to their original later-work exercises. T2 extends the original full-space rotation and ridge work with principal component regression. The new source map records exact and adapted cells. No earlier tutor dialogue has been moved into the restored notebooks.

@@ -1,0 +1,67 @@
+{
+  "status": "PASS",
+  "source_sha256": "86e1c78b52950dab2c67888c02cd069c8d479e69195d5f4e152089ed10790feb",
+  "source_map_sha256": "66eca62398345d363bb7af9cfebbed73e269259ebfe66b0b198f8d79748c9def",
+  "checks": [
+    "All frozen source, environment, data, split and fold hashes preserved",
+    "Every exact/adapted source cell verified against the original text hash",
+    "All code cells executed in order, no cell errors or convergence warnings",
+    "Four displayed figures verified by cell ID and PNG hash",
+    "Original OLS and all 3000 resampled standardized coefficients replayed with NumPy",
+    "Original interval claims verified on saved development rows",
+    "VIF replayed from the inverse correlation matrix",
+    "Full SVD and PCA replayed by covariance eigendecomposition",
+    "All five OLS prediction folds independently replayed",
+    "All 160 ridge grid values replayed with training-only scaling in each fold",
+    "Ridge full-fit coefficients and directional multipliers independently replayed",
+    "Lasso normalization, convergence and KKT conditions checked",
+    "Nested staging path finds the same project data root"
+  ],
+  "figures": [
+    {
+      "cell_id": "84fd82f4-44cc-4e38-88cc-317847345866",
+      "cell_position": 34,
+      "output_position": 0,
+      "png_sha256": "5bb85573511bcd5798da5c9760571e31ff27b73d180059730aec5d384da9a665"
+    },
+    {
+      "cell_id": "69f64128",
+      "cell_position": 38,
+      "output_position": 0,
+      "png_sha256": "956f9d400478a307fe3670cf48978258970f51fcc880bc893eac5d01619ebfcd"
+    },
+    {
+      "cell_id": "cd417a52",
+      "cell_position": 51,
+      "output_position": 0,
+      "png_sha256": "ad2099c7f39b7105f7ff620554af013657cb1fbbdb76e571871bc1827f8c1cd6"
+    },
+    {
+      "cell_id": "20cfb2d5",
+      "cell_position": 65,
+      "output_position": 0,
+      "png_sha256": "8886bff595958b3e3b5240da2dd4f78466ff2f5918c98dfc76ce60af0a93f491"
+    }
+  ],
+  "cv_rmse": [
+    51.595121767964024,
+    62.31191316809257,
+    54.86304836411938,
+    55.07711085990638,
+    50.677852568518375
+  ],
+  "cv_r2": [
+    0.4956417847267105,
+    0.3587465424514821,
+    0.5279538463000397,
+    0.444352662350298,
+    0.6258316749488236
+  ],
+  "ridge_alpha": 20.03949589715557,
+  "ridge_tuning_rmse": 54.91903633421691,
+  "ridge_tuning_r2": 0.4913278245863955,
+  "lasso_kkt_active_max_error": 0.00044494038195397323,
+  "lasso_kkt_inactive_max_error": 0.0,
+  "bootstrap_units": "coefficient per each resample predictor SD",
+  "ai_requests": 0
+}

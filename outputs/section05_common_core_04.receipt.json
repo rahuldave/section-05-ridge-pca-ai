@@ -1,0 +1,68 @@
+{
+  "status": "EXECUTED",
+  "command": [
+    "/Users/rahul/Harvard/Classes/section-05-ridge-pca-ai/.venv/bin/python3",
+    "-m",
+    "nbconvert",
+    "--to",
+    "notebook",
+    "--execute",
+    "--ExecutePreprocessor.kernel_name=section05-core",
+    "--ExecutePreprocessor.timeout=300",
+    "--output-dir",
+    "/Users/rahul/Harvard/Classes/section-05-ridge-pca-ai/outputs",
+    "--output",
+    "section05_common_core_04.ipynb",
+    "/Users/rahul/Harvard/Classes/section-05-ridge-pca-ai/notebooks/section05_common_core_04.ipynb"
+  ],
+  "python": "/Users/rahul/Harvard/Classes/section-05-ridge-pca-ai/.venv/bin/python3",
+  "python_version": "3.13.3 (main, Apr  8 2025, 13:54:08) [Clang 16.0.0 (clang-1600.0.26.6)]",
+  "packages": {
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.0",
+    "matplotlib": "3.11.1",
+    "jupyterlab": "4.6.3",
+    "nbinlineai": "0.1.19",
+    "nbconvert": "7.17.1",
+    "nbformat": "5.11.1"
+  },
+  "source": "notebooks/section05_common_core_04.ipynb",
+  "source_sha256": "86e1c78b52950dab2c67888c02cd069c8d479e69195d5f4e152089ed10790feb",
+  "study_design_sha256": "70b6b62976be6612b707076c11f0c2eab6b7eaf1770bd00400e8cafa24e168b2",
+  "data_sha256": "2365fc77f87c803ad10adbd7b5b1009d66de3b59e19276bcbbedc936ff9e769b",
+  "lock_sha256": "f920047d2ba63fd2d09953e9a4a346a6d1bd055d040f91c3aa6bc90a818ca38b",
+  "executed_sha256": "b3b6af036d3db809363dce9c7fe982bfe54061c2a407c9fa35c93dca9c7e75d4",
+  "html_sha256": "c075d0b8bf5c06d3d7322472388288bc85a64122e387a8b895063dd88e35f3d8",
+  "code_cells": 36,
+  "execution_errors": 0,
+  "ai_requests": 0,
+  "source_map_sha256": "66eca62398345d363bb7af9cfebbed73e269259ebfe66b0b198f8d79748c9def",
+  "figures": [
+    {
+      "cell_id": "84fd82f4-44cc-4e38-88cc-317847345866",
+      "cell_position": 34,
+      "output_position": 0,
+      "png_sha256": "5bb85573511bcd5798da5c9760571e31ff27b73d180059730aec5d384da9a665"
+    },
+    {
+      "cell_id": "69f64128",
+      "cell_position": 38,
+      "output_position": 0,
+      "png_sha256": "956f9d400478a307fe3670cf48978258970f51fcc880bc893eac5d01619ebfcd"
+    },
+    {
+      "cell_id": "cd417a52",
+      "cell_position": 51,
+      "output_position": 0,
+      "png_sha256": "ad2099c7f39b7105f7ff620554af013657cb1fbbdb76e571871bc1827f8c1cd6"
+    },
+    {
+      "cell_id": "20cfb2d5",
+      "cell_position": 65,
+      "output_position": 0,
+      "png_sha256": "8886bff595958b3e3b5240da2dd4f78466ff2f5918c98dfc76ce60af0a93f491"
+    }
+  ]
+}

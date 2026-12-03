@@ -1,4 +1,4 @@
-.PHONY: setup core check lab presentation-check presentations topics
+.PHONY: setup core check lab presentation-check presentations topics source-topics
 
 setup:
 	uv sync --locked
@@ -22,6 +22,9 @@ presentations:
 
 topics:
 	uv run --locked python scripts/run_topics.py
+
+source-topics:
+	uv run --locked python scripts/run_source_topics.py
 
 .PHONY: site
 site:
