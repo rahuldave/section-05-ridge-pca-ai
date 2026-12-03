@@ -12,6 +12,9 @@ __pycache__/
 
 # SmallDocs pages generated from the checked notebook outputs
 /site/index.md
+/site/teaching.md
+/site/excursions.md
+/site/students.md
 /site/core.ipynb
 /site/topics/
 /site/presentations/

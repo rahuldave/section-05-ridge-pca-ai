@@ -3,6 +3,9 @@ project:
   output-dir: _site
   render:
     - index.md
+    - teaching.md
+    - excursions.md
+    - students.md
     - core.ipynb
     - topics/**/*.ipynb
   resources:
@@ -18,6 +21,12 @@ website:
         text: Team notebooks
       - href: core.ipynb
         text: Shared core
+      - href: teaching.md
+        text: Teaching guide
+      - href: excursions.md
+        text: Assignments
+      - href: students.md
+        text: Student workflow
     right:
       - icon: github
         text: GitHub

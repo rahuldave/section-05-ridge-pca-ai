@@ -7,6 +7,8 @@ The core uses the [original diabetes study](cs1090a_sec05.ipynb) to establish th
 
 The [Section 5 site](https://rahuldave.com/section-05-ridge-pca-ai/) links to the core, the worked source notebooks, and the group presentations. It also keeps the earlier Learning-mode rehearsals accessible and labels them by stage.
 
+Teachers can read the [teaching guide](TEACHING_GUIDE.md), the [follow-on assignments](FOLLOW_ON_TOPICS.md), and the [student workflow and Learning setup](prompts/STUDENT_WORKFLOW.md). The public site renders these documents as pages. The seven instructor worked excursions and the student-role AI reproductions have separate links.
+
 ## Run the common core
 
 Use Python 3.13.3 and uv from this folder:
