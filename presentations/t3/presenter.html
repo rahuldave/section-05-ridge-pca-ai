@@ -3304,7 +3304,15 @@ body.presenter-mode .footer-controls {
     <main class="stage-wrap">
       <div class="slide-fit" id="slideFit">
         <div class="slides" id="slides">
-          <section class="slide hero-title active" id="shared-question" data-title="Can a model predict well when its slopes are unstable?">
+          <section class="slide hero-title active" id="question" data-title="Can we drop a cholesterol measurement because lasso gives it zero weight?">
+
+            <h2>Can we drop a cholesterol measurement because lasso gives it zero weight?</h2>
+
+            <p>Total cholesterol (S1) and LDL (S2) often move together. The original notebook asks why the lasso’s list of zeros can differ from the bootstrap’s list of intervals that cross zero.</p>
+            <p><span class="key">We compare those lists, then try elastic net to see whether it keeps correlated measurements together and predicts better.</span></p>
+          </section>
+
+          <section class="slide hero-title" id="shared-question" data-title="Can a model predict well when its slopes are unstable?">
 
             <h2>Can a model predict well when its slopes are unstable?</h2>
 
@@ -3350,78 +3358,143 @@ body.presenter-mode .footer-controls {
             </figure>
           </section>
 
-          <section class="slide hero-title" id="question" data-title="Can lasso tell us which cholesterol measurement to keep?">
+          <section class="slide htmpres-picture-slide" id="path" data-title="Lasso can remove a variable as the penalty grows">
 
-            <h2>Can lasso tell us which cholesterol measurement to keep?</h2>
-
-            <p>Total cholesterol (S1) and LDL cholesterol (S2) have a correlation of <strong>0.902</strong> in our development patients.</p>
-            <p><span class="key">Our first lasso, at penalty 1, kept S1 and set S2 to zero. Would the same choice survive tuning and resampling?</span></p>
-          </section>
-
-          <section class="slide" id="tuning" data-title="Tuning made the apparent choice disappear">
-
-            <h2>Tuning made the apparent choice disappear</h2>
-
-            <p>Our validation search selected a much weaker lasso penalty, <strong>0.0562</strong>. At that setting, the full-development fit kept <strong>all ten predictors</strong>, including both cholesterol measures.</p>
-            <p><span class="key">We stopped trying to name a winner. We fixed the chosen penalties and asked how the fits would change across patient resamples.</span></p>
-            <p>We also tried elastic net, which combines a lasso penalty with a squared-coefficient penalty.</p>
-          </section>
-
-          <section class="slide htmpres-picture-slide" id="frequency" data-title="Both cholesterol measures usually survived resampling">
-
-            <h2>Both cholesterol measures usually survived resampling</h2>
+            <h2>Lasso can remove a variable as the penalty grows</h2>
 
             <figure>
-            <img src="assets/study-1.png" class="ds-fit zoomable" alt="In 200 shared resamples, lasso keeps S1 in 95% of fits and S2 in 89%. Elastic net keeps them in 100% and 99.5%." />
-            <figcaption aria-hidden="true">In 200 shared resamples, lasso keeps S1 in 95% of fits and S2 in 89%. Elastic net keeps them in 100% and 99.5%.</figcaption>
+            <img src="assets/study-4.png" class="ds-fit zoomable" alt="The original coefficient paths show fitted slopes moving toward zero and staying at zero over parts of the penalty grid. The alpha marks the setting selected on the development data." />
+            <figcaption aria-hidden="true">The original coefficient paths show fitted slopes moving toward zero and staying at zero over parts of the penalty grid. The alpha marks the setting selected on the development data.</figcaption>
             </figure>
           </section>
 
-          <section class="slide htmpres-picture-slide" id="scatter" data-title="The weights moved together in opposite directions">
+          <section class="slide" id="lists" data-title="The bootstrap and lasso check different things">
 
-            <h2>The weights moved together in opposite directions</h2>
+            <h2>The bootstrap and lasso check different things</h2>
 
-            <figure>
-            <img src="assets/study-2.png" class="ds-fit zoomable" alt="The lasso S1 and S2 coefficients have correlation −0.943 across resamples. The points run along a line of constant coefficient sum." />
-            <figcaption aria-hidden="true">The lasso S1 and S2 coefficients have correlation −0.943 across resamples. The points run along a line of constant coefficient sum.</figcaption>
-            </figure>
+            <table>
+            <colgroup>
+            <col style="width: 50%" />
+            <col style="width: 50%" />
+            </colgroup>
+            <thead>
+            <tr>
+            <th>What did we do?</th>
+            <th>What question did it answer?</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Refit OLS on resampled patients</td>
+            <td>How much does an estimated slope move across patient samples?</td>
+            </tr>
+            <tr>
+            <td>Change the lasso penalty</td>
+            <td>Can a fit use fewer variables at this penalty?</td>
+            </tr>
+            </tbody>
+            </table>
+            <p><span class="key">Both S1 and S2 have OLS bootstrap intervals that cross zero. The tuned lasso keeps S1 and gives S2 zero weight.</span></p>
           </section>
 
-          <section class="slide" id="contrasts" data-step-summary="match" data-match-groups="sum|difference" data-title="A joint increase was easier to estimate than a tradeoff">
+          <section class="slide" id="elastic" data-step-summary="match" data-match-groups="absolute|squared" data-title="Elastic net gives correlated variables another way to share weight">
 
-            <h2>A joint increase was easier to estimate than a tradeoff</h2>
+            <h2>Elastic net gives correlated variables another way to share weight</h2>
 
             <div class="two-col">
-            <div class="equation-steps" data-equation-steps="sum|difference" data-step-indices="1|2">
+            <div class="equation-steps" data-equation-steps="absolute|squared" data-step-indices="1|2">
             <p><span class="math display">
-            \htmlClass{sum}{\beta_{S1}+\beta_{S2}}
-            \qquad
-            \htmlClass{difference}{\beta_{S1}-\beta_{S2}}
+            \alpha\left(
+            \htmlClass{absolute}{\rho \sum_j |\beta_j|}
+            +\htmlClass{squared}{\frac{1-\rho}{2}\sum_j\beta_j^2}
+            \right)
             </span></p>
             </div>
             <div>
-            <p><span class="fragment" data-match="sum" data-fragment-index="1">Raise both by one original development SD. The sum has bootstrap SD 6.96 points.</span></p>
-            <p><span class="fragment" data-match="difference" data-fragment-index="2">Raise S1 and lower S2 by one original development SD. The difference has bootstrap SD 32.98 points.</span></p>
+            <p><span class="fragment" data-match="absolute" data-fragment-index="1">The absolute-value term can set slopes exactly to zero.</span></p>
+            <p><span class="fragment" data-match="squared" data-fragment-index="2">The squared term penalizes large slopes. The original elastic-net exercise uses <span class="math inline">\rho=0.5</span>.</span></p>
             </div>
             </div>
           </section>
 
-          <section class="slide htmpres-picture-slide" id="validation" data-title="The tuned methods had similar prediction errors">
+          <section class="slide" id="selection" data-title="Elastic net kept each cholesterol measure more often">
 
-            <h2>The tuned methods had similar prediction errors</h2>
+            <h2>Elastic net kept each cholesterol measure more often</h2>
 
-            <figure>
-            <img src="assets/study-3.png" class="ds-fit zoomable" alt="When we tune afresh within each outer training set, mean RMSE is 54.91 for OLS, 55.08 for lasso, and 55.11 for elastic net." />
-            <figcaption aria-hidden="true">When we tune afresh within each outer training set, mean RMSE is 54.91 for OLS, 55.08 for lasso, and 55.11 for elastic net.</figcaption>
-            </figure>
+            <table>
+            <thead>
+            <tr>
+            <th>Predictor</th>
+            <th style="text-align: right;">Lasso retained</th>
+            <th style="text-align: right;">Elastic net retained</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>S1, total cholesterol</td>
+            <td style="text-align: right;">76%</td>
+            <td style="text-align: right;">95%</td>
+            </tr>
+            <tr>
+            <td>S2, LDL</td>
+            <td style="text-align: right;">27%</td>
+            <td style="text-align: right;">96%</td>
+            </tr>
+            </tbody>
+            </table>
+            <p>We refit both methods on the same 200 patient resamples, keeping each tuned penalty fixed. Elastic net usually kept each measure. Lasso often dropped S2.</p>
           </section>
 
-          <section class="slide" id="conclusion" data-title="We could explain the pair better than either weight alone">
+          <section class="slide" id="validation" data-title="OLS had the lowest mean held-out error">
 
-            <h2>We could explain the pair better than either weight alone</h2>
+            <h2>OLS had the lowest mean held-out error</h2>
 
-            <p><span class="key">Which variable survives, how the two slopes move, and how well the model predicts are three different questions.</span></p>
-            <p>For this pair we would report the chosen penalty, the more stable joint contrast, and the held-out errors. The first sparse fit on its own would have told a different story.</p>
+            <table>
+            <thead>
+            <tr>
+            <th>Fit</th>
+            <th style="text-align: right;">Mean outer RMSE</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Ordinary least squares</td>
+            <td style="text-align: right;"><strong>54.905</strong></td>
+            </tr>
+            <tr>
+            <td>Elastic net</td>
+            <td style="text-align: right;">55.088</td>
+            </tr>
+            <tr>
+            <td>Lasso</td>
+            <td style="text-align: right;">55.109</td>
+            </tr>
+            <tr>
+            <td>Ridge</td>
+            <td style="text-align: right;">55.141</td>
+            </tr>
+            </tbody>
+            </table>
+            <p>Elastic net beats lasso by about <strong>0.02 progression points</strong> on average. Both trail ordinary least squares on this run.</p>
+          </section>
+
+          <section class="slide" id="conclusion" data-title="Keep both cholesterol measurements in the prediction baseline">
+
+            <h2>Keep both cholesterol measurements in the prediction baseline</h2>
+
+            <p><span class="key">Use OLS for prediction on these results. Its mean error was about 0.18 points lower than elastic net’s.</span></p>
+            <p>If the goal is sparsity, lasso gives three zeros at its tuned setting. If the goal is to retain correlated measurements in a penalized fit, elastic net did that here. Check before dropping LDL from the study.</p>
+          </section>
+
+          <section class="slide" id="concepts" data-title="Three things to carry forward about sparse fits">
+
+            <h2>Three things to carry forward about sparse fits</h2>
+
+            <ul>
+            <li><strong>A lasso zero is a fit decision.</strong> Its meaning depends on what the fit includes and how hard it penalizes coefficients.</li>
+            <li><strong>A bootstrap interval describes sampling uncertainty.</strong> It addresses the OLS slope under a fixed model.</li>
+            <li><strong>Correlated variables can share or trade weight.</strong> Check selection across resamples and check prediction on held-out patients.</li>
+            </ul>
           </section>
           <div class="scroll-cue" id="scrollCue" hidden aria-hidden="true"></div>
         </div>
@@ -3435,7 +3508,7 @@ body.presenter-mode .footer-controls {
 
     <footer class="footer-controls">
       <div class="progress" aria-label="Deck progress"><span id="progressBar"></span></div>
-      <div class="counter" id="counter">1 / 11</div>
+      <div class="counter" id="counter">1 / 12</div>
       <button class="nav-btn" id="colorModeBtn" type="button" aria-label="Change color mode">Color mode</button>
       <button class="nav-btn" id="overviewBtn" aria-label="Open overview">O</button>
       <button class="nav-btn" id="prevBtn" aria-label="Previous slide">Prev</button>
@@ -3454,7 +3527,7 @@ body.presenter-mode .footer-controls {
     </filter>
   </svg>
 
-  <script id="deckNotes" type="application/json">["\u003cp\u003eUse these four opening slides once if the teams present in sequence. Start by naming the prediction target. Ask the room what they would look at to judge a prediction, then what they would look at to judge a slope.\u003c/p\u003e","\u003cp\u003eWe report root mean squared error, or RMSE, in disease-progression points. The same five validation folds let us compare models on the same patients. Each fit learns its centering and scaling from its own training rows. The reserved 111 patients stay out of these investigations.\u003c/p\u003e","\u003cp\u003eAdvance through the two terms. The VIF comparison holds total predictor spread and error variance fixed. In the shared fit, S1 (total cholesterol) has a positive marginal correlation with the outcome, about 0.25, and a negative partial slope, about minus 32.7 points per development standard deviation. The partial slope holds the other predictors fixed. Its sign alone tells us little about its precision.\u003c/p\u003e","\u003cp\u003eRemind the room that principal component analysis, or PCA, rotates the predictor coordinates. Point to the right panel to make the difference between PC1 and PC10 visible on identical axes. PCA never saw the outcomes. Wide spread does not tell us how strongly that direction predicts progression.\u003c/p\u003e","\u003cp\u003eWe first wanted to know whether the selected variable represented something special or whether correlated variables could share part of the same predictive job. The first fit alone could not distinguish those possibilities.\u003c/p\u003e","\u003cp\u003eFor elastic net we fixed the mixing ratio at 0.5 and tuned its penalty separately. Each bootstrap fit refits its own scaler, and we convert the slopes back to original development standard deviation units.\u003c/p\u003e","\u003cp\u003eThe frequencies describe the penalties we held fixed. A high selection frequency still leaves open how much weight the fit puts on each predictor. We looked at the paired weights next.\u003c/p\u003e","\u003cp\u003eEach point is one patient resample. As the S1 slope goes up, the S2 slope tends to go down. The dashed line marks the mean sum. We used that pattern to decide which combinations of slopes to compare.\u003c/p\u003e","\u003cp\u003eBoth contrasts keep the other predictors fixed. The individual lasso slopes have bootstrap standard deviations of 18.78 and 14.67 points. The sum can be more stable because the two weights offset each other.\u003c/p\u003e","\u003cp\u003eThe paired changes have both signs. The predictive comparison evaluates a procedure that reselects a penalty on each outer training set. The bootstrap holds the penalties fixed.\u003c/p\u003e","\u003cp\u003eEnd by returning to the original zero for LDL. Once we let prediction pick the penalty, both S1 and S2 stayed. The bootstrap explained how much the individual weights could still trade off.\u003c/p\u003e"]</script>
+  <script id="deckNotes" type="application/json">["\u003cp\u003eWe use the same ten predictors and the same development patients. State the two questions clearly. One is about a sparse fit and the other is about uncertainty in a conditional slope.\u003c/p\u003e","\u003cp\u003eUse these four opening slides once if the teams present in sequence. Start by naming the prediction target. Ask the room what they would look at to judge a prediction, then what they would look at to judge a slope.\u003c/p\u003e","\u003cp\u003eWe report root mean squared error, or RMSE, in disease-progression points. The same five validation folds let us compare models on the same patients. Each fit learns its centering and scaling from its own training rows. The reserved 111 patients stay out of these investigations.\u003c/p\u003e","\u003cp\u003eAdvance through the two terms. The VIF comparison holds total predictor spread and error variance fixed. In the shared fit, S1 (total cholesterol) has a positive marginal correlation with the outcome, about 0.25, and a negative partial slope, about minus 32.7 points per development standard deviation. The partial slope holds the other predictors fixed. Its sign alone tells us little about its precision.\u003c/p\u003e","\u003cp\u003eRemind the room that principal component analysis, or PCA, rotates the predictor coordinates. Point to the right panel to make the difference between PC1 and PC10 visible on identical axes. PCA never saw the outcomes. Wide spread does not tell us how strongly that direction predicts progression.\u003c/p\u003e","\u003cp\u003eRead the coefficient paths from the smaller toward the larger penalties. The exercise first fixes four alpha values, then uses validation to choose a setting for the development fit. A coefficient can be zero in one fitted model and nonzero in another.\u003c/p\u003e","\u003cp\u003eThe concepts and comparison table are from the original lasso section. We report the intervals in fixed development-SD units. Zero in an interval is different from a fit using zero weight.\u003c/p\u003e","\u003cp\u003eThe equation shows just the penalty in the scikit-learn convention. The two methods can assign different weights to correlated measurements. Check their actual selection in the bootstrap rather than infer it from the equation alone.\u003c/p\u003e","\u003cp\u003eThe selection frequencies are separate counts for each measurement. They depend on the two penalties we selected. The fold comparison next retunes penalties inside each outer training set.\u003c/p\u003e","\u003cp\u003eTune each penalty inside each outer training split. The bootstrap uses penalties already selected on the full development sample, and therefore measures a different procedure.\u003c/p\u003e","\u003cp\u003eReturn to the opening question. The finite grid, choice of penalty, and patient sample affect which coefficients become zero. Treat predictive parsimony as a goal with an accuracy cost that can be checked.\u003c/p\u003e","\u003cp\u003eAsk what would change if the class selected the penalty afresh on every bootstrap draw. The calculation would now include variation from choosing the tuning setting.\u003c/p\u003e"]</script>
 
   <script src="assets/htmpres-math/katex.min.js"></script>
   <script>

@@ -3307,7 +3307,15 @@ body.presenter-mode .footer-controls {
     <main class="stage-wrap">
       <div class="slide-fit" id="slideFit">
         <div class="slides" id="slides">
-          <section class="slide hero-title active" id="shared-question" data-title="Can a model predict well when its slopes are unstable?">
+          <section class="slide hero-title active" id="question" data-title="Do squares and interactions help us predict for new patients?">
+
+            <h2>Do squares and interactions help us predict for new patients?</h2>
+
+            <p>The original wider-design appendix keeps the same patients and adds every square and pairwise product of the ten predictors.</p>
+            <p><span class="key">We will compare original and expanded designs on held-out patients. We will also check whether regularization needs the extra terms to improve prediction.</span></p>
+          </section>
+
+          <section class="slide hero-title" id="shared-question" data-title="Can a model predict well when its slopes are unstable?">
 
             <h2>Can a model predict well when its slopes are unstable?</h2>
 
@@ -3353,80 +3361,98 @@ body.presenter-mode .footer-controls {
             </figure>
           </section>
 
-          <section class="slide hero-title" id="question" data-title="Do squares and interactions help predict for new patients?">
+          <section class="slide htmpres-picture-slide" id="basis" data-title="Sixty-five columns give only 64 independent directions">
 
-            <h2>Do squares and interactions help predict for new patients?</h2>
-
-            <p>We started by making one column for BMI times blood pressure. It lets a linear model on the expanded columns represent a joint pattern.</p>
-            <p><span class="key">We added every square and pairwise product, then asked whether the larger model would help on held-out patients.</span></p>
-          </section>
-
-          <section class="slide htmpres-picture-slide" id="basis" data-title="We counted 65 columns and found 64 independent directions">
-
-            <h2>We counted 65 columns and found 64 independent directions</h2>
+            <h2>Sixty-five columns give only 64 independent directions</h2>
 
             <figure>
-            <img src="assets/expansion.svg" class="ds-fit zoomable" alt="Ten originals, ten squares and 45 products give 65 columns. The binary sex indicator equals its square, so the two columns duplicate each other." />
-            <figcaption aria-hidden="true">Ten originals, ten squares and 45 products give 65 columns. The binary sex indicator equals its square, so the two columns duplicate each other.</figcaption>
+            <img src="assets/expansion.svg" class="ds-fit zoomable" alt="Ten originals, ten squares, and 45 pairwise products give 65 columns. The binary sex indicator equals its own square, so the two columns duplicate each other." />
+            <figcaption aria-hidden="true">Ten originals, ten squares, and 45 pairwise products give 65 columns. The binary sex indicator equals its own square, so the two columns duplicate each other.</figcaption>
             </figure>
           </section>
 
-          <section class="slide htmpres-picture-slide" id="errors" data-title="OLS fit the training rows better and the held-out rows worse">
+          <section class="slide code-walkthrough" id="pipeline" data-step-summary="match" data-match-groups="expand|scale|fit" data-title="The original expansion exercise changed the order of the pipeline">
 
-            <h2>OLS fit the training rows better and the held-out rows worse</h2>
-
-            <figure>
-            <img src="assets/study-1.png" class="ds-fit zoomable" alt="Expanded OLS lowers training RMSE from 53.52 to 47.91. Its outer validation RMSE rises from 54.91 to 64.13." />
-            <figcaption aria-hidden="true">Expanded OLS lowers training RMSE from 53.52 to 47.91. Its outer validation RMSE rises from 54.91 to 64.13.</figcaption>
-            </figure>
-          </section>
-
-          <section class="slide code-walkthrough" id="pipeline" data-step-summary="match" data-match-groups="expand|scale|fit" data-title="Could a penalty keep the extra terms under control?">
-
-            <h2>Could a penalty keep the extra terms under control?</h2>
+            <h2>The original expansion exercise changed the order of the pipeline</h2>
 
             <div class="two-col">
             <div>
-            <div class="sourceCode" id="slide-8-cb1" data-steps="1-2,4|5|6" data-step-indices="1|2|3" data-line-matches="1-2,4:expand|5:scale|6:fit" data-match-ranges="1-2:1|4-4:1|5-5:2|6-6:3"><pre class="sourceCode python"><code class="sourceCode python"><span id="slide-8-cb1-1"><a href="#slide-8-cb1-1" aria-hidden="true" tabindex="-1"></a>poly <span class="op">=</span> PolynomialFeatures(<span class="dv">2</span>,</span>
-<span id="slide-8-cb1-2"><a href="#slide-8-cb1-2" aria-hidden="true" tabindex="-1"></a>    include_bias<span class="op">=</span><span class="va">False</span>)</span>
-<span id="slide-8-cb1-3"><a href="#slide-8-cb1-3" aria-hidden="true" tabindex="-1"></a>pipe <span class="op">=</span> make_pipeline(</span>
-<span id="slide-8-cb1-4"><a href="#slide-8-cb1-4" aria-hidden="true" tabindex="-1"></a>    poly,</span>
-<span id="slide-8-cb1-5"><a href="#slide-8-cb1-5" aria-hidden="true" tabindex="-1"></a>    StandardScaler(),</span>
-<span id="slide-8-cb1-6"><a href="#slide-8-cb1-6" aria-hidden="true" tabindex="-1"></a>    Ridge(),</span>
-<span id="slide-8-cb1-7"><a href="#slide-8-cb1-7" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div>
+            <div class="sourceCode" id="slide-7-cb1" data-steps="1-2,4|5|6" data-step-indices="1|2|3" data-line-matches="1-2,4:expand|5:scale|6:fit" data-match-ranges="1-2:1|4-4:1|5-5:2|6-6:3"><pre class="sourceCode python"><code class="sourceCode python"><span id="slide-7-cb1-1"><a href="#slide-7-cb1-1" aria-hidden="true" tabindex="-1"></a>poly <span class="op">=</span> PolynomialFeatures(<span class="dv">2</span>,</span>
+<span id="slide-7-cb1-2"><a href="#slide-7-cb1-2" aria-hidden="true" tabindex="-1"></a>    include_bias<span class="op">=</span><span class="va">False</span>)</span>
+<span id="slide-7-cb1-3"><a href="#slide-7-cb1-3" aria-hidden="true" tabindex="-1"></a>pipe <span class="op">=</span> make_pipeline(</span>
+<span id="slide-7-cb1-4"><a href="#slide-7-cb1-4" aria-hidden="true" tabindex="-1"></a>    poly,</span>
+<span id="slide-7-cb1-5"><a href="#slide-7-cb1-5" aria-hidden="true" tabindex="-1"></a>    StandardScaler(),</span>
+<span id="slide-7-cb1-6"><a href="#slide-7-cb1-6" aria-hidden="true" tabindex="-1"></a>    Ridge(),</span>
+<span id="slide-7-cb1-7"><a href="#slide-7-cb1-7" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div>
             </div>
             <div>
-            <p><span class="fragment" data-match="expand" data-fragment-index="1">Create the new terms. The model fits its own intercept.</span></p>
-            <p><span class="fragment" data-match="scale" data-fragment-index="2">Learn the scales on the expanded training rows.</span></p>
-            <p><span class="fragment" data-match="fit" data-fragment-index="3">Choose the penalty inside the training split. Score on outer patients.</span></p>
+            <p><span class="fragment" data-match="expand" data-fragment-index="1">Make the extra terms. The regression fits its own intercept.</span></p>
+            <p><span class="fragment" data-match="scale" data-fragment-index="2">Fit the scaler after expansion, using the training rows.</span></p>
+            <p><span class="fragment" data-match="fit" data-fragment-index="3">Tune the penalty inside each training split. Evaluate on a separate outer fold.</span></p>
             </div>
             </div>
           </section>
 
-          <section class="slide" id="control" data-title="Ridge recovered the lost accuracy. Did it need the extra terms?">
+          <section class="slide htmpres-picture-slide" id="errors" data-title="Expanded OLS reduced training error and raised held-out error">
 
-            <h2>Ridge recovered the lost accuracy. Did it need the extra terms?</h2>
-
-            <p>Expanded ridge scored <strong>55.00</strong> on outer folds, close to the original OLS baseline. That comparison changes both the features and the fitting method.</p>
-            <p><span class="key">We added a degree-one ridge control to isolate what the extra terms bought. It scored 54.92.</span></p>
-          </section>
-
-          <section class="slide htmpres-picture-slide" id="paired" data-title="With the method held fixed, expansion gave no consistent gain">
-
-            <h2>With the method held fixed, expansion gave no consistent gain</h2>
+            <h2>Expanded OLS reduced training error and raised held-out error</h2>
 
             <figure>
-            <img src="assets/study-2.png" class="ds-fit zoomable" alt="The paired degree-two-minus-degree-one errors are large for OLS. For ridge and lasso the changes cluster near zero and vary in sign." />
-            <figcaption aria-hidden="true">The paired degree-two-minus-degree-one errors are large for OLS. For ridge and lasso the changes cluster near zero and vary in sign.</figcaption>
+            <img src="assets/study-1.png" class="ds-fit zoomable" alt="The left panel shows the OLS reversal. Training RMSE falls from 53.52 to 47.91, while held-out RMSE rises from 54.91 to 64.13. The right panel compares degrees within each method." />
+            <figcaption aria-hidden="true">The left panel shows the OLS reversal. Training RMSE falls from 53.52 to 47.91, while held-out RMSE rises from 54.91 to 64.13. The right panel compares degrees within each method.</figcaption>
             </figure>
           </section>
 
-          <section class="slide" id="conclusion" data-title="To justify more features, make them beat the simpler model">
+          <section class="slide" id="control" data-title="Compare extra terms with the same fitting method on ten columns">
 
-            <h2>To justify more features, make them beat the simpler model</h2>
+            <h2>Compare extra terms with the same fitting method on ten columns</h2>
 
-            <p><span class="key">Regularization made the wider models competitive again. The extra features gave us no clear gain over the same methods using the original predictors.</span></p>
-            <p>We would carry the simpler design forward. The fit can use an interaction even when the wider design has no clear prediction advantage on the held-out patients.</p>
+            <p>A wider ridge model can beat wider OLS simply because the penalty controls the fit. To see whether the additional features helped, compare degree-two ridge with degree-one ridge, and do the same for lasso.</p>
+            <table>
+            <thead>
+            <tr>
+            <th>Method</th>
+            <th style="text-align: right;">Original mean outer RMSE</th>
+            <th style="text-align: right;">Expanded mean outer RMSE</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>OLS</td>
+            <td style="text-align: right;"><strong>54.905</strong></td>
+            <td style="text-align: right;">64.132</td>
+            </tr>
+            <tr>
+            <td>Ridge</td>
+            <td style="text-align: right;">54.966</td>
+            <td style="text-align: right;">55.004</td>
+            </tr>
+            <tr>
+            <td>Lasso</td>
+            <td style="text-align: right;">55.172</td>
+            <td style="text-align: right;">55.118</td>
+            </tr>
+            </tbody>
+            </table>
+          </section>
+
+          <section class="slide" id="conclusion" data-title="Carry the ten-column design forward">
+
+            <h2>Carry the ten-column design forward</h2>
+
+            <p><span class="key">Choose OLS with the original ten predictors. It had the lowest mean outer RMSE, 54.905, compared with 55.004 for the best expanded fit, ridge.</span></p>
+            <p>Expanded lasso did improve its own mean by <strong>0.054 points</strong>. That small gain had mixed fold results and still left it behind the ten-column OLS fit.</p>
+          </section>
+
+          <section class="slide" id="concepts" data-title="Three things to carry forward about feature expansion">
+
+            <h2>Three things to carry forward about feature expansion</h2>
+
+            <ul>
+            <li><strong>More terms increase flexibility.</strong> A better fit on training rows can mean worse prediction on new patients.</li>
+            <li><strong>Use a same-method control.</strong> Comparing each degree under the same estimator separates added features from shrinkage.</li>
+            <li><strong>A kept term describes a fitted model.</strong> A duplicate can redistribute its weight, and a fitted interaction does not establish a biological one.</li>
+            </ul>
           </section>
           <div class="scroll-cue" id="scrollCue" hidden aria-hidden="true"></div>
         </div>

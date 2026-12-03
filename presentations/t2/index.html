@@ -3307,7 +3307,15 @@ body.presenter-mode .footer-controls {
     <main class="stage-wrap">
       <div class="slide-fit" id="slideFit">
         <div class="slides" id="slides">
-          <section class="slide hero-title active" id="shared-question" data-title="Can a model predict well when its slopes are unstable?">
+          <section class="slide hero-title active" id="question" data-title="Should we shrink the small principal directions or leave them out?">
+
+            <h2>Should we shrink the small principal directions or leave them out?</h2>
+
+            <p>The original ridge exercise shrinks the directions where the patient data vary least.</p>
+            <p><span class="key">We ask whether dropping directions with principal component regression predicts better than shrinking them with ridge. Ordinary least squares gives us a baseline.</span></p>
+          </section>
+
+          <section class="slide hero-title" id="shared-question" data-title="Can a model predict well when its slopes are unstable?">
 
             <h2>Can a model predict well when its slopes are unstable?</h2>
 
@@ -3353,57 +3361,19 @@ body.presenter-mode .footer-controls {
             </figure>
           </section>
 
-          <section class="slide hero-title" id="question" data-title="PC10 has little spread. Can we drop it?">
+          <section class="slide htmpres-picture-slide" id="loadings" data-title="The narrowest direction mixes several serum measurements">
 
-            <h2>PC10 has little spread. Can we drop it?</h2>
-
-            <p>The core shows that PC10 has very little predictor variance. We wanted to know how much that direction helps predict progression.</p>
-            <p><span class="key">Keeping all ten PCs reproduced the ordinary least squares predictions. Dropping PC10 changed them.</span></p>
-            <p>Mean RMSE was <strong>54.91</strong> with all ten directions and <strong>55.04</strong> with the first nine.</p>
-          </section>
-
-          <section class="slide htmpres-picture-slide" id="curve" data-title="The broadest two directions left out useful information">
-
-            <h2>The broadest two directions left out useful information</h2>
+            <h2>The narrowest direction mixes several serum measurements</h2>
 
             <figure>
-            <img src="assets/study-1.png" class="ds-fit zoomable" alt="PC1 and PC2 explain 55.5% of predictor variance, yet their mean validation RMSE is 64.33. The tuning curve reaches its lowest error at seven PCs." />
-            <figcaption aria-hidden="true">PC1 and PC2 explain 55.5% of predictor variance, yet their mean validation RMSE is 64.33. The tuning curve reaches its lowest error at seven PCs.</figcaption>
+            <img src="assets/study-1.png" class="ds-fit zoomable" alt="The original notebook rotates the ten predictors together. PC10 has a predictor variance of about 0.008. The loading plot shows which original measurements contribute to that narrow direction." />
+            <figcaption aria-hidden="true">The original notebook rotates the ten predictors together. PC10 has a predictor variance of about 0.008. The loading plot shows which original measurements contribute to that narrow direction.</figcaption>
             </figure>
           </section>
 
-          <section class="slide" id="outer" data-title="Our tuning curve helped choose a cutoff">
+          <section class="slide" id="ridge" data-step-summary="match" data-match-groups="spread|penalty|slope" data-title="Ridge shrinks each rotated slope by a different amount">
 
-            <h2>Our tuning curve helped choose a cutoff</h2>
-
-            <p><span class="key">Seven PCs won on the folds we used to compare cutoffs. We needed fresh predictions to judge that selection rule.</span></p>
-            <table>
-            <colgroup>
-            <col style="width: 50%" />
-            <col style="width: 50%" />
-            </colgroup>
-            <thead>
-            <tr>
-            <th>Where</th>
-            <th>What we did</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr>
-            <td>Inside each outer training set</td>
-            <td>Refit scaling inside each inner fit. For principal component regression, refit PCA there too. Then choose the component count or ridge penalty.</td>
-            </tr>
-            <tr>
-            <td>On the outer validation patients</td>
-            <td>Score the model selected without those outcomes.</td>
-            </tr>
-            </tbody>
-            </table>
-          </section>
-
-          <section class="slide" id="ridge" data-step-summary="match" data-match-groups="spread|penalty|slope" data-title="Could we keep all directions and shrink some more?">
-
-            <h2>Could we keep all directions and shrink some more?</h2>
+            <h2>Ridge shrinks each rotated slope by a different amount</h2>
 
             <div class="two-col">
             <div class="equation-steps" data-equation-steps="spread|penalty|slope" data-step-indices="1|2|3">
@@ -3414,39 +3384,83 @@ body.presenter-mode .footer-controls {
             </span></p>
             </div>
             <div>
-            <p><span class="fragment" data-match="spread" data-fragment-index="1">The squared singular value <span class="math inline">d_j^2</span> measures predictor spread along direction <span class="math inline">j</span>.</span></p>
-            <p><span class="fragment" data-match="penalty" data-fragment-index="2">At the same penalty <span class="math inline">\alpha</span>, less spread means a smaller multiplier.</span></p>
-            <p><span class="fragment" data-match="slope" data-fragment-index="3">The multiplier shrinks the OLS slope in that direction.</span></p>
+            <p><span class="fragment" data-match="spread" data-fragment-index="1"><span class="math inline">d_j^2</span> is the total squared predictor spread in direction <span class="math inline">j</span>.</span></p>
+            <p><span class="fragment" data-match="penalty" data-fragment-index="2">At the fitted penalty, ridge keeps about 99% of the PC1 slope and 12% of PC10’s.</span></p>
+            <p><span class="fragment" data-match="slope" data-fragment-index="3">Apply each multiplier to its OLS slope in the rotated basis.</span></p>
             </div>
             </div>
           </section>
 
-          <section class="slide htmpres-picture-slide" id="multipliers" data-title="Our two models used PC10 in different ways">
+          <section class="slide htmpres-picture-slide" id="path" data-title="The original-variable slopes can still change signs">
 
-            <h2>Our two models used PC10 in different ways</h2>
+            <h2>The original-variable slopes can still change signs</h2>
 
             <figure>
-            <img src="assets/study-3.png" class="ds-fit zoomable" alt="In the full-development fits, principal component regression keeps six PCs and drops PC10. Ridge keeps 8% of the PC10 OLS slope and 98% of PC1’s." />
-            <figcaption aria-hidden="true">In the full-development fits, principal component regression keeps six PCs and drops PC10. Ridge keeps 8% of the PC10 OLS slope and 98% of PC1’s.</figcaption>
+            <img src="assets/study-4.png" class="ds-fit zoomable" alt="In the original coefficient path, some slopes move across zero as the ridge penalty changes. Each original variable mixes several rotated directions." />
+            <figcaption aria-hidden="true">In the original coefficient path, some slopes move across zero as the ridge penalty changes. Each original variable mixes several rotated directions.</figcaption>
             </figure>
           </section>
 
-          <section class="slide htmpres-picture-slide" id="validation" data-title="The different shrinkage rules gave similar errors">
+          <section class="slide htmpres-picture-slide" id="multipliers" data-title="PCR keeps seven directions and drops the rest in the final fit">
 
-            <h2>The different shrinkage rules gave similar errors</h2>
+            <h2>PCR keeps seven directions and drops the rest in the final fit</h2>
 
             <figure>
-            <img src="assets/study-2.png" class="ds-fit zoomable" alt="Mean outer RMSE is 54.72 for principal component regression, 54.91 for OLS, and 54.99 for ridge. The paired differences change sign across folds." />
-            <figcaption aria-hidden="true">Mean outer RMSE is 54.72 for principal component regression, 54.91 for OLS, and 54.99 for ridge. The paired differences change sign across folds.</figcaption>
+            <img src="assets/study-5.png" class="ds-fit zoomable" alt="In the full-development illustration, PCR gives PC8 through PC10 zero weight. Ridge keeps some of each. Keeping all ten PCs reproduces OLS predictions." />
+            <figcaption aria-hidden="true">In the full-development illustration, PCR gives PC8 through PC10 zero weight. Ridge keeps some of each. Keeping all ten PCs reproduces OLS predictions.</figcaption>
             </figure>
           </section>
 
-          <section class="slide" id="conclusion" data-title="Use prediction error to decide which directions to keep">
+          <section class="slide" id="validation" data-title="PCR had the lowest mean error on the five outer folds">
 
-            <h2>Use prediction error to decide which directions to keep</h2>
+            <h2>PCR had the lowest mean error on the five outer folds</h2>
 
-            <p><span class="key">Predictor spread tells us which directions vary most. It did not tell us which directions this prediction needed.</span></p>
-            <p>Our strongest evidence was against using only two PCs. On these five outer folds, we would report the small differences among tuned principal component regression, ridge, and OLS without calling a winner.</p>
+            <table>
+            <thead>
+            <tr>
+            <th>Model</th>
+            <th style="text-align: right;">Mean outer RMSE</th>
+            <th style="text-align: right;">Difference from PCR</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Principal component regression</td>
+            <td style="text-align: right;"><strong>54.791</strong></td>
+            <td style="text-align: right;"></td>
+            </tr>
+            <tr>
+            <td>Ordinary least squares</td>
+            <td style="text-align: right;">54.905</td>
+            <td style="text-align: right;">+0.114</td>
+            </tr>
+            <tr>
+            <td>Ridge</td>
+            <td style="text-align: right;">55.141</td>
+            <td style="text-align: right;">+0.350</td>
+            </tr>
+            </tbody>
+            </table>
+            <p>Ridge averages <strong>0.24 points more error than OLS</strong> and <strong>0.35 more than PCR</strong>. It still beats PCR on three of the five paired folds.</p>
+          </section>
+
+          <section class="slide" id="conclusion" data-title="Carry the seven-PC fit forward if mean validation RMSE is the criterion">
+
+            <h2>Carry the seven-PC fit forward if mean validation RMSE is the criterion</h2>
+
+            <p><span class="key">For these data, choose tuned PCR. It had the lowest observed mean RMSE, and fitting the rule on all development patients selected seven components.</span></p>
+            <p>The gain over OLS is about <strong>0.11 progression points</strong>. Keep OLS as the comparison when the recipe is frozen for final testing. Ridge is the option that keeps every direction in the fit, and it scored slightly worse here.</p>
+          </section>
+
+          <section class="slide" id="concepts" data-title="Three things to carry forward about regularizing directions">
+
+            <h2>Three things to carry forward about regularizing directions</h2>
+
+            <ul>
+            <li><strong>A rotation preserves the linear model.</strong> Keeping all ten PCs gives the OLS predictions.</li>
+            <li><strong>The regularization rule changes the model.</strong> PCR drops directions at a cutoff. Ridge shrinks them, especially where predictors vary little.</li>
+            <li><strong>Outcome prediction needs its own check.</strong> Choose and compare settings on held-out outcomes. Predictor spread alone gives the order of the PCs.</li>
+            </ul>
           </section>
           <div class="scroll-cue" id="scrollCue" hidden aria-hidden="true"></div>
         </div>
@@ -3456,7 +3470,7 @@ body.presenter-mode .footer-controls {
 
     <footer class="footer-controls">
       <div class="progress" aria-label="Deck progress"><span id="progressBar"></span></div>
-      <div class="counter" id="counter">1 / 11</div>
+      <div class="counter" id="counter">1 / 12</div>
       <button class="nav-btn" id="colorModeBtn" type="button" aria-label="Change color mode">Color mode</button>
       <button class="nav-btn" id="overviewBtn" aria-label="Open overview">O</button>
       <button class="nav-btn" id="prevBtn" aria-label="Previous slide">Prev</button>

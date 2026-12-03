@@ -3304,7 +3304,15 @@ body.presenter-mode .footer-controls {
     <main class="stage-wrap">
       <div class="slide-fit" id="slideFit">
         <div class="slides" id="slides">
-          <section class="slide hero-title active" id="shared-question" data-title="Can a model predict well when its slopes are unstable?">
+          <section class="slide hero-title active" id="question" data-title="Which interval should we give for one patient?">
+
+            <h2>Which interval should we give for one patient?</h2>
+
+            <p>We want two answers at the same measurements. What progression do we expect on average? What might one patient actually experience?</p>
+            <p><span class="key">We will work the original one-patient exercise at row 330, then check the individual intervals on a held-out fold.</span></p>
+          </section>
+
+          <section class="slide hero-title" id="shared-question" data-title="Can a model predict well when its slopes are unstable?">
 
             <h2>Can a model predict well when its slopes are unstable?</h2>
 
@@ -3350,76 +3358,91 @@ body.presenter-mode .footer-controls {
             </figure>
           </section>
 
-          <section class="slide hero-title" id="question" data-title="Which interval would we give for one patient?">
+          <section class="slide htmpres-picture-slide" id="targets" data-title="We refit the mean, then add a random error for one person">
 
-            <h2>Which interval would we give for one patient?</h2>
-
-            <p>We set aside <strong>67</strong> development patients in the first saved fold and fit on the other <strong>264</strong>. Before looking at their outcomes, we picked row 330 as our example.</p>
-            <p><span class="key">We wanted to estimate the mean at that patient’s measurements and give a range for one individual outcome.</span></p>
-          </section>
-
-          <section class="slide" id="first-draw" data-title="A different training sample moved our fitted mean">
-
-            <h2>A different training sample moved our fitted mean</h2>
-
-            <p>Our original fit predicted <strong>172.30</strong> points for row 330. One bootstrap refit gave <strong>165.28</strong> for the same input.</p>
-            <p><span class="key">That change gave us a way to measure uncertainty about the fitted mean. We still needed to represent how individual outcomes vary around it.</span></p>
-          </section>
-
-          <section class="slide htmpres-picture-slide" id="targets" data-title="We used one construction for each target">
-
-            <h2>We used one construction for each target</h2>
+            <h2>We refit the mean, then add a random error for one person</h2>
 
             <figure>
-            <img src="assets/intervals.svg" class="ds-fit zoomable" alt="For each of 500 training resamples, the refit gives a mean draw at row 330. Adding one centered training residual gives an individual outcome draw." />
-            <figcaption aria-hidden="true">For each of 500 training resamples, the refit gives a mean draw at row 330. Adding one centered training residual gives an individual outcome draw.</figcaption>
+            <img src="assets/intervals.svg" class="ds-fit zoomable" alt="For each of 1,000 training resamples, refit OLS and predict at the fixed patient input. Add a randomly chosen training residual to get an individual outcome draw." />
+            <figcaption aria-hidden="true">For each of 1,000 training resamples, refit OLS and predict at the fixed patient input. Add a randomly chosen training residual to get an individual outcome draw.</figcaption>
             </figure>
           </section>
 
-          <section class="slide htmpres-picture-slide" id="patient" data-title="Adding the residual draw made the interval about five times wider">
+          <section class="slide htmpres-picture-slide" id="patient" data-title="Adding the residual makes the interval about five times wider">
 
-            <h2>Adding the residual draw made the interval about five times wider</h2>
+            <h2>Adding the residual makes the interval about five times wider</h2>
 
             <figure>
-            <img src="assets/study-2.png" class="ds-fit zoomable" alt="For row 330, the central 95% goes from 149.77 to 192.08 points for the fitted mean and from 63.53 to 273.46 for the individual outcome." />
-            <figcaption aria-hidden="true">For row 330, the central 95% goes from 149.77 to 192.08 points for the fitted mean and from 63.53 to 273.46 for the individual outcome.</figcaption>
+            <img src="assets/study-1.png" class="ds-fit zoomable" alt="For row 330, the middle 95% goes from 150.58 to 193.79 for the fitted mean and from 63.53 to 277.81 for the individual. The observed score of 244 is inside the individual interval." />
+            <figcaption aria-hidden="true">For row 330, the middle 95% goes from 150.58 to 193.79 for the fitted mean and from 63.53 to 277.81 for the individual. The observed score of 244 is inside the individual interval.</figcaption>
             </figure>
           </section>
 
-          <section class="slide" id="observed-outcome" data-title="Row 330 scored 244. What does that tell us?">
+          <section class="slide" id="variation" data-step-summary="match" data-match-groups="mean|error" data-title="Variation around the expected score dominates">
 
-            <h2>Row 330 scored 244. What does that tell us?</h2>
+            <h2>Variation around the expected score dominates</h2>
 
-            <p><span class="key">The observed score of 244 fell inside the individual interval of 63.53 to 273.46 points.</span></p>
-            <p>A single patient’s score lets us check their prediction interval. To check the fitted-mean interval, we would need the unknown expected score at those same measurements.</p>
+            <div class="two-col">
+            <div class="equation-steps" data-equation-steps="mean|error" data-step-indices="1|2">
+            <p><span class="math display">
+            y^* = \htmlClass{mean}{\widehat m^*(x)} + \htmlClass{error}{e^*}
+            </span></p>
+            </div>
+            <div>
+            <p><span class="fragment" data-match="mean" data-fragment-index="1">Changing which patients we fit on gives a mean-draw SD of <strong>10.94</strong> points.</span></p>
+            <p><span class="fragment" data-match="error" data-fragment-index="2">The sampled-error SD is <strong>54.88</strong> points. More training can improve the mean estimate. Individual outcomes can still vary even if the mean is known.</span></p>
+            </div>
+            </div>
           </section>
 
-          <section class="slide htmpres-picture-slide" id="pool" data-title="Could one residual pool describe every patient input?">
+          <section class="slide htmpres-picture-slide" id="heldout" data-title="We checked the wider intervals on 67 outcomes">
 
-            <h2>Could one residual pool describe every patient input?</h2>
+            <h2>We checked the wider intervals on 67 outcomes</h2>
 
             <figure>
-            <img src="assets/study-1.png" class="ds-fit zoomable" alt="The training residual SD ranges from about 33 to 60 points across fitted-value bins. The low fitted-value bin shows much less spread." />
-            <figcaption aria-hidden="true">The training residual SD ranges from about 33 to 60 points across fitted-value bins. The low fitted-value bin shows much less spread.</figcaption>
+            <img src="assets/study-2.png" class="ds-fit zoomable" alt="The individual intervals contain 65 of 67 observed outcomes. We can check overall inclusion on this fold. The outcome dots cannot tell us whether the fitted-mean intervals contain the true means." />
+            <figcaption aria-hidden="true">The individual intervals contain 65 of 67 observed outcomes. We can check overall inclusion on this fold. The outcome dots cannot tell us whether the fitted-mean intervals contain the true means.</figcaption>
             </figure>
           </section>
 
-          <section class="slide htmpres-picture-slide" id="heldout" data-title="We checked the individual intervals on the 67 held-out patients">
+          <section class="slide" id="conclusion" data-title="For row 330, give the range that answers the question">
 
-            <h2>We checked the individual intervals on the 67 held-out patients</h2>
+            <h2>For row 330, give the range that answers the question</h2>
 
-            <figure>
-            <img src="assets/study-3.png" class="ds-fit zoomable" alt="The individual intervals contain 63 of 67 observed outcomes. Their median width is 204.57 points, compared with 41.11 for the mean intervals." />
-            <figcaption aria-hidden="true">The individual intervals contain 63 of 67 observed outcomes. Their median width is 204.57 points, compared with 41.11 for the mean intervals.</figcaption>
-            </figure>
+            <table>
+            <colgroup>
+            <col style="width: 42%" />
+            <col style="width: 57%" />
+            </colgroup>
+            <thead>
+            <tr>
+            <th>Question at the same measurements</th>
+            <th style="text-align: right;">Approximate range in progression points</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>What is the expected progression?</td>
+            <td style="text-align: right;">150.58 to 193.79</td>
+            </tr>
+            <tr>
+            <td>What might this individual experience?</td>
+            <td style="text-align: right;">63.53 to 277.81</td>
+            </tr>
+            </tbody>
+            </table>
+            <p><span class="key">Use the wider range for an individual. The pooled-residual estimate contained 65 of 67 outcomes overall. The uneven residual spread leaves its coverage at a specific patient profile uncertain.</span></p>
           </section>
 
-          <section class="slide" id="conclusion" data-title="Match the interval to the question about the patient">
+          <section class="slide" id="concepts" data-title="Three things to carry forward about prediction intervals">
 
-            <h2>Match the interval to the question about the patient</h2>
+            <h2>Three things to carry forward about prediction intervals</h2>
 
-            <p><span class="key">For expected progression, report uncertainty in the fitted mean. For an individual outcome, also account for the spread around that mean.</span></p>
-            <p>We would use the wider interval for an individual and report <strong>63 of 67</strong> as a check on this fold. To use the same residual pool at a specific input, we would want evidence that its spread fits patients with similar measurements.</p>
+            <ul>
+            <li><strong>Two targets.</strong> One interval estimates an expected value. The other gives a range for a future outcome.</li>
+            <li><strong>Two sources of variation.</strong> Refit the model to study uncertainty in the mean, and add an error draw to represent individual variation.</li>
+            <li><strong>Coverage needs the right target.</strong> Observed outcomes check individual ranges. Overall coverage can hide differences among patient profiles.</li>
+            </ul>
           </section>
           <div class="scroll-cue" id="scrollCue" hidden aria-hidden="true"></div>
         </div>
@@ -3429,7 +3452,7 @@ body.presenter-mode .footer-controls {
 
     <footer class="footer-controls">
       <div class="progress" aria-label="Deck progress"><span id="progressBar"></span></div>
-      <div class="counter" id="counter">1 / 12</div>
+      <div class="counter" id="counter">1 / 11</div>
       <button class="nav-btn" id="colorModeBtn" type="button" aria-label="Change color mode">Color mode</button>
       <button class="nav-btn" id="overviewBtn" aria-label="Open overview">O</button>
       <button class="nav-btn" id="prevBtn" aria-label="Previous slide">Prev</button>

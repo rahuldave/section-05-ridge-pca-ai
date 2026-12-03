@@ -1771,24 +1771,21 @@ html[data-color-mode] .footer-controls { grid-template-columns: minmax(0, 1fr) r
   html[data-color-mode] .footer-controls .progress { display: none; }
 }
 
-/* Theme matching palette: 3 semantic groups. */
+/* Theme matching palette: 2 semantic groups. */
 html[data-theme="atelier"]:where([data-color-mode="light"]) {
   --htmpres-summary-surface: transparent;
   --htmpres-summary-number-bg: #fbfcfa;
   --htmpres-match-1: #19747b;
   --htmpres-match-2: #901e67;
-  --htmpres-match-3: #397618;
 }
 html[data-theme="atelier"]:where([data-color-mode="dark"]) {
   --htmpres-summary-surface: transparent;
   --htmpres-summary-number-bg: #152428;
   --htmpres-match-1: #a6ddd6;
   --htmpres-match-2: #dda6d5;
-  --htmpres-match-3: #c4dda6;
 }
 .slide [data-match-slot="1"] { --_htmpres-match-ink: var(--htmpres-match-1, var(--ink)); }
 .slide [data-match-slot="2"] { --_htmpres-match-ink: var(--htmpres-match-2, var(--ink)); }
-.slide [data-match-slot="3"] { --_htmpres-match-ink: var(--htmpres-match-3, var(--ink)); }
 
 .slide table {
   width: 100%;
@@ -3307,7 +3304,15 @@ body.presenter-mode .footer-controls {
     <main class="stage-wrap">
       <div class="slide-fit" id="slideFit">
         <div class="slides" id="slides">
-          <section class="slide hero-title active" id="shared-question" data-title="Can a model predict well when its slopes are unstable?">
+          <section class="slide hero-title active" id="question" data-title="What changes when we drop three serum predictors?">
+
+            <h2>What changes when we drop three serum predictors?</h2>
+
+            <p>Total cholesterol (S1) has a positive marginal correlation with progression, but its slope is negative in the model that includes all ten predictors.</p>
+            <p><span class="key">The original appendix drops S4, S5, and S6. We ask how that changes the S1 comparison and whether the smaller model predicts better.</span></p>
+          </section>
+
+          <section class="slide hero-title" id="shared-question" data-title="Can a model predict well when its slopes are unstable?">
 
             <h2>Can a model predict well when its slopes are unstable?</h2>
 
@@ -3353,98 +3358,119 @@ body.presenter-mode .footer-controls {
             </figure>
           </section>
 
-          <section class="slide hero-title" id="question" data-title="Why does the cholesterol slope start out negative?">
+          <section class="slide htmpres-picture-slide" id="first-fit" data-title="With fewer controls, the same patients give the opposite S1 slope">
 
-            <h2>Why does the cholesterol slope start out negative?</h2>
+            <h2>With fewer controls, the same patients give the opposite S1 slope</h2>
 
-            <p>Taken on its own, total cholesterol (S1) has a positive correlation with progression, about <strong>+0.25</strong>. In the model with all ten predictors, the S1 slope is <strong>−32.68</strong> points per development standard deviation.</p>
-            <p><span class="key">We asked whether the slope would change if we held fewer serum measurements fixed.</span></p>
+            <figure>
+            <img src="assets/study-1.png" class="ds-fit zoomable" alt="In the original coefficient comparison, S1 changes from −32.68 in the full fit to +46.60 in the reduced fit. Both values are in progression points per original development standard deviation of S1." />
+            <figcaption aria-hidden="true">In the original coefficient comparison, S1 changes from −32.68 in the full fit to +46.60 in the reduced fit. Both values are in progression points per original development standard deviation of S1.</figcaption>
+            </figure>
           </section>
 
-          <section class="slide" id="first-fit" data-title="We remove three serum predictors and the slope flips">
+          <section class="slide" id="variance" data-title="Removing the controls leaves more S1 variation to estimate its slope">
 
-            <h2>We remove three serum predictors and the slope flips</h2>
+            <h2>Removing the controls leaves more S1 variation to estimate its slope</h2>
 
             <table>
-            <colgroup>
-            <col style="width: 42%" />
-            <col style="width: 57%" />
-            </colgroup>
             <thead>
             <tr>
-            <th>Model on the same 331 patients</th>
-            <th style="text-align: right;">S1 slope</th>
+            <th>Quantity</th>
+            <th style="text-align: right;">Full model</th>
+            <th style="text-align: right;">Reduced model</th>
             </tr>
             </thead>
             <tbody>
             <tr>
-            <td>Control for the other nine predictors</td>
-            <td style="text-align: right;">−32.68</td>
+            <td>S1 variance inflation factor</td>
+            <td style="text-align: right;">61.58</td>
+            <td style="text-align: right;">8.47</td>
             </tr>
             <tr>
-            <td>Drop S4 (total-to-HDL ratio), S5 (log triglycerides), and S6 (blood sugar)</td>
-            <td style="text-align: right;">+46.60</td>
+            <td>S1 variance left after adjusting for the controls</td>
+            <td style="text-align: right;">1.6%</td>
+            <td style="text-align: right;">11.8%</td>
+            </tr>
+            <tr>
+            <td>Smallest principal-direction variance</td>
+            <td style="text-align: right;">0.0083</td>
+            <td style="text-align: right;">0.0595</td>
             </tr>
             </tbody>
             </table>
-            <p>Both slopes use points per original development standard deviation of S1. The flip made us ask how much S1 variation each model could use.</p>
+            <p>The reduced fit has more independent S1 variation. We still need to check which way its slope moves across patient samples.</p>
           </section>
 
-          <section class="slide htmpres-picture-slide" id="variance" data-title="The reduced model has more S1 variation to work with">
+          <section class="slide htmpres-picture-slide" id="bootstrap" data-title="The S1 slope increase persists in the paired resamples">
 
-            <h2>The reduced model has more S1 variation to work with</h2>
+            <h2>The S1 slope increase persists in the paired resamples</h2>
 
             <figure>
-            <img src="assets/study-2.png" class="ds-fit zoomable" alt="The S1 VIF falls from 61.58 to 8.47. That leaves 11.8% of S1 variance after adjusting for the reduced controls, up from 1.6% with all controls." />
-            <figcaption aria-hidden="true">The S1 VIF falls from 61.58 to 8.47. That leaves 11.8% of S1 variance after adjusting for the reduced controls, up from 1.6% with all controls.</figcaption>
+            <img src="assets/study-3.png" class="ds-fit zoomable" alt="Refit both models on each of 3,000 shared patient resamples. Measure both slopes in fixed development units. The middle 95% of their differences spans +36.51 to +120.30." />
+            <figcaption aria-hidden="true">Refit both models on each of 3,000 shared patient resamples. Measure both slopes in fixed development units. The middle 95% of their differences spans +36.51 to +120.30.</figcaption>
             </figure>
           </section>
 
-          <section class="slide code-walkthrough" id="pairing" data-step-summary="match" data-match-groups="patients|fit|difference" data-title="Would the slope increase survive resampling?">
+          <section class="slide htmpres-picture-slide" id="ridge" data-title="With less overlap, the fitted ridge penalty fell too">
 
-            <h2>Would the slope increase survive resampling?</h2>
-
-            <div class="two-col">
-            <div>
-            <div class="sourceCode" id="slide-8-cb1" data-steps="1|2-3|4" data-step-indices="1|2|3" data-line-matches="1:patients|2:fit|3:fit|4:difference" data-match-ranges="1-1:1|2-2:2|3-3:2|4-4:3"><pre class="sourceCode python"><code class="sourceCode python"><span id="slide-8-cb1-1"><a href="#slide-8-cb1-1" aria-hidden="true" tabindex="-1"></a>idx <span class="op">=</span> rng.integers(n, size<span class="op">=</span>n)</span>
-<span id="slide-8-cb1-2"><a href="#slide-8-cb1-2" aria-hidden="true" tabindex="-1"></a>full <span class="op">=</span> fit_s1(X_full, y, idx)</span>
-<span id="slide-8-cb1-3"><a href="#slide-8-cb1-3" aria-hidden="true" tabindex="-1"></a>reduced <span class="op">=</span> fit_s1(X_small, y, idx)</span>
-<span id="slide-8-cb1-4"><a href="#slide-8-cb1-4" aria-hidden="true" tabindex="-1"></a>change <span class="op">=</span> reduced <span class="op">-</span> full</span></code></pre></div>
-            </div>
-            <div>
-            <p><span class="fragment" data-match="patients" data-fragment-index="1">Draw one set of patients with replacement.</span></p>
-            <p><span class="fragment" data-match="fit" data-fragment-index="2">Refit both models on those patients. Use the same S1 units.</span></p>
-            <p><span class="fragment" data-match="difference" data-fragment-index="3">Record the change within the draw. Repeat 200 times.</span></p>
-            </div>
-            </div>
-          </section>
-
-          <section class="slide htmpres-picture-slide" id="bootstrap" data-title="The paired slope change stayed positive across the middle 95%">
-
-            <h2>The paired slope change stayed positive across the middle 95%</h2>
+            <h2>With less overlap, the fitted ridge penalty fell too</h2>
 
             <figure>
-            <img src="assets/study-1.png" class="ds-fit zoomable" alt="The middle 95% of the reduced-minus-full S1 changes spans +41.30 to +115.65 points per original S1 standard deviation. The full-model interval crosses zero." />
-            <figcaption aria-hidden="true">The middle 95% of the reduced-minus-full S1 changes spans +41.30 to +115.65 points per original S1 standard deviation. The full-model interval crosses zero.</figcaption>
+            <img src="assets/study-5.png" class="ds-fit zoomable" alt="The original reduced-design plot shows continuous ridge shrinkage. The chosen penalty falls from 20.04 to 1.48, and the multiplier on each design’s weakest direction rises from 0.12 to 0.93." />
+            <figcaption aria-hidden="true">The original reduced-design plot shows continuous ridge shrinkage. The chosen penalty falls from 20.04 to 1.48, and the multiplier on each design’s weakest direction rises from 0.12 to 0.93.</figcaption>
             </figure>
           </section>
 
-          <section class="slide htmpres-picture-slide" id="validation" data-title="The reduced model had slightly higher validation error">
+          <section class="slide" id="validation" data-title="The smaller model lost more accuracy on average">
 
-            <h2>The reduced model had slightly higher validation error</h2>
+            <h2>The smaller model lost more accuracy on average</h2>
 
-            <figure>
-            <img src="assets/study-3.png" class="ds-fit zoomable" alt="The reduced model wins two of five folds. Mean validation RMSE rises from 54.91 to 55.59 progression points after dropping the three controls." />
-            <figcaption aria-hidden="true">The reduced model wins two of five folds. Mean validation RMSE rises from 54.91 to 55.59 progression points after dropping the three controls.</figcaption>
-            </figure>
+            <table>
+            <thead>
+            <tr>
+            <th>Method</th>
+            <th style="text-align: right;">Full mean outer RMSE</th>
+            <th style="text-align: right;">Reduced mean outer RMSE</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Ordinary least squares</td>
+            <td style="text-align: right;"><strong>54.91</strong></td>
+            <td style="text-align: right;">55.59</td>
+            </tr>
+            <tr>
+            <td>Ridge</td>
+            <td style="text-align: right;">55.14</td>
+            <td style="text-align: right;">55.60</td>
+            </tr>
+            <tr>
+            <td>Lasso</td>
+            <td style="text-align: right;">55.11</td>
+            <td style="text-align: right;">55.57</td>
+            </tr>
+            </tbody>
+            </table>
+            <p>The reduced OLS model wins two of five folds, but its mean RMSE is <strong>0.68 points higher</strong>.</p>
           </section>
 
-          <section class="slide" id="conclusion" data-title="A cholesterol slope belongs to its set of controls">
+          <section class="slide" id="conclusion" data-title="Keep the full model for prediction and use the reduced fit to explain the sensitivity">
 
-            <h2>A cholesterol slope belongs to its set of controls</h2>
+            <h2>Keep the full model for prediction and use the reduced fit to explain the sensitivity</h2>
 
-            <p><span class="key">We changed the comparison when we changed what was held fixed. That explains why the two slopes can point in opposite directions.</span></p>
-            <p>We would name the controls when reporting either slope and report prediction error separately. The sign flip alone gives no evidence of a biological reversal.</p>
+            <p><span class="key">Full OLS had the lowest mean validation RMSE. I would carry it forward for prediction.</span></p>
+            <p>To report a cholesterol slope, say which variables the fit controls for. Dropping the three predictors leaves more variation in S1 and changes the question about its slope.</p>
+          </section>
+
+          <section class="slide" id="concepts" data-title="Three things to carry forward about changing controls">
+
+            <h2>Three things to carry forward about changing controls</h2>
+
+            <ul>
+            <li><strong>Controls define the slope.</strong> Two fits on the same patients can answer different conditional questions.</li>
+            <li><strong>VIF measures overlap.</strong> Lower VIF leaves more variation available to estimate a slope. It gives no direction for a sign change.</li>
+            <li><strong>Compare on the same patients.</strong> Pair the bootstrap draws for slope differences, and pair held-out folds for prediction errors.</li>
+            </ul>
           </section>
           <div class="scroll-cue" id="scrollCue" hidden aria-hidden="true"></div>
         </div>
@@ -3458,7 +3484,7 @@ body.presenter-mode .footer-controls {
 
     <footer class="footer-controls">
       <div class="progress" aria-label="Deck progress"><span id="progressBar"></span></div>
-      <div class="counter" id="counter">1 / 11</div>
+      <div class="counter" id="counter">1 / 12</div>
       <button class="nav-btn" id="colorModeBtn" type="button" aria-label="Change color mode">Color mode</button>
       <button class="nav-btn" id="overviewBtn" aria-label="Open overview">O</button>
       <button class="nav-btn" id="prevBtn" aria-label="Previous slide">Prev</button>
@@ -3477,7 +3503,7 @@ body.presenter-mode .footer-controls {
     </filter>
   </svg>
 
-  <script id="deckNotes" type="application/json">["\u003cp\u003eUse these four opening slides once if the teams present in sequence. Start by naming the prediction target. Ask the room what they would look at to judge a prediction, then what they would look at to judge a slope.\u003c/p\u003e","\u003cp\u003eWe report root mean squared error, or RMSE, in disease-progression points. The same five validation folds let us compare models on the same patients. Each fit learns its centering and scaling from its own training rows. The reserved 111 patients stay out of these investigations.\u003c/p\u003e","\u003cp\u003eAdvance through the two terms. The VIF comparison holds total predictor spread and error variance fixed. In the shared fit, S1 (total cholesterol) has a positive marginal correlation with the outcome, about 0.25, and a negative partial slope, about minus 32.7 points per development standard deviation. The partial slope holds the other predictors fixed. Its sign alone tells us little about its precision.\u003c/p\u003e","\u003cp\u003eRemind the room that principal component analysis, or PCA, rotates the predictor coordinates. Point to the right panel to make the difference between PC1 and PC10 visible on identical axes. PCA never saw the outcomes. Wide spread does not tell us how strongly that direction predicts progression.\u003c/p\u003e","\u003cp\u003eThe correlation compares patients on one predictor. The regression compares patients after adjusting for the other predictors. Use this discrepancy to introduce the team’s investigation.\u003c/p\u003e","\u003cp\u003eS4 is the total-to-HDL ratio, S5 is log triglycerides, and S6 is blood sugar. Both models keep S1, S2, and S3. The change in controls changes the meaning of the comparison.\u003c/p\u003e","\u003cp\u003eInvert each VIF to get the fraction left over. With fewer controls, the model has more S1 variation from which to estimate the slope. To see how much and in which direction the slope changes, refit both models to the same resampled patients.\u003c/p\u003e","\u003cp\u003eOur first draw changed the S1 scaling. We converted every refitted slope to progression points per original development standard deviation. The code is condensed from the checked notebook.\u003c/p\u003e","\u003cp\u003eThe paired interval is for the change between models. The two individual S1 intervals are −72.25 to +8.35 and +29.43 to +65.80. Those intervals address the separate fitted slopes. We still had to check whether dropping variables improved prediction.\u003c/p\u003e","\u003cp\u003eThe bars show reduced minus full RMSE. Above zero favors the full fit. The five training sets overlap, so read the comparison descriptively.\u003c/p\u003e","\u003cp\u003eReturn to the two signs at the opening. The reduction gives more remaining S1 variation and a different conditional slope, while its average prediction error is slightly higher here.\u003c/p\u003e"]</script>
+  <script id="deckNotes" type="application/json">["\u003cp\u003eKeep the patient data fixed. We drop the total-to-HDL ratio, log triglycerides, and blood sugar. Both models retain total cholesterol, LDL, and HDL.\u003c/p\u003e","\u003cp\u003eUse these four opening slides once if the teams present in sequence. Start by naming the prediction target. Ask the room what they would look at to judge a prediction, then what they would look at to judge a slope.\u003c/p\u003e","\u003cp\u003eWe report root mean squared error, or RMSE, in disease-progression points. The same five validation folds let us compare models on the same patients. Each fit learns its centering and scaling from its own training rows. The reserved 111 patients stay out of these investigations.\u003c/p\u003e","\u003cp\u003eAdvance through the two terms. The VIF comparison holds total predictor spread and error variance fixed. In the shared fit, S1 (total cholesterol) has a positive marginal correlation with the outcome, about 0.25, and a negative partial slope, about minus 32.7 points per development standard deviation. The partial slope holds the other predictors fixed. Its sign alone tells us little about its precision.\u003c/p\u003e","\u003cp\u003eRemind the room that principal component analysis, or PCA, rotates the predictor coordinates. Point to the right panel to make the difference between PC1 and PC10 visible on identical axes. PCA never saw the outcomes. Wide spread does not tell us how strongly that direction predicts progression.\u003c/p\u003e","\u003cp\u003eThe slopes describe two conditional associations. The smaller model controls for six other predictors. The larger controls for nine. Return to which pair of patients each slope compares.\u003c/p\u003e","\u003cp\u003eThe second row is one divided by VIF. The last row describes the weakest direction of each design, rather than the variance of S1 by itself.\u003c/p\u003e","\u003cp\u003eThe figure shows separate slope intervals. The quoted interval is a calculation on the paired differences, not a subtraction of interval endpoints. The paired result supports an increase in the fitted slope. It does not say that the signs differ in every draw.\u003c/p\u003e","\u003cp\u003eThe same development patients gave both designs. The axes are different bases, so the two weakest directions are not the same linear combination. The penalty search chooses on mean R-squared with a fresh scaler inside every fold.\u003c/p\u003e","\u003cp\u003eThese scores use the same five outer validation folds. Tuning the penalties takes place within each outer training set. The reserved test patients were not scored.\u003c/p\u003e","\u003cp\u003eReturn to the original puzzle about the direction of the cholesterol association. Neither a lower VIF nor a preferred sign chooses the scientific conditioning set.\u003c/p\u003e","\u003cp\u003eAsk what should stay fixed if we repeat this analysis on a different set of serum controls. The answer differs for a scientific comparison and a prediction comparison.\u003c/p\u003e"]</script>
 
   <script src="assets/htmpres-math/katex.min.js"></script>
   <script>

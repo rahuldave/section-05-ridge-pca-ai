@@ -3304,7 +3304,15 @@ body.presenter-mode .footer-controls {
     <main class="stage-wrap">
       <div class="slide-fit" id="slideFit">
         <div class="slides" id="slides">
-          <section class="slide hero-title active" id="shared-question" data-title="Can a model predict well when its slopes are unstable?">
+          <section class="slide hero-title active" id="question" data-title="Can we detect an S1 slope after accounting for the other predictors?">
+
+            <h2>Can we detect an S1 slope after accounting for the other predictors?</h2>
+
+            <p>The full model gives total cholesterol (S1) a slope of <strong>−32.68</strong> points per development standard deviation.</p>
+            <p><span class="key">The original appendix tries two shuffles. We will see what each shuffle changes and choose a test that answers the question about S1.</span></p>
+          </section>
+
+          <section class="slide hero-title" id="shared-question" data-title="Can a model predict well when its slopes are unstable?">
 
             <h2>Can a model predict well when its slopes are unstable?</h2>
 
@@ -3350,101 +3358,84 @@ body.presenter-mode .footer-controls {
             </figure>
           </section>
 
-          <section class="slide hero-title" id="question" data-title="How much should we trust the negative cholesterol slope?">
+          <section class="slide htmpres-picture-slide" id="shuffle" data-title="The two shuffles change different things">
 
-            <h2>How much should we trust the negative cholesterol slope?</h2>
-
-            <p>The full model gives an S1 slope of <strong>−32.68</strong> progression points per development standard deviation. S1 is total cholesterol. The slope holds the other nine measurements fixed.</p>
-            <p><span class="key">We started by asking how much that estimate would move if we had sampled different patients.</span></p>
-          </section>
-
-          <section class="slide htmpres-picture-slide" id="bootstrap" data-title="The patient bootstrap makes room for both signs">
-
-            <h2>The patient bootstrap makes room for both signs</h2>
+            <h2>The two shuffles change different things</h2>
 
             <figure>
-            <img src="assets/study-1.png" class="ds-fit zoomable" alt="The middle 95% of 2,000 slopes runs from −74.18 to +14.69. We resampled each patient’s predictors and outcome together, then refit." />
-            <figcaption aria-hidden="true">The middle 95% of 2,000 slopes runs from −74.18 to +14.69. We resampled each patient’s predictors and outcome together, then refit.</figcaption>
+            <img src="assets/study-1.png" class="ds-fit zoomable" alt="The outcome shuffle keeps the full predictor matrix intact and gives a slope SD of 33.07. Shuffling the S1 column breaks its overlap with the other predictors and gives a much narrower SD of 3.01." />
+            <figcaption aria-hidden="true">The outcome shuffle keeps the full predictor matrix intact and gives a slope SD of 33.07. Shuffling the S1 column breaks its overlap with the other predictors and gives a much narrower SD of 3.01.</figcaption>
             </figure>
           </section>
 
-          <section class="slide" id="t-formula" data-step-summary="match" data-match-groups="estimate|standard-error" data-title="Next we ask what a zero S1 slope would look like">
+          <section class="slide" id="nulls" data-title="Both shuffles miss the question about S1 alone">
 
-            <h2>Next we ask what a zero S1 slope would look like</h2>
-
-            <div class="two-col">
-            <div class="equation-steps" data-equation-steps="estimate|standard-error" data-step-indices="1|2">
-            <p><span class="math display">
-            t=\frac{\htmlClass{estimate}{-32.68}}{\htmlClass{standard-error}{\sqrt{551.25}}}
-            \approx -1.39
-            </span></p>
-            </div>
-            <div>
-            <p><span class="fragment" data-match="estimate" data-fragment-index="1">Start with the fitted S1 slope. Let the other nine slopes remain free.</span></p>
-            <p><span class="fragment" data-match="standard-error" data-fragment-index="2">Take the square root of the S1 covariance diagonal. It already includes the estimated error variance.</span></p>
-            </div>
-            </div>
-          </section>
-
-          <section class="slide htmpres-picture-slide" id="conditional" data-title="The conditional test leaves zero plausible">
-
-            <h2>The conditional test leaves zero plausible</h2>
-
-            <figure>
-            <img src="assets/study-2.png" class="ds-fit zoomable" alt="The two-sided conditional p-value is 0.165. The t reference uses 320 degrees of freedom and assumes independent Gaussian errors of common variance." />
-            <figcaption aria-hidden="true">The two-sided conditional p-value is 0.165. The t reference uses 320 degrees of freedom and assumes independent Gaussian errors of common variance.</figcaption>
-            </figure>
-          </section>
-
-          <section class="slide htmpres-picture-slide" id="shuffle" data-title="One shuffle changed the other outcome associations too">
-
-            <h2>One shuffle changed the other outcome associations too</h2>
-
-            <figure>
-            <img src="assets/study-3.png" class="ds-fit zoomable" alt="Shuffling moved the BMI outcome correlation from 0.588 to −0.014 on the first draw. The two-sided S1 tail estimate across 2,000 global shuffles was 0.323." />
-            <figcaption aria-hidden="true">Shuffling moved the BMI outcome correlation from 0.588 to −0.014 on the first draw. The two-sided S1 tail estimate across 2,000 global shuffles was 0.323.</figcaption>
-            </figure>
-          </section>
-
-          <section class="slide" id="nulls" data-title="The two tests answer different questions">
-
-            <h2>The two tests answer different questions</h2>
+            <h2>Both shuffles miss the question about S1 alone</h2>
 
             <table>
             <colgroup>
-            <col style="width: 30%" />
-            <col style="width: 30%" />
-            <col style="width: 40%" />
+            <col style="width: 33%" />
+            <col style="width: 33%" />
+            <col style="width: 33%" />
             </colgroup>
             <thead>
             <tr>
             <th>Calculation</th>
-            <th>Question</th>
-            <th style="text-align: right;">Result</th>
+            <th>What changes</th>
+            <th>What the calculation tells us</th>
             </tr>
             </thead>
             <tbody>
             <tr>
-            <td>Conditional t test</td>
-            <td>How unusual is the S1 slope if its true slope is zero and the other coefficients are free?</td>
-            <td style="text-align: right;">0.165</td>
+            <td>Shuffle outcomes</td>
+            <td>Re-pair the outcomes with all predictor rows</td>
+            <td>Under global exchangeability, the S1 slope tail fraction is 0.322.</td>
             </tr>
             <tr>
-            <td>Outcome shuffle</td>
-            <td>How often does an S1 slope this extreme arise when the outcomes are exchangeable across the entire predictor matrix?</td>
-            <td style="text-align: right;">0.323</td>
+            <td>Shuffle S1</td>
+            <td>Break its relation to the other predictors as well as the outcome</td>
+            <td>The narrow spread shows why the observed design’s collinearity matters.</td>
             </tr>
             </tbody>
             </table>
-            <p>We would use the first reference to address the original conditional question under the stated model assumptions.</p>
+            <p>We need a reference that allows the other nine slopes to stay nonzero.</p>
           </section>
 
-          <section class="slide" id="conclusion" data-title="We learned that the S1 slope is uncertain">
+          <section class="slide" id="t-formula" data-step-summary="match" data-match-groups="estimate|standard-error" data-title="The conditional test leaves the other nine slopes free">
 
-            <h2>We learned that the S1 slope is uncertain</h2>
+            <h2>The conditional test leaves the other nine slopes free</h2>
 
-            <p><span class="key">The observed slope is negative. The bootstrap range spans zero, and the conditional test leaves both signs plausible.</span></p>
-            <p>The full model still averaged <strong>0.49 validation <span class="math inline">R^2</span></strong>. When reporting the result, we would keep evidence about a single conditional slope separate from evidence about the model’s predictions.</p>
+            <div class="two-col">
+            <div class="equation-steps" data-equation-steps="estimate|standard-error" data-step-indices="1|2">
+            <p><span class="math display">
+            t=\frac{\htmlClass{estimate}{-32.68}}{\htmlClass{standard-error}{23.48}}
+            \approx -1.39
+            </span></p>
+            </div>
+            <div>
+            <p><span class="fragment" data-match="estimate" data-fragment-index="1">Use the fitted S1 slope from the model with all ten predictors.</span></p>
+            <p><span class="fragment" data-match="standard-error" data-fragment-index="2">Use its standard error from that same design. It accounts for the overlap with the other predictors.</span></p>
+            </div>
+            </div>
+          </section>
+
+          <section class="slide" id="conclusion" data-title="Our answer is an imprecise negative estimate">
+
+            <h2>Our answer is an imprecise negative estimate</h2>
+
+            <p><span class="key">Report −32.68 points per development standard deviation, with a conditional 95% interval of [−78.87, +13.51].</span></p>
+            <p>The conditional test gives <strong>p = 0.165</strong> and leaves both slope signs plausible. Its t reference assumes a linear mean with independent Gaussian errors of common variance.</p>
+          </section>
+
+          <section class="slide" id="concepts" data-title="Three things to carry forward from the S1 test">
+
+            <h2>Three things to carry forward from the S1 test</h2>
+
+            <ul>
+            <li><strong>Size and precision.</strong> A sizeable fitted slope can have a wide interval when its predictor overlaps the others.</li>
+            <li><strong>A shuffle specifies a null.</strong> Shuffling outcomes tests a global question. Shuffling a predictor can change the design itself.</li>
+            <li><strong>A conditional test specifies a restriction.</strong> Set one slope to zero and let the other slopes refit.</li>
+            </ul>
           </section>
           <div class="scroll-cue" id="scrollCue" hidden aria-hidden="true"></div>
         </div>
@@ -3458,7 +3449,7 @@ body.presenter-mode .footer-controls {
 
     <footer class="footer-controls">
       <div class="progress" aria-label="Deck progress"><span id="progressBar"></span></div>
-      <div class="counter" id="counter">1 / 11</div>
+      <div class="counter" id="counter">1 / 10</div>
       <button class="nav-btn" id="colorModeBtn" type="button" aria-label="Change color mode">Color mode</button>
       <button class="nav-btn" id="overviewBtn" aria-label="Open overview">O</button>
       <button class="nav-btn" id="prevBtn" aria-label="Previous slide">Prev</button>
@@ -3477,7 +3468,7 @@ body.presenter-mode .footer-controls {
     </filter>
   </svg>
 
-  <script id="deckNotes" type="application/json">["\u003cp\u003eUse these four opening slides once if the teams present in sequence. Start by naming the prediction target. Ask the room what they would look at to judge a prediction, then what they would look at to judge a slope.\u003c/p\u003e","\u003cp\u003eWe report root mean squared error, or RMSE, in disease-progression points. The same five validation folds let us compare models on the same patients. Each fit learns its centering and scaling from its own training rows. The reserved 111 patients stay out of these investigations.\u003c/p\u003e","\u003cp\u003eAdvance through the two terms. The VIF comparison holds total predictor spread and error variance fixed. In the shared fit, S1 (total cholesterol) has a positive marginal correlation with the outcome, about 0.25, and a negative partial slope, about minus 32.7 points per development standard deviation. The partial slope holds the other predictors fixed. Its sign alone tells us little about its precision.\u003c/p\u003e","\u003cp\u003eRemind the room that principal component analysis, or PCA, rotates the predictor coordinates. Point to the right panel to make the difference between PC1 and PC10 visible on identical axes. PCA never saw the outcomes. Wide spread does not tell us how strongly that direction predicts progression.\u003c/p\u003e","\u003cp\u003eWe keep all ten predictors and all 331 development patients in the original analysis. The question here concerns uncertainty about the conditional slope.\u003c/p\u003e","\u003cp\u003eThe sign was sensitive to which patients we drew. The bootstrap resamples the observed relationship. To test whether S1 has zero slope under a model, we needed a reference that describes that null hypothesis.\u003c/p\u003e","\u003cp\u003eWe corrected a suggestion to apply the error variance a second time. The standard error is 23.48 points. Our second check compared full and restricted residual sums of squares. The resulting one-term F statistic agreed with the squared t statistic.\u003c/p\u003e","\u003cp\u003eThe bootstrap and the conditional test agree that the S1 slope is imprecise here. They reach that conclusion through different calculations. We then checked whether shuffling the outcomes would target the same null.\u003c/p\u003e","\u003cp\u003eThe predictors stay in their original order. Reassigning the outcomes changes the pairing for every predictor. The global shuffle assumes exchangeable outcomes. With the plus-one convention the tail estimate is 646 over 2,001.\u003c/p\u003e","\u003cp\u003eThe shuffle statistic still looks only at S1. A large tail probability for that statistic under the global null does not establish that all the predictors are useless.\u003c/p\u003e","\u003cp\u003eReturn to the question at the start. We have a negative estimate with substantial uncertainty. The choice and scope of the null explain why the two tail probabilities differ.\u003c/p\u003e"]</script>
+  <script id="deckNotes" type="application/json">["\u003cp\u003eThe question concerns a conditional slope in the ten-predictor model. The core’s bootstrap describes uncertainty. This team asks what would happen under a particular null.\u003c/p\u003e","\u003cp\u003eUse these four opening slides once if the teams present in sequence. Start by naming the prediction target. Ask the room what they would look at to judge a prediction, then what they would look at to judge a slope.\u003c/p\u003e","\u003cp\u003eWe report root mean squared error, or RMSE, in disease-progression points. The same five validation folds let us compare models on the same patients. Each fit learns its centering and scaling from its own training rows. The reserved 111 patients stay out of these investigations.\u003c/p\u003e","\u003cp\u003eAdvance through the two terms. The VIF comparison holds total predictor spread and error variance fixed. In the shared fit, S1 (total cholesterol) has a positive marginal correlation with the outcome, about 0.25, and a negative partial slope, about minus 32.7 points per development standard deviation. The partial slope holds the other predictors fixed. Its sign alone tells us little about its precision.\u003c/p\u003e","\u003cp\u003eRemind the room that principal component analysis, or PCA, rotates the predictor coordinates. Point to the right panel to make the difference between PC1 and PC10 visible on identical axes. PCA never saw the outcomes. Wide spread does not tell us how strongly that direction predicts progression.\u003c/p\u003e","\u003cp\u003eThe master appendix compares these exact operations. The observed slope is marked in both panels. The narrow distribution after an S1 shuffle is a property of a different predictor matrix.\u003c/p\u003e","\u003cp\u003eThe global tail fraction uses 321 extreme slopes in 1,000 shuffles, with one added to the numerator and denominator. The source’s raw fraction is 0.321. Treat the S1-column shuffle as a design diagnostic.\u003c/p\u003e","\u003cp\u003eThe exact t reference uses 320 degrees of freedom and assumes independent Gaussian errors with common variance around the linear mean. We also removed just the S1 column and refit. The resulting one-parameter F statistic agrees with the square of t.\u003c/p\u003e","\u003cp\u003eUse the conditional test for the question posed at the start. S1’s imprecision can coexist with useful prediction from the other variables. The full model averages about 0.49 validation R-squared.\u003c/p\u003e","\u003cp\u003eReturn to the question on slide 1. Ask which calculation would change if another predictor had a strong effect. The answer distinguishes this team’s three calculations.\u003c/p\u003e"]</script>
 
   <script src="assets/htmpres-math/katex.min.js"></script>
   <script>
