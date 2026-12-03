@@ -1,0 +1,224 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="generator" content="smalldocs-0.5.13"><meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes"><title>Team investigations after the common core – Section 5</title><link rel="icon" href="site_libs/themes/atelier/logo.svg"><link rel="stylesheet" href="site_libs/themes/atelier/atelier.css" data-mode="light" class="quarto-color-scheme" id="quarto-bootstrap-light" media="not all and (prefers-color-scheme: dark)"><link rel="stylesheet" href="site_libs/themes/atelier/atelier-dark.css" data-mode="dark" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap-dark" media="(prefers-color-scheme: dark)"><link rel="stylesheet" href="site_libs/bootstrap-icons/bootstrap-icons.min.css"><link rel="stylesheet" href="site_libs/smalldocs.css"><meta name="smalldocs:offset" content="./"><script src="site_libs/bootstrap/bootstrap.bundle.min.js"></script><script src="site_libs/fuse/fuse.min.js"></script><script src="site_libs/smalldocs.js" defer></script><script>(function(){var d=document.documentElement,s=null;try{s=localStorage.getItem('smalldocs-scheme')}catch(e){}var alt=s?s==='alternate':!!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);var ls=document.querySelectorAll('link.quarto-color-scheme');if(alt)d.dataset.scheme='alternate';if(s)ls.forEach(function(l){var on=l.classList.contains('quarto-color-alternate')===alt;if(on)l.setAttribute('blocking','render');l.media=on?'all':'not all'});var on=ls[alt?1:0];if(on&&on.dataset.mode==='dark')d.classList.add('quarto-dark')})();</script></head><body class="nav-fixed"><header id="quarto-header" class="headroom sticky-top"><nav class="navbar navbar-expand-lg sd-navbar-default"><div class="navbar-container container-fluid"><div class="navbar-brand-container mx-auto"><a class="navbar-brand" href="index.html"><span class="navbar-title">Section 5</span></a></div><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarCollapse"><ul class="navbar-nav navbar-nav-scroll me-auto"><li class="nav-item"><a class="nav-link" href="index.html"><span class="menu-text">Team notebooks</span></a></li><li class="nav-item"><a class="nav-link" href="core.html"><span class="menu-text">Shared core</span></a></li><li class="nav-item"><a class="nav-link" href="teaching.html"><span class="menu-text">Teaching guide</span></a></li><li class="nav-item"><a class="nav-link active" href="excursions.html" aria-current="page"><span class="menu-text">Assignments</span></a></li><li class="nav-item"><a class="nav-link" href="students.html"><span class="menu-text">Student workflow</span></a></li></ul><ul class="navbar-nav navbar-nav-scroll ms-auto"><li class="nav-item"><a class="nav-link" href="https://github.com/rahuldave/section-05-ridge-pca-ai"><i class="bi bi-github" role="img"></i> <span class="menu-text">GitHub</span></a></li><li class="nav-item compact"><a class="quarto-color-scheme-toggle nav-link" href="" title="Toggle dark mode" onclick="window.smalldocsToggleScheme(); return false;"><i class="bi"></i></a></li></ul><div class="quarto-navbar-tools"><div class="smalldocs-search" id="quarto-search"><i class="bi bi-search" aria-hidden="true"></i><input type="search" class="form-control form-control-sm" placeholder="Search" aria-label="Search" autocomplete="off"><div class="smalldocs-search-results dropdown-menu"></div></div></div></div></div></nav></header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article has-margin"><div id="quarto-margin-sidebar" class="sidebar margin-sidebar"><nav id="TOC" role="doc-toc" class="toc-active"><h2 id="toc-title">On this page</h2><ul><li><a href="#what-every-student-reads-first" id="toc-what-every-student-reads-first" class="nav-link" data-scroll-target="#what-every-student-reads-first">What every student reads first</a></li><li><a href="#give-the-teams-comparable-work" id="toc-give-the-teams-comparable-work" class="nav-link" data-scroll-target="#give-the-teams-comparable-work">Give the teams comparable work</a></li><li><a href="#the-seven-team-questions" id="toc-the-seven-team-questions" class="nav-link" data-scroll-target="#the-seven-team-questions">The seven team questions</a></li><li><a href="#keep-the-topics-distinct-and-bounded" id="toc-keep-the-topics-distinct-and-bounded" class="nav-link" data-scroll-target="#keep-the-topics-distinct-and-bounded">Keep the topics distinct and bounded</a><ul><li><a href="#t1.-changing-the-conditioning-set" id="toc-t1.-changing-the-conditioning-set" class="nav-link" data-scroll-target="#t1.-changing-the-conditioning-set">T1. Changing the conditioning set</a></li><li><a href="#t2.-directions-pca-and-ridge" id="toc-t2.-directions-pca-and-ridge" class="nav-link" data-scroll-target="#t2.-directions-pca-and-ridge">T2. Directions, PCA, and ridge</a></li><li><a href="#t3.-sparse-selection-and-elastic-net" id="toc-t3.-sparse-selection-and-elastic-net" class="nav-link" data-scroll-target="#t3.-sparse-selection-and-elastic-net">T3. Sparse selection and elastic net</a></li><li><a href="#t4.-more-features-and-regularization" id="toc-t4.-more-features-and-regularization" class="nav-link" data-scroll-target="#t4.-more-features-and-regularization">T4. More features and regularization</a></li><li><a href="#t5.-uncertainty-and-conditional-hypotheses" id="toc-t5.-uncertainty-and-conditional-hypotheses" class="nav-link" data-scroll-target="#t5.-uncertainty-and-conditional-hypotheses">T5. Uncertainty and conditional hypotheses</a></li><li><a href="#t6.-intervals-for-means-and-individuals" id="toc-t6.-intervals-for-means-and-individuals" class="nav-link" data-scroll-target="#t6.-intervals-for-means-and-individuals">T6. Intervals for means and individuals</a></li><li><a href="#t7.-penalties-and-the-conditioning-set" id="toc-t7.-penalties-and-the-conditioning-set" class="nav-link" data-scroll-target="#t7.-penalties-and-the-conditioning-set">T7. Penalties and the conditioning set</a></li></ul></li><li><a href="#how-section-day-works" id="toc-how-section-day-works" class="nav-link" data-scroll-target="#how-section-day-works">How section day works</a></li><li><a href="#from-a-worked-excursion-to-a-presentation" id="toc-from-a-worked-excursion-to-a-presentation" class="nav-link" data-scroll-target="#from-a-worked-excursion-to-a-presentation">From a worked excursion to a presentation</a></li></ul></nav></div><main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title"><h1 class="title">Team investigations after the common core</h1></div><div class="quarto-title-meta"></div></header><p>The shared core leads to seven investigations. A section with six teams can choose six of them.
+Each team studies one question, supports its explanation with computed evidence, and presents a bounded conclusion.
+The restored worked notebooks keep cells from the corresponding sections of the original master. New checks have their own labels.
+The earlier Learning-mode dialogues remain available for review.</p>
+<section id="what-every-student-reads-first" class="level2">
+<h2 class="anchored" data-anchor-id="what-every-student-reads-first">What every student reads first</h2>
+<p>Everyone starts with the same 331 development patients, ten predictors, and five validation folds. The core fits ordinary least squares (OLS) and asks how to read its cholesterol slope. Total cholesterol has a positive marginal correlation with progression. Its fitted slope changes sign when we hold the other nine measurements fixed.</p>
+<p>That observation gives the teams different questions to pursue. How much independent variation in cholesterol do we have? How much would the slope move in another sample? How well would the model predict progression for another patient? The bootstrap paragraph introduces resampling patients. The short PCA recap uses all ten predictors and the three plots requested after the PCA class.</p>
+<div class="sd-table">
+<table class="caption-top table">
+<thead>
+<tr>
+<th>What the core supplies</th>
+<th>Who uses it and what they do next</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The diabetes measurements, their units, the split, and a standardized OLS fit</td>
+<td>All seven teams use the same patients and model as their starting point.</td>
+</tr>
+<tr>
+<td>A marginal correlation and a partial slope for total cholesterol (S1)</td>
+<td>T1 changes the controls. T2 rotates the predictors. T3 asks which serum slopes survive a penalty. T5 tests one conditional slope.</td>
+</tr>
+<tr>
+<td>A short explanation of how the other predictors can account for variation in S1</td>
+<td>T1 works through variance inflation factors (VIFs) and compares full and reduced designs. T2 connects predictor overlap to thin directions. T5 asks what happens to overlap under each shuffle.</td>
+</tr>
+<tr>
+<td>Patient resampling and refitting</td>
+<td>T1 pairs fits on the same resample. T2 examines the coefficient cloud. T3 counts selections. T5 compares sampling uncertainty with a null distribution. T6 saves predictions at a fixed input.</td>
+</tr>
+<tr>
+<td>PCA scores on all ten development predictors</td>
+<td>T2 inspects loadings from the singular value decomposition (SVD), derives ridge shrinkage, and compares principal component regression (PCR) with ridge. The other groups can read the shared diagram without fitting either model.</td>
+</tr>
+<tr>
+<td>OLS errors on the five saved validation folds</td>
+<td>T1 through T4 and T7 compare prediction rules on matched folds. T6 uses the first fold to check individual intervals. T5 uses development patients for inference.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The full VIF calculation belongs with T1. The ridge derivation and coefficient paths belong with T2, and the lasso path and exact zeros belong with T3. T4 uses both penalties on expanded features. T7 compares the penalties across the original full and reduced designs. The longer bootstrap exercises now sit next to the statistic each team measures.</p>
+<p>Run the <a href="core.html">shared notebook</a> before choosing a question below. Every runnable worked notebook begins with the same cells. The reading site shows that shared material once.</p>
+</section>
+<section id="give-the-teams-comparable-work" class="level2">
+<h2 class="anchored" data-anchor-id="give-the-teams-comparable-work">Give the teams comparable work</h2>
+<p>Allow the same preparation window for every team.
+A starting planning estimate is about two hours of team work after reading the core, with AI assistance.
+Rehearsal with students should determine the actual workload.</p>
+<p>Each investigation has one central question, two planned comparisons, and one check that could weaken its conclusion.
+Choose the plots and calculations that answer the question. Show the comparison and explain what would change the conclusion.
+Put supporting calculations in an appendix when needed.
+The same presentation allowance applies to every topic.</p>
+<p>For a team of three, rotate responsibility for coding, explaining, and checking.
+A fourth member can coordinate the presentation and reproduction record.
+Every student should be able to explain the opening question, the result that changed the analysis, and what they would do with the finding. End the slides with the concepts the team learned.
+AI-generated code and prose become evidence only after students check them against executed outputs.</p>
+</section>
+<section id="the-seven-team-questions" class="level2">
+<h2 class="anchored" data-anchor-id="the-seven-team-questions">The seven team questions</h2>
+<div class="sd-table">
+<table class="caption-top table">
+<thead>
+<tr>
+<th>ID</th>
+<th>Central question</th>
+<th>Two comparisons</th>
+<th>Check that could weaken the conclusion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1. Changing the conditioning set</td>
+<td>Why can a cholesterol coefficient change sign when other serum variables are removed?</td>
+<td>Full versus S4/S5/S6-reduced OLS on identical development patients; their bootstrap coefficient spreads and VIFs.</td>
+<td>Compare prediction error as well as coefficients. A sign change does not establish a biological reversal or a better predictive model.</td>
+</tr>
+<tr>
+<td>T2. Directions, PCA, and ridge</td>
+<td>Should we keep the directions with the greatest predictor variance, or shrink all directions?</td>
+<td>Principal-component regression versus ridge on the diabetes predictors; their directional keep/drop and shrinkage multipliers on the actual diabetes matrix.</td>
+<td>High predictor variance may carry little outcome information. Scaling and PCA must be fitted inside each training fold.</td>
+</tr>
+<tr>
+<td>T3. Sparse selection and elastic net</td>
+<td>Does selecting a variable mean the model consistently needs that particular variable?</td>
+<td>Lasso versus elastic net on the serum block; how often each keeps S1 and S2 across matched bootstrap resamples.</td>
+<td>Check whether keeping a predictor more often improves held-out prediction.</td>
+</tr>
+<tr>
+<td>T4. More features and regularization</td>
+<td>When do squares and interactions help prediction, and when do they fit noise?</td>
+<td>Ten original columns versus the 65-column degree-two expansion; OLS versus ridge and lasso on that shared expansion.</td>
+<td>Compare training and validation performance and inspect duplicate expanded columns. A better training fit is insufficient evidence of improvement.</td>
+</tr>
+<tr>
+<td>T5. Uncertainty and conditional hypotheses</td>
+<td>What does evidence about one conditional coefficient mean?</td>
+<td>An S1 bootstrap interval versus a global target-shuffle reference; the global target-shuffle null versus a conditional OLS t calculation on the same patients.</td>
+<td>State the different null hypotheses and the conditional t calculation’s linear, Gaussian, common-variance assumptions.</td>
+</tr>
+<tr>
+<td>T6. Intervals for means and individuals</td>
+<td>Why can the expected outcome be estimated more precisely than one patient’s actual outcome?</td>
+<td>Bootstrap intervals for a fitted mean versus intervals that also include residual variation; their widths and individual-outcome inclusion on one held-out development fold.</td>
+<td>Actual outcomes assess prediction-interval coverage, but do not reveal coverage for the unknown mean response.</td>
+</tr>
+<tr>
+<td>T7. Penalties and the conditioning set</td>
+<td>Does removing the same three controls change what ridge shrinks and what lasso selects?</td>
+<td>Full versus reduced weakest-direction shrinkage and serum selection; OLS, ridge and lasso on matched validation folds.</td>
+<td>The weakest direction can change when the design changes. Compare the directions as well as their shrinkage factors.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="keep-the-topics-distinct-and-bounded" class="level2">
+<h2 class="anchored" data-anchor-id="keep-the-topics-distinct-and-bounded">Keep the topics distinct and bounded</h2>
+<section id="t1.-changing-the-conditioning-set" class="level3">
+<h3 class="anchored" data-anchor-id="t1.-changing-the-conditioning-set">T1. Changing the conditioning set</h3>
+<p>Use the full model and the reduced serum block already present in the source material.
+Keep S1/S2/S3 and remove S4/S5/S6, with the remaining predictors unchanged.
+Use identical patients, bootstrap indices, and scaling conventions in the paired fits.
+The main explanation concerns the meaning of a partial slope and how its uncertainty changes.
+Leave the principal-component and sparse-selection experiments to T2 and T3.</p>
+<p>The figures can show paired coefficient intervals and VIF changes.
+The table should include matched validation prediction error so that coefficient interpretation and prediction remain separate.
+The source basis is the reduced-serum appendix and the companion’s full/reduced comparison.</p>
+</section>
+<section id="t2.-directions-pca-and-ridge" class="level3">
+<h3 class="anchored" data-anchor-id="t2.-directions-pca-and-ridge">T2. Directions, PCA, and ridge</h3>
+<p>Use the original ten predictors, without polynomial expansion.
+Principal-component regression keeps a chosen number of directions, while ridge applies continuous shrinkage to all directions.
+Choose settings using development data with preprocessing inside the fitted pipeline.
+Use the actual full-matrix PCA spectrum and the development tuning curve to examine how retaining directions affects prediction.</p>
+<p>The figures can show the direction geometry and the resulting prediction comparisons.
+The table should compare the selected settings and validation error.
+The source basis is the S1/S2 rotation, the full SVD discussion, and the ridge shrinkage derivation.
+Principal-component regression is the small addition to the existing material.</p>
+</section>
+<section id="t3.-sparse-selection-and-elastic-net" class="level3">
+<h3 class="anchored" data-anchor-id="t3.-sparse-selection-and-elastic-net">T3. Sparse selection and elastic net</h3>
+<p>Use the original ten predictors and focus interpretation on the correlated serum block.
+Choose one penalty for each method using development data, then hold those selected penalties fixed across matched bootstrap resamples.
+Label the resulting selection frequencies as conditional on those penalty choices.
+Use one fixed elastic-net mixing ratio, such as 0.5, to keep the comparison bounded.</p>
+<p>The figures can show selection frequencies and the original lasso coefficient paths.
+The table should compare sparsity and prediction performance.
+Keep fixed-penalty stability separate from the nested prediction comparison.
+The source basis is the lasso discussion and the elastic-net appendix, with repeated selection added.</p>
+</section>
+<section id="t4.-more-features-and-regularization" class="level3">
+<h3 class="anchored" data-anchor-id="t4.-more-features-and-regularization">T4. More features and regularization</h3>
+<p>Use degree one and degree two only, with the same patients and folds.
+The degree-two expansion contains 65 columns without an intercept column.
+Compare the same three estimators on the expansion, with scaling after feature creation.
+Keep penalty grids compact and assess tuned estimators using an outer validation loop.</p>
+<p>The figures can show training versus validation error and the effect of regularization.
+The table should compare the original and expanded designs across the three methods.
+The binary sex column duplicates its square in the expansion, so inspect column count and representation limits.
+The source basis is the wider-design appendix.</p>
+</section>
+<section id="t5.-uncertainty-and-conditional-hypotheses" class="level3">
+<h3 class="anchored" data-anchor-id="t5.-uncertainty-and-conditional-hypotheses">T5. Uncertainty and conditional hypotheses</h3>
+<p>Study S1 only, so the project does not become a multiple-testing exercise.
+Explain that a coefficient bootstrap, a global permutation null, and a conditional coefficient null answer different questions.
+Target shuffling preserves the predictor matrix but removes all predictor-outcome association under its null.
+It must not be described as isolating S1 while preserving the other outcome effects.</p>
+<p>For the conditional comparison, use the full-model OLS t statistic on the same development patients.
+Derive the standard error and degrees of freedom under the linear, Gaussian, common-variance working model.
+Keep this conditional null separate from globally exchangeable outcomes.
+No synthetic dataset or additional patient example is introduced.</p>
+<p>The figures can show coefficient resampling and the contrasting null behavior.
+The table should state each null, its assumptions, and the observed result.
+The source basis is the bootstrap and permutation appendix, with the source’s null interpretation corrected.</p>
+</section>
+<section id="t6.-intervals-for-means-and-individuals" class="level3">
+<h3 class="anchored" data-anchor-id="t6.-intervals-for-means-and-individuals">T6. Intervals for means and individuals</h3>
+<p>Use one fixed input for the diabetes illustration and keep the fitting recipe fixed across bootstrap resamples.
+Add residual variation only when constructing an interval for an individual’s outcome.
+Develop and check the interval methods on development rows while leaving the reserved test set untouched.
+Use the first saved development fold for interval evaluation and its training rows for fitting.</p>
+<p>The figures compare bootstrap mean distributions, residual-augmented predictions, and held-out outcome inclusion.
+Only prediction-interval inclusion estimates individual-outcome coverage.
+The table should distinguish the target of each interval and report coverage as well as width.
+Explain that pooled residual resampling does not automatically give valid conditional prediction coverage.
+The source basis is the prediction-interval appendix, with held-out development checks added.
+Keep optional extensions outside the shared workload and presentation requirement.</p>
+</section>
+<section id="t7.-penalties-and-the-conditioning-set" class="level3">
+<h3 class="anchored" data-anchor-id="t7.-penalties-and-the-conditioning-set">T7. Penalties and the conditioning set</h3>
+<p>The second half of Appendix 1 asks how ridge and lasso behave after removing three serum controls. Begin with the full and reduced designs supplied by the core. Refit both methods on the same development patients. Identify the weakest direction in each design and calculate the fraction ridge retains there. Inspect which serum slopes lasso sets to zero.</p>
+<p>Compare both designs with OLS on the saved folds. Report a recommendation for prediction and explain whether it tells you which serum predictors a scientific comparison should hold fixed. The T7 notebook runs directly after the core, so another team can work on T1 at the same time.</p>
+</section>
+</section>
+<section id="how-section-day-works" class="level2">
+<h2 class="anchored" data-anchor-id="how-section-day-works">How section day works</h2>
+<p>The proposed section has six teams of three or four students, giving 18 to 24 students per TA-led section.
+One section day per week lets that set of teams present its investigations.
+Replicating the format across five to ten staffed sections covers about 90 to 240 students.
+These counts describe capacity under the proposed group sizes, rather than a measured teaching workload.</p>
+<p>A 60-minute starting schedule gives eight minutes to the shared opening, seven minutes to each team, and ten minutes to synthesis.
+Each team’s seven minutes comprise five minutes of presentation and two minutes of questions.
+Open with the team’s question, then use the four shared slides. Keep the whole talk within 20 slides. Close with what the evidence supports and the concepts behind that decision.</p>
+<p>After the presentations, the TA checks the notebooks and gathers them for a notebook wiki.
+Retain the shared core once, identify sections by topic and team, and preserve the link between each claim and its code or figure.
+The notebook-combination code is a later task.</p>
+</section>
+<section id="from-a-worked-excursion-to-a-presentation" class="level2">
+<h2 class="anchored" data-anchor-id="from-a-worked-excursion-to-a-presentation">From a worked excursion to a presentation</h2>
+<ol>
+<li>Run the common core. Pick one question and use the worked excursion as the TA’s guide to its scope.</li>
+<li>Reproduce the investigation in a fresh notebook with nbinlineai in Learning mode. Ask one small question, try the next calculation, then use its result to choose what to ask. Write down what changed your mind.</li>
+<li>Compare the completed notebook with the worked reference. Explain differences in the calculations or conclusions and carry verified improvements into a new reference revision.</li>
+<li>Keep the full exchange for the TA. For the student starter, keep two to four early exchanges and the small attempts between them. T4 also supplies a complete prompting example.</li>
+<li>Build the team’s htmpres presentation from the checked exploration. State the investigation, show its evidence, give a decision, and explain the concepts that transfer to another problem.</li>
+</ol>
+<p>The TA can present the full prompting example in five minutes. The notebook wiki comes after section day.</p>
+</section>
+</main></div><footer class="footer"><div class="nav-footer"><div class="nav-footer-left">Harvard Classes · Section 5</div><div class="nav-footer-center"></div><div class="nav-footer-right">Built with SmallDocs and Atelier</div></div></footer></body></html>
