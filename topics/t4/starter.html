@@ -1,0 +1,91 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="generator" content="smalldocs-0.5.13"><meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes"><title>T4 · Feature expansion and regularization · Student starter – Section 5</title><link rel="icon" href="../../site_libs/themes/atelier/logo.svg"><link rel="stylesheet" href="../../site_libs/themes/atelier/atelier.css" data-mode="light" class="quarto-color-scheme" id="quarto-bootstrap-light" media="not all and (prefers-color-scheme: dark)"><link rel="stylesheet" href="../../site_libs/themes/atelier/atelier-dark.css" data-mode="dark" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap-dark" media="(prefers-color-scheme: dark)"><link rel="stylesheet" href="../../site_libs/bootstrap-icons/bootstrap-icons.min.css"><link rel="stylesheet" href="../../site_libs/smalldocs.css"><meta name="smalldocs:offset" content="../../"><script src="../../site_libs/bootstrap/bootstrap.bundle.min.js"></script><script src="../../site_libs/fuse/fuse.min.js"></script><script src="../../site_libs/smalldocs.js" defer></script><script>(function(){var d=document.documentElement,s=null;try{s=localStorage.getItem('smalldocs-scheme')}catch(e){}var alt=s?s==='alternate':!!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);var ls=document.querySelectorAll('link.quarto-color-scheme');if(alt)d.dataset.scheme='alternate';if(s)ls.forEach(function(l){var on=l.classList.contains('quarto-color-alternate')===alt;if(on)l.setAttribute('blocking','render');l.media=on?'all':'not all'});var on=ls[alt?1:0];if(on&&on.dataset.mode==='dark')d.classList.add('quarto-dark')})();</script></head><body class="nav-fixed"><header id="quarto-header" class="headroom sticky-top"><nav class="navbar navbar-expand-lg sd-navbar-default"><div class="navbar-container container-fluid"><div class="navbar-brand-container mx-auto"><a class="navbar-brand" href="../../index.html"><span class="navbar-title">Section 5</span></a></div><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarCollapse"><ul class="navbar-nav navbar-nav-scroll me-auto"><li class="nav-item"><a class="nav-link" href="../../index.html"><span class="menu-text">Team notebooks</span></a></li><li class="nav-item"><a class="nav-link" href="../../core.html"><span class="menu-text">Shared core</span></a></li><li class="nav-item"><a class="nav-link" href="../../teaching.html"><span class="menu-text">Teaching guide</span></a></li><li class="nav-item"><a class="nav-link" href="../../excursions.html"><span class="menu-text">Assignments</span></a></li><li class="nav-item"><a class="nav-link" href="../../students.html"><span class="menu-text">Student workflow</span></a></li></ul><ul class="navbar-nav navbar-nav-scroll ms-auto"><li class="nav-item"><a class="nav-link" href="https://github.com/rahuldave/section-05-ridge-pca-ai"><i class="bi bi-github" role="img"></i> <span class="menu-text">GitHub</span></a></li><li class="nav-item compact"><a class="quarto-color-scheme-toggle nav-link" href="" title="Toggle dark mode" onclick="window.smalldocsToggleScheme(); return false;"><i class="bi"></i></a></li></ul><div class="quarto-navbar-tools"><div class="smalldocs-search" id="quarto-search"><i class="bi bi-search" aria-hidden="true"></i><input type="search" class="form-control form-control-sm" placeholder="Search" aria-label="Search" autocomplete="off"><div class="smalldocs-search-results dropdown-menu"></div></div></div></div></div></nav></header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article has-margin"><div id="quarto-margin-sidebar" class="sidebar margin-sidebar"><nav id="TOC" role="doc-toc" class="toc-active"><h2 id="toc-title">On this page</h2><ul><li><a href="#t4.-feature-expansion-and-regularization" id="toc-t4.-feature-expansion-and-regularization" class="nav-link" data-scroll-target="#t4.-feature-expansion-and-regularization">T4. Feature expansion and regularization</a></li><li><a href="#continue-your-investigation" id="toc-continue-your-investigation" class="nav-link" data-scroll-target="#continue-your-investigation">Continue your investigation</a></li></ul></nav></div><main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title"><h1 class="title">T4 · Feature expansion and regularization · Student starter</h1></div><div class="quarto-title-meta"></div></header><section id="t4.-feature-expansion-and-regularization" class="level2">
+<h2 class="anchored" data-anchor-id="t4.-feature-expansion-and-regularization">T4. Feature expansion and regularization</h2>
+<p>Would you add squares and pairwise products of the ten measurements to predict progression? Investigate the extra columns, what happens to the apparent fit, and what happens on held-out patients. Compare OLS with ridge and lasso before recommending a feature set.</p>
+<div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 1</div></div><div class="callout-body-container callout-body">
+<p>With bmi and bp alone, what columns would a degree-two expansion give me if my regression already fits an intercept?</p>
+</div></div>
+<div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 1</div></div><div class="callout-body-container callout-body">
+<p>With the intercept handled by your regression, the degree-two columns are <code>bmi</code>, <code>bp</code>, <code>bmi²</code>, <code>bmi × bp</code>, and <code>bp²</code>—no separate constant column.</p>
+<p>Which three columns are new compared with your original two-predictor model?</p>
+</div></div>
+<div id="cell-4" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy cell-code"><code class="sourceCode python">two <span class="op">=</span> PolynomialFeatures(degree<span class="op">=</span><span class="dv">2</span>, include_bias<span class="op">=</span><span class="cn">False</span>)<span class="op">.</span>set_output(transform<span class="op">=</span><span class="st">&quot;</span><span class="st">pandas</span><span class="st">&quot;</span>)
+two<span class="op">.</span>fit_transform(X_dev[[<span class="st">&quot;</span><span class="st">bmi</span><span class="st">&quot;</span>, <span class="st">&quot;</span><span class="st">bp</span><span class="st">&quot;</span>]])<span class="op">.</span>head(<span class="dv">2</span>)</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>bmi</th>
+      <th>bp</th>
+      <th>bmi^2</th>
+      <th>bmi bp</th>
+      <th>bp^2</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>188</th>
+      <td>26.1</td>
+      <td>109.0</td>
+      <td>681.21</td>
+      <td>2844.9</td>
+      <td>11881.0</td>
+    </tr>
+    <tr>
+      <th>337</th>
+      <td>25.2</td>
+      <td>115.0</td>
+      <td>635.04</td>
+      <td>2898.0</td>
+      <td>13225.0</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+</div>
+<p>For patient 188, 26.1 × 109 gives 2,844.9 in the <code>bmi bp</code> column. I can read a product as letting the slope for one measurement depend on the other. For ten measurements I expect ten originals, ten squares and 10 × 9 / 2 distinct products. I want to see whether these 65 columns give me 65 independent directions.</p>
+<div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 2</div></div><div class="callout-body-container callout-body">
+<p>What one NumPy calculation can compare the number of expanded columns to their number of independent directions, with the intercept handled separately?</p>
+</div></div>
+<div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 2</div></div><div class="callout-body-container callout-body">
+<p>Use <code>np.linalg.matrix_rank</code> on the expanded development matrix (with <code>include_bias=False</code>) and compare its result with the 65 columns. The regression handles the intercept separately:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python">expanded <span class="op">=</span> two<span class="op">.</span>fit_transform(X_dev[FULL])
+expanded<span class="op">.</span>shape[<span class="dv">1</span>], np<span class="op">.</span>linalg<span class="op">.</span>matrix_rank(expanded<span class="op">.</span>to_numpy())</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Before running it, what do you predict for the <code>sex²</code> column, given that <code>sex</code> is coded 0 or 1? Why might that affect the rank?</p>
+</div></div>
+<div id="cell-8" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy cell-code"><code class="sourceCode python">degree_two <span class="op">=</span> PolynomialFeatures(<span class="dv">2</span>, include_bias<span class="op">=</span><span class="cn">False</span>)<span class="op">.</span>set_output(transform<span class="op">=</span><span class="st">&quot;</span><span class="st">pandas</span><span class="st">&quot;</span>)
+expanded <span class="op">=</span> degree_two<span class="op">.</span>fit_transform(X_dev[FULL])
+<span class="bu">print</span>(<span class="st">&quot;</span><span class="st">columns, rank before centering, rank after centering:</span><span class="st">&quot;</span>,
+      expanded<span class="op">.</span>shape[<span class="dv">1</span>], np<span class="op">.</span>linalg<span class="op">.</span>matrix_rank(expanded), np<span class="op">.</span>linalg<span class="op">.</span>matrix_rank(expanded <span class="op">-</span> expanded<span class="op">.</span>mean()))
+<span class="bu">print</span>(<span class="st">&quot;</span><span class="st">equal entries for sex and its square:</span><span class="st">&quot;</span>, (expanded[<span class="st">&quot;</span><span class="st">sex</span><span class="st">&quot;</span>] <span class="op">==</span> expanded[<span class="st">&quot;</span><span class="st">sex^2</span><span class="st">&quot;</span>])<span class="op">.</span>sum(), <span class="st">&quot;</span><span class="st">of</span><span class="st">&quot;</span>, <span class="bu">len</span>(expanded))
+<span class="bu">print</span>(<span class="st">&quot;</span><span class="st">patients per named column:</span><span class="st">&quot;</span>, (<span class="bu">len</span>(X_dev) <span class="op">/</span> <span class="dv">10</span>, <span class="bu">len</span>(X_dev) <span class="op">/</span> expanded<span class="op">.</span>shape[<span class="dv">1</span>]))</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>columns, rank before centering, rank after centering: 65 64 64
+equal entries for sex and its square: 331 of 331
+patients per named column: (33.1, 5.092307692307692)</code></pre>
+</div>
+</div>
+<p>The rank check gives 64 directions for 65 named columns, even after centering. The two sex columns agree for all 331 patients because squaring either 0 or 1 returns the same value. I can change the two slopes by equal amounts in opposite directions without changing any predictions. With about five patients per expanded column, I want to compare training and held-out fits.</p>
+</section>
+<section id="continue-your-investigation" class="level2">
+<h2 class="anchored" data-anchor-id="continue-your-investigation">Continue your investigation</h2>
+<p>Read your team’s question above. Ask one small question about what you need to try next. Run the code and write down how the result changes your reasoning. Use your completed notebook to prepare the group presentation.</p>
+</section>
+</main></div><footer class="footer"><div class="nav-footer"><div class="nav-footer-left">Harvard Classes · Section 5</div><div class="nav-footer-center"></div><div class="nav-footer-right">Built with SmallDocs and Atelier</div></div></footer></body></html>
