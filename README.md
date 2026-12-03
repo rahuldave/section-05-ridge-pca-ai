@@ -116,8 +116,9 @@ The source CSV keeps sex codes 1/2, and the core converts them to 0/1 in memory.
 
 ## Build the group presentations
 
-The six decks each have nine slides. Use the first four slides once when the teams present in sequence.
-Each team then has five slides to state its question, explain its method, and show the result and its limits.
+The six decks open with the same four core slides. Use that opening once when the teams present in sequence.
+Each team then has seven or eight slides that follow its notebook from the first question through the checks that changed its interpretation to a final conclusion.
+The audience slides carry that story. Presenter notes give extra detail for speaking.
 Use the slide list to jump to slide 5. Use Right or Space to step through code and equations, and click a figure to zoom.
 
 Edit the [shared opening](presentations/source/core.md) or the team Markdown in `presentations/source/`.

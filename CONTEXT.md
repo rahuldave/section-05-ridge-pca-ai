@@ -165,7 +165,8 @@ The six full walkthroughs and the current worked references have individual page
 
 ## Group presentations
 
-The six talks use four shared slides from the core and five slides from each team's verified student-role results.
+The first publication used four shared core slides and five team slides. Rahul found that the team slides read as separate results when viewed without the presenter notes.
+The revised talks keep four shared core slides and use seven or eight team slides. The audience slides state the investigation question, show how a result led to the next check, and close with what the team would report.
 The shared opening uses the exact PCA chart from the executed core. Team charts come from each team's executed walkthrough.
 Where a corrected reference and student walkthrough use different recipes, the talk reports the walkthrough values.
 The marked code examples condense the learner's fitting steps for the talk. The notebooks preserve the executed code.
