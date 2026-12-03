@@ -1,0 +1,284 @@
+{
+  "notebook": "notebooks/section05_t5_hypotheses_ai_02.ipynb",
+  "backend": "openai_codex_subscription",
+  "model": "gpt-6-sol",
+  "response_style": "learning",
+  "hint_ceiling_lines": 10,
+  "learner_opening": [
+    {
+      "id": "205ac3c1",
+      "source": "# T5. Uncertainty and conditional hypotheses\n\nI want to understand what the evidence about the S1 slope actually says. I will keep the original ten-predictor model and development patients, then distinguish a coefficient bootstrap, a conditional OLS test, and a global outcome shuffle.\n\nI will pause to write my own interpretation when the evidence changes the question I need to ask. Tutor replies will remain beside the small code steps I run and check."
+    },
+    {
+      "id": "f5a65e97",
+      "source": "### My starting interpretation\n\nIn the core's `coefficient_comparison` table, S1 has a positive marginal correlation of about 0.251 but a partial OLS slope of -32.678 points per development SD. I read those as different comparisons, because the slope holds the other nine predictors fixed. The coefficient bar chart gives a size and sign, but no uncertainty range.\n\nI will keep all ten predictors so the conditional comparison stays the same. My next question is how much that S1 slope changes when the sampled patients change. A patient bootstrap seems relevant to that uncertainty question; it has not yet supplied a test of a zero slope."
+    }
+  ],
+  "learner_synthesis": [
+    {
+      "id": "f5a65e97",
+      "title": "My starting interpretation",
+      "source": "### My starting interpretation\n\nIn the core's `coefficient_comparison` table, S1 has a positive marginal correlation of about 0.251 but a partial OLS slope of -32.678 points per development SD. I read those as different comparisons, because the slope holds the other nine predictors fixed. The coefficient bar chart gives a size and sign, but no uncertainty range.\n\nI will keep all ten predictors so the conditional comparison stays the same. My next question is how much that S1 slope changes when the sampled patients change. A patient bootstrap seems relevant to that uncertainty question; it has not yet supplied a test of a zero slope."
+    },
+    {
+      "id": "2b686f64-1877-40d6-bd97-851615964ae0",
+      "title": "Why I am refactoring now",
+      "source": "### Why I am refactoring now\n\nThe `first_bootstrap_summary` table changed both the slope and its unit. My next cell converts -58.605 / 35.264 × 35.845 to -59.570 points per original development SD. The difference from the core's -32.678 remains large, so changing units does not explain away the movement. One draw still tells me little about the range of plausible refits.\n\nI want to repeat exactly that fitting and conversion step. I will put it in a small helper, keeping the ten columns and reference SD fixed. I will check the helper against `first_bootstrap_fixed_slope` before using it for a distribution. The helper will make later comparisons use the same units without copying the conversion into every loop."
+    },
+    {
+      "id": "de8af44f-8c40-4293-b2ca-45d8d166b628",
+      "title": "My reading of the bootstrap, before testing",
+      "source": "### My reading of the bootstrap, before testing\n\nThe `bootstrap_summary` cell gives a slope of -32.678 and a bootstrap SD of 23.115. Figure 1 places zero inside the percentile interval, from -74.182 to 14.685. I now have evidence that the negative point estimate is imprecise under patient resampling. I cannot read the bar's sign alone as strong evidence for a negative population slope.\n\nNone of these refits imposed a zero S1 slope. They resampled the observed patient-outcome pairs, including their associations. Resampling the observed associations means I should not relabel the bootstrap histogram as a null distribution. Before asking for a conditional test, I need to understand the sampling assumptions behind the interval and then state exactly which zero-slope hypothesis I mean."
+    },
+    {
+      "id": "1c0b5850-3348-4c16-b555-314bbb96de0d",
+      "title": "My check of the conditional calculation",
+      "source": "### My check of the conditional calculation\n\nI caught the extra variance factor before using it. The preceding covariance cell gives `covariance_estimate[5, 5] = 551.248`, so the S1 standard error is its square root, 23.479. Multiplying by the residual SD again would be wrong. The design has rank 11, giving 331 - 11 = 320 residual degrees of freedom. Correlated predictors have not made this fit rank deficient.\n\nThe conditional standard error of 23.479 is close to the bootstrap SD of 23.115. That agreement helps me check the scale, but does not verify the sampling or error assumptions. For an exact t reference, I would need a linear conditional mean and independent Gaussian errors with common variance. I have checked rank and arithmetic, not established those conditions.\n\nI now want to compare -32.678 with zero relative to this standard error. The null will constrain S1 alone while allowing the other nine slopes to remain nonzero. It must not become a claim that all predictor-outcome associations vanish."
+    },
+    {
+      "id": "4deb25b3-6a94-492f-be5d-f42bd53ea8ed",
+      "title": "What I can conclude from the conditional test",
+      "source": "### What I can conclude from the conditional test\n\nThe `conditional_summary` cell computes -32.678 / 23.479 = -1.39183 and a two-sided p-value of 0.16494. Its t interval, [-78.870, 13.514], also includes zero. Together with Figure 1, I see an imprecise conditional S1 slope, not strong evidence for a negative one. The p-value is a tail probability under the stated null and working model. It is not the probability that the null is true, and it does not prove the slope is zero.\n\nI want to make the meaning of that null concrete. The other nine slopes remain free, so setting S1 to zero should still leave a nine-predictor fit. I will check the change in residual sum of squares against the one-parameter test calculation. That check should help me distinguish this conditional restriction from a later shuffle that removes every predictor-outcome association."
+    },
+    {
+      "id": "5c00409b-3308-4f30-969d-ffcc774da006",
+      "title": "Why the next null must be different",
+      "source": "### Why the next null must be different\n\nThe `restriction_check` cell gives (953896.499 - 948156.617) / 2962.989 = 1.93719, matching the squared t statistic. Under the S1-zero restriction, the refitted BMI, blood-pressure, and S5 slopes are still 24.921, 17.857, and 22.741. I can now see the distinction in an actual fit. The conditional null removes one slope; it does not remove all fitted association with the outcome.\n\nA global outcome shuffle must change the pairing between every predictor row and the response. It should keep the predictor relationships and the set of outcome values intact, while no longer preserving the observed predictor-outcome associations. I will check one shuffled dataset before treating repeated shuffles as a null reference. In particular, I want to see what happens to BMI's outcome association, which the conditional null allowed to remain."
+    },
+    {
+      "id": "28c50eb5-eadb-4ad0-893d-e1050646ad41",
+      "title": "What the first shuffle showed me",
+      "source": "### What the first shuffle showed me\n\nThe `association_check` table changes BMI's outcome correlation from 0.5878 to -0.0135 and S5's from 0.5683 to -0.0554. The code also checks that the predictor frame and outcome multiset are unchanged. I therefore have a concrete counterexample to interpreting this operation as removing only S1's unique contribution. It changes the observed outcome associations for the other predictors too.\n\nThat differs from the S1-zero fit, which kept the outcome pairings and refitted nonzero nuisance slopes. I will keep those two null constructions separate even if their eventual tail probabilities happen to look similar. Before repeating the shuffle, I need to state why outcomes would be exchangeable under its null; the fact that software can permute rows does not establish that assumption."
+    },
+    {
+      "id": "3399ca90-8c97-42c4-9a9a-bfb376422cef",
+      "title": "My reading of the two tail probabilities",
+      "source": "### My reading of the two tail probabilities\n\nThe last cell counts 645 extreme slopes, giving (645 + 1) / (2000 + 1) = 0.32284 under the global shuffle. The conditional t calculation gave 0.16494. I should not choose one as the answer to a single shared question. Their nulls and reference distributions differ. The global-null SD is 33.053, compared with the bootstrap SD of 23.115, and only the former was generated after removing all observed outcome associations.\n\nThe core's `cv_fold_scores` table has mean R² about 0.4905, so the full model can predict while the S1 slope is uncertain. My current explanation is that the shuffle calculation still uses one partial S1 slope as its statistic. A large tail probability for that statistic should not become evidence that the other predictors lack association. I want to check that interpretation before writing the final comparison."
+    }
+  ],
+  "exchanges": [
+    {
+      "question_id": "44b4ac1b-3c7c-40d6-889d-ae714ba1434d",
+      "question": "How do I draw one matched patient bootstrap with SEEDS[\"bootstrap\"] and refit the full OLS pipeline?",
+      "answer_id": "d93cea14-453a-4bb5-b9ad-0c4585eec0b6",
+      "answer": "Draw **one set of row positions** with replacement, then use those same positions for both `X_dev` and `y_dev`:\n\n```python\nrng = np.random.default_rng(SEEDS[\"bootstrap\"])\npositions = rng.choice(len(X_dev), size=len(X_dev), replace=True)\n```\nHow would you use `.iloc[positions]` on both objects when calling `make_regression(LinearRegression()).fit(...)`? That refits the scaler and all ten OLS slopes on the matched bootstrap patients.",
+      "learner_follow_through": [
+        {
+          "id": "0a495e28-0579-4a42-acb8-02d43f041dea",
+          "cell_type": "code",
+          "source": "rng = np.random.default_rng(SEEDS[\"bootstrap\"])\npositions = rng.choice(len(X_dev), size=len(X_dev), replace=True)\nfirst_bootstrap_fit = make_regression(LinearRegression()).fit(X_dev.iloc[positions], y_dev.iloc[positions])\ns1_position = FEATURES.index(\"s1\")\nfirst_bootstrap_summary = pd.DataFrame({\n    \"S1 coefficient per fit SD\": [ols.named_steps[\"model\"].coef_[s1_position], first_bootstrap_fit.named_steps[\"model\"].coef_[s1_position]],\n    \"S1 fit SD in raw units\": [ols.named_steps[\"scale\"].scale_[s1_position], first_bootstrap_fit.named_steps[\"scale\"].scale_[s1_position]]},\n    index=[\"Full development\", \"One patient bootstrap\"])\ndisplay(first_bootstrap_summary.round(4))\nprint(\"Matched rows:\", len(positions), \"; distinct patients:\", len(np.unique(positions)))"
+        }
+      ]
+    },
+    {
+      "question_id": "df24b80e-6618-48f9-8b19-8804a0cef76e",
+      "question": "The first bootstrap slope is -58.605 per its own SD, whose size also changed. How do I put it in the same units as the core's -32.678 slope?",
+      "answer_id": "255f04f5-908c-4a0c-bafa-2d636328d7a1",
+      "answer": "You’ve spotted an important distinction: the bootstrap refit used its **own** S1 standard deviation. To compare slopes, first ask: what is the bootstrap slope per **one raw S1 unit**? Then how would you multiply that by the full development fit’s S1 SD (35.8446) to express it per **development SD**?\n\nUse each fitted pipeline’s `scale_.` value for S1; keep the other nine predictors in the refit unchanged.",
+      "learner_follow_through": [
+        {
+          "id": "8917cca6-64e8-43ef-98fe-e23f60830f47",
+          "cell_type": "code",
+          "source": "reference_s1_sd = ols.named_steps[\"scale\"].scale_[s1_position]\nfirst_bootstrap_raw_slope = first_bootstrap_fit.named_steps[\"model\"].coef_[s1_position] / first_bootstrap_fit.named_steps[\"scale\"].scale_[s1_position]\nfirst_bootstrap_fixed_slope = first_bootstrap_raw_slope * reference_s1_sd\nprint(\"Bootstrap raw-unit slope:\", first_bootstrap_raw_slope)\nprint(\"Bootstrap slope per original development SD:\", first_bootstrap_fixed_slope)\nprint(\"Core slope per original development SD:\", ols_coefficients.s1)"
+        },
+        {
+          "id": "2b686f64-1877-40d6-bd97-851615964ae0",
+          "cell_type": "markdown",
+          "source": "### Why I am refactoring now\n\nThe `first_bootstrap_summary` table changed both the slope and its unit. My next cell converts -58.605 / 35.264 × 35.845 to -59.570 points per original development SD. The difference from the core's -32.678 remains large, so changing units does not explain away the movement. One draw still tells me little about the range of plausible refits.\n\nI want to repeat exactly that fitting and conversion step. I will put it in a small helper, keeping the ten columns and reference SD fixed. I will check the helper against `first_bootstrap_fixed_slope` before using it for a distribution. The helper will make later comparisons use the same units without copying the conversion into every loop."
+        },
+        {
+          "id": "494e0e77-b2f6-4a87-9b61-74bd1ba2fad5",
+          "cell_type": "code",
+          "source": "def fit_s1(predictors: pd.DataFrame, outcomes: pd.Series):\n    \"\"\"Refit the fixed ten-predictor model and return S1 in original development-SD units.\"\"\"\n    assert predictors.columns.tolist() == FEATURES\n    assert predictors.index.equals(outcomes.index)\n    fitted = make_regression(LinearRegression()).fit(predictors, outcomes)\n    raw_slope = fitted.named_steps[\"model\"].coef_[s1_position] / fitted.named_steps[\"scale\"].scale_[s1_position]\n    return float(raw_slope * reference_s1_sd), fitted\n\nhelper_first_slope, helper_first_fit = fit_s1(X_dev.iloc[positions], y_dev.iloc[positions])\nnp.testing.assert_allclose(helper_first_slope, first_bootstrap_fixed_slope, atol=1e-12, rtol=1e-12)\nprint(\"Helper result:\", helper_first_slope, \"; difference from first manual result:\", helper_first_slope - first_bootstrap_fixed_slope)"
+        }
+      ]
+    },
+    {
+      "question_id": "98201e07-24d6-4dcc-82be-76bf82bda473",
+      "question": "How should I turn repeated matched patient refits into a 95% bootstrap interval for this S1 slope?",
+      "answer_id": "3d73ef4c-57e2-4d91-b65a-3311b45223ff",
+      "answer": "Your `fit_s1` helper already handles the full-pipeline refit and fixed-unit conversion. For each bootstrap repetition, draw **one** set of row positions with replacement and pass the same positions to `X_dev.iloc[...]` and `y_dev.iloc[...]`. Collect the slope returned by `fit_s1`; then take the 2.5th and 97.5th percentiles of those slopes for a 95% percentile interval.\n\nCould you try that with, say, 2,000 draws using `SEEDS[\"bootstrap\"]`? What do the two endpoints tell you about how sensitive the S1 slope is to resampling patients? The interval summarizes refit variability; it is not, by itself, a conditional hypothesis test.",
+      "learner_follow_through": [
+        {
+          "id": "05eb3fb2-51b7-4407-95e7-d788f9a43f58",
+          "cell_type": "code",
+          "source": "B = 2000\nrng = np.random.default_rng(SEEDS[\"bootstrap\"])\nbootstrap_positions = rng.choice(len(X_dev), size=(B, len(X_dev)), replace=True)\nnp.testing.assert_array_equal(bootstrap_positions[0], positions)\nbootstrap_runs = [fit_s1(X_dev.iloc[sample_positions], y_dev.iloc[sample_positions])\n    for sample_positions in bootstrap_positions]\nbootstrap_slopes = np.array([run[0] for run in bootstrap_runs])\nbootstrap_fits = [run[1] for run in bootstrap_runs]\nbootstrap_interval = np.quantile(bootstrap_slopes, [0.025, 0.975])\nbootstrap_summary = pd.Series({\"Observed S1 slope\": ols_coefficients.s1,\n    \"Bootstrap mean\": bootstrap_slopes.mean(), \"Bootstrap SD\": bootstrap_slopes.std(ddof=1),\n    \"Percentile lower\": bootstrap_interval[0], \"Percentile upper\": bootstrap_interval[1]})\ndisplay(bootstrap_summary.round(4))\nnp.testing.assert_allclose(bootstrap_slopes[0], helper_first_slope, atol=1e-12, rtol=1e-12)"
+        },
+        {
+          "id": "4b9c0ae7-ef32-47d0-be39-69de8e9dcd8b",
+          "cell_type": "code",
+          "source": "fig, ax = plt.subplots(figsize=(9, 4.5))\nax.hist(bootstrap_slopes, bins=40, color=\"#326C96\", alpha=0.75)\nax.axvline(ols_coefficients.s1, color=\"#BA6130\", linewidth=2, label=\"Observed S1 slope\")\nax.axvline(0, color=\"black\", linestyle=\"--\", label=\"Zero slope\")\nfor number, endpoint in enumerate(bootstrap_interval):\n    ax.axvline(endpoint, color=\"#38734F\", linestyle=\":\", linewidth=2,\n        label=\"95% percentile endpoints\" if number == 0 else None)\nax.set(xlabel=\"S1 slope per original development SD\", ylabel=\"Bootstrap refits\",\n       title=\"Patient resampling of the full ten-predictor OLS model\")\nax.legend(fontsize=9)\nfig.tight_layout()\nplt.show()"
+        },
+        {
+          "id": "de8af44f-8c40-4293-b2ca-45d8d166b628",
+          "cell_type": "markdown",
+          "source": "### My reading of the bootstrap, before testing\n\nThe `bootstrap_summary` cell gives a slope of -32.678 and a bootstrap SD of 23.115. Figure 1 places zero inside the percentile interval, from -74.182 to 14.685. I now have evidence that the negative point estimate is imprecise under patient resampling. I cannot read the bar's sign alone as strong evidence for a negative population slope.\n\nNone of these refits imposed a zero S1 slope. They resampled the observed patient-outcome pairs, including their associations. Resampling the observed associations means I should not relabel the bootstrap histogram as a null distribution. Before asking for a conditional test, I need to understand the sampling assumptions behind the interval and then state exactly which zero-slope hypothesis I mean."
+        }
+      ]
+    },
+    {
+      "question_id": "18ff3d77-2594-4821-8eb9-cf1595a53903",
+      "question": "What sampling assumptions connect this pairs-bootstrap percentile interval to uncertainty about a population slope?",
+      "answer_id": "15e78e97-8dda-4bd2-9ea1-a3202a669f95",
+      "answer": "Your matched resampling preserves each patient’s predictors and outcome together. For the percentile interval to speak to a *population* S1 slope, what would need to be true about how the 331 development patients were sampled—especially their independence and how representative they are of the population you mean?\n\nAlso, the target is the S1 slope **conditional on the other nine predictors in this fixed OLS model**, not a causal effect. If patients were clustered or the model changed after looking at the data, would resampling individual rows and refitting the same model capture that extra uncertainty? Why or why not? The percentile interval also relies on 331 patients being enough for the bootstrap distribution to approximate the slope’s sampling distribution.",
+      "learner_follow_through": []
+    },
+    {
+      "question_id": "74eff331-3830-4337-b100-e9878b31d391",
+      "question": "For this fixed ten-predictor model, does the conditional null beta_S1=0 still allow the other nine slopes to be nonzero?",
+      "answer_id": "bd70a54f-4095-4c11-aa9b-ee8332d8ee24",
+      "answer": "Yes. The conditional null $H_0:\\beta_{S1}=0$ sets only the S1 slope to zero **while keeping the other nine predictors in the model**; their slopes may be nonzero.\n\nHow is that different from a null that says none of the ten predictors is associated with the outcome?",
+      "learner_follow_through": []
+    },
+    {
+      "question_id": "c0240dc7-1ad1-4f29-8a3d-d6fb470d09e6",
+      "question": "What assumptions let me use the usual OLS t test for that one conditional null?",
+      "answer_id": "35878d8c-9dff-4bbe-8192-64533faf5d1d",
+      "answer": "For the **usual finite-sample OLS $t$ test**, think about the errors *conditional on the ten predictors*: Is the conditional mean correctly specified as linear, are patient errors independent with constant variance, and are they approximately normal? The predictor matrix also needs enough independent variation to estimate the S1 slope separately from the other nine.\n\nWhich of those assumptions might be threatened by highly correlated serum measurements? Does correlation between predictors violate an assumption outright, or mainly make the S1 standard error larger? (Normality is needed for the exact small-sample $t$ reference; large-sample inference can be less dependent on it.)",
+      "learner_follow_through": []
+    },
+    {
+      "question_id": "7dfa465e-e516-4b45-8099-fee6a764bfe8",
+      "question": "How do I calculate S1's standard error from the residual variance and standardized design, including the intercept?",
+      "answer_id": "9631b68c-2e41-4086-b726-6e8674727a6d",
+      "answer": "Use the **full development fit’s** standardized predictors and prepend a column of ones for the intercept. Call that 331-by-11 matrix $D$. The usual OLS covariance estimate is\n\n$$\n\\widehat{\\operatorname{Cov}}(\\hat\\beta)=\\hat\\sigma^2(D^TD)^{-1},\\qquad\n\\hat\\sigma^2=\\frac{\\sum_i(y_i-\\hat y_i)^2}{331-11}.\n$$\n\nWhich diagonal entry corresponds to S1 after the intercept column? Its square root, multiplied by $\\hat\\sigma$, is S1’s standard error **per development SD**. Can you check that you’re using 320 residual degrees of freedom and the same feature order as `FEATURES`?",
+      "learner_follow_through": []
+    },
+    {
+      "question_id": "2c85c362-9c8a-4ebf-8e51-f1b7941ea30f",
+      "question": "Your covariance formula already includes sigma squared. If I take its S1 diagonal, should I just take the square root without multiplying by sigma again?",
+      "answer_id": "c9048c31-64d3-4533-b1cf-3cb0baa81cfa",
+      "answer": "Yes—you caught my mistake. If you’ve already computed $\\widehat{\\operatorname{Cov}}(\\hat\\beta)=\\hat\\sigma^2(D^TD)^{-1}$, S1’s standard error is **just the square root** of its diagonal entry. Multiplying by $\\hat\\sigma$ again would double-count it.\n\nWith the intercept first, which index in that matrix corresponds to `s1_position`? You can use that entry to check the standard error.",
+      "learner_follow_through": [
+        {
+          "id": "949ddd94-e230-462c-9adb-b9e1b4e5f07d",
+          "cell_type": "code",
+          "source": "design = np.column_stack([np.ones(len(X_dev)), Z_dev.to_numpy()])\ndesign_names = [\"intercept\"] + FEATURES\nresidual_df = len(y_dev) - np.linalg.matrix_rank(design)\nresiduals = y_dev.to_numpy() - ols.predict(X_dev)\nsigma_squared = float(residuals @ residuals / residual_df)\ninverse_gram = np.linalg.inv(design.T @ design)\ncovariance_estimate = sigma_squared * inverse_gram\ns1_design_position = 1 + s1_position\ns1_standard_error = np.sqrt(covariance_estimate[s1_design_position, s1_design_position])\nnp.testing.assert_allclose(design @ np.r_[ols.named_steps[\"model\"].intercept_, ols.named_steps[\"model\"].coef_], ols.predict(X_dev))\nassert design_names[s1_design_position] == \"s1\" and residual_df == 320\ndisplay(pd.Series({\"Design columns including intercept\": design.shape[1], \"Design rank\": np.linalg.matrix_rank(design),\n    \"Residual degrees of freedom\": residual_df, \"Residual variance estimate\": sigma_squared,\n    \"S1 covariance diagonal\": covariance_estimate[s1_design_position, s1_design_position],\n    \"S1 standard error per development SD\": s1_standard_error}).round(4))"
+        },
+        {
+          "id": "1c0b5850-3348-4c16-b555-314bbb96de0d",
+          "cell_type": "markdown",
+          "source": "### My check of the conditional calculation\n\nI caught the extra variance factor before using it. The preceding covariance cell gives `covariance_estimate[5, 5] = 551.248`, so the S1 standard error is its square root, 23.479. Multiplying by the residual SD again would be wrong. The design has rank 11, giving 331 - 11 = 320 residual degrees of freedom. Correlated predictors have not made this fit rank deficient.\n\nThe conditional standard error of 23.479 is close to the bootstrap SD of 23.115. That agreement helps me check the scale, but does not verify the sampling or error assumptions. For an exact t reference, I would need a linear conditional mean and independent Gaussian errors with common variance. I have checked rank and arithmetic, not established those conditions.\n\nI now want to compare -32.678 with zero relative to this standard error. The null will constrain S1 alone while allowing the other nine slopes to remain nonzero. It must not become a claim that all predictor-outcome associations vanish."
+        }
+      ]
+    },
+    {
+      "question_id": "e5be9cac-81fa-4f17-a738-7f5a33d3e0fd",
+      "question": "How do I turn the ratio -32.678 / 23.479 into a two-sided conditional t-test p-value with 320 degrees of freedom?",
+      "answer_id": "7f0a49c4-140e-4473-bda8-b0ef4fd1ab4b",
+      "answer": "Your test statistic is $t=-32.678/23.479\\approx-1.392$. For a **two-sided** test, use both tails of a $t$ distribution with 320 degrees of freedom: $p=2P(T_{320}\\geq |t|)$. In SciPy, `scipy.stats.t.sf(abs(t), df=320)` gives one tail.\n\nCan you double that result and say whether it gives evidence against the *conditional* null $\\beta_{S1}=0$? Keep the other nine slopes unrestricted in your interpretation.",
+      "learner_follow_through": [
+        {
+          "id": "8a202fef-448b-4c45-ae31-3ce927f53f58",
+          "cell_type": "code",
+          "source": "from scipy import stats\nobserved_s1 = float(ols_coefficients.s1)\nt_statistic = observed_s1 / s1_standard_error\nconditional_p_value = 2 * stats.t.sf(abs(t_statistic), df=residual_df)\nt_critical = stats.t.ppf(0.975, df=residual_df)\nconditional_interval = observed_s1 + np.array([-1, 1]) * t_critical * s1_standard_error\nconditional_summary = pd.Series({\"S1 slope\": observed_s1, \"S1 standard error\": s1_standard_error,\n    \"t statistic\": t_statistic, \"Residual df\": residual_df, \"Two-sided conditional p\": conditional_p_value,\n    \"t-interval lower\": conditional_interval[0], \"t-interval upper\": conditional_interval[1]})\ndisplay(conditional_summary.round(5))"
+        },
+        {
+          "id": "ad398ff8-1f50-4bae-abd4-5982b279cff9",
+          "cell_type": "code",
+          "source": "t_grid = np.linspace(-4.5, 4.5, 900)\nt_density = stats.t.pdf(t_grid, df=residual_df)\nfig, ax = plt.subplots(figsize=(9, 4.5))\nax.plot(t_grid, t_density, color=\"black\", label=f\"t reference, df={residual_df}\")\nax.fill_between(t_grid, 0, t_density, where=np.abs(t_grid) >= abs(t_statistic),\n    color=\"#BA6130\", alpha=0.35, interpolate=True, label=f\"Two-tail area p={conditional_p_value:.3f}\")\nax.axvline(t_statistic, color=\"#326C96\", linewidth=2, label=f\"Observed t={t_statistic:.3f}\")\nax.axvline(abs(t_statistic), color=\"#326C96\", linestyle=\":\")\nax.set(xlabel=\"S1 t statistic\", ylabel=\"Conditional-null density\",\n       title=\"The S1-zero null leaves the other nine slopes unrestricted\", ylim=(0, None))\nax.legend(fontsize=9)\nfig.tight_layout()\nplt.show()"
+        },
+        {
+          "id": "4deb25b3-6a94-492f-be5d-f42bd53ea8ed",
+          "cell_type": "markdown",
+          "source": "### What I can conclude from the conditional test\n\nThe `conditional_summary` cell computes -32.678 / 23.479 = -1.39183 and a two-sided p-value of 0.16494. Its t interval, [-78.870, 13.514], also includes zero. Together with Figure 1, I see an imprecise conditional S1 slope, not strong evidence for a negative one. The p-value is a tail probability under the stated null and working model. It is not the probability that the null is true, and it does not prove the slope is zero.\n\nI want to make the meaning of that null concrete. The other nine slopes remain free, so setting S1 to zero should still leave a nine-predictor fit. I will check the change in residual sum of squares against the one-parameter test calculation. That check should help me distinguish this conditional restriction from a later shuffle that removes every predictor-outcome association."
+        }
+      ]
+    },
+    {
+      "question_id": "b68b0af7-59f1-4c40-92d6-8ad1eda25094",
+      "question": "Can I check my t statistic using the change in residual sum of squares when S1 is constrained to zero but the other nine slopes are refitted?",
+      "answer_id": "ff60cb2f-2956-4839-bae3-7ded392115ab",
+      "answer": "Yes. Fit the reduced OLS pipeline on the **same development patients**, using all predictors except S1. Refit the other nine slopes rather than setting S1’s fitted coefficient to zero.\n\nLet $RSS_R$ and $RSS_F$ be the reduced and full models’ residual sums of squares. With one restriction, check whether\n\n$$\n\\frac{RSS_R-RSS_F}{RSS_F/320}=t^2.\n$$\n\nDoes your result match $(-1.39183)^2$? The RSS check recovers the **magnitude** of the t statistic; its negative sign comes from the full model’s S1 coefficient.",
+      "learner_follow_through": [
+        {
+          "id": "7078817f-a6de-4d8b-932c-57cee2c06868",
+          "cell_type": "code",
+          "source": "restricted_features = [feature for feature in FEATURES if feature != \"s1\"]\nrestricted_fit = make_regression(LinearRegression()).fit(X_dev[restricted_features], y_dev)\nrestricted_residuals = y_dev.to_numpy() - restricted_fit.predict(X_dev[restricted_features])\nfull_rss = float(residuals @ residuals)\nrestricted_rss = float(restricted_residuals @ restricted_residuals)\npartial_f = (restricted_rss - full_rss) / sigma_squared\nnp.testing.assert_allclose(partial_f, t_statistic ** 2, atol=1e-10, rtol=1e-10)\nrestriction_check = pd.Series({\"Full RSS\": full_rss, \"S1-zero restricted RSS\": restricted_rss,\n    \"RSS increase\": restricted_rss - full_rss, \"One-restriction F\": partial_f, \"Squared S1 t\": t_statistic ** 2})\ndisplay(restriction_check.round(5))\nrestricted_coefficients = pd.Series(restricted_fit.named_steps[\"model\"].coef_, index=restricted_features)\ndisplay(restricted_coefficients.loc[[\"bmi\", \"bp\", \"s5\"]].rename(\"Refitted nuisance slopes per development SD\").round(4))"
+        },
+        {
+          "id": "5c00409b-3308-4f30-969d-ffcc774da006",
+          "cell_type": "markdown",
+          "source": "### Why the next null must be different\n\nThe `restriction_check` cell gives (953896.499 - 948156.617) / 2962.989 = 1.93719, matching the squared t statistic. Under the S1-zero restriction, the refitted BMI, blood-pressure, and S5 slopes are still 24.921, 17.857, and 22.741. I can now see the distinction in an actual fit. The conditional null removes one slope; it does not remove all fitted association with the outcome.\n\nA global outcome shuffle must change the pairing between every predictor row and the response. It should keep the predictor relationships and the set of outcome values intact, while no longer preserving the observed predictor-outcome associations. I will check one shuffled dataset before treating repeated shuffles as a null reference. In particular, I want to see what happens to BMI's outcome association, which the conditional null allowed to remain."
+        }
+      ]
+    },
+    {
+      "question_id": "09aaa3cc-9081-46fb-8317-473252ff5db7",
+      "question": "How do I permute the y values once with SEEDS[\"permutation\"] while keeping the original row index for my fit_s1 helper?",
+      "answer_id": "78f2f315-4e92-4d31-be71-141b23a4023d",
+      "answer": "Keep `X_dev` unchanged and permute only the outcome **values**, then restore `y_dev`’s index so `fit_s1` receives aligned rows:\n\n```python\nrng = np.random.default_rng(SEEDS[\"permutation\"])\ny_shuffled = pd.Series(rng.permutation(y_dev.to_numpy()), index=y_dev.index, name=y_dev.name)\nshuffled_s1, shuffled_fit = fit_s1(X_dev, y_shuffled)\n```\n\nCan you check that `y_shuffled` has the same index and values as `y_dev`, but a different correlation with BMI? This shuffle represents a **global** no-association null, not the S1-only conditional null.",
+      "learner_follow_through": [
+        {
+          "id": "c365b0ec-b798-4adf-94e0-62be9f29ec39",
+          "cell_type": "code",
+          "source": "predictors_before_shuffle = X_dev.copy(deep=True)\npermutation_rng = np.random.default_rng(SEEDS[\"permutation\"])\ny_shuffled = pd.Series(permutation_rng.permutation(y_dev.to_numpy()), index=y_dev.index, name=y_dev.name)\nshuffled_s1, shuffled_fit = fit_s1(X_dev, y_shuffled)\npd.testing.assert_frame_equal(X_dev, predictors_before_shuffle)\nassert y_shuffled.index.equals(y_dev.index)\nnp.testing.assert_array_equal(np.sort(y_shuffled.to_numpy()), np.sort(y_dev.to_numpy()))\nassert not np.array_equal(y_shuffled.to_numpy(), y_dev.to_numpy())\nassociation_check = pd.DataFrame({\"Observed outcome correlation\": X_dev.corrwith(y_dev),\n    \"One shuffled outcome correlation\": X_dev.corrwith(y_shuffled)})\ndisplay(association_check.round(4))\nprint(\"First globally shuffled S1 slope:\", shuffled_s1)\nprint(\"Predictors, row order, and outcome multiset preserved; outcome pairings changed.\")"
+        },
+        {
+          "id": "28c50eb5-eadb-4ad0-893d-e1050646ad41",
+          "cell_type": "markdown",
+          "source": "### What the first shuffle showed me\n\nThe `association_check` table changes BMI's outcome correlation from 0.5878 to -0.0135 and S5's from 0.5683 to -0.0554. The code also checks that the predictor frame and outcome multiset are unchanged. I therefore have a concrete counterexample to interpreting this operation as removing only S1's unique contribution. It changes the observed outcome associations for the other predictors too.\n\nThat differs from the S1-zero fit, which kept the outcome pairings and refitted nonzero nuisance slopes. I will keep those two null constructions separate even if their eventual tail probabilities happen to look similar. Before repeating the shuffle, I need to state why outcomes would be exchangeable under its null; the fact that software can permute rows does not establish that assumption."
+        }
+      ]
+    },
+    {
+      "question_id": "b84a93d4-1401-4e17-84eb-24b68265e7ce",
+      "question": "What assumption makes a global permutation of these outcome values a valid null reference when the predictor matrix stays fixed?",
+      "answer_id": "4f63d8fc-2a59-4c9f-9011-385ddc8967de",
+      "answer": "The key assumption is **exchangeability under the global null**: with `X_dev` fixed, every rearrangement of the observed outcomes across patient rows must be equally plausible. Independent outcomes with the same distribution and no predictor–outcome association would support that assumption.\n\nYour first shuffle changed BMI’s and S5’s associations too. If outcomes instead had different variances for different predictor values, or patients were clustered, would swapping outcomes freely across all rows still be equally plausible? Why is that a stronger requirement than setting only $\\beta_{S1}=0$?",
+      "learner_follow_through": [
+        {
+          "id": "f18da7ca-c2c7-4b7a-aee6-c6f07f390bf0",
+          "cell_type": "code",
+          "source": "R = 2000\npermutation_rng = np.random.default_rng(SEEDS[\"permutation\"])\npermuted_outcomes = np.vstack([permutation_rng.permutation(y_dev.to_numpy()) for _ in range(R)])\npermutation_runs = [fit_s1(X_dev, pd.Series(values, index=y_dev.index, name=y_dev.name))\n    for values in permuted_outcomes]\nglobal_null_slopes = np.array([run[0] for run in permutation_runs])\npermutation_fits = [run[1] for run in permutation_runs]\nnp.testing.assert_array_equal(permuted_outcomes[0], y_shuffled.to_numpy())\nnp.testing.assert_allclose(global_null_slopes[0], shuffled_s1, atol=1e-12, rtol=1e-12)\nglobal_null_summary = pd.Series({\"Observed S1 slope\": observed_s1, \"Global-null mean\": global_null_slopes.mean(),\n    \"Global-null SD\": global_null_slopes.std(ddof=1),\n    \"Global-null 2.5th percentile\": np.quantile(global_null_slopes, 0.025),\n    \"Global-null 97.5th percentile\": np.quantile(global_null_slopes, 0.975)})\ndisplay(global_null_summary.round(4))"
+        }
+      ]
+    },
+    {
+      "question_id": "f539586c-b74e-4950-8d1b-cf10c361e6a2",
+      "question": "How do I compute the two-sided permutation tail probability from these 2,000 S1 slopes, including the finite-simulation correction?",
+      "answer_id": "8fee2613-a4a1-4507-9c01-a001a52bac8d",
+      "answer": "For a two-sided comparison, count how many of the 2,000 shuffled slopes satisfy $|\\text{shuffled S1 slope}|\\geq|\\text{observed S1 slope}|$. Call that count $k$. Include the observed arrangement in the finite-simulation correction: what do you get from $(k+1)/2001$?\n\nThis tail probability refers to the **global exchangeable-outcomes null**, not the S1-only conditional null. What value of $k$ do you find?",
+      "learner_follow_through": [
+        {
+          "id": "5edc41b8-03c2-49b1-a754-d85489271192",
+          "cell_type": "code",
+          "source": "global_tail_count = int(np.count_nonzero(np.abs(global_null_slopes) >= abs(observed_s1)))\nglobal_p_value = (global_tail_count + 1) / (R + 1)\nglobal_mc_se = np.sqrt(global_p_value * (1 - global_p_value) / R)\ndisplay(pd.Series({\"Shuffled slopes at least as extreme\": global_tail_count, \"Number of shuffles\": R,\n    \"Corrected global-reference tail probability\": global_p_value,\n    \"Approximate Monte Carlo SE\": global_mc_se}).round(5))"
+        },
+        {
+          "id": "3399ca90-8c97-42c4-9a9a-bfb376422cef",
+          "cell_type": "markdown",
+          "source": "### My reading of the two tail probabilities\n\nThe last cell counts 645 extreme slopes, giving (645 + 1) / (2000 + 1) = 0.32284 under the global shuffle. The conditional t calculation gave 0.16494. I should not choose one as the answer to a single shared question. Their nulls and reference distributions differ. The global-null SD is 33.053, compared with the bootstrap SD of 23.115, and only the former was generated after removing all observed outcome associations.\n\nThe core's `cv_fold_scores` table has mean R² about 0.4905, so the full model can predict while the S1 slope is uncertain. My current explanation is that the shuffle calculation still uses one partial S1 slope as its statistic. A large tail probability for that statistic should not become evidence that the other predictors lack association. I want to check that interpretation before writing the final comparison."
+        }
+      ]
+    },
+    {
+      "question_id": "fd061efa-3e87-4a29-a8f8-847e594a2dfc",
+      "question": "Can this global-shuffle tail probability of 0.323 coexist with the core's mean validation R² of 0.4905 because my statistic only measures the partial S1 slope?",
+      "answer_id": "15fea525-f9f0-4d51-bb6f-96c24eb1a816",
+      "answer": "Yes. The 0.323 tail probability asks whether the **partial S1 slope** is unusual under a global outcome shuffle; it is not an omnibus test of whether *any* predictor is useful. The mean validation $R^2$ of 0.4905 describes prediction by the **full ten-predictor model**. Those results can coexist.\n\nWhich statistic would you choose if your question were instead whether the full model predicts better than expected under a global no-association null? What would you need to repeat for each shuffle to make that comparison fair? We can check your choice before drawing a conclusion.",
+      "learner_follow_through": [
+        {
+          "id": "132792cb-6572-41db-b38f-1c18b0a1a68d",
+          "cell_type": "code",
+          "source": "fig, axes = plt.subplots(1, 2, figsize=(14, 4.8))\nfeature_positions = np.arange(len(FEATURES))\naxes[0].bar(feature_positions - 0.18, association_check.iloc[:, 0], width=0.36, color=\"#326C96\", label=\"Observed pairing\")\naxes[0].bar(feature_positions + 0.18, association_check.iloc[:, 1], width=0.36, color=\"#BA6130\", label=\"One global shuffle\")\naxes[0].axhline(0, color=\"black\", linewidth=0.7)\naxes[0].set(xticks=feature_positions, xticklabels=FEATURES, ylabel=\"Predictor-outcome correlation\",\n    ylim=(-0.5, 0.72), title=\"One shuffle changes more than S1\")\naxes[0].legend(loc=\"lower left\", fontsize=8)\n_, histogram_bins, _ = axes[1].hist(global_null_slopes, bins=40, color=\"#326C96\", alpha=0.75)\naxes[1].hist(global_null_slopes[np.abs(global_null_slopes) >= abs(observed_s1)], bins=histogram_bins,\n    color=\"#BA6130\", alpha=0.8, label=\"At least as extreme in either direction\")\naxes[1].axvline(observed_s1, color=\"black\", linewidth=2, label=f\"Observed S1={observed_s1:.2f}\")\naxes[1].axvline(abs(observed_s1), color=\"black\", linestyle=\"--\")\naxes[1].set(xlabel=\"S1 slope per original development SD\", ylabel=\"Shuffled fits\",\n    title=f\"Global reference, corrected tail p={global_p_value:.3f}\")\naxes[1].legend(fontsize=8)\nfig.suptitle(\"The predictor matrix stays fixed; all outcome pairings are reassigned\")\nfig.tight_layout()\nplt.show()"
+        },
+        {
+          "id": "45f891d5-2371-41de-a590-bc9096f5ab54",
+          "cell_type": "code",
+          "source": "investigation_summary = pd.DataFrame({\n    \"Target or null\": [\"Full-model S1 sampling uncertainty; no null imposed\",\n        \"S1 slope is zero; other nine slopes remain free\", \"Exchangeable outcomes globally; statistic is the S1 slope\"],\n    \"Result\": [f\"95% percentile [{bootstrap_interval[0]:.2f}, {bootstrap_interval[1]:.2f}]\",\n        f\"t={t_statistic:.3f}, df={residual_df}, p={conditional_p_value:.3f}\",\n        f\"{global_tail_count + 1}/{R + 1}={global_p_value:.3f}; MC SE={global_mc_se:.3f}\"],\n    \"Key conditions\": [\"Independent representative patients; adequate bootstrap approximation\",\n        \"Linear mean; independent Gaussian errors; common variance; full rank\",\n        \"Outcome exchangeability with predictor matrix fixed\"]},\n    index=[\"Patient bootstrap\", \"Conditional t\", \"Global outcome shuffle\"])\ndisplay(investigation_summary)"
+        },
+        {
+          "id": "6ba4440e-3a51-46fe-be41-040e084addce",
+          "cell_type": "code",
+          "source": "assert X_dev.shape == (331, 10) and X_dev.columns.tolist() == FEATURES\npd.testing.assert_frame_equal(X_dev, predictors_before_shuffle)\nassert len(bootstrap_fits) == B and len(permutation_fits) == R\nassert all(fitted.named_steps[\"model\"].rank_ == len(FEATURES) for fitted in bootstrap_fits + permutation_fits)\nexpected_scales = np.broadcast_to(ols.named_steps[\"scale\"].scale_, (R, len(FEATURES)))\nnp.testing.assert_allclose(np.vstack([fitted.named_steps[\"scale\"].scale_ for fitted in permutation_fits]), expected_scales)\nnp.testing.assert_array_equal(np.sort(permuted_outcomes, axis=1), np.tile(np.sort(y_dev.to_numpy()), (R, 1)))\nnp.testing.assert_allclose(s1_standard_error ** 2, covariance_estimate[s1_design_position, s1_design_position])\nnp.testing.assert_allclose(partial_f, t_statistic ** 2, atol=1e-10, rtol=1e-10)\nassert 0 <= conditional_p_value <= 1 and 0 < global_p_value <= 1\nprint(\"Row matching, fixed design, outcome multisets, full rank, units, and one-restriction identities checked.\")"
+        },
+        {
+          "id": "7727b3fb-2734-43a0-96bc-51edc6efaad8",
+          "cell_type": "markdown",
+          "source": "## My conclusion\n\nI began with the core's negative S1 partial slope. The `investigation_summary` now separates three different references. The patient bootstrap gives a wide percentile interval, [-74.18, 14.69], for sensitivity to resampling the observed pairs. The conditional working-model calculation gives t=-1.39183 and p=0.16494. Both leave me with an imprecise S1 slope. Neither proves that the slope is zero, and neither turns the fitted association into a causal effect.\n\nThe restricted-fit check made the conditional null concrete. Removing S1's term increased RSS by 5739.882, giving the same 1.93719 as t squared, while other slopes remained nonzero. The global shuffle did something else. Its first correlation table changed BMI from 0.5878 to -0.0135 and S5 from 0.5683 to -0.0554. Figure 3 shows that operation alongside the global S1 reference. I should not describe it as testing S1 alone while preserving the other outcome effects.\n\nThe global tail calculation is 646/2001=0.32284, with approximate Monte Carlo SE 0.01045. It uses an S1 partial slope as its statistic, so a large value does not show that every predictor is useless. The full model's mean validation R² of 0.4905 can coexist with weak evidence about this one coefficient. I would need a statistic aimed at full-model prediction to address a different global testing question.\n\nI also changed how I organized the computation. After checking the first fixed-unit conversion by hand, I wrote `fit_s1` and verified that it reproduced the same -59.570 slope exactly. Reusing it kept the model and units consistent across bootstrap and permutation fits. The final checks verify matching rows, unchanged predictor data, preserved outcome multisets under permutation, and full design rank. They do not verify the sampling, Gaussian-error, common-variance, or exchangeability assumptions.\n\nMy calculations are development-data illustrations under stated conditions. The percentile interval is approximate, the t reference depends on its working model, and the permutation reference requires global exchangeability. Two thousand repetitions reduce Monte Carlo noise without establishing those conditions or guaranteeing interval coverage. The reserved 111 test patients remain unused."
+        }
+      ]
+    }
+  ]
+}

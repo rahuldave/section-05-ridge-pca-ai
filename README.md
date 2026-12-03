@@ -7,7 +7,7 @@ It explains the shared concepts and runs the OLS baseline that every team will u
 
 The [notebook site](https://rahuldave.com/section-05-ridge-pca-ai/) links to each latest worked reference and student AI walkthrough. Each notebook opens on its own page, including the shared core.
 The [six selected topics](FOLLOW_ON_TOPICS.md) describe the investigations and section-day format.
-The six worked references are ready. T1 through T4 have complete Learning-mode rehearsals.
+The six worked references are ready. T1 through T5 have complete Learning-mode rehearsals.
 
 ## Run the common core
 
@@ -76,6 +76,7 @@ The worked references are primarily for TAs judging whether a team has explored 
 - [T4 full TA demonstration](outputs/section05_t4_expansion_ai_03.ipynb) and [HTML](outputs/section05_t4_expansion_ai_03.html)
 - [T4 corrected worked reference](outputs/section05_t4_expansion_reference_02.ipynb) and [HTML](outputs/section05_t4_expansion_reference_02.html)
 - [T4 reference comparison and prompting notes](validation/t4-comparison-02.md)
+- [T5 bootstrap uncertainty and conditional hypotheses](outputs/section05_t5_hypotheses_ai_02.ipynb) and [comparison notes](validation/t5-comparison-02.md)
 
 The rehearsal uses GPT-6-Sol through the ChatGPT subscription in nbinlineai Learning mode. To use the same ten-line hint limit, open **Configure AI → Defaults → Edit style instructions → Learning** and paste the [saved Learning instructions](prompts/learning-style-10-lines.txt). JupyterLab saves this text in your user settings.
 

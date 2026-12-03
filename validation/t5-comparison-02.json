@@ -1,0 +1,224 @@
+{
+  "status": "PASS",
+  "files_sha256": {
+    "notebooks/section05_common_core_03.ipynb": "e5330f5b3e998f700c9293fcf7a4ec17a43a7bbe56c6242251aaea74ba005e24",
+    "uv.lock": "f920047d2ba63fd2d09953e9a4a346a6d1bd055d040f91c3aa6bc90a818ca38b",
+    "prompts/learning-style-10-lines.txt": "87b88541f99c74a8de97bcf666675957e00320d2b20d7bd29ce0229bd56a5e43",
+    "notebooks/section05_t5_hypotheses_reference_01.ipynb": "7929e700b9c472d977e77d07f295b58076a45cbba99bca66acdff7ccee93fdc6",
+    "outputs/section05_t5_hypotheses_reference_01.ipynb": "56c18b3207e8b5e218847bbedb7aa1498bcc386a2ac36ea3af25127f52e7f125",
+    "outputs/section05_t5_hypotheses_reference_01.html": "5811e9bbf8f64f350c3d4e693652edf8f1147d52d19e8d3b76911f8bc2c6347f",
+    "notebooks/section05_t5_hypotheses_ai_02.ipynb": "5a6cc5bf3565c12903b72e0ccc6b19096193ecbfdf8e2d9c931c972a76130a53",
+    "outputs/section05_t5_hypotheses_ai_02.ipynb": "944232e38f0cb811fe14573da3600cc3ee9277cfafb7a03987abbbece5080b52",
+    "outputs/section05_t5_hypotheses_ai_02.html": "202926876c8df481e16d373aafaed0e22132fa271f866c9f11a15bd0ae58d9e5",
+    "notebooks/section05_t5_hypotheses_reference_02.ipynb": "f868a16ccf76a7483ff0755b7da2379e3ebfb108ed906f943267ef2cf494e9ba",
+    "outputs/section05_t5_hypotheses_reference_02.ipynb": "3ae584e068e6e9c86b23e771b2d9cf126573e7581cab035b19f54543eb8e25ee",
+    "outputs/section05_t5_hypotheses_reference_02.html": "ec48fe6c83e2deaa6ce344be17c6fead63496317999c18a4fbfaf74087d5af1c",
+    "prompts/t5-dialogue-02.json": "422a3b360f43d1e4e663d04818980374cfc22e90d3c85605d11999362c4ed905",
+    "validation/t5-comparison-02.md": "395040e9d9bc03de461b5056f8885293ec30620905532cd287c5a6ecadb4b1f0"
+  },
+  "backend": "openai_codex_subscription",
+  "model": "gpt-6-sol",
+  "style": "learning",
+  "ui_reply_count": 14,
+  "max_fenced_code_hint_lines": 3,
+  "reply_text_order_and_pair_ids_preserved": true,
+  "core_source_prefix_identical": true,
+  "development_rows": 331,
+  "development_predictors": 10,
+  "test_outcomes_used": false,
+  "execution_errors": 0,
+  "stderr_outputs": 0,
+  "figures_per_new_notebook": 5,
+  "original_reference_files_preserved": true,
+  "live_learner_synthesis": [
+    {
+      "id": "f5a65e97",
+      "title": "My starting interpretation",
+      "raw_ui_cell_position": 22,
+      "precedes_later_actual_request": true
+    },
+    {
+      "id": "2b686f64-1877-40d6-bd97-851615964ae0",
+      "title": "Why I am refactoring now",
+      "raw_ui_cell_position": 31,
+      "precedes_later_actual_request": true
+    },
+    {
+      "id": "de8af44f-8c40-4293-b2ca-45d8d166b628",
+      "title": "My reading of the bootstrap, before testing",
+      "raw_ui_cell_position": 38,
+      "precedes_later_actual_request": true
+    },
+    {
+      "id": "1c0b5850-3348-4c16-b555-314bbb96de0d",
+      "title": "My check of the conditional calculation",
+      "raw_ui_cell_position": 55,
+      "precedes_later_actual_request": true
+    },
+    {
+      "id": "4deb25b3-6a94-492f-be5d-f42bd53ea8ed",
+      "title": "What I can conclude from the conditional test",
+      "raw_ui_cell_position": 61,
+      "precedes_later_actual_request": true
+    },
+    {
+      "id": "5c00409b-3308-4f30-969d-ffcc774da006",
+      "title": "Why the next null must be different",
+      "raw_ui_cell_position": 66,
+      "precedes_later_actual_request": true
+    },
+    {
+      "id": "28c50eb5-eadb-4ad0-893d-e1050646ad41",
+      "title": "What the first shuffle showed me",
+      "raw_ui_cell_position": 71,
+      "precedes_later_actual_request": true
+    },
+    {
+      "id": "3399ca90-8c97-42c4-9a9a-bfb376422cef",
+      "title": "My reading of the two tail probabilities",
+      "raw_ui_cell_position": 80,
+      "precedes_later_actual_request": true
+    }
+  ],
+  "student_refactor": {
+    "helper": "fit_s1",
+    "manual_first_slope": -59.5699796644172,
+    "helper_first_slope": -59.5699796644172,
+    "absolute_parity_gap": 0.0
+  },
+  "actual_tutor_correction": "Covariance already includes sigma squared; SE is its diagonal square root without another sigma factor.",
+  "dialogue_counts": {
+    "bootstrap": 2000,
+    "permutations": 2000
+  },
+  "reference_counts": {
+    "bootstrap": 200,
+    "permutations": 1000
+  },
+  "dialogue_results": {
+    "observed": -32.678333137988965,
+    "se": 23.478668679179137,
+    "df": 320,
+    "t": -1.391830754312236,
+    "conditional_p": 0.1649402891748274,
+    "t_interval": [
+      -78.8703826743858,
+      13.513716398407865
+    ],
+    "bootstrap_interval": [
+      -74.18155737327791,
+      14.685358945213922
+    ],
+    "global_p": 0.32283858070964516,
+    "global_tail_count": 645,
+    "global_mc_se": 0.010454994775585187,
+    "partial_f": 1.9371928486493253
+  },
+  "reference_results": {
+    "observed": -32.67833313798874,
+    "se": 23.478668679179133,
+    "df": 320,
+    "t": -1.3918307543122264,
+    "conditional_p": 0.1649402891748303,
+    "t_interval": [
+      -78.87038267438555,
+      13.513716398408086
+    ],
+    "bootstrap_interval": [
+      -72.25392156651166,
+      8.354925554401946
+    ],
+    "global_p": 0.32167832167832167
+  },
+  "reference_prefix_reproduced": true,
+  "reference_global_prefix_p": 0.32167832167832167,
+  "corrected_reference_main_numbers_unchanged": true,
+  "controlled_comparison_atol": 1e-10,
+  "controlled_comparison_rtol": 1e-12,
+  "independent_checks": {
+    "bootstrap_raw_design_fits": 2000,
+    "bootstrap_max_slope_gap": 2.682298827494378e-12,
+    "bootstrap_max_scaler_mean_gap": 2.1316282072803006e-13,
+    "bootstrap_max_scaler_scale_gap": 9.237055564881302e-14,
+    "fixed_design_permutations": 2000,
+    "permutation_max_slope_gap": 8.810729923425242e-13,
+    "conditional_qr_se": 23.478668679178977,
+    "conditional_integrated_two_tail_probability": 0.16494028917483347,
+    "full_rss": 948156.6173983449,
+    "restricted_rss": 953896.4993315437,
+    "one_restriction_f": 1.9371928486493253,
+    "t_squared": 1.9371928486493837,
+    "all_bootstrap_predictor_ranks": 10,
+    "all_permutation_predictor_ranks": 10,
+    "full_design_rank": 11
+  },
+  "association_check": [
+    [
+      0.2076515820235383,
+      -0.09953970612988013
+    ],
+    [
+      -0.0021740588693266497,
+      -0.08012570348755545
+    ],
+    [
+      0.5877504351457621,
+      -0.013475855792868209
+    ],
+    [
+      0.46405651429628464,
+      -0.06986523848226112
+    ],
+    [
+      0.25140850466705544,
+      -0.01633891512371664
+    ],
+    [
+      0.20483658653998685,
+      -0.011418108371565415
+    ],
+    [
+      -0.36231051275259657,
+      0.036444170290212866
+    ],
+    [
+      0.4238194694109767,
+      -0.049811814232209185
+    ],
+    [
+      0.5682791081909945,
+      -0.05541946105205371
+    ],
+    [
+      0.37498776729275524,
+      -0.03577716937532834
+    ]
+  ],
+  "core_cv_mean_r2": 0.4905053021554707,
+  "raw_ui_sha256": "aaec5212e732c45671f3318d0d4102f0c31a02d66342daa79117b853dec66ff5",
+  "prose_only_edits": "Three vague demonstratives in learner notes were clarified after the live run; no numbers or reasoning changed.",
+  "visual_qa": {
+    "status": "PASS",
+    "inspected_files_sha256": {
+      "work/t5-authentic/ai_02-figure-3.png": "c59d7f94378735cd70368015941c913a2a1f316eb022bd2b1960016b701d7e9b",
+      "work/t5-authentic/ai_02-figure-4.png": "dda1e549df793de3b7e4bdb380a511cccde0594fa04020b2d4713ad319d191da",
+      "work/t5-authentic/ai_02-figure-5.png": "20591f1aee73f30f09b712b260e34cca3735a57f436efed6ff8a725e6b9cd5e2",
+      "work/t5-authentic/reference_02-figure-3.png": "fcc1bcf683e79abe051640b442430d3dd61f163c59cdfa2c8463105ef13d3d9f",
+      "work/t5-authentic/reference_02-figure-4.png": "c0916f377fb9a23184fd8050704d7f2879d60cccc27ac8abaeea12e165e951bc",
+      "work/t5-authentic/reference_02-figure-5.png": "b89a2b3ea9593f024acc861767f72fab706865f27c8651e3d8e9e796ae54c531"
+    },
+    "checks": [
+      "Bootstrap percentile endpoints and zero distinct",
+      "Conditional t tails use observed magnitude and identify df",
+      "Global outcome-correlation panel explicitly identifies one shuffle",
+      "Global-null S1 histogram has correct units and both tail thresholds",
+      "All titles, labels, legends and plotted data visible"
+    ]
+  },
+  "prose_qa": {
+    "comparison_report_hard_findings": 0,
+    "notebook_authored_prose_hard_findings": 0,
+    "actual_tutor_replies": "Preserved verbatim, including the corrected covariance-factor error",
+    "independent_review": "Pending root review"
+  }
+}

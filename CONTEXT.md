@@ -13,7 +13,7 @@ The executed notebook, HTML reading copy, and build receipt are in `outputs/`.
 
 `FOLLOW_ON_TOPICS.md` describes six bounded investigations with the same reporting and presentation requirements.
 They cover conditioning sets, principal directions and ridge, sparse selection, expanded features, conditional hypotheses, and prediction intervals.
-The six directly authored references and the T1 through T4 student-role rehearsals are complete. Student starter excerpts follow review of the full rehearsals. Presentations and wiki assembly remain later work.
+The six directly authored references and the T1 through T5 student-role rehearsals are complete. Student starter excerpts follow review of the full rehearsals. Presentations and wiki assembly remain later work.
 
 ## Shared design and software
 
@@ -152,3 +152,7 @@ During T5 and T6, write the learner's synthesis as the exploration happens. Cite
 ## T6 implementation-focused rehearsal
 
 Finish T5 before opening T6. Use T6 to demonstrate a learner who asks nbinlineai primarily for implementation hints, debugging, and small checks. The learner authors the statistical explanations, decides what the code should measure, and interprets actual outputs in Markdown throughout the notebook. Preserve the genuine replies and the learner-authored refactor. Use the existing Learning-mode connection and ten-line hint limit.
+
+## Completed T5 rehearsal
+
+T5 completed its live exploration and reference comparison. The learner wrote eight interim synthesis notes and verified a reusable S1 fit helper against the first calculation. The dialogue preserves the tutor's covariance-factor error and the clarification that corrected it. The reference comparison distinguishes the conditional S1 test from the global shuffle and verifies the common resampling prefix. See `validation/t5-comparison-02.md` and its JSON receipt.
