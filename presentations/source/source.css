@@ -1,0 +1,8 @@
+.slide.code-walkthrough {
+  --htmpres-code-size: min(20px, 4vw);
+}
+
+.slide.code-walkthrough .two-col {
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: start;
+}

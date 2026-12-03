@@ -81,13 +81,16 @@ The worked references are primarily for TAs judging whether a team has explored 
 
 The rehearsal uses GPT-6-Sol through the ChatGPT subscription in nbinlineai Learning mode. To use the same ten-line hint limit, open **Configure AI → Defaults → Edit style instructions → Learning** and paste the [saved Learning instructions](prompts/learning-style-10-lines.txt). JupyterLab saves this text in your user settings.
 
-## Build the notebook site
+## Build the Section 5 site
 
 Run `make site` to build the SmallDocs site with Atelier in `site/_site/`.
 The build uses the completed entries in the topic manifest and checks the saved artifact hashes.
-It renders the saved figures and tables, labels each authentic AI exchange, and puts the common core on its own page.
-Topics still in progress show their worked reference.
+It puts the common core on its own page and labels each saved AI exchange in the walkthroughs.
+Each team entry links to its worked reference, full student walkthrough, audience deck, and presenter notes.
 Open `site/_site/index.html` to read it locally.
+
+After checking the build, publish it with `uvx --quiet --python 3.13.3 smalldocs@0.5.13 publish gh-pages site --no-render`.
+The [Section 5 home page](https://rahuldave.com/section-05-ridge-pca-ai/) serves the published build.
 
 ## What the core shares
 
@@ -111,17 +114,24 @@ The original compressed package files and description remain in `data/scikit-lea
 [data/manifest.json](data/manifest.json) records their hashes.
 The source CSV keeps sex codes 1/2, and the core converts them to 0/1 in memory.
 
-## Presentation software
+## Build the group presentations
 
-The htmpres extension is installed under `presentations/_extensions/htmpres/` for the later team presentations.
+The six decks each have nine slides. Use the first four slides once when the teams present in sequence.
+Each team then has five slides to state its question, explain its method, and show the result and its limits.
+Use the slide list to jump to slide 5. Use Right or Space to step through code and equations, and click a figure to zoom.
+
+Edit the [shared opening](presentations/source/core.md) or the team Markdown in `presentations/source/`.
+Run `make presentations` to assemble the Quarto Markdown and render the Atelier audience and presenter views in `presentations/decks/`.
+The build copies chart images from the hash-checked executed notebooks. The diagrams live in `presentations/source/diagrams/`.
+`make site` also builds the decks and copies their HTML, fonts, math assets, and figures into the site.
+
+The htmpres extension lives under `presentations/_extensions/htmpres/`.
 [presentations/toolchain-lock.json](presentations/toolchain-lock.json) pins its Git commit and hashes every installed extension file.
-The setup used the htmpres installer guidance from the author's repository.
 The [htmpres documentation](https://rahuldave.com/htmpres/) describes its presentation workflow.
 
 Quarto is a separate prerequisite, outside Python's uv lock.
 This machine has Quarto 1.8.26, including the Deno and Pandoc used by htmpres.
 Run `make presentation-check` to check Quarto and the installed htmpres command.
-The workspace commands are ready, but no team deck has been created or rendered.
 
 ## Preserved source material
 

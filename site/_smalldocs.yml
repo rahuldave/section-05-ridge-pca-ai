@@ -5,10 +5,12 @@ project:
     - index.md
     - core.ipynb
     - topics/**/*.ipynb
+  resources:
+    - presentations/**/*
 
 website:
   title: Section 5
-  description: Worked references and student walkthroughs for the diabetes regression investigations.
+  description: Group presentations, worked references, and student walkthroughs for the diabetes regression investigations.
   site-url: https://rahuldave.com/section-05-ridge-pca-ai/
   navbar:
     left:

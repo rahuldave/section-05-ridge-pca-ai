@@ -13,7 +13,7 @@ The executed notebook, HTML reading copy, and build receipt are in `outputs/`.
 
 `FOLLOW_ON_TOPICS.md` describes six bounded investigations with the same reporting and presentation requirements.
 They cover conditioning sets, principal directions and ridge, sparse selection, expanded features, conditional hypotheses, and prediction intervals.
-The six directly authored references and all six student-role rehearsals are complete. Student starter excerpts follow review of the full rehearsals. Presentations and wiki assembly remain later work.
+The six directly authored references, all six student-role rehearsals, and the six group presentations are complete. Student starter excerpts and wiki assembly remain open.
 
 ## Shared design and software
 
@@ -31,7 +31,7 @@ The htmpres 0.2.0 extension is vendored under `presentations/_extensions/htmpres
 Its exact source commit is `c854f4095e5c3b47d0c457bc823f9bd02123e8a7`.
 The presentation toolchain lock records the commit, Git tree, and hashes of all 172 extension files.
 Quarto 1.8.26 is installed separately on this machine and is outside Python's uv lock.
-The presentation CLI is checked, but no student deck has been rendered.
+`make presentations` renders and verifies the six Atelier audience decks and presenter views using the pinned htmpres extension.
 
 ## Commands and validation
 
@@ -106,7 +106,7 @@ JupyterLab remains on local port 8893, with runtime and logs under `work/ai-stag
 The final student versions should retain the first two or three actual request/reply pairs and their small intervening code attempts as examples.
 They should then leave the remaining investigation to the students.
 This latest request supersedes the earlier first-prompt-only, no-answers starter design.
-Full dialogues belong in instructor copies; presentations and notebook-wiki assembly remain later work.
+Full dialogues belong in instructor copies. Notebook-wiki assembly remains later work.
 
 ## Core wording revision 03
 
@@ -162,3 +162,15 @@ T5 completed its live exploration and reference comparison. The learner wrote ei
 T6 completed the implementation-focused example with 12 genuine code exchanges and eight learner synthesis notes. The learner explains the two interval targets, the residual pooling assumption, and what the held-out results can measure. The worked reference and dialogue use different residual scales and random-number streams. The controlled replay separates both effects and reproduces the reference results. See `validation/t6-comparison-02.md` and its JSON receipt.
 
 The six full walkthroughs and the current worked references have individual pages on the notebook site. The shared core is separate. Student excerpts remain to be selected from the full walkthroughs.
+
+## Group presentations
+
+The six talks use four shared slides from the core and five slides from each team's verified student-role results.
+The shared opening uses the exact PCA chart from the executed core. Team charts come from each team's executed walkthrough.
+Where a corrected reference and student walkthrough use different recipes, the talk reports the walkthrough values.
+The marked code examples condense the learner's fitting steps for the talk. The notebooks preserve the executed code.
+
+Edit `presentations/source/`, then run `make presentations` or `make site`.
+The SmallDocs build carries the complete htmpres bundles and links both views directly from the home page.
+Each team can advance to slide 5 if the section has already seen the common start.
+The T4 notebook keeps the full dialogue for the separate TA prompting demonstration.

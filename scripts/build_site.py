@@ -10,6 +10,8 @@ import subprocess
 
 import nbformat as nb
 
+from build_presentations import build_decks, publishable_decks
+
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
 MANIFEST = ROOT / "notebooks/topic-manifest.json"
@@ -110,6 +112,11 @@ def topic_page(
         ai_revision = dialogue_source.stem.rsplit("_", 1)[1]
         write_page(dialogue, base / "walkthrough.ipynb", f"{title} · Student AI walkthrough")
         links.append(f"  - [Student AI walkthrough · revision {ai_revision}]({route}/walkthrough.ipynb)")
+    deck_route = f"presentations/{topic['id'].lower()}"
+    links.append(
+        f"  - [Presentation]({deck_route}/index.html) "
+        f"([presenter notes]({deck_route}/presenter.html))"
+    )
     return "\n".join(links)
 
 
@@ -131,10 +138,13 @@ def main() -> None:
     write_page(core, SITE / "core.ipynb", "Shared core")
 
     topics = [topic_page(topic, prefix, records) for topic in manifest["topics"]]
+    build_decks(manifest)
+    publishable_decks(manifest["topics"], SITE / "presentations")
     (SITE / "index.md").write_text(
         "---\ntitle: Section 5 notebooks\ntoc: false\n---\n\n"
-        "Start with the [shared core](core.ipynb). Then open a worked reference or a student AI walkthrough. "
-        "The walkthroughs show the saved questions and tutor replies.\n\n"
+        "Start with the [shared core](core.ipynb). Each team has a worked reference, a student AI walkthrough, "
+        "and a short presentation. The walkthroughs show the saved questions and tutor replies. "
+        "The presentations share the first four slides.\n\n"
         + "\n\n".join(topics) + "\n",
         encoding="utf-8",
     )
@@ -150,7 +160,13 @@ def verify_rendered(topics: list[dict]) -> None:
     index = (output / "index.html").read_text()
     assert 'href="core.html"' in index
     assert len(re.findall(image_pattern, (output / "core.html").read_text())) == 2
+    for staged in (SITE / "presentations").rglob("*"):
+        if staged.is_file():
+            final = output / staged.relative_to(SITE)
+            assert final.read_bytes() == staged.read_bytes(), final
     for topic in topics:
+        for view in ("index.html", "presenter.html"):
+            assert f'href="presentations/{topic["id"].lower()}/{view}"' in index
         base = output / "topics" / topic["id"].lower()
         relative = base.relative_to(output).as_posix()
         assert f'href="{relative}/reference.html"' in index
