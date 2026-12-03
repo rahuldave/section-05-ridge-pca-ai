@@ -8,7 +8,6 @@ project:
     - students.md
     - core.ipynb
     - topics/**/*.ipynb
-    - topics/**/comparison.md
   resources:
     - presentations/**/*
 

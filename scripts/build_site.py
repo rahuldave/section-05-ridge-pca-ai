@@ -6,15 +6,13 @@ from argparse import ArgumentParser
 from hashlib import sha256
 import json
 from pathlib import Path
-from urllib.parse import urljoin
 import re
-from shutil import copyfile
+from shutil import copyfile, rmtree
 import subprocess
 
 from bs4 import BeautifulSoup
 import nbformat as nb
 
-from build_presentations import build_decks, publishable_decks
 from build_student_presentations import build_release as build_student_release, publishable_student_decks
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -77,7 +75,7 @@ def write_page(book: nb.NotebookNode, path: Path, title: str) -> None:
 
 
 def topic_page(
-    topic: dict, source_core: list, rehearsal_core: list, record: dict, has_deck: bool,
+    topic: dict, source_core: list, record: dict,
     student_deck: dict | None = None, student_release: str = "student-01",
 ) -> str:
     """Write the topic notebooks and return their direct links for the index."""
@@ -85,28 +83,25 @@ def topic_page(
     base.mkdir(parents=True, exist_ok=True)
     title = f"{topic['id']} · {topic['title']}"
     route = base.relative_to(SITE).as_posix()
-    references = [("reference", "Instructor worked excursion", record)]
+    evidence = record
     if topic.get("source_correction"):
-        corrected = json.loads((ROOT / topic["source_correction"]).read_text())
-        assert corrected["status"] == "PASS" and corrected["core_sha256"] == record["core_sha256"]
-        references.insert(0, ("corrected-reference", "Corrected TA reference", corrected))
-    links = [f"- **{title}**"]
-    for filename, label, evidence in references:
-        assert evidence["core_cells"] == len(source_core)
-        name = evidence["notebook"]
-        verify_hashes({f"notebooks/{name}": evidence["source_sha256"],
-                       f"outputs/{name}": evidence["output_sha256"]})
-        reference = notebook(ROOT / "outputs" / name)
-        assert cell_sources(reference.cells[:len(source_core)]) == source_core
-        reference.cells = reference.cells[len(source_core):]
-        first = reference.cells[0]
-        heading = first.source.partition("\n")[0]
-        page_title = topic["id"] if heading == f"## {topic['id']}. {topic['title']}" else title
-        reference.cells.insert(0, nb.v4.new_markdown_cell(
-            "Start with the [shared core](../../core.ipynb). The team investigation begins here."
-        ))
-        write_page(reference, base / f"{filename}.ipynb", f"{page_title} · {label}")
-        links.append(f"  - [{label}]({route}/{filename}.ipynb)")
+        evidence = json.loads((ROOT / topic["source_correction"]).read_text())
+        assert evidence["status"] == "PASS" and evidence["core_sha256"] == record["core_sha256"]
+    assert evidence["core_cells"] == len(source_core)
+    name = evidence["notebook"]
+    verify_hashes({f"notebooks/{name}": evidence["source_sha256"],
+                   f"outputs/{name}": evidence["output_sha256"]})
+    reference = notebook(ROOT / "outputs" / name)
+    assert cell_sources(reference.cells[:len(source_core)]) == source_core
+    reference.cells = reference.cells[len(source_core):]
+    first = reference.cells[0]
+    heading = first.source.partition("\n")[0]
+    page_title = topic["id"] if heading == f"## {topic['id']}. {topic['title']}" else title
+    reference.cells.insert(0, nb.v4.new_markdown_cell(
+        "Start with the [shared core](../../core.ipynb). The team investigation begins here."
+    ))
+    write_page(reference, base / "reference.ipynb", f"{page_title} · TA reference")
+    links = [f"- **{title}**", f"  - [TA reference]({route}/reference.ipynb)"]
     if topic.get("source_rehearsal"):
         proof = json.loads((ROOT / topic["source_rehearsal"]).read_text())
         assert proof["status"] == "PASS" and proof["reference_output_sha256"] == record["output_sha256"]
@@ -124,49 +119,13 @@ def topic_page(
             write_page(book, base / f"{filename}.ipynb", f"{title} · {label}")
             download = f"https://github.com/rahuldave/section-05-ridge-pca-ai/raw/refs/heads/main/outputs/{proof[key]}"
             links.append(f"  - [{label}]({route}/{filename}.ipynb) ([download notebook]({download}))")
-        comparison = f"validation/{topic['id'].lower()}-source-comparison-01.md"
-        assert comparison in proof["files_sha256"]
-        comparison_source = (ROOT / comparison).read_text()
-        _, _, body = comparison_source.partition("\n")
-        public_source = f"https://github.com/rahuldave/section-05-ridge-pca-ai/blob/main/{comparison}"
-        body = re.sub(r"\]\(([^()\s]+)\)", lambda match: "](" + urljoin(public_source, match[1]) + ")", body)
-        (base / "comparison.md").write_text("---\ntitle: " + json.dumps(title + " · TA comparison") + "\n---\n" + body)
-        links.append(f"  - [TA comparison]({route}/comparison.md)")
-    if topic["dialogue_status"] == "complete":
-        receipt = json.loads((ROOT / topic.get("synthesis_receipt", topic["comparison"])).read_text())
-        assert receipt["status"] == "PASS"
-        verify_hashes(receipt["files_sha256"])
-        dialogue_source = Path(topic["ai"])
-        dialogue_run = ROOT / "outputs" / dialogue_source.name
-        assert str(dialogue_run.relative_to(ROOT)) in receipt["files_sha256"]
-        dialogue = notebook(dialogue_run)
-        assert cell_sources(dialogue.cells[:len(rehearsal_core)]) == rehearsal_core, dialogue_run
-        dialogue.cells = dialogue.cells[len(rehearsal_core):]
-        assert label_dialogue(dialogue.cells) == receipt["ui_reply_count"]
-        if "synthesis_receipt" in topic:
-            notes = [c for c in dialogue.cells if c.metadata.get("section05", {}).get("learner_synthesis")]
-            assert len(notes) == receipt["added_markdown_cells"]
-        dialogue.cells.insert(0, nb.v4.new_markdown_cell(
-            "This AI rehearsal used the earlier core and investigation. "
-            "Its saved questions, replies, and results document that run. "
-            "Read the worked source notebook for the restored exercise and its results."
-        ))
-        write_page(dialogue, base / "walkthrough.ipynb", f"{title} · Earlier student AI rehearsal")
-        links.append(f"  - [Earlier student AI rehearsal]({route}/walkthrough.ipynb)")
     if student_deck is not None:
         if student_deck["state"] == "ready":
             route = f"presentations/{student_release}/{student_deck['slug']}"
             links.append(f"  - [Student presentation]({route}/index.html) "
-                         f"([presenter notes]({route}/presenter.html), "
-                         f"[sources]({route}/provenance.json))")
+                         f"([presenter notes]({route}/presenter.html))")
         else:
             links.append("  - Student presentation: in preparation.")
-    if has_deck:
-        deck_route = f"presentations/{topic['id'].lower()}"
-        links.append(
-            f"  - [Earlier presentation]({deck_route}/index.html) "
-            f"([presenter notes]({deck_route}/presenter.html))"
-        )
     return "\n".join(links)
 
 
@@ -181,9 +140,6 @@ def publish_teaching_pages() -> None:
         "learning-style-10-lines.txt": "#learning-instructions",
         public_root: "index.md", public_root + "core.html": "core.ipynb",
     }
-    for number in (4, 6):
-        route = f"topics/t{number}/walkthrough"
-        links[public_root + route + ".html"] = route + ".ipynb"
     for source, destination in routes.items():
         title, _, body = (ROOT / source).read_text().partition("\n")
         assert title.startswith("# ")
@@ -228,21 +184,18 @@ def main(*, reuse_presentations: bool = False) -> None:
                 r"](https://github.com/rahuldave/section-05-ridge-pca-ai/blob/main/\1)",
                 cell.source,
             )
+    # Recreate generated pages so retired editions cannot survive a refresh.
+    for generated in (SITE / "topics", SITE / "presentations", SITE / "_site"):
+        if generated.exists():
+            rmtree(generated)
     write_page(core, SITE / "core.ipynb", title_line[2:].strip())
 
-    rehearsal_prefix = cell_sources(nb.read(ROOT / manifest["rehearsal_core"], 4).cells)
     publish_teaching_pages()
-    deck_records = json.loads((ROOT / manifest["presentation_release"]).read_text())
-    deck_ids = {record["id"] for record in deck_records["topics"]}
-    deck_topics = [topic for topic in manifest["topics"] if topic["id"] in deck_ids]
     student_release = build_student_release(reuse=reuse_presentations)
     student_decks = {entry["id"]: entry for entry in student_release["entries"]}
-    topics = [topic_page(topic, prefix, rehearsal_prefix, records[topic["id"]], topic["id"] in deck_ids,
+    topics = [topic_page(topic, prefix, records[topic["id"]],
                          student_decks[topic["id"]], student_release["release"])
               for topic in manifest["topics"]]
-    if not reuse_presentations:
-        build_decks(manifest)
-    publishable_decks(deck_topics, SITE / "presentations")
     publishable_student_decks(student_release, SITE / "presentations", SITE / "_site/presentations")
     demo = student_decks["TA-DEMO"]
     demo_text = "\n\n## TA demonstration\n\nThe five-minute demonstration is in preparation.\n"
@@ -250,18 +203,14 @@ def main(*, reuse_presentations: bool = False) -> None:
         route = f"presentations/{student_release['release']}/{demo['slug']}"
         demo_text = ("\n\n## TA demonstration\n\n"
                      f"[Five-minute demonstration]({route}/index.html) "
-                     f"([presenter notes]({route}/presenter.html), [sources]({route}/provenance.json))\n")
+                     f"([presenter notes]({route}/presenter.html))\n")
     (SITE / "index.md").write_text(
         "---\ntitle: Section 5 notebooks\ntoc: false\n---\n\n"
-        f"The {len(topics)} **instructor worked excursions** below are the teaching team's examples. "
-        "Start with the [shared core](core.ipynb). The AI-assisted notebooks are separate student-role "
-        "reproductions. Each carries its own questions, code attempts, and conclusions. "
-        "Links labeled *earlier* show demonstrations from a previous edition.\n\n"
+        "Start with the [shared core](core.ipynb), then choose an excursion below. "
+        "The TA references contain the worked investigations. The student AI explorations show the full learning process. "
+        "Give students the starters to continue with their own questions.\n\n"
         "[Teaching guide](teaching.md) · [Follow-on assignments](excursions.md) · "
         "[Student workflow and Learning-mode setup](students.md)\n\n"
-        "[Original master](https://github.com/rahuldave/section-05-ridge-pca-ai/blob/main/cs1090a_sec05.ipynb) "
-        "· [What each team builds on](https://github.com/rahuldave/section-05-ridge-pca-ai/blob/main/FOLLOW_ON_TOPICS.md) "
-        f"· [Cell sources](https://github.com/rahuldave/section-05-ridge-pca-ai/blob/main/{manifest['source_rebuild']})\n\n"
         + "\n\n".join(topics) + demo_text,
         encoding="utf-8",
     )
@@ -273,7 +222,7 @@ def main(*, reuse_presentations: bool = False) -> None:
         if entry["state"] == "ready":
             relative = Path("presentations") / student_release["release"] / entry["slug"] / "index.qmd"
             copyfile(SITE / relative, SITE / "_site" / relative)
-    verify_rendered(manifest["topics"], records, core_figures, deck_ids, student_release)
+    verify_rendered(manifest["topics"], records, core_figures, student_release)
 
 
 def check_heading_levels(path: Path, *, all_sections_are_peers: bool = False) -> None:
@@ -288,7 +237,7 @@ def check_heading_levels(path: Path, *, all_sections_are_peers: bool = False) ->
         assert len(levels) > 1 and all(level == 2 for level in levels[1:]), (path, levels)
 
 
-def verify_rendered(topics: list[dict], records: dict, core_figures: int, deck_ids: set[str],
+def verify_rendered(topics: list[dict], records: dict, core_figures: int,
                     student_release: dict | None = None) -> None:
     """Verify the index links, notebook figures, and every numbered exchange."""
     output = SITE / "_site"
@@ -317,32 +266,27 @@ def verify_rendered(topics: list[dict], records: dict, core_figures: int, deck_i
             route = f"presentations/{student_release['release']}/{entry['slug']}"
             if entry["state"] == "ready":
                 for view in ("index.html", "presenter.html", "provenance.json"):
-                    assert f'href="{route}/{view}"' in index, (entry["id"], view)
                     assert (output / route / view).is_file(), (entry["id"], view)
+                for view in ("index.html", "presenter.html"):
+                    assert f'href="{route}/{view}"' in index, (entry["id"], view)
             else:
                 assert f'href="{route}/index.html"' not in index, entry["id"]
                 assert not (output / route).exists(), entry["id"]
+        assert {p.name for p in (output / "presentations").iterdir()} == {student_release["release"]}
     for topic in topics:
-        if topic["id"] in deck_ids:
-            for view in ("index.html", "presenter.html"):
-                assert f'href="presentations/{topic["id"].lower()}/{view}"' in index
         base = output / "topics" / topic["id"].lower()
+        assert {p.name for p in base.iterdir()} == {"reference.html", "student-ai.html", "starter.html"}
         relative = base.relative_to(output).as_posix()
         assert f'href="{relative}/reference.html"' in index
         check_heading_levels(base / "reference.html")
         reference = (base / "reference.html").read_text()
-        expected_figures = len(records[topic["id"]]["figures"]) - core_figures
-        assert len(re.findall(image_pattern, reference)) == expected_figures
+        evidence = records[topic["id"]]
         if topic.get("source_correction"):
-            correction = json.loads((ROOT / topic["source_correction"]).read_text())
-            corrected = base / "corrected-reference.html"
-            check_heading_levels(corrected)
-            assert f'href="{relative}/corrected-reference.html"' in index
-            assert len(re.findall(image_pattern, corrected.read_text())) == len(correction["figures"]) - core_figures
+            evidence = json.loads((ROOT / topic["source_correction"]).read_text())
+        expected_figures = len(evidence["figures"]) - core_figures
+        assert len(re.findall(image_pattern, reference)) == expected_figures
         if topic.get("source_rehearsal"):
             proof = json.loads((ROOT / topic["source_rehearsal"]).read_text())
-            assert f'href="{relative}/comparison.html"' in index
-            assert (base / "comparison.html").is_file()
             for filename, length in (("student-ai", proof["ui_reply_count"]), ("starter", proof["opening_pairs"])):
                 rendered = (base / f"{filename}.html").read_text()
                 assert f'href="{relative}/{filename}.html"' in index
@@ -351,16 +295,6 @@ def verify_rendered(topics: list[dict], records: dict, core_figures: int, deck_i
                 assert re.findall(r">Tutor reply (\d+)<", rendered) == expected
             print(f"{topic['id']} current student: {proof['ui_reply_count']} full pairs and "
                   f"{proof['opening_pairs']} starter pairs rendered.")
-        if topic["dialogue_status"] != "complete":
-            continue
-        receipt = json.loads((ROOT / topic.get("synthesis_receipt", topic["comparison"])).read_text())
-        assert f'href="{relative}/walkthrough.html"' in index
-        walkthrough = (base / "walkthrough.html").read_text()
-        assert len(re.findall(image_pattern, walkthrough)) == topic["expected_figures"] - 2
-        expected = [str(n) for n in range(1, receipt["ui_reply_count"] + 1)]
-        assert re.findall(r">Learner question (\d+)<", walkthrough) == expected
-        assert re.findall(r">Tutor reply (\d+)<", walkthrough) == expected
-        print(f"{topic['id']} earlier rehearsal: {len(expected)} saved question/reply pairs rendered.")
 
 
 if __name__ == "__main__":

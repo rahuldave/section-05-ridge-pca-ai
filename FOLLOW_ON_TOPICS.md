@@ -3,7 +3,7 @@
 The shared core leads to seven investigations. A section with six teams can choose six of them.
 Each team studies one question, supports its explanation with computed evidence, and presents a bounded conclusion.
 The restored worked notebooks keep cells from the corresponding sections of the original master. New checks have their own labels.
-The earlier Learning-mode dialogues remain available for review.
+The earlier Learning-mode dialogues remain in the repository for review.
 
 ## What every student reads first
 

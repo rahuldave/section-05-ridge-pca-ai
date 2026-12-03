@@ -5,7 +5,7 @@ Public repository: [rahuldave/section-05-ridge-pca-ai](https://github.com/rahuld
 Start with the [restored common core](outputs/section05_common_core_05.ipynb) or its [HTML reading copy](outputs/section05_common_core_05.html).
 The core uses the [original diabetes study](cs1090a_sec05.ipynb) to establish the patients, the OLS fit, and the questions its cholesterol coefficient raises. The [guide to the seven excursions](FOLLOW_ON_TOPICS.md) shows which team takes up each question.
 
-The [Section 5 site](https://rahuldave.com/section-05-ridge-pca-ai/) links to the core, the worked source notebooks, and the group presentations. It also keeps the earlier Learning-mode rehearsals accessible and labels them by stage.
+The [Section 5 site](https://rahuldave.com/section-05-ridge-pca-ai/) links to the shared core and the current teaching materials for each team. Each excursion has one TA reference, full AI exploration, student starter, and presentation.
 
 Teachers can read the [teaching guide](TEACHING_GUIDE.md), the [follow-on assignments](FOLLOW_ON_TOPICS.md), and the [student workflow and Learning setup](prompts/STUDENT_WORKFLOW.md). The public site renders these documents as pages. The seven instructor worked excursions and the student-role AI reproductions have separate links.
 
@@ -52,7 +52,7 @@ Revision 04 and the first source-based excursions are preserved. The earlier AI 
 
 ## Student-role reproductions of the seven excursions
 
-The [notebook collection](https://rahuldave.com/section-05-ridge-pca-ai/) lists the completed full AI notebooks, short student starters, and TA comparisons alongside the instructor excursions. The full notebooks retain the tutor replies and the learner's own code and interpretation. The [T1 correction note](validation/t1-source-correction-01.md) shows how a learner's check became part of a new TA reference. It includes the public change plan and the command to reproduce it.
+The [notebook collection](https://rahuldave.com/section-05-ridge-pca-ai/) lists the completed full AI notebooks and short student starters alongside the latest TA references. Comparison reports and earlier editions are kept in this repository. The full notebooks retain the tutor replies and the learner's own code and interpretation. The [T1 correction note](validation/t1-source-correction-01.md) shows how a learner's check became part of a new TA reference. It includes the public change plan and the command to reproduce it.
 
 ## How teams work with the tutor
 
@@ -88,7 +88,7 @@ These notebooks used the earlier core. The T1 through T4 walkthroughs in this ed
 Run `make site` to build the SmallDocs site with Atelier in `site/_site/`.
 The build uses the completed entries in the topic manifest and checks the saved artifact hashes.
 It puts the common core on its own page and labels each saved AI exchange in the walkthroughs.
-Each team entry links to its instructor excursion, full AI-assisted exploration, student starter, TA comparison, and presentation. The earlier edition has its own labeled links.
+Each team entry links to its latest TA reference, full AI exploration, student starter, and current presentation. The builder clears generated pages before each render so that retired pages leave the published site.
 Open `site/_site/index.html` to read it locally.
 
 After a full build, use `uv run --locked python scripts/build_site.py --reuse-presentations` to refresh the notebook and guide pages with the same presentation files. Run `make site` when a talk changes.
@@ -124,7 +124,7 @@ If the group has already seen the four common slides, jump from slide 1 to slide
 
 The current student talks use the [shared opening](presentations/student-source/core.md) and the team Markdown files in `presentations/student-source/`. A [five-minute TA demonstration](presentations/student-source/ta-demo.md) follows two real T4 prompts into a student-designed check. Teams who present in sequence can share the opening once. The [authoring guide](presentations/student-source/README.md) explains how to adapt a talk and reuse figures from specific notebook cells.
 
-Run `make student-presentations` to render the eight current audience decks and their presenter views. Run `make student-presentation-release-check` to verify the complete edition. The [presentation release](presentations/student-release.json) names each student notebook and its figures. The six talks from the earlier edition retain their original `presentations/source/` files and public addresses.
+Run `make student-presentations` to render the eight current audience decks and their presenter views. Run `make student-presentation-release-check` to verify the complete edition. The [presentation release](presentations/student-release.json) names each student notebook and its figures. The six earlier talks are kept in `presentations/source/` and can be rebuilt with `make presentations`.
 
 SmallDocs publishes the talks as static resources. Quarto and the vendored htmpres extension render the audience and presenter pages. The site's `resources` setting copies the HTML and its assets. The build also copies the assembled Quarto source beside each current talk for teachers who want to adapt it. `make site` runs both steps and puts direct links on the notebook collection page.
 

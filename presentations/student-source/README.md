@@ -1,6 +1,6 @@
 # Author a student presentation
 
-The new release has seven team talks and one five-minute TA demonstration. It uses the completed student notebooks. The six earlier talks keep their existing sources and URLs.
+The new release has seven team talks and one five-minute TA demonstration. It uses the completed student notebooks. The six earlier talks are kept in the repository.
 
 The [release config](../student-release.json) lists all eight talks. Each team presentation draws on its completed native Learning-mode notebook. The builder checks the notebook against its matching receipt under `validation/`.
 
