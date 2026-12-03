@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="generator" content="smalldocs-0.5.13"><meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes"><title>T7 · Instructor worked excursion – Section 5</title><link rel="icon" href="../../site_libs/themes/atelier/logo.svg"><link rel="stylesheet" href="../../site_libs/themes/atelier/atelier.css" data-mode="light" class="quarto-color-scheme" id="quarto-bootstrap-light" media="not all and (prefers-color-scheme: dark)"><link rel="stylesheet" href="../../site_libs/themes/atelier/atelier-dark.css" data-mode="dark" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap-dark" media="(prefers-color-scheme: dark)"><link rel="stylesheet" href="../../site_libs/bootstrap-icons/bootstrap-icons.min.css"><link rel="stylesheet" href="../../site_libs/smalldocs.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" defer></script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" defer></script><meta name="smalldocs:offset" content="../../"><script src="../../site_libs/bootstrap/bootstrap.bundle.min.js"></script><script src="../../site_libs/fuse/fuse.min.js"></script><script src="../../site_libs/smalldocs.js" defer></script><script>(function(){var d=document.documentElement,s=null;try{s=localStorage.getItem('smalldocs-scheme')}catch(e){}var alt=s?s==='alternate':!!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);var ls=document.querySelectorAll('link.quarto-color-scheme');if(alt)d.dataset.scheme='alternate';if(s)ls.forEach(function(l){var on=l.classList.contains('quarto-color-alternate')===alt;if(on)l.setAttribute('blocking','render');l.media=on?'all':'not all'});var on=ls[alt?1:0];if(on&&on.dataset.mode==='dark')d.classList.add('quarto-dark')})();</script></head><body class="nav-fixed"><header id="quarto-header" class="headroom sticky-top"><nav class="navbar navbar-expand-lg sd-navbar-default"><div class="navbar-container container-fluid"><div class="navbar-brand-container mx-auto"><a class="navbar-brand" href="../../index.html"><span class="navbar-title">Section 5</span></a></div><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarCollapse"><ul class="navbar-nav navbar-nav-scroll me-auto"><li class="nav-item"><a class="nav-link" href="../../index.html"><span class="menu-text">Team notebooks</span></a></li><li class="nav-item"><a class="nav-link" href="../../core.html"><span class="menu-text">Shared core</span></a></li><li class="nav-item"><a class="nav-link" href="../../teaching.html"><span class="menu-text">Teaching guide</span></a></li><li class="nav-item"><a class="nav-link" href="../../excursions.html"><span class="menu-text">Assignments</span></a></li><li class="nav-item"><a class="nav-link" href="../../students.html"><span class="menu-text">Student workflow</span></a></li></ul><ul class="navbar-nav navbar-nav-scroll ms-auto"><li class="nav-item"><a class="nav-link" href="https://github.com/rahuldave/section-05-ridge-pca-ai"><i class="bi bi-github" role="img"></i> <span class="menu-text">GitHub</span></a></li><li class="nav-item compact"><a class="quarto-color-scheme-toggle nav-link" href="" title="Toggle dark mode" onclick="window.smalldocsToggleScheme(); return false;"><i class="bi"></i></a></li></ul><div class="quarto-navbar-tools"><div class="smalldocs-search" id="quarto-search"><i class="bi bi-search" aria-hidden="true"></i><input type="search" class="form-control form-control-sm" placeholder="Search" aria-label="Search" autocomplete="off"><div class="smalldocs-search-results dropdown-menu"></div></div></div></div></div></nav></header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article has-margin"><div id="quarto-margin-sidebar" class="sidebar margin-sidebar"><nav id="TOC" role="doc-toc" class="toc-active"><h2 id="toc-title">On this page</h2><ul><li><a href="#t7.-what-changes-when-ridge-and-lasso-lose-three-serum-controls" id="toc-t7.-what-changes-when-ridge-and-lasso-lose-three-serum-controls" class="nav-link" data-scroll-target="#t7.-what-changes-when-ridge-and-lasso-lose-three-serum-controls">T7. What changes when ridge and lasso lose three serum controls?</a><ul><li><a href="#rotate-the-whole-predictor-space" id="toc-rotate-the-whole-predictor-space" class="nav-link" data-scroll-target="#rotate-the-whole-predictor-space">Rotate the whole predictor space</a></li><li><a href="#why-this-matters-for-ols" id="toc-why-this-matters-for-ols" class="nav-link" data-scroll-target="#why-this-matters-for-ols">Why this matters for OLS</a></li></ul></li><li><a href="#the-impact-of-dropping-predictors-in-the-serum-block" id="toc-the-impact-of-dropping-predictors-in-the-serum-block" class="nav-link" data-scroll-target="#the-impact-of-dropping-predictors-in-the-serum-block">The impact of dropping predictors in the serum block</a></li><li><a href="#ridge-regression" id="toc-ridge-regression" class="nav-link" data-scroll-target="#ridge-regression">Ridge regression</a><ul><li><a href="#added-adaptation-of-the-original-searches" id="toc-added-adaptation-of-the-original-searches" class="nav-link" data-scroll-target="#added-adaptation-of-the-original-searches">Added adaptation of the original searches</a></li><li><a href="#doing-the-ridge" id="toc-doing-the-ridge" class="nav-link" data-scroll-target="#doing-the-ridge">Doing the ridge</a></li></ul></li><li><a href="#lasso-regression" id="toc-lasso-regression" class="nav-link" data-scroll-target="#lasso-regression">Lasso regression</a><ul><li><a href="#lasso-time" id="toc-lasso-time" class="nav-link" data-scroll-target="#lasso-time">Lasso Time</a></li><li><a href="#what-is-the-takeaway-of-the-reduced-model" id="toc-what-is-the-takeaway-of-the-reduced-model" class="nav-link" data-scroll-target="#what-is-the-takeaway-of-the-reduced-model">What is the takeaway of the reduced model?</a></li></ul></li><li><a href="#added-decision-check-did-changing-the-controls-help-prediction" id="toc-added-decision-check-did-changing-the-controls-help-prediction" class="nav-link" data-scroll-target="#added-decision-check-did-changing-the-controls-help-prediction">Added decision check: did changing the controls help prediction?</a></li><li><a href="#decision-changed-penalties-did-not-make-the-reduced-design-predict-best" id="toc-decision-changed-penalties-did-not-make-the-reduced-design-predict-best" class="nav-link" data-scroll-target="#decision-changed-penalties-did-not-make-the-reduced-design-predict-best">Decision: changed penalties did not make the reduced design predict best</a></li></ul></nav></div><main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title"><h1 class="title">T7 · Instructor worked excursion</h1></div><div class="quarto-title-meta"></div></header><p>Start with the <a href="../../core.html">shared core</a>. The team investigation begins here.</p>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="generator" content="smalldocs-0.5.13"><meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes"><title>T7 · TA reference – Section 5</title><link rel="icon" href="../../site_libs/themes/atelier/logo.svg"><link rel="stylesheet" href="../../site_libs/themes/atelier/atelier.css" data-mode="light" class="quarto-color-scheme" id="quarto-bootstrap-light" media="not all and (prefers-color-scheme: dark)"><link rel="stylesheet" href="../../site_libs/themes/atelier/atelier-dark.css" data-mode="dark" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap-dark" media="(prefers-color-scheme: dark)"><link rel="stylesheet" href="../../site_libs/bootstrap-icons/bootstrap-icons.min.css"><link rel="stylesheet" href="../../site_libs/smalldocs.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" defer></script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" defer></script><meta name="smalldocs:offset" content="../../"><script src="../../site_libs/bootstrap/bootstrap.bundle.min.js"></script><script src="../../site_libs/fuse/fuse.min.js"></script><script src="../../site_libs/smalldocs.js" defer></script><script>(function(){var d=document.documentElement,s=null;try{s=localStorage.getItem('smalldocs-scheme')}catch(e){}var alt=s?s==='alternate':!!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);var ls=document.querySelectorAll('link.quarto-color-scheme');if(alt)d.dataset.scheme='alternate';if(s)ls.forEach(function(l){var on=l.classList.contains('quarto-color-alternate')===alt;if(on)l.setAttribute('blocking','render');l.media=on?'all':'not all'});var on=ls[alt?1:0];if(on&&on.dataset.mode==='dark')d.classList.add('quarto-dark')})();</script></head><body class="nav-fixed"><header id="quarto-header" class="headroom sticky-top"><nav class="navbar navbar-expand-lg sd-navbar-default"><div class="navbar-container container-fluid"><div class="navbar-brand-container mx-auto"><a class="navbar-brand" href="../../index.html"><span class="navbar-title">Section 5</span></a></div><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarCollapse"><ul class="navbar-nav navbar-nav-scroll me-auto"><li class="nav-item"><a class="nav-link" href="../../index.html"><span class="menu-text">Team notebooks</span></a></li><li class="nav-item"><a class="nav-link" href="../../core.html"><span class="menu-text">Shared core</span></a></li><li class="nav-item"><a class="nav-link" href="../../teaching.html"><span class="menu-text">Teaching guide</span></a></li><li class="nav-item"><a class="nav-link" href="../../excursions.html"><span class="menu-text">Assignments</span></a></li><li class="nav-item"><a class="nav-link" href="../../students.html"><span class="menu-text">Student workflow</span></a></li></ul><ul class="navbar-nav navbar-nav-scroll ms-auto"><li class="nav-item"><a class="nav-link" href="https://github.com/rahuldave/section-05-ridge-pca-ai"><i class="bi bi-github" role="img"></i> <span class="menu-text">GitHub</span></a></li><li class="nav-item compact"><a class="quarto-color-scheme-toggle nav-link" href="" title="Toggle dark mode" onclick="window.smalldocsToggleScheme(); return false;"><i class="bi"></i></a></li></ul><div class="quarto-navbar-tools"><div class="smalldocs-search" id="quarto-search"><i class="bi bi-search" aria-hidden="true"></i><input type="search" class="form-control form-control-sm" placeholder="Search" aria-label="Search" autocomplete="off"><div class="smalldocs-search-results dropdown-menu"></div></div></div></div></div></nav></header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article has-margin"><div id="quarto-margin-sidebar" class="sidebar margin-sidebar"><nav id="TOC" role="doc-toc" class="toc-active"><h2 id="toc-title">On this page</h2><ul><li><a href="#t7.-what-changes-when-ridge-and-lasso-lose-three-serum-controls" id="toc-t7.-what-changes-when-ridge-and-lasso-lose-three-serum-controls" class="nav-link" data-scroll-target="#t7.-what-changes-when-ridge-and-lasso-lose-three-serum-controls">T7. What changes when ridge and lasso lose three serum controls?</a><ul><li><a href="#rotate-the-whole-predictor-space" id="toc-rotate-the-whole-predictor-space" class="nav-link" data-scroll-target="#rotate-the-whole-predictor-space">Rotate the whole predictor space</a></li><li><a href="#why-this-matters-for-ols" id="toc-why-this-matters-for-ols" class="nav-link" data-scroll-target="#why-this-matters-for-ols">Why this matters for OLS</a></li></ul></li><li><a href="#the-impact-of-dropping-predictors-in-the-serum-block" id="toc-the-impact-of-dropping-predictors-in-the-serum-block" class="nav-link" data-scroll-target="#the-impact-of-dropping-predictors-in-the-serum-block">The impact of dropping predictors in the serum block</a></li><li><a href="#ridge-regression" id="toc-ridge-regression" class="nav-link" data-scroll-target="#ridge-regression">Ridge regression</a><ul><li><a href="#added-adaptation-of-the-original-searches" id="toc-added-adaptation-of-the-original-searches" class="nav-link" data-scroll-target="#added-adaptation-of-the-original-searches">Added adaptation of the original searches</a></li><li><a href="#doing-the-ridge" id="toc-doing-the-ridge" class="nav-link" data-scroll-target="#doing-the-ridge">Doing the ridge</a></li><li><a href="#added-check-change-the-spread-or-the-penalty-separately" id="toc-added-check-change-the-spread-or-the-penalty-separately" class="nav-link" data-scroll-target="#added-check-change-the-spread-or-the-penalty-separately">Added check: Change the spread or the penalty separately</a></li><li><a href="#added-check-read-the-two-off-diagonal-entries" id="toc-added-check-read-the-two-off-diagonal-entries" class="nav-link" data-scroll-target="#added-check-read-the-two-off-diagonal-entries">Added check: Read the two off-diagonal entries</a></li></ul></li><li><a href="#lasso-regression" id="toc-lasso-regression" class="nav-link" data-scroll-target="#lasso-regression">Lasso regression</a><ul><li><a href="#lasso-time" id="toc-lasso-time" class="nav-link" data-scroll-target="#lasso-time">Lasso Time</a></li><li><a href="#added-check-read-the-s2-slopes" id="toc-added-check-read-the-s2-slopes" class="nav-link" data-scroll-target="#added-check-read-the-s2-slopes">Added check: Read the S2 slopes</a></li><li><a href="#what-is-the-takeaway-of-the-reduced-model" id="toc-what-is-the-takeaway-of-the-reduced-model" class="nav-link" data-scroll-target="#what-is-the-takeaway-of-the-reduced-model">What is the takeaway of the reduced model?</a></li></ul></li><li><a href="#added-decision-check-did-changing-the-controls-help-prediction" id="toc-added-decision-check-did-changing-the-controls-help-prediction" class="nav-link" data-scroll-target="#added-decision-check-did-changing-the-controls-help-prediction">Added decision check: did changing the controls help prediction?</a></li><li><a href="#decision-changed-penalties-did-not-make-the-reduced-design-predict-best" id="toc-decision-changed-penalties-did-not-make-the-reduced-design-predict-best" class="nav-link" data-scroll-target="#decision-changed-penalties-did-not-make-the-reduced-design-predict-best">Decision: changed penalties did not make the reduced design predict best</a></li></ul></nav></div><main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title"><h1 class="title">T7 · TA reference</h1></div><div class="quarto-title-meta"></div></header><p>Start with the <a href="../../core.html">shared core</a>. The team investigation begins here.</p>
 <section id="t7.-what-changes-when-ridge-and-lasso-lose-three-serum-controls" class="level2">
 <h2 class="anchored" data-anchor-id="t7.-what-changes-when-ridge-and-lasso-lose-three-serum-controls">T7. What changes when ridge and lasso lose three serum controls?</h2>
 <p>Keep the same development patients and compare the original ten predictors with the design that drops S4, S5, and S6. The original appendix asks how that change affects geometry, selected penalties, and zero coefficients. The final matched outer comparison asks which complete predictive procedure to carry forward.</p>
@@ -497,6 +497,62 @@ pd<span class="op">.</span>DataFrame({
 <p>The full model’s weakest direction is heavily suppressed.</p>
 <p>Once S4/S5/S6 are removed, the predictor geometry is healthier and cross-validation needs much less regularization.</p>
 </section>
+<section id="added-check-change-the-spread-or-the-penalty-separately" class="level3">
+<h3 class="anchored" data-anchor-id="added-check-change-the-spread-or-the-penalty-separately">Added check: Change the spread or the penalty separately</h3>
+<p>The two fitted multipliers changed for two reasons. Dropping three controls changed the weakest direction and its squared spread <span class="math inline">\(d^2\)</span>. Tuning on the reduced design also selected a different penalty. Compute <span class="math inline">\(d^2/(d^2+\alpha)\)</span> for both directions at both penalties. Read across a row to change only the penalty. Read down a column to compare the weakest directions at one penalty.</p>
+<div id="cell-22" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy cell-code"><code class="sourceCode python"><span class="co"># Added check: Cross the two ridge penalties with both designs</span>
+weak_spread <span class="op">=</span> pd<span class="op">.</span>Series({<span class="st">&quot;</span><span class="st">Full PC10</span><span class="st">&quot;</span>: d[<span class="op">-</span><span class="dv">1</span>]<span class="op">*</span><span class="op">*</span><span class="dv">2</span>, <span class="st">&quot;</span><span class="st">Reduced PC7</span><span class="st">&quot;</span>: d_r[<span class="op">-</span><span class="dv">1</span>]<span class="op">*</span><span class="op">*</span><span class="dv">2</span>})
+retention <span class="op">=</span> pd<span class="op">.</span>DataFrame({
+    <span class="st">f</span><span class="st">&quot;</span><span class="st">Full alpha (</span><span class="ss">{</span>ridge_alpha_full<span class="ss">:</span><span class="st">.3f</span><span class="ss">}</span><span class="st">)</span><span class="st">&quot;</span>: weak_spread <span class="op">/</span> (weak_spread <span class="op">+</span> ridge_alpha_full),
+    <span class="st">f</span><span class="st">&quot;</span><span class="st">Reduced alpha (</span><span class="ss">{</span>ridge_alpha_reduced<span class="ss">:</span><span class="st">.3f</span><span class="ss">}</span><span class="st">)</span><span class="st">&quot;</span>: weak_spread <span class="op">/</span> (weak_spread <span class="op">+</span> ridge_alpha_reduced),
+})
+np<span class="op">.</span>testing<span class="op">.</span>assert_allclose(np<span class="op">.</span>diag(retention), [shrink_full[<span class="op">-</span><span class="dv">1</span>], shrink_reduced[<span class="op">-</span><span class="dv">1</span>]])
+display(retention<span class="op">.</span>round(<span class="dv">3</span>))</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Full alpha (20.039)</th>
+      <th>Reduced alpha (1.478)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Full PC10</th>
+      <td>0.121</td>
+      <td>0.651</td>
+    </tr>
+    <tr>
+      <th>Reduced PC7</th>
+      <td>0.496</td>
+      <td>0.930</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+<section id="added-check-read-the-two-off-diagonal-entries" class="level3">
+<h3 class="anchored" data-anchor-id="added-check-read-the-two-off-diagonal-entries">Added check: Read the two off-diagonal entries</h3>
+<p>Start at 0.121, the fraction kept on full PC10 at the full penalty. Switching to reduced PC7 alone raises that fraction to 0.496. Lowering the penalty alone on full PC10 raises it to 0.651. Making both changes gives 0.930. The size of either increase depends on which change comes first.</p>
+</section>
 </section>
 <section id="lasso-regression" class="level2">
 <h2 class="anchored" data-anchor-id="lasso-regression">Lasso regression</h2>
@@ -521,8 +577,8 @@ repeats, so we set it high enough for the coefficients to settle.</p>
 <p>When several original variables carry almost interchangeable predictive information, there may be a long set of nearly equivalent coefficient vectors. Lasso can reduce the (L_1) penalty by choosing one of the sparse representations in which some original coefficients are exactly zero.</p>
 <section id="lasso-time" class="level3">
 <h3 class="anchored" data-anchor-id="lasso-time">Lasso Time</h3>
-<div id="cell-24" class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy cell-code"><code class="sourceCode python">lasso_alphas <span class="op">=</span> np<span class="op">.</span>logspace(<span class="op">-</span><span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">120</span>)     
+<div id="cell-27" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy cell-code"><code class="sourceCode python">lasso_alphas <span class="op">=</span> np<span class="op">.</span>logspace(<span class="op">-</span><span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">120</span>)     
 
 <span class="co"># your code here</span>
 <span class="co"># BEGIN SOLUTION</span>
@@ -540,16 +596,16 @@ lasso_alpha_full</code></pre></div><button title="Copy to Clipboard" class="code
 <pre><code>np.float64(0.7927927389450606)</code></pre>
 </div>
 </div>
-<div id="cell-25" class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy cell-code"><code class="sourceCode python"><span class="co"># The columns the lasso set to zero at the chosen alpha</span>
+<div id="cell-28" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode python code-with-copy cell-code"><code class="sourceCode python"><span class="co"># The columns the lasso set to zero at the chosen alpha</span>
 lasso_cv_coefs_full <span class="op">=</span> coefficients(lasso_cv, FULL)
 <span class="bu">list</span>(lasso_cv_coefs_full<span class="op">.</span>index[lasso_cv_coefs_full <span class="op">==</span> <span class="dv">0</span>])</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <pre><code>[&#x27;age&#x27;, &#x27;s2&#x27;, &#x27;s4&#x27;]</code></pre>
 </div>
 </div>
-<div id="cell-26" class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode python code-with-copy cell-code"><code class="sourceCode python">
+<div id="cell-29" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode python code-with-copy cell-code"><code class="sourceCode python">
 lasso_search_reduced <span class="op">=</span> GridSearchCV(make_model(Lasso(max_iter<span class="op">=</span><span class="dv">50_000</span>)),
     {<span class="st">&#x27;</span><span class="st">model__alpha</span><span class="st">&#x27;</span>: lasso_alphas}, cv<span class="op">=</span>kfold, scoring<span class="op">=</span><span class="st">&#x27;</span><span class="st">neg_mean_squared_error</span><span class="st">&#x27;</span>)<span class="op">.</span>fit(X_dev[REDUCED], y_dev)
 lasso_reduced <span class="op">=</span> lasso_search_reduced<span class="op">.</span>best_estimator_
@@ -564,8 +620,8 @@ lasso_alpha_reduced, lasso_alpha_full</code></pre></div><button title="Copy to C
 <pre><code>(np.float64(0.16861288382868805), np.float64(0.7927927389450606))</code></pre>
 </div>
 </div>
-<div id="cell-27" class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode python code-with-copy cell-code"><code class="sourceCode python">lasso_reduced_coefs <span class="op">=</span> coefficients(lasso_reduced, REDUCED)
+<div id="cell-30" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode python code-with-copy cell-code"><code class="sourceCode python">lasso_reduced_coefs <span class="op">=</span> coefficients(lasso_reduced, REDUCED)
 <span class="bu">list</span>(lasso_reduced_coefs<span class="op">.</span>index[lasso_reduced_coefs <span class="op">==</span> <span class="dv">0</span>])
 <span class="bu">print</span>(<span class="st">&quot;</span><span class="sc">\n</span><span class="st">Full lasso coefficients:</span><span class="st">&quot;</span>)
 <span class="bu">print</span>(lasso_cv_coefs_full<span class="op">.</span>round(<span class="dv">2</span>))
@@ -598,8 +654,8 @@ s3    -28.98
 dtype: float64</code></pre>
 </div>
 </div>
-<div id="cell-28" class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode python code-with-copy cell-code"><code class="sourceCode python">v <span class="op">=</span> lasso_reduced_coefs
+<div id="cell-31" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode python code-with-copy cell-code"><code class="sourceCode python">v <span class="op">=</span> lasso_reduced_coefs
 
 fig, ax <span class="op">=</span> plt<span class="op">.</span>subplots(figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="dv">5</span>))
 ax<span class="op">.</span>bar(v<span class="op">.</span>index, v<span class="op">.</span>values)
@@ -628,11 +684,63 @@ plt<span class="op">.</span>show()</code></pre></div><button title="Copy to Clip
 <p>So;</p>
 <ol>
 <li>cross-validation chose a smaller penalty;</li>
-<li>more importantly, the predictor geometry changed, and we can see that S1 and S2 are no longer as easily replaceable by the rest of the serum block.</li>
+<li>removing three controls also changed the predictor geometry. We can examine each change separately by using each selected penalty in both designs.</li>
 </ol>
 <p>This is why variable selection by lasso is a property of the <strong>whole design matrix</strong>, not a pairwise property of S1 and S2.</p>
-<p>When we change which variables are in the model, we change both the geometry and the ceteris-paribus question. That is why the serum coefficients can swing dramatically when S4/S5/S6 are removed even though the underlying patients have not changed.</p>
+<div id="cell-33" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode python code-with-copy cell-code"><code class="sourceCode python"><span class="co"># Added check: Cross the two lasso penalties on S2</span>
+crossed_s2 <span class="op">=</span> pd<span class="op">.</span>DataFrame(index<span class="op">=</span>[<span class="st">&quot;</span><span class="st">Full</span><span class="st">&quot;</span>, <span class="st">&quot;</span><span class="st">Reduced</span><span class="st">&quot;</span>], dtype<span class="op">=</span><span class="bu">float</span>)
+<span class="cf">for</span> label, alpha <span class="kw">in</span> [(<span class="st">&quot;</span><span class="st">Full alpha</span><span class="st">&quot;</span>, lasso_alpha_full), (<span class="st">&quot;</span><span class="st">Reduced alpha</span><span class="st">&quot;</span>, lasso_alpha_reduced)]:
+    <span class="cf">for</span> design_name, cols <span class="kw">in</span> [(<span class="st">&quot;</span><span class="st">Full</span><span class="st">&quot;</span>, FULL), (<span class="st">&quot;</span><span class="st">Reduced</span><span class="st">&quot;</span>, REDUCED)]:
+        fit <span class="op">=</span> make_model(Lasso(alpha<span class="op">=</span>alpha, max_iter<span class="op">=</span><span class="dv">50_000</span>))<span class="op">.</span>fit(X_dev[cols], y_dev)
+        crossed_s2<span class="op">.</span>loc[design_name, label] <span class="op">=</span> coefficients(fit, cols)[<span class="st">&quot;</span><span class="st">s2</span><span class="st">&quot;</span>]
+np<span class="op">.</span>testing<span class="op">.</span>assert_allclose(np<span class="op">.</span>diag(crossed_s2), [lasso_cv_coefs_full[<span class="st">&quot;</span><span class="st">s2</span><span class="st">&quot;</span>], lasso_reduced_coefs[<span class="st">&quot;</span><span class="st">s2</span><span class="st">&quot;</span>]])
+display(crossed_s2<span class="op">.</span>round(<span class="dv">3</span>))</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Full alpha</th>
+      <th>Reduced alpha</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Full</th>
+      <td>-0.000</td>
+      <td>4.806</td>
+    </tr>
+    <tr>
+      <th>Reduced</th>
+      <td>-29.877</td>
+      <td>-40.370</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+</div>
 </section>
+</section>
+<section id="added-check-read-the-s2-slopes" class="level3">
+<h3 class="anchored" data-anchor-id="added-check-read-the-s2-slopes">Added check: Read the S2 slopes</h3>
+<p>In the full design, lowering the penalty brings S2 back with a slope of +4.806 progression points per development SD of S2. At the original full penalty, removing S4, S5 and S6 also brings S2 back, with a slope of −29.877. The two changes even give opposite signs. Both can affect the selection of S2. To choose a model for prediction, we still need to compare errors on held-out patients.</p>
+<p>When we change which variables are in the model, we change both the geometry and the ceteris-paribus question. That is why the serum coefficients can swing dramatically when S4/S5/S6 are removed even though the underlying patients have not changed.</p>
 </section>
 <section id="what-is-the-takeaway-of-the-reduced-model" class="level3">
 <h3 class="anchored" data-anchor-id="what-is-the-takeaway-of-the-reduced-model">What is the takeaway of the reduced model?</h3>
@@ -646,8 +754,8 @@ plt<span class="op">.</span>show()</code></pre></div><button title="Copy to Clip
 <section id="added-decision-check-did-changing-the-controls-help-prediction" class="level2">
 <h2 class="anchored" data-anchor-id="added-decision-check-did-changing-the-controls-help-prediction">Added decision check: did changing the controls help prediction?</h2>
 <p>The original appendix explains changed coefficients and geometry. The following comparison adds matched outer validation for the full and reduced designs. Every penalty search repeats its own preprocessing within training rows. A smaller selected penalty alone is not evidence of better future prediction. The provisional decision uses the lowest observed mean outer RMSE; no practical equivalence threshold has been supplied.</p>
-<div id="cell-33" class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode python code-with-copy cell-code"><code class="sourceCode python"><span class="co"># Added nested comparison; no reserved test rows are fitted or scored.</span>
+<div id="cell-38" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode python code-with-copy cell-code"><code class="sourceCode python"><span class="co"># Added nested comparison; no reserved test rows are fitted or scored.</span>
 <span class="cf">for</span> saved, rebuilt <span class="kw">in</span> <span class="bu">zip</span>(CV_SPLITS, kfold<span class="op">.</span>split(X_dev), strict<span class="op">=</span><span class="cn">True</span>):
     <span class="cf">for</span> left, right <span class="kw">in</span> <span class="bu">zip</span>(saved, rebuilt, strict<span class="op">=</span><span class="cn">True</span>):
         np<span class="op">.</span>testing<span class="op">.</span>assert_array_equal(left, right)

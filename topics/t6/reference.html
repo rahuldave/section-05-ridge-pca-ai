@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="generator" content="smalldocs-0.5.13"><meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes"><title>T6 · Intervals for a mean and an individual outcome · Instructor worked excursion – Section 5</title><link rel="icon" href="../../site_libs/themes/atelier/logo.svg"><link rel="stylesheet" href="../../site_libs/themes/atelier/atelier.css" data-mode="light" class="quarto-color-scheme" id="quarto-bootstrap-light" media="not all and (prefers-color-scheme: dark)"><link rel="stylesheet" href="../../site_libs/themes/atelier/atelier-dark.css" data-mode="dark" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap-dark" media="(prefers-color-scheme: dark)"><link rel="stylesheet" href="../../site_libs/bootstrap-icons/bootstrap-icons.min.css"><link rel="stylesheet" href="../../site_libs/smalldocs.css"><meta name="smalldocs:offset" content="../../"><script src="../../site_libs/bootstrap/bootstrap.bundle.min.js"></script><script src="../../site_libs/fuse/fuse.min.js"></script><script src="../../site_libs/smalldocs.js" defer></script><script>(function(){var d=document.documentElement,s=null;try{s=localStorage.getItem('smalldocs-scheme')}catch(e){}var alt=s?s==='alternate':!!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);var ls=document.querySelectorAll('link.quarto-color-scheme');if(alt)d.dataset.scheme='alternate';if(s)ls.forEach(function(l){var on=l.classList.contains('quarto-color-alternate')===alt;if(on)l.setAttribute('blocking','render');l.media=on?'all':'not all'});var on=ls[alt?1:0];if(on&&on.dataset.mode==='dark')d.classList.add('quarto-dark')})();</script></head><body class="nav-fixed"><header id="quarto-header" class="headroom sticky-top"><nav class="navbar navbar-expand-lg sd-navbar-default"><div class="navbar-container container-fluid"><div class="navbar-brand-container mx-auto"><a class="navbar-brand" href="../../index.html"><span class="navbar-title">Section 5</span></a></div><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarCollapse"><ul class="navbar-nav navbar-nav-scroll me-auto"><li class="nav-item"><a class="nav-link" href="../../index.html"><span class="menu-text">Team notebooks</span></a></li><li class="nav-item"><a class="nav-link" href="../../core.html"><span class="menu-text">Shared core</span></a></li><li class="nav-item"><a class="nav-link" href="../../teaching.html"><span class="menu-text">Teaching guide</span></a></li><li class="nav-item"><a class="nav-link" href="../../excursions.html"><span class="menu-text">Assignments</span></a></li><li class="nav-item"><a class="nav-link" href="../../students.html"><span class="menu-text">Student workflow</span></a></li></ul><ul class="navbar-nav navbar-nav-scroll ms-auto"><li class="nav-item"><a class="nav-link" href="https://github.com/rahuldave/section-05-ridge-pca-ai"><i class="bi bi-github" role="img"></i> <span class="menu-text">GitHub</span></a></li><li class="nav-item compact"><a class="quarto-color-scheme-toggle nav-link" href="" title="Toggle dark mode" onclick="window.smalldocsToggleScheme(); return false;"><i class="bi"></i></a></li></ul><div class="quarto-navbar-tools"><div class="smalldocs-search" id="quarto-search"><i class="bi bi-search" aria-hidden="true"></i><input type="search" class="form-control form-control-sm" placeholder="Search" aria-label="Search" autocomplete="off"><div class="smalldocs-search-results dropdown-menu"></div></div></div></div></div></nav></header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article has-margin"><div id="quarto-margin-sidebar" class="sidebar margin-sidebar"><nav id="TOC" role="doc-toc" class="toc-active"><h2 id="toc-title">On this page</h2><ul><li><a href="#t6.-which-interval-would-we-give-to-one-patient" id="toc-t6.-which-interval-would-we-give-to-one-patient" class="nav-link" data-scroll-target="#t6.-which-interval-would-we-give-to-one-patient">T6. Which interval would we give to one patient?</a></li><li><a href="#the-bootstrap" id="toc-the-bootstrap" class="nav-link" data-scroll-target="#the-bootstrap">The bootstrap</a><ul><li><a href="#apply-the-original-resampling-idea-to-a-prediction" id="toc-apply-the-original-resampling-idea-to-a-prediction" class="nav-link" data-scroll-target="#apply-the-original-resampling-idea-to-a-prediction">Apply the original resampling idea to a prediction</a></li></ul></li><li><a href="#a-confidence-interval-for-a-prediction-and-a-prediction-interval" id="toc-a-confidence-interval-for-a-prediction-and-a-prediction-interval" class="nav-link" data-scroll-target="#a-confidence-interval-for-a-prediction-and-a-prediction-interval">A confidence interval for a prediction, and a prediction interval</a><ul><li><a href="#extension-check-the-same-individual-interval-rule-on-the-whole-fold" id="toc-extension-check-the-same-individual-interval-rule-on-the-whole-fold" class="nav-link" data-scroll-target="#extension-check-the-same-individual-interval-rule-on-the-whole-fold">Extension: check the same individual-interval rule on the whole fold</a></li><li><a href="#what-we-would-report" id="toc-what-we-would-report" class="nav-link" data-scroll-target="#what-we-would-report">What we would report</a></li></ul></li></ul></nav></div><main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title"><h1 class="title">T6 · Intervals for a mean and an individual outcome · Instructor worked excursion</h1></div><div class="quarto-title-meta"></div></header><p>Start with the <a href="../../core.html">shared core</a>. The team investigation begins here.</p>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="generator" content="smalldocs-0.5.13"><meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes"><title>T6 · Intervals for a mean and an individual outcome · TA reference – Section 5</title><link rel="icon" href="../../site_libs/themes/atelier/logo.svg"><link rel="stylesheet" href="../../site_libs/themes/atelier/atelier.css" data-mode="light" class="quarto-color-scheme" id="quarto-bootstrap-light" media="not all and (prefers-color-scheme: dark)"><link rel="stylesheet" href="../../site_libs/themes/atelier/atelier-dark.css" data-mode="dark" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap-dark" media="(prefers-color-scheme: dark)"><link rel="stylesheet" href="../../site_libs/bootstrap-icons/bootstrap-icons.min.css"><link rel="stylesheet" href="../../site_libs/smalldocs.css"><meta name="smalldocs:offset" content="../../"><script src="../../site_libs/bootstrap/bootstrap.bundle.min.js"></script><script src="../../site_libs/fuse/fuse.min.js"></script><script src="../../site_libs/smalldocs.js" defer></script><script>(function(){var d=document.documentElement,s=null;try{s=localStorage.getItem('smalldocs-scheme')}catch(e){}var alt=s?s==='alternate':!!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);var ls=document.querySelectorAll('link.quarto-color-scheme');if(alt)d.dataset.scheme='alternate';if(s)ls.forEach(function(l){var on=l.classList.contains('quarto-color-alternate')===alt;if(on)l.setAttribute('blocking','render');l.media=on?'all':'not all'});var on=ls[alt?1:0];if(on&&on.dataset.mode==='dark')d.classList.add('quarto-dark')})();</script></head><body class="nav-fixed"><header id="quarto-header" class="headroom sticky-top"><nav class="navbar navbar-expand-lg sd-navbar-default"><div class="navbar-container container-fluid"><div class="navbar-brand-container mx-auto"><a class="navbar-brand" href="../../index.html"><span class="navbar-title">Section 5</span></a></div><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarCollapse"><ul class="navbar-nav navbar-nav-scroll me-auto"><li class="nav-item"><a class="nav-link" href="../../index.html"><span class="menu-text">Team notebooks</span></a></li><li class="nav-item"><a class="nav-link" href="../../core.html"><span class="menu-text">Shared core</span></a></li><li class="nav-item"><a class="nav-link" href="../../teaching.html"><span class="menu-text">Teaching guide</span></a></li><li class="nav-item"><a class="nav-link" href="../../excursions.html"><span class="menu-text">Assignments</span></a></li><li class="nav-item"><a class="nav-link" href="../../students.html"><span class="menu-text">Student workflow</span></a></li></ul><ul class="navbar-nav navbar-nav-scroll ms-auto"><li class="nav-item"><a class="nav-link" href="https://github.com/rahuldave/section-05-ridge-pca-ai"><i class="bi bi-github" role="img"></i> <span class="menu-text">GitHub</span></a></li><li class="nav-item compact"><a class="quarto-color-scheme-toggle nav-link" href="" title="Toggle dark mode" onclick="window.smalldocsToggleScheme(); return false;"><i class="bi"></i></a></li></ul><div class="quarto-navbar-tools"><div class="smalldocs-search" id="quarto-search"><i class="bi bi-search" aria-hidden="true"></i><input type="search" class="form-control form-control-sm" placeholder="Search" aria-label="Search" autocomplete="off"><div class="smalldocs-search-results dropdown-menu"></div></div></div></div></div></nav></header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article has-margin"><div id="quarto-margin-sidebar" class="sidebar margin-sidebar"><nav id="TOC" role="doc-toc" class="toc-active"><h2 id="toc-title">On this page</h2><ul><li><a href="#t6.-which-interval-would-we-give-to-one-patient" id="toc-t6.-which-interval-would-we-give-to-one-patient" class="nav-link" data-scroll-target="#t6.-which-interval-would-we-give-to-one-patient">T6. Which interval would we give to one patient?</a></li><li><a href="#the-bootstrap" id="toc-the-bootstrap" class="nav-link" data-scroll-target="#the-bootstrap">The bootstrap</a><ul><li><a href="#apply-the-original-resampling-idea-to-a-prediction" id="toc-apply-the-original-resampling-idea-to-a-prediction" class="nav-link" data-scroll-target="#apply-the-original-resampling-idea-to-a-prediction">Apply the original resampling idea to a prediction</a></li></ul></li><li><a href="#a-confidence-interval-for-a-prediction-and-a-prediction-interval" id="toc-a-confidence-interval-for-a-prediction-and-a-prediction-interval" class="nav-link" data-scroll-target="#a-confidence-interval-for-a-prediction-and-a-prediction-interval">A confidence interval for a prediction, and a prediction interval</a><ul><li><a href="#extension-check-the-same-individual-interval-rule-on-the-whole-fold" id="toc-extension-check-the-same-individual-interval-rule-on-the-whole-fold" class="nav-link" data-scroll-target="#extension-check-the-same-individual-interval-rule-on-the-whole-fold">Extension: check the same individual-interval rule on the whole fold</a></li><li><a href="#added-check-what-changes-if-each-patient-gets-a-separate-residual" id="toc-added-check-what-changes-if-each-patient-gets-a-separate-residual" class="nav-link" data-scroll-target="#added-check-what-changes-if-each-patient-gets-a-separate-residual">Added check: What changes if each patient gets a separate residual?</a></li><li><a href="#added-check-read-the-one-change-in-inclusion" id="toc-added-check-read-the-one-change-in-inclusion" class="nav-link" data-scroll-target="#added-check-read-the-one-change-in-inclusion">Added check: Read the one change in inclusion</a></li><li><a href="#what-we-would-report" id="toc-what-we-would-report" class="nav-link" data-scroll-target="#what-we-would-report">What we would report</a></li></ul></li></ul></nav></div><main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title"><h1 class="title">T6 · Intervals for a mean and an individual outcome · TA reference</h1></div><div class="quarto-title-meta"></div></header><p>Start with the <a href="../../core.html">shared core</a>. The team investigation begins here.</p>
 <section id="t6.-which-interval-would-we-give-to-one-patient" class="level2">
 <h2 class="anchored" data-anchor-id="t6.-which-interval-would-we-give-to-one-patient">T6. Which interval would we give to one patient?</h2>
 <p>Use the original bootstrap idea for a fitted mean, then add outcome variation and check individual intervals on held-out development patients.</p>
@@ -141,8 +141,120 @@ Median widths: mean 39.71; individual 214.24
 Draw SDs: refitted mean 10.94; sampled error 54.88</code></pre>
 </div>
 </div>
-<div id="cell-17" class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy cell-code"><code class="sourceCode python">training_fit <span class="op">=</span> interval_ols<span class="op">.</span>predict(X_interval_train[FULL])
+</section>
+<section id="added-check-what-changes-if-each-patient-gets-a-separate-residual" class="level3">
+<h3 class="anchored" data-anchor-id="added-check-what-changes-if-each-patient-gets-a-separate-residual">Added check: What changes if each patient gets a separate residual?</h3>
+<p>The previous calculation adds the same residual to all 67 patients within a bootstrap fit. The learner instead drew an error for each patient within each fit. Either way, each patient’s error comes from the same empirical distribution of training residuals. A shared draw makes the simulated errors move together. Simulating several future patients with independent errors calls for separate draws, conditional on the common fitted model.</p>
+<p>Keep the same bootstrap fits and seed 0. Compare the two pointwise intervals for patient 330 and inspect any held-out patient whose inclusion changes. Drawing a matrix uses different entries from the random sequence for each patient, so the estimated percentiles can differ with 1,000 fits.</p>
+<div id="cell-18" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy cell-code"><code class="sourceCode python"><span class="co"># Added check: Compare both residual draws on the same validation patients</span>
+individual_errors <span class="op">=</span> np<span class="op">.</span>random<span class="op">.</span>default_rng(<span class="dv">0</span>)<span class="op">.</span>choice(
+    training_residuals, size<span class="op">=</span>fold_mean_predictions<span class="op">.</span>shape, replace<span class="op">=</span><span class="cn">True</span>)
+individual_lo, individual_hi <span class="op">=</span> np<span class="op">.</span>quantile(
+    fold_mean_predictions <span class="op">+</span> individual_errors, [<span class="fl">.025</span>, <span class="fl">.975</span>], axis<span class="op">=</span><span class="dv">0</span>)
+holdout_outcomes <span class="op">=</span> y_interval_holdout<span class="op">.</span>to_numpy()
+individual_contains <span class="op">=</span> (individual_lo <span class="op">&lt;</span><span class="op">=</span> holdout_outcomes) <span class="op">&amp;</span> (holdout_outcomes <span class="op">&lt;</span><span class="op">=</span> individual_hi)
+
+draw_comparison <span class="op">=</span> pd<span class="op">.</span>DataFrame({
+    <span class="st">&quot;</span><span class="st">Patient 330 lower endpoint</span><span class="st">&quot;</span>: [pred_lo[<span class="dv">0</span>], individual_lo[<span class="dv">0</span>]],
+    <span class="st">&quot;</span><span class="st">Patient 330 upper endpoint</span><span class="st">&quot;</span>: [pred_hi[<span class="dv">0</span>], individual_hi[<span class="dv">0</span>]],
+    <span class="st">&quot;</span><span class="st">Observed outcomes inside (of 67)</span><span class="st">&quot;</span>: [<span class="bu">int</span>(contained<span class="op">.</span>sum()), <span class="bu">int</span>(individual_contains<span class="op">.</span>sum())],
+}, index<span class="op">=</span>[<span class="st">&quot;</span><span class="st">One residual per fit</span><span class="st">&quot;</span>, <span class="st">&quot;</span><span class="st">One residual per patient in each fit</span><span class="st">&quot;</span>])
+display(draw_comparison<span class="op">.</span>round(<span class="dv">2</span>))
+
+changed_inclusion <span class="op">=</span> contained <span class="op">!=</span> individual_contains
+display(pd<span class="op">.</span>DataFrame({
+    <span class="st">&quot;</span><span class="st">Observed progression</span><span class="st">&quot;</span>: holdout_outcomes,
+    <span class="st">&quot;</span><span class="st">Lower, shared draw</span><span class="st">&quot;</span>: pred_lo, <span class="st">&quot;</span><span class="st">Upper, shared draw</span><span class="st">&quot;</span>: pred_hi,
+    <span class="st">&quot;</span><span class="st">Lower, separate draws</span><span class="st">&quot;</span>: individual_lo, <span class="st">&quot;</span><span class="st">Upper, separate draws</span><span class="st">&quot;</span>: individual_hi,
+}, index<span class="op">=</span>y_interval_holdout<span class="op">.</span>index)<span class="op">.</span>loc[changed_inclusion]<span class="op">.</span>round(<span class="dv">2</span>))</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Patient 330 lower endpoint</th>
+      <th>Patient 330 upper endpoint</th>
+      <th>Observed outcomes inside (of 67)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>One residual per fit</th>
+      <td>63.53</td>
+      <td>277.81</td>
+      <td>65</td>
+    </tr>
+    <tr>
+      <th>One residual per patient in each fit</th>
+      <td>57.46</td>
+      <td>272.35</td>
+      <td>64</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Observed progression</th>
+      <th>Lower, shared draw</th>
+      <th>Upper, shared draw</th>
+      <th>Lower, separate draws</th>
+      <th>Upper, separate draws</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>363</th>
+      <td>58.0</td>
+      <td>55.87</td>
+      <td>264.96</td>
+      <td>58.2</td>
+      <td>265.16</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+<section id="added-check-read-the-one-change-in-inclusion" class="level3">
+<h3 class="anchored" data-anchor-id="added-check-read-the-one-change-in-inclusion">Added check: Read the one change in inclusion</h3>
+<p>Patient 363 had an observed progression of 58. The shared-draw interval includes 58. The separate-draw interval starts at 58.20. That one change accounts for the difference between 65 and 64 outcomes inside the intervals. Both counts describe the same fold. Neither establishes 95% coverage for each patient profile. To evaluate coverage of the mean intervals, we would also need the true mean at each profile.</p>
+<div id="cell-20" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy cell-code"><code class="sourceCode python">training_fit <span class="op">=</span> interval_ols<span class="op">.</span>predict(X_interval_train[FULL])
 diagnostic <span class="op">=</span> pd<span class="op">.</span>DataFrame({
     <span class="st">&quot;</span><span class="st">residual</span><span class="st">&quot;</span>: training_residuals,
     <span class="st">&quot;</span><span class="st">quarter</span><span class="st">&quot;</span>: pd<span class="op">.</span>qcut(training_fit, <span class="dv">4</span>, labels<span class="op">=</span><span class="cn">False</span>) <span class="op">+</span> <span class="dv">1</span>,
@@ -202,8 +314,8 @@ diagnostic<span class="op">.</span>groupby(<span class="st">&quot;</span><span c
 </div>
 </div>
 </div>
-<div id="cell-18" class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy cell-code"><code class="sourceCode python">order <span class="op">=</span> np<span class="op">.</span>argsort(interval_ols<span class="op">.</span>predict(X_interval_holdout[FULL]))
+<div id="cell-21" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy cell-code"><code class="sourceCode python">order <span class="op">=</span> np<span class="op">.</span>argsort(interval_ols<span class="op">.</span>predict(X_interval_holdout[FULL]))
 positions <span class="op">=</span> np<span class="op">.</span>arange(<span class="dv">1</span>, <span class="bu">len</span>(order) <span class="op">+</span> <span class="dv">1</span>)
 outcomes <span class="op">=</span> y_interval_holdout<span class="op">.</span>to_numpy()[order]
 missed <span class="op">=</span> <span class="op">~</span>contained[order]
