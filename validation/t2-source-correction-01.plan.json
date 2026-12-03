@@ -1,0 +1,190 @@
+{
+  "team": "T2",
+  "summary": "Add fitted-OLS variance contributions and the actual PCR tuning curve, with two narrow geometry-language repairs.",
+  "teaching_benefit": "Students can compare predictor spread, absolute slope, in-sample fitted variation, and tuning evidence before interpreting the unchanged nested prediction comparison.",
+  "learner": {
+    "path": "notebooks/section05_t2_directions_source_ai_01.ipynb",
+    "sha256": "8f841f5036e5f9f115fbd520a2a5fdb69843c1e085a20f8d5874947c22e50dce",
+    "status": "COMPLETE",
+    "evidence_cells": [
+      "9912d9e2-6212-434b-8569-325558c99608",
+      "2dd7e653-6217-479a-9388-790170757e50",
+      "72e8e984-01f0-45bd-9ab4-523087e5c14e",
+      "7c020f2a-bdd4-4207-b481-3d4012b52a70",
+      "b8cb391f-5c2b-4287-b072-c19b1209eb2b",
+      "83ab6f90-18a0-4014-8a58-3f5a2f0ede6c",
+      "e19db4bd-425e-4957-ac7a-7175c6fbfff1"
+    ]
+  },
+  "authored": {
+    "source_sha256": "0c8418e91570b59801646d4499b22c563ce2de3bb93fdd5ff213355482a89faa",
+    "output_sha256": "22c6f9347a32921d41fc87dddd8f16a3882c24c03f6ff3031d8c81f2742ead60"
+  },
+  "edits": [
+    {
+      "kind": "insert_after",
+      "cell_id": "source-branch-09",
+      "reason": "Add the learner's orthogonal decomposition after the existing SVD and loading calculations, using the already fitted standardized OLS coefficients.",
+      "evidence_cells": [
+        "9912d9e2-6212-434b-8569-325558c99608",
+        "2dd7e653-6217-479a-9388-790170757e50",
+        "72e8e984-01f0-45bd-9ab4-523087e5c14e",
+        "7c020f2a-bdd4-4207-b481-3d4012b52a70",
+        "b8cb391f-5c2b-4287-b072-c19b1209eb2b",
+        "83ab6f90-18a0-4014-8a58-3f5a2f0ede6c",
+        "e19db4bd-425e-4957-ac7a-7175c6fbfff1"
+      ],
+      "cells": [
+        {
+          "cell_type": "markdown",
+          "label": "predictor spread and fitted progression",
+          "source": "The completed T2 learner asked how each orthogonal direction enters the fitted OLS predictions. Let $t_j=Zv_j$ be its centered score and $b_j=v_j^T\\hat\\beta$ its OLS slope. Then\n\n$$\n\\hat y-\\bar y=\\sum_j b_jt_j,\n\\qquad\n\\operatorname{Var}(\\hat y)=\\sum_j b_j^2\\operatorname{Var}(t_j).\n$$\n\nOrthogonality makes the cross terms zero. Use the variance $d_j^2/n$ already computed above. Divide each contribution by their sum to obtain its share of fitted OLS variance. Compare those shares with the shares of predictor variance before judging a direction from its spread or slope alone."
+        },
+        {
+          "cell_type": "code",
+          "label": "reuse the existing SVD and OLS fit",
+          "source": "correction_t2_slopes = Vt @ ols_coefs_full.to_numpy()\ncorrection_t2_fitted_variance = correction_t2_slopes**2 * direction_variance\nnp.testing.assert_allclose(correction_t2_fitted_variance.sum(),\n    np.var(ols.predict(X_dev[FULL]), ddof=0), rtol=1e-10, atol=1e-10)\ncorrection_t2_variance_table = pd.DataFrame({\n    \"Predictor variance (%)\": 100 * direction_variance / direction_variance.sum(),\n    \"Absolute OLS slope\": np.abs(correction_t2_slopes),\n    \"Fitted OLS variance (%)\": 100 * correction_t2_fitted_variance / correction_t2_fitted_variance.sum(),\n}, index=[f\"PC{i+1}\" for i in range(len(d))])\ndisplay(correction_t2_variance_table.round(3))"
+        },
+        {
+          "cell_type": "markdown",
+          "label": "read the two variance columns",
+          "source": "PC4 accounts for 9.703% of predictor variance and 27.898% of fitted OLS variance. PC10 accounts for 0.083% and 0.521%, despite its absolute OLS slope of 44.507. A slope must be combined with the variation in its score to assess its contribution to the fitted predictions.\n\nThe predictor variance column divides each score variance by the sum of all ten score variances. The fitted OLS variance column divides each direction's contribution by the total variance of the fitted OLS predictions. Both columns describe the development fit. They do not identify population signal or measure prediction for a new patient. The PC labels name the same ordered directions as D1 through D10 above; reversing an axis changes its slope's sign and preserves its variance contribution."
+        }
+      ]
+    },
+    {
+      "kind": "replace",
+      "cell_id": "source-branch-11",
+      "before_sha256": "caeea3d2a8559a4188369808c56e1b4b9fc782c047d57403f7c77e369c099aa6",
+      "replacements": [
+        {
+          "old": "The large S1+S2 direction tells us that the data know the shared cholesterol signal very well.",
+          "new": "The large sum-like direction has much more observed predictor spread than the thin contrast-like direction."
+        },
+        {
+          "old": "The data know the sum-like direction much better than they know how to allocate that signal separately between S1 and S2.",
+          "new": "The coefficient bootstrap below checks uncertainty in the sum and difference of the fitted S1 and S2 slopes."
+        }
+      ],
+      "reason": "Distinguish observed predictor geometry from outcome signal, and point to the actual bootstrap check.",
+      "evidence_cells": [
+        "9912d9e2-6212-434b-8569-325558c99608",
+        "2dd7e653-6217-479a-9388-790170757e50",
+        "72e8e984-01f0-45bd-9ab4-523087e5c14e",
+        "7c020f2a-bdd4-4207-b481-3d4012b52a70",
+        "b8cb391f-5c2b-4287-b072-c19b1209eb2b",
+        "83ab6f90-18a0-4014-8a58-3f5a2f0ede6c",
+        "e19db4bd-425e-4957-ac7a-7175c6fbfff1"
+      ]
+    },
+    {
+      "kind": "replace",
+      "cell_id": "source-branch-23",
+      "before_sha256": "95204f29c6930f1b8be5a3cf5df9dcdeaff6e1df9be3e9ff4fe69e3dc4ac680f",
+      "replacements": [
+        {
+          "old": "That shared variation is excellent for predicting something cholesterol-related, but it does almost nothing to tell us the separate coefficient of S1 while holding S2 fixed.",
+          "new": "That shared predictor variation can make the sum of the fitted S1 and S2 slopes more precise than their difference. Prediction of progression still needs a held-out check."
+        }
+      ],
+      "reason": "Remove a prediction claim unsupported by predictor spread alone while retaining the conditional-slope explanation.",
+      "evidence_cells": [
+        "9912d9e2-6212-434b-8569-325558c99608",
+        "2dd7e653-6217-479a-9388-790170757e50",
+        "72e8e984-01f0-45bd-9ab4-523087e5c14e",
+        "7c020f2a-bdd4-4207-b481-3d4012b52a70",
+        "b8cb391f-5c2b-4287-b072-c19b1209eb2b",
+        "83ab6f90-18a0-4014-8a58-3f5a2f0ede6c",
+        "e19db4bd-425e-4957-ac7a-7175c6fbfff1"
+      ]
+    },
+    {
+      "kind": "insert_after",
+      "cell_id": "source-branch-47",
+      "reason": "Show the existing full-development PCR tuning curve before the final multiplier plot and practical decision. Reuse cv_results_ without another fit.",
+      "evidence_cells": [
+        "9912d9e2-6212-434b-8569-325558c99608",
+        "2dd7e653-6217-479a-9388-790170757e50",
+        "72e8e984-01f0-45bd-9ab4-523087e5c14e",
+        "7c020f2a-bdd4-4207-b481-3d4012b52a70",
+        "b8cb391f-5c2b-4287-b072-c19b1209eb2b",
+        "83ab6f90-18a0-4014-8a58-3f5a2f0ede6c",
+        "e19db4bd-425e-4957-ac7a-7175c6fbfff1"
+      ],
+      "cells": [
+        {
+          "cell_type": "markdown",
+          "label": "inspect the component-count tuning curve",
+          "source": "The completed learner inspected the full component-count curve before comparing prediction procedures. The search above already contains that curve in `cv_results_`; read it without fitting another search.\n\nThese tuning scores choose the final setting on all development patients. Each tuning fold refits scaling, PCA, and OLS on its training patients. The outer RMSE table above assesses the procedure by repeating selection within each outer training set. Keep those two uses of validation separate."
+        },
+        {
+          "cell_type": "code",
+          "label": "read the existing PCR search results",
+          "source": "correction_t2_tuning_curve = pd.DataFrame({\n    \"Components retained\": [p[\"pca__n_components\"] for p in source_pcr_search.cv_results_[\"params\"]],\n    \"Mean tuning-fold R2\": source_pcr_search.cv_results_[\"mean_test_score\"],\n}).set_index(\"Components retained\").sort_index()\ndisplay(correction_t2_tuning_curve.round(5))\nfig, ax = plt.subplots(figsize=(8, 3.8))\nax.plot(correction_t2_tuning_curve.index, correction_t2_tuning_curve[\"Mean tuning-fold R2\"], \"o-\")\nax.scatter([source_pcr_k], correction_t2_tuning_curve.loc[[source_pcr_k], \"Mean tuning-fold R2\"],\n    color=\"#a63c23\", s=70, zorder=3, label=f\"Selected k = {source_pcr_k}\")\nax.set(xticks=range(1, 11), xlabel=\"Leading principal components retained\",\n    ylabel=\"Mean tuning-fold R²\", title=\"Choose k on development patients\")\nax.legend(); fig.tight_layout(); plt.show()"
+        },
+        {
+          "cell_type": "markdown",
+          "label": "read local changes before using the outer comparison",
+          "source": "Mean tuning-fold R² rises from 0.35121 at three components to 0.48456 at four. Seven components give the highest value, 0.49516. The score rises from 0.48839 at nine to 0.49051 at ten, so adding a thin direction can help in this comparison.\n\nAdding PC4 includes the fourth direction learned separately inside each training fold. The fixed full-development variance table offers a descriptive comparison with that result. The tuning scores choose a setting. The outer RMSE table supports the provisional prediction decision below. Selection on these same scores can make the best tuning score optimistic as a performance estimate."
+        }
+      ]
+    }
+  ],
+  "allowed_output_changes": [],
+  "educator_review": {
+    "decision": "Adopt both learner checks and narrowly repair two predictor-geometry claims; retain all authored code and numerical outputs.",
+    "native_prompt_reply_pairs": 7,
+    "matched_recipe": {
+      "development_patients": 331,
+      "reserved_patients": 111,
+      "outer_folds": 5,
+      "inner_folds": 5,
+      "inner_seed": 0,
+      "selection_metric": "Mean fold R2",
+      "ridge_penalties": 160,
+      "ridge_alpha_range": [
+        0.001,
+        1000.0
+      ],
+      "pcr_component_counts": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "preprocessing": "Scale and PCA fitted within each training split."
+    },
+    "learner_displayed_results": {
+      "pc4_predictor_variance_percent": 9.703,
+      "pc4_fitted_ols_variance_percent": 27.898,
+      "pc10_predictor_variance_percent": 0.083,
+      "pc10_absolute_ols_slope": 44.507,
+      "pc10_fitted_ols_variance_percent": 0.521,
+      "pcr_mean_tuning_r2_at_3": 0.35121,
+      "pcr_mean_tuning_r2_at_4": 0.48456,
+      "pcr_mean_tuning_r2_at_7": 0.49516,
+      "pcr_mean_tuning_r2_at_9": 0.48839,
+      "pcr_mean_tuning_r2_at_10": 0.49051,
+      "pcr_selected_components": 7,
+      "mean_outer_rmse": {
+        "OLS": 54.90500934572016,
+        "Ridge": 55.14087725797733,
+        "PCR": 54.79054018555321
+      }
+    },
+    "limits": [
+      "Fitted-variance shares are descriptive and use fitted OLS variance as their denominator.",
+      "The reference uses d squared divided by n; the learner used sample variance. Consistent denominators give identical percentage shares.",
+      "Direction signs are arbitrary; compare absolute slopes and variance contributions.",
+      "The full-development tuning curve selects settings and is distinct from nested outer RMSE.",
+      "PCA directions are learned within each tuning fold.",
+      "The observed PCR advantage over OLS is small across overlapping outer folds."
+    ]
+  }
+}

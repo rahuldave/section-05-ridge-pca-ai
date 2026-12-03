@@ -1,0 +1,377 @@
+{
+  "status": "PASS",
+  "id": "T2",
+  "revision": "03",
+  "notebook": "section05_t2_directions_source_reference_03.ipynb",
+  "source_sha256": "9ed0d7b5e99d0cafbc6a2c33b370d51b510314d7052852d221ebbaa13d57c87d",
+  "output_sha256": "07d555f2ace3a1d4742eaabb6293aa30d1e642d8fbb09135f167b21b09842079",
+  "core_sha256": "5b6e89de6df57a18a2dbf1eee5e06355b04a4d868a2ffa84f96a3256b94a1c7c",
+  "core_cells": 23,
+  "figures": [
+    "cd417a52",
+    "8c7a537f-b19e-48e1-89d7-768b265869b7",
+    "d4fa477e-a773-4c6a-8c60-32096432ac55",
+    "source-branch-07",
+    "source-branch-17",
+    "source-branch-39",
+    "source-branch-43",
+    "correction-t2-4-2",
+    "source-branch-48"
+  ],
+  "summary": "Add fitted-OLS variance contributions and the actual PCR tuning curve, with two narrow geometry-language repairs.",
+  "teaching_benefit": "Students can compare predictor spread, absolute slope, in-sample fitted variation, and tuning evidence before interpreting the unchanged nested prediction comparison.",
+  "educator_review": {
+    "decision": "Adopt both learner checks and narrowly repair two predictor-geometry claims; retain all authored code and numerical outputs.",
+    "native_prompt_reply_pairs": 7,
+    "matched_recipe": {
+      "development_patients": 331,
+      "reserved_patients": 111,
+      "outer_folds": 5,
+      "inner_folds": 5,
+      "inner_seed": 0,
+      "selection_metric": "Mean fold R2",
+      "ridge_penalties": 160,
+      "ridge_alpha_range": [
+        0.001,
+        1000.0
+      ],
+      "pcr_component_counts": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "preprocessing": "Scale and PCA fitted within each training split."
+    },
+    "learner_displayed_results": {
+      "pc4_predictor_variance_percent": 9.703,
+      "pc4_fitted_ols_variance_percent": 27.898,
+      "pc10_predictor_variance_percent": 0.083,
+      "pc10_absolute_ols_slope": 44.507,
+      "pc10_fitted_ols_variance_percent": 0.521,
+      "pcr_mean_tuning_r2_at_3": 0.35121,
+      "pcr_mean_tuning_r2_at_4": 0.48456,
+      "pcr_mean_tuning_r2_at_7": 0.49516,
+      "pcr_mean_tuning_r2_at_9": 0.48839,
+      "pcr_mean_tuning_r2_at_10": 0.49051,
+      "pcr_selected_components": 7,
+      "mean_outer_rmse": {
+        "OLS": 54.90500934572016,
+        "Ridge": 55.14087725797733,
+        "PCR": 54.79054018555321
+      }
+    },
+    "limits": [
+      "Fitted-variance shares are descriptive and use fitted OLS variance as their denominator.",
+      "The reference uses d squared divided by n; the learner used sample variance. Consistent denominators give identical percentage shares.",
+      "Direction signs are arbitrary; compare absolute slopes and variance contributions.",
+      "The full-development tuning curve selects settings and is distinct from nested outer RMSE.",
+      "PCA directions are learned within each tuning fold.",
+      "The observed PCR advantage over OLS is small across overlapping outer folds."
+    ]
+  },
+  "learner": {
+    "path": "notebooks/section05_t2_directions_source_ai_01.ipynb",
+    "sha256": "8f841f5036e5f9f115fbd520a2a5fdb69843c1e085a20f8d5874947c22e50dce",
+    "status": "COMPLETE",
+    "evidence_cells": [
+      "9912d9e2-6212-434b-8569-325558c99608",
+      "2dd7e653-6217-479a-9388-790170757e50",
+      "72e8e984-01f0-45bd-9ab4-523087e5c14e",
+      "7c020f2a-bdd4-4207-b481-3d4012b52a70",
+      "b8cb391f-5c2b-4287-b072-c19b1209eb2b",
+      "83ab6f90-18a0-4014-8a58-3f5a2f0ede6c",
+      "e19db4bd-425e-4957-ac7a-7175c6fbfff1"
+    ]
+  },
+  "plan": {
+    "path": "validation/t2-source-correction-01.plan.json",
+    "sha256": "1734cd4370fed2fa6de4f15e3fce3f48f23067fd6c74f35e38489b7eb69140c4"
+  },
+  "authored_reference": {
+    "source": "notebooks/section05_t2_directions_source_reference_02.ipynb",
+    "output": "outputs/section05_t2_directions_source_reference_02.ipynb",
+    "source_sha256": "0c8418e91570b59801646d4499b22c563ce2de3bb93fdd5ff213355482a89faa",
+    "output_sha256": "22c6f9347a32921d41fc87dddd8f16a3882c24c03f6ff3031d8c81f2742ead60",
+    "release_receipt": "validation/source-topics-02.json",
+    "release_receipt_sha256": "a504b78ba79d2817d2ed007ea23390d7962b0070fbea829dc33cdc0cd1874cce"
+  },
+  "changes": [
+    {
+      "operation": "insert_after",
+      "cell_id": "source-branch-09",
+      "reason": "Add the learner's orthogonal decomposition after the existing SVD and loading calculations, using the already fitted standardized OLS coefficients.",
+      "evidence_cells": [
+        "9912d9e2-6212-434b-8569-325558c99608",
+        "2dd7e653-6217-479a-9388-790170757e50",
+        "72e8e984-01f0-45bd-9ab4-523087e5c14e",
+        "7c020f2a-bdd4-4207-b481-3d4012b52a70",
+        "b8cb391f-5c2b-4287-b072-c19b1209eb2b",
+        "83ab6f90-18a0-4014-8a58-3f5a2f0ede6c",
+        "e19db4bd-425e-4957-ac7a-7175c6fbfff1"
+      ],
+      "added_cell_ids": [
+        "correction-t2-1-1",
+        "correction-t2-1-2",
+        "correction-t2-1-3"
+      ]
+    },
+    {
+      "operation": "replace",
+      "cell_id": "source-branch-11",
+      "reason": "Distinguish observed predictor geometry from outcome signal, and point to the actual bootstrap check.",
+      "evidence_cells": [
+        "9912d9e2-6212-434b-8569-325558c99608",
+        "2dd7e653-6217-479a-9388-790170757e50",
+        "72e8e984-01f0-45bd-9ab4-523087e5c14e",
+        "7c020f2a-bdd4-4207-b481-3d4012b52a70",
+        "b8cb391f-5c2b-4287-b072-c19b1209eb2b",
+        "83ab6f90-18a0-4014-8a58-3f5a2f0ede6c",
+        "e19db4bd-425e-4957-ac7a-7175c6fbfff1"
+      ],
+      "before_sha256": "caeea3d2a8559a4188369808c56e1b4b9fc782c047d57403f7c77e369c099aa6",
+      "after_sha256": "14261a3579c60531af02848717afa4a11bf67579676f9cdeedf7913a8eb4a1a9",
+      "replacements": [
+        {
+          "old": "The large S1+S2 direction tells us that the data know the shared cholesterol signal very well.",
+          "new": "The large sum-like direction has much more observed predictor spread than the thin contrast-like direction."
+        },
+        {
+          "old": "The data know the sum-like direction much better than they know how to allocate that signal separately between S1 and S2.",
+          "new": "The coefficient bootstrap below checks uncertainty in the sum and difference of the fitted S1 and S2 slopes."
+        }
+      ]
+    },
+    {
+      "operation": "replace",
+      "cell_id": "source-branch-23",
+      "reason": "Remove a prediction claim unsupported by predictor spread alone while retaining the conditional-slope explanation.",
+      "evidence_cells": [
+        "9912d9e2-6212-434b-8569-325558c99608",
+        "2dd7e653-6217-479a-9388-790170757e50",
+        "72e8e984-01f0-45bd-9ab4-523087e5c14e",
+        "7c020f2a-bdd4-4207-b481-3d4012b52a70",
+        "b8cb391f-5c2b-4287-b072-c19b1209eb2b",
+        "83ab6f90-18a0-4014-8a58-3f5a2f0ede6c",
+        "e19db4bd-425e-4957-ac7a-7175c6fbfff1"
+      ],
+      "before_sha256": "95204f29c6930f1b8be5a3cf5df9dcdeaff6e1df9be3e9ff4fe69e3dc4ac680f",
+      "after_sha256": "9362fb0ea94d9508659012ec9a99aaf0857fd386ee8458ec66d160720f196ad1",
+      "replacements": [
+        {
+          "old": "That shared variation is excellent for predicting something cholesterol-related, but it does almost nothing to tell us the separate coefficient of S1 while holding S2 fixed.",
+          "new": "That shared predictor variation can make the sum of the fitted S1 and S2 slopes more precise than their difference. Prediction of progression still needs a held-out check."
+        }
+      ]
+    },
+    {
+      "operation": "insert_after",
+      "cell_id": "source-branch-47",
+      "reason": "Show the existing full-development PCR tuning curve before the final multiplier plot and practical decision. Reuse cv_results_ without another fit.",
+      "evidence_cells": [
+        "9912d9e2-6212-434b-8569-325558c99608",
+        "2dd7e653-6217-479a-9388-790170757e50",
+        "72e8e984-01f0-45bd-9ab4-523087e5c14e",
+        "7c020f2a-bdd4-4207-b481-3d4012b52a70",
+        "b8cb391f-5c2b-4287-b072-c19b1209eb2b",
+        "83ab6f90-18a0-4014-8a58-3f5a2f0ede6c",
+        "e19db4bd-425e-4957-ac7a-7175c6fbfff1"
+      ],
+      "added_cell_ids": [
+        "correction-t2-4-1",
+        "correction-t2-4-2",
+        "correction-t2-4-3"
+      ]
+    }
+  ],
+  "comparison": {
+    "shared_prefix_exact": true,
+    "authored_cell_order_preserved": true,
+    "unchanged_authored_source_cells": [
+      "c05-title",
+      "787211b5",
+      "f9111d9b",
+      "017c9171",
+      "b5cfc0ce",
+      "c05-predictors",
+      "c05-split-heading",
+      "c05-study-protocol",
+      "c377da85",
+      "c05-original-helpers",
+      "10cae8a1",
+      "c05-conditioning-table",
+      "8a43fc99",
+      "c05-overlap",
+      "d2372417",
+      "004469c8",
+      "cd417a52",
+      "c05-branch-interface",
+      "ad1413cf",
+      "28b724a2",
+      "ef7d8639",
+      "c05-continue",
+      "c05-receipt",
+      "source-branch-01",
+      "source-branch-02",
+      "ad8c3e11",
+      "97d2d6f5",
+      "source-branch-12",
+      "source-branch-13",
+      "source-added-55b6b03a6de8",
+      "ddf65bf3-6563-4e02-a215-f72ae1fc94e0",
+      "9abac889-3d59-45e5-9d54-d0326c9d91da",
+      "8c7a537f-b19e-48e1-89d7-768b265869b7",
+      "417aa44e-3b2e-45e6-9cc0-c5e0a3221992",
+      "d4fa477e-a773-4c6a-8c60-32096432ac55",
+      "530457b5",
+      "source-branch-04",
+      "source-branch-03",
+      "source-branch-05",
+      "source-branch-06",
+      "source-branch-07",
+      "source-branch-08",
+      "source-branch-09",
+      "source-branch-10",
+      "source-branch-14",
+      "source-branch-15",
+      "source-branch-16",
+      "source-branch-17",
+      "source-branch-18",
+      "source-branch-19",
+      "source-branch-20",
+      "source-branch-21",
+      "source-branch-22",
+      "source-branch-24",
+      "source-branch-25",
+      "source-branch-26",
+      "source-branch-27",
+      "source-branch-28",
+      "source-branch-29",
+      "source-branch-30",
+      "source-branch-31",
+      "source-branch-32",
+      "source-branch-33",
+      "source-branch-34",
+      "source-branch-35",
+      "source-branch-36",
+      "source-branch-37",
+      "source-branch-38",
+      "source-branch-39",
+      "source-branch-40",
+      "source-branch-41",
+      "source-branch-42",
+      "source-branch-43",
+      "source-branch-44",
+      "source-branch-45",
+      "source-branch-46",
+      "source-branch-47",
+      "source-branch-48"
+    ],
+    "unchanged_authored_output_cells": [
+      "f9111d9b",
+      "017c9171",
+      "c05-predictors",
+      "c05-study-protocol",
+      "c05-original-helpers",
+      "10cae8a1",
+      "c05-conditioning-table",
+      "cd417a52",
+      "c05-branch-interface",
+      "ef7d8639",
+      "c05-receipt",
+      "source-branch-02",
+      "source-branch-13",
+      "source-added-55b6b03a6de8",
+      "ddf65bf3-6563-4e02-a215-f72ae1fc94e0",
+      "8c7a537f-b19e-48e1-89d7-768b265869b7",
+      "d4fa477e-a773-4c6a-8c60-32096432ac55",
+      "source-branch-03",
+      "source-branch-06",
+      "source-branch-07",
+      "source-branch-09",
+      "source-branch-14",
+      "source-branch-17",
+      "source-branch-18",
+      "source-branch-20",
+      "source-branch-21",
+      "source-branch-30",
+      "source-branch-33",
+      "source-branch-35",
+      "source-branch-37",
+      "source-branch-38",
+      "source-branch-39",
+      "source-branch-42",
+      "source-branch-43",
+      "source-branch-47",
+      "source-branch-48"
+    ],
+    "declared_output_changes": [],
+    "comparison_scope": "Exact displayed outputs except execution counters and transient display IDs; cell execution metadata may differ."
+  },
+  "locked_environment_sha256": "f920047d2ba63fd2d09953e9a4a346a6d1bd055d040f91c3aa6bc90a818ca38b",
+  "tool_sha256": "4add0f47fed9f869ba7e541edf332dca6c8f0b446dc359c30c67e5234b42218f",
+  "nbconvert_command": [
+    "/Users/rahul/Harvard/Classes/section-05-ridge-pca-ai/.venv/bin/python3",
+    "-m",
+    "nbconvert",
+    "--to",
+    "notebook",
+    "--execute",
+    "--ExecutePreprocessor.kernel_name=section05-source-correction",
+    "--ExecutePreprocessor.timeout=1200",
+    "--output-dir",
+    "/Users/rahul/Harvard/Classes/section-05-ridge-pca-ai/work/t2-source-correction-01-replay/outputs",
+    "--output",
+    "section05_t2_directions_source_reference_03.ipynb",
+    "/Users/rahul/Harvard/Classes/section-05-ridge-pca-ai/work/t2-source-correction-01-replay/notebooks/section05_t2_directions_source_reference_03.ipynb"
+  ],
+  "promoted": true,
+  "source": "notebooks/section05_t2_directions_source_reference_03.ipynb",
+  "output": "outputs/section05_t2_directions_source_reference_03.ipynb",
+  "post_execution_prose_updates": {
+    "reason": "Resolve the independent reader's denominator ambiguity and the prose checker's vague demonstrative.",
+    "changes": [
+      {
+        "cell_id": "correction-t2-1-3",
+        "old": "These percentages describe the OLS fit on the development patients. Their denominator is the variance of fitted predictions, rather than the variance of observed progression.",
+        "new": "The predictor variance column divides each score variance by the sum of all ten score variances. The fitted OLS variance column divides each direction's contribution by the total variance of the fitted OLS predictions. Both columns describe the development fit."
+      },
+      {
+        "cell_id": "correction-t2-4-1",
+        "old": "These are the scores for choosing the final setting on all development patients.",
+        "new": "These tuning scores choose the final setting on all development patients."
+      }
+    ],
+    "executed_code_sources_unchanged": true,
+    "before_source_sha256": "54af9c68e34b019f77f97eb7d9595889d40af091f73a892ebf1408d661ee0a61",
+    "before_output_sha256": "950393b722ee814974ea4d02b0868d9d947aef3df1f46f64ab5ebcf3897f8d6d"
+  },
+  "saved_output_educator_check": {
+    "status": "PASS",
+    "public_learner_sha256": "8f841f5036e5f9f115fbd520a2a5fdb69843c1e085a20f8d5874947c22e50dce",
+    "variance_table_matches_all_30_values_at_3_decimals": true,
+    "curve_matches_all_10_scores_at_5_decimals": true,
+    "source_cells": 86,
+    "authored_source_cells_unchanged": 78,
+    "authored_code_outputs_unchanged": 36,
+    "figures": 9,
+    "new_figure_cell": "correction-t2-4-2",
+    "source_sha256": "9ed0d7b5e99d0cafbc6a2c33b370d51b510314d7052852d221ebbaa13d57c87d",
+    "output_sha256": "07d555f2ace3a1d4742eaabb6293aa30d1e642d8fbb09135f167b21b09842079"
+  },
+  "prose_qa": {
+    "status": "PASS",
+    "new_notebook_prose_hard_findings": 0,
+    "public_note_hard_findings": 0,
+    "independent_review": "Parent relayed an independent reader review; explicit predictor-variance and fitted-OLS-variance denominators now resolve its finding.",
+    "manual_guide_rules": "50 to 55; declaude skill is absent.",
+    "numerical_and_inner_outer_distinctions": "Independent review passed.",
+    "new_curve_image_inspected": true
+  }
+}
