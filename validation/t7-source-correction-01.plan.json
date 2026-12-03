@@ -1,0 +1,110 @@
+{
+  "team": "T7",
+  "summary": "Cross each selected penalty with each design to see what changing one ingredient at a time does to ridge retention and the S2 lasso coefficient.",
+  "teaching_benefit": "Students can check which of two simultaneous changes produced a particular fitted coefficient before interpreting it.",
+  "learner": {
+    "path": "notebooks/section05_t7_penalties_controls_source_ai_01.ipynb",
+    "sha256": "9916fcc596dbc9a4c4e95f4a37cbd466077bf2dec373ff267c35579a2858b53b",
+    "status": "COMPLETE",
+    "evidence_cells": [
+      "8e35e077-13e1-46ef-9961-b26d1dfbd3c2",
+      "6b7e4bdc-13d3-44f6-b42b-519f918e2799",
+      "8ab13f17-697b-4d66-b904-8a9c4c290e46",
+      "7a7191f8-78d5-42ed-bcb8-9a2b7713ba12"
+    ]
+  },
+  "authored": {
+    "source_sha256": "bc4c1c80cd8ef5b48a0dd0f8aa9f0d735809734d5423288191e692b6ba0bcc7b",
+    "output_sha256": "3331aee8e8f1f58b936a529131295a4e4b50d1f574d730305f63d4cb53faec90"
+  },
+  "educator_review": {
+    "decision": "Add two crossed checks. Remove the claim that the original pair of lasso fits established which change mattered more.",
+    "native_prompt_reply_pairs": 7,
+    "ridge_retention": {
+      "full": {
+        "full": 0.12111311339186803,
+        "reduced": 0.6513023661291736
+      },
+      "reduced": {
+        "full": 0.4955198914772769,
+        "reduced": 0.9301359268729582
+      }
+    },
+    "lasso_S2": {
+      "full": {
+        "full": -0.0,
+        "reduced": 4.806317361860361
+      },
+      "reduced": {
+        "full": -29.8768876557297,
+        "reduced": -40.37005717779718
+      }
+    }
+  },
+  "allowed_output_changes": [],
+  "edits": [
+    {
+      "kind": "insert_after",
+      "cell_id": "source-branch-27",
+      "reason": "Compare the two weakest directions at each of the two selected penalties.",
+      "evidence_cells": [
+        "8e35e077-13e1-46ef-9961-b26d1dfbd3c2",
+        "6b7e4bdc-13d3-44f6-b42b-519f918e2799"
+      ],
+      "cells": [
+        {
+          "cell_type": "markdown",
+          "label": "Change the spread or the penalty separately",
+          "source": "The two fitted multipliers changed for two reasons. Dropping three controls changed the weakest direction and its squared spread $d^2$. Tuning on the reduced design also selected a different penalty. Compute $d^2/(d^2+\\alpha)$ for both directions at both penalties. Read across a row to change only the penalty. Read down a column to compare the weakest directions at one penalty."
+        },
+        {
+          "cell_type": "code",
+          "label": "Cross the two ridge penalties with both designs",
+          "source": "weak_spread = pd.Series({\"Full PC10\": d[-1]**2, \"Reduced PC7\": d_r[-1]**2})\nretention = pd.DataFrame({\n    f\"Full alpha ({ridge_alpha_full:.3f})\": weak_spread / (weak_spread + ridge_alpha_full),\n    f\"Reduced alpha ({ridge_alpha_reduced:.3f})\": weak_spread / (weak_spread + ridge_alpha_reduced),\n})\nnp.testing.assert_allclose(np.diag(retention), [shrink_full[-1], shrink_reduced[-1]])\ndisplay(retention.round(3))"
+        },
+        {
+          "cell_type": "markdown",
+          "label": "Read the two off-diagonal entries",
+          "source": "Start at 0.121, the fraction kept on full PC10 at the full penalty. Switching to reduced PC7 alone raises that fraction to 0.496. Lowering the penalty alone on full PC10 raises it to 0.651. Making both changes gives 0.930. The size of either increase depends on which change comes first."
+        }
+      ]
+    },
+    {
+      "kind": "replace",
+      "cell_id": "source-branch-34",
+      "reason": "The two original fits changed design and penalty together. Neither alone ranks the importance of those changes to selection.",
+      "before_sha256": "9c5cee251a59dc1c4171b730b43caf66713f50b995ea822919727b0a46b71aee",
+      "evidence_cells": [
+        "8ab13f17-697b-4d66-b904-8a9c4c290e46",
+        "7a7191f8-78d5-42ed-bcb8-9a2b7713ba12"
+      ],
+      "replacements": [
+        {
+          "old": "more importantly, the predictor geometry changed, and we can see that S1 and S2 are no longer as easily replaceable by the rest of the serum block.",
+          "new": "removing three controls also changed the predictor geometry. We can examine each change separately by using each selected penalty in both designs."
+        }
+      ]
+    },
+    {
+      "kind": "insert_after",
+      "cell_id": "source-branch-34",
+      "reason": "Show how the sign and exact zero of the S2 slope depend on the other predictors and the selected penalty.",
+      "evidence_cells": [
+        "8ab13f17-697b-4d66-b904-8a9c4c290e46",
+        "7a7191f8-78d5-42ed-bcb8-9a2b7713ba12"
+      ],
+      "cells": [
+        {
+          "cell_type": "code",
+          "label": "Cross the two lasso penalties on S2",
+          "source": "crossed_s2 = pd.DataFrame(index=[\"Full\", \"Reduced\"], dtype=float)\nfor label, alpha in [(\"Full alpha\", lasso_alpha_full), (\"Reduced alpha\", lasso_alpha_reduced)]:\n    for design_name, cols in [(\"Full\", FULL), (\"Reduced\", REDUCED)]:\n        fit = make_model(Lasso(alpha=alpha, max_iter=50_000)).fit(X_dev[cols], y_dev)\n        crossed_s2.loc[design_name, label] = coefficients(fit, cols)[\"s2\"]\nnp.testing.assert_allclose(np.diag(crossed_s2), [lasso_cv_coefs_full[\"s2\"], lasso_reduced_coefs[\"s2\"]])\ndisplay(crossed_s2.round(3))"
+        },
+        {
+          "cell_type": "markdown",
+          "label": "Read the S2 slopes",
+          "source": "In the full design, lowering the penalty brings S2 back with a slope of +4.806 progression points per development SD of S2. At the original full penalty, removing S4, S5 and S6 also brings S2 back, with a slope of −29.877. The two changes even give opposite signs. Both can affect the selection of S2. To choose a model for prediction, we still need to compare errors on held-out patients."
+        }
+      ]
+    }
+  ]
+}

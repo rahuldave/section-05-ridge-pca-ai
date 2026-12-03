@@ -1,0 +1,57 @@
+{
+  "topic": "T7",
+  "backend": "openai_codex_subscription",
+  "model": "gpt-6-sol",
+  "style": "learning",
+  "dialogue": [
+    {
+      "question_cell": "f17a2fdb-5c74-45d7-807b-a41932699f2d",
+      "question": "The core calls PC10 the thinnest direction. What happens to that label if I remove three columns?",
+      "reply_cell": "15bbd679-7711-4b01-8db0-46ecb2268a63",
+      "reply": "PC10 is the thinnest direction **of the full ten-column design**. After removing S4, S5, and S6, you have seven directions: refit scaling and PCA on the reduced development data, then call its thinnest direction **PC7**. It is not necessarily the old PC10 with three weights removed.\n\nWhat would you compare to judge whether ridge shrinks the weakest direction *less* in the reduced design: the PC labels, or the fitted ridge effect along each design’s weakest direction? Kernels and notebooks can handle different shapes, so the term “PC10” should be tied to the design it came from.",
+      "fenced_hint_lines": 0
+    },
+    {
+      "question_cell": "c331cb41-b14a-4c60-a34c-41057933df88",
+      "question": "For one PC, how do I turn the score variance from sklearn PCA into ridge's fraction of the OLS slope that remains?",
+      "reply_cell": "589aad99-3969-4c25-a073-8e2aac50376a",
+      "reply": "The key unit conversion is that scikit-learn’s PCA score variance uses $n-1$ in its denominator. For a centered PC with score variance $v$, its sum of squared scores is $(n-1)v$.\n\nRidge compares that sum with its penalty $\\alpha$. What fraction would you get if you put the sum of squares in the numerator and add $\\alpha$ to it in the denominator? Use each design’s own weakest PC variance and the $\\alpha$ fitted for that design.",
+      "fenced_hint_lines": 0
+    },
+    {
+      "question_cell": "74a3e8ae-69bb-41ee-805c-ffc195bb84ad",
+      "question": "Where should StandardScaler go in a five-fold ridge search so the validation rows do not set its scale?",
+      "reply_cell": "06536b5f-c105-497e-b12a-7f8c9b84fe7b",
+      "reply": "Put `StandardScaler` **inside the pipeline** that `GridSearchCV` fits on each training fold, before `Ridge`. Don’t scale `X_dev` before the search: that would let validation rows influence the scale.\n\nWhen the search reaches one fold, which rows should determine the scaler’s mean and standard deviation? And which rows should it only transform? Be sure to use the same saved five folds for both designs.",
+      "fenced_hint_lines": 0
+    },
+    {
+      "question_cell": "2c821c6a-c871-4a5f-b898-689cee8beff0",
+      "question": "Both the PC spread and the chosen penalty changed. How could I see their contributions to the jump from 0.121 to 0.930?",
+      "reply_cell": "dbf90a47-f468-44f6-bfe8-0b490051782f",
+      "reply": "Use the retention formula $f(S,\\alpha)=S/(S+\\alpha)$ to make a **2×2 comparison**: each design’s weakest-direction score sum of squares $S$ paired with each design’s chosen $\\alpha$.\n\nStarting at 0.121, what retention do you get if you change **only $S$** to the reduced value while keeping the full-design $\\alpha$? Then what happens when you also change $\\alpha$? Would reversing the order assign the same-sized contribution to each change? (There may be an interaction.)",
+      "fenced_hint_lines": 0
+    },
+    {
+      "question_cell": "a1aa2b99-3335-4af8-b1dc-3d9834bf1854",
+      "question": "What should I compare to see whether lasso kept the same serum measurements after dropping the controls?",
+      "reply_cell": "40ea37c2-de29-4428-9998-6a9f402051f8",
+      "reply": "Compare the fitted lasso coefficients for **S1, S2, and S3**, the serum predictors present in both designs. After tuning each design’s penalty with the same folds and scaling inside the pipeline, which of those coefficients are nonzero in each fit? Do their signs change?\n\nTreat S4–S6 as **absent** from the reduced design, not as coefficients lasso set to zero. What changes in the shared serum predictors once those controls are removed?",
+      "fenced_hint_lines": 0
+    },
+    {
+      "question_cell": "b2429ae4-a63a-4a5d-82a0-be74b125be9f",
+      "question": "How do I compare the two tuned models fairly on the first saved validation fold?",
+      "reply_cell": "34f0b206-138c-4e77-a81b-80104e58866d",
+      "reply": "Treat the first saved fold as an **outer validation fold**. For each design, run a *fresh* penalty search using only that fold’s training rows, with scaling inside the pipeline. Then predict the same held-out patients and compare RMSE (and $R^2$).\n\nWould reusing the alphas in `ridge_fits` or `lasso_fits` be fair here? Those searches saw all development rows—including this validation fold—when choosing alpha.",
+      "fenced_hint_lines": 0
+    },
+    {
+      "question_cell": "e12caf23-71d8-4f6d-b5cf-9a9fdbeeb51d",
+      "question": "How should I display the five paired RMSE differences so a reader can tell which method did better on each fold?",
+      "reply_cell": "25e29486-9011-4c6f-a21c-7378f016a810",
+      "reply": "Use **full OLS as the baseline** and show each alternative’s RMSE minus full OLS’s RMSE, with folds as rows. A negative difference means the alternative did better on that fold.\n\nCan you subtract `fold_errors[\"full\", \"OLS\"]` from each column of `fold_errors` *row by row*? Then check: are the differences consistently one sign, or does the mean gap depend on particular folds? Keep the comparison paired—the same held-out patients are used within each row.",
+      "fenced_hint_lines": 0
+    }
+  ]
+}

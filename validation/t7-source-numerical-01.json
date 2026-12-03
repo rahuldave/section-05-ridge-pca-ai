@@ -1,0 +1,176 @@
+{
+  "topic": "T7",
+  "status": "PASS",
+  "files": {
+    "notebooks/section05_t7_penalties_controls_source_ai_01.ipynb": "9916fcc596dbc9a4c4e95f4a37cbd466077bf2dec373ff267c35579a2858b53b",
+    "outputs/section05_t7_penalties_controls_source_reference_02.ipynb": "3331aee8e8f1f58b936a529131295a4e4b50d1f574d730305f63d4cb53faec90",
+    "notebooks/section05_t7_penalties_controls_source_reference_02.ipynb": "bc4c1c80cd8ef5b48a0dd0f8aa9f0d735809734d5423288191e692b6ba0bcc7b",
+    "data/study-design.json": "70b6b62976be6612b707076c11f0c2eab6b7eaf1770bd00400e8cafa24e168b2",
+    "data/diabetes_raw.csv": "2365fc77f87c803ad10adbd7b5b1009d66de3b59e19276bcbbedc936ff9e769b",
+    "notebooks/section05_common_core_05.ipynb": "5b6e89de6df57a18a2dbf1eee5e06355b04a4d868a2ffa84f96a3256b94a1c7c"
+  },
+  "development_rows": 331,
+  "reserved_rows": 111,
+  "native_exchanges": 7,
+  "method": "Refit training-fold scaling from raw patient rows, calculate OLS and the ridge grid by singular value decomposition, fit independent lasso candidates, and evaluate on matched validation rows.",
+  "matched_outputs": {
+    "learner_fold_RMSEs": 30,
+    "learner_displayed_decimals": 3,
+    "reference_mean_RMSEs": 6,
+    "reference_mean_R2s": 6,
+    "reference_paired_design_gaps": 15,
+    "reference_displayed_decimals": 4
+  },
+  "full_development": {
+    "full": {
+      "ridge_alpha": 20.03949589715557,
+      "lasso_alpha": 0.7927927389450606,
+      "weak_ss": 2.761499546630761,
+      "weak_variance_n": 0.008342898932419216,
+      "weak_variance_n_minus_1": 0.008368180444335639
+    },
+    "reduced": {
+      "ridge_alpha": 1.4784659290713025,
+      "lasso_alpha": 0.16861288382868805,
+      "weak_ss": 19.683568617394933,
+      "weak_variance_n": 0.05946697467490916,
+      "weak_variance_n_minus_1": 0.059647177628469494
+    }
+  },
+  "ridge_retention_by_design_and_penalty_source": {
+    "full": {
+      "full": 0.12111311339186803,
+      "reduced": 0.6513023661291736
+    },
+    "reduced": {
+      "full": 0.4955198914772769,
+      "reduced": 0.9301359268729582
+    }
+  },
+  "lasso_S2_by_design_and_penalty_source": {
+    "full": {
+      "full": -0.0,
+      "reduced": 4.806317361860361
+    },
+    "reduced": {
+      "full": -29.8768876557297,
+      "reduced": -40.37005717779718
+    }
+  },
+  "matched_lasso_S1": {
+    "full": -4.722635775411535,
+    "reduced": 43.77740426302966
+  },
+  "outer_RMSEs": {
+    "full": {
+      "ols": [
+        51.595121767964,
+        62.31191316809258,
+        54.86304836411939,
+        55.07711085990637,
+        50.67785256851838
+      ],
+      "ridge": [
+        51.594954927632735,
+        61.350319531798235,
+        54.83959132562593,
+        55.32373343017865,
+        52.59578707465114
+      ],
+      "lasso": [
+        51.03985240977928,
+        61.755251117542045,
+        54.387655008051354,
+        55.29320044827562,
+        53.07009848027798
+      ]
+    },
+    "reduced": {
+      "ols": [
+        50.79619784318412,
+        62.105335434927106,
+        56.165089841095615,
+        56.7688445825229,
+        52.09359657944145
+      ],
+      "ridge": [
+        50.507659443103016,
+        61.99059179390366,
+        56.31938391284624,
+        56.712756676994886,
+        52.47758003220773
+      ],
+      "lasso": [
+        50.413733311076555,
+        62.00306855829365,
+        56.298320076759694,
+        56.73667071678755,
+        52.41530534729885
+      ]
+    }
+  },
+  "outer_R2s": {
+    "full": {
+      "ols": [
+        0.49564178472671094,
+        0.35874654245148185,
+        0.5279538463000395,
+        0.444352662350298,
+        0.6258316749488235
+      ],
+      "ridge": [
+        0.49564504655274333,
+        0.3783853996580343,
+        0.5283574125620227,
+        0.4393654007329577,
+        0.5969744962984971
+      ],
+      "lasso": [
+        0.5064392272597813,
+        0.3701526121096126,
+        0.5360990498797673,
+        0.4399840546585635,
+        0.5896727123659553
+      ]
+    },
+    "reduced": {
+      "ols": [
+        0.5111403102477559,
+        0.3629912878771503,
+        0.5052822306581892,
+        0.40969420513009025,
+        0.6046340196410505
+      ],
+      "ridge": [
+        0.5166782906831481,
+        0.3653429433903784,
+        0.5025603667008074,
+        0.4108600791217567,
+        0.598784029738741
+      ],
+      "lasso": [
+        0.5184742293007902,
+        0.3650874445088793,
+        0.5029323887916554,
+        0.4103631296970476,
+        0.5997357036923724
+      ]
+    }
+  },
+  "full_lasso_minus_full_ols": {
+    "folds": [
+      -0.5552693581847237,
+      -0.5566620505505355,
+      -0.47539335606803945,
+      0.2160895883692504,
+      2.392245911759595
+    ],
+    "five_fold_mean": 0.20420214706510934,
+    "first_four_mean": -0.34280879410851206,
+    "lasso_wins": 3
+  },
+  "student_starter": {
+    "pairs": 2,
+    "end_cell": "92e3e03a-3d4c-4457-94f7-1ca8699b1a0a"
+  }
+}

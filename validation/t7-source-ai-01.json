@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "topic": "T7",
+  "core_sha256": "5b6e89de6df57a18a2dbf1eee5e06355b04a4d868a2ffa84f96a3256b94a1c7c",
+  "reference_source_sha256": "bc4c1c80cd8ef5b48a0dd0f8aa9f0d735809734d5423288191e692b6ba0bcc7b",
+  "reference_output_sha256": "3331aee8e8f1f58b936a529131295a4e4b50d1f574d730305f63d4cb53faec90",
+  "source_run_sha256": "9916fcc596dbc9a4c4e95f4a37cbd466077bf2dec373ff267c35579a2858b53b",
+  "backend": "openai_codex_subscription",
+  "model": "gpt-6-sol",
+  "style": "learning",
+  "ui_reply_count": 7,
+  "opening_pairs": 2,
+  "max_fenced_hint_lines": 0,
+  "notebook": "section05_t7_penalties_controls_source_ai_01.ipynb",
+  "starter": "section05_t7_penalties_controls_source_starter_01.ipynb",
+  "files_sha256": {
+    "notebooks/section05_t7_penalties_controls_source_ai_01.ipynb": "9916fcc596dbc9a4c4e95f4a37cbd466077bf2dec373ff267c35579a2858b53b",
+    "outputs/section05_t7_penalties_controls_source_ai_01.ipynb": "2078161529dc9cbd0c7e0cf7ea61e80e0e8a97ce2bbdffcdae04f75c0430b8c1",
+    "notebooks/section05_t7_penalties_controls_source_starter_01.ipynb": "933d76ee8ecb682696cdd6916233c5422678c308d10bb24271d8326662856404",
+    "outputs/section05_t7_penalties_controls_source_starter_01.ipynb": "28a915fbfe7f3192abaf6bab1f4a87664df950829f2a795c8e4aa0b2d702c60b",
+    "sol/t7-source-dialogue-01.json": "827ada4a577923c9489047684e2d3153bda757ff22bdf34c30a3a7ed8bee7533",
+    "validation/t7-source-comparison-01.md": "618232d2926a3282f903e7d2b4686b7bf9a536c33ffa640af7eeecb6f2b10bdf"
+  }
+}

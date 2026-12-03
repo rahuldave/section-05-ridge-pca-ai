@@ -109,7 +109,9 @@
       "id": "T7",
       "slug": "penalties_controls",
       "title": "What changes when ridge and lasso lose three serum controls?",
-      "dialogue_status": "none"
+      "dialogue_status": "none",
+      "source_rehearsal": "validation/t7-source-ai-01.json",
+      "source_correction": "validation/t7-source-correction-01.json"
     }
   ]
 }

@@ -1,0 +1,221 @@
+{
+  "status": "PASS",
+  "id": "T7",
+  "revision": "03",
+  "notebook": "section05_t7_penalties_controls_source_reference_03.ipynb",
+  "source_sha256": "7ef2d42617931d316a9a450d78de4cc71b4651ddfbfe23a4044993cff84be5de",
+  "output_sha256": "3e27de8b982847e38b546397ac2b82e023843bb84a04b37f2399dd0647fcfc46",
+  "core_sha256": "5b6e89de6df57a18a2dbf1eee5e06355b04a4d868a2ffa84f96a3256b94a1c7c",
+  "core_cells": 23,
+  "figures": [
+    "cd417a52",
+    "source-branch-23",
+    "source-branch-26",
+    "source-branch-33"
+  ],
+  "summary": "Cross each selected penalty with each design to see what changing one ingredient at a time does to ridge retention and the S2 lasso coefficient.",
+  "teaching_benefit": "Students can check which of two simultaneous changes produced a particular fitted coefficient before interpreting it.",
+  "educator_review": {
+    "decision": "Add two crossed checks. Remove the claim that the original pair of lasso fits established which change mattered more.",
+    "native_prompt_reply_pairs": 7,
+    "ridge_retention": {
+      "full": {
+        "full": 0.12111311339186803,
+        "reduced": 0.6513023661291736
+      },
+      "reduced": {
+        "full": 0.4955198914772769,
+        "reduced": 0.9301359268729582
+      }
+    },
+    "lasso_S2": {
+      "full": {
+        "full": -0.0,
+        "reduced": 4.806317361860361
+      },
+      "reduced": {
+        "full": -29.8768876557297,
+        "reduced": -40.37005717779718
+      }
+    }
+  },
+  "learner": {
+    "path": "notebooks/section05_t7_penalties_controls_source_ai_01.ipynb",
+    "sha256": "9916fcc596dbc9a4c4e95f4a37cbd466077bf2dec373ff267c35579a2858b53b",
+    "status": "COMPLETE",
+    "evidence_cells": [
+      "8e35e077-13e1-46ef-9961-b26d1dfbd3c2",
+      "6b7e4bdc-13d3-44f6-b42b-519f918e2799",
+      "8ab13f17-697b-4d66-b904-8a9c4c290e46",
+      "7a7191f8-78d5-42ed-bcb8-9a2b7713ba12"
+    ]
+  },
+  "plan": {
+    "path": "validation/t7-source-correction-01.plan.json",
+    "sha256": "507e8d3ea56c9744cbf498a5c54120b7e856921455e7ac53f0571fb5d57e407e"
+  },
+  "authored_reference": {
+    "source": "notebooks/section05_t7_penalties_controls_source_reference_02.ipynb",
+    "output": "outputs/section05_t7_penalties_controls_source_reference_02.ipynb",
+    "source_sha256": "bc4c1c80cd8ef5b48a0dd0f8aa9f0d735809734d5423288191e692b6ba0bcc7b",
+    "output_sha256": "3331aee8e8f1f58b936a529131295a4e4b50d1f574d730305f63d4cb53faec90",
+    "release_receipt": "validation/source-topics-02.json",
+    "release_receipt_sha256": "a504b78ba79d2817d2ed007ea23390d7962b0070fbea829dc33cdc0cd1874cce"
+  },
+  "changes": [
+    {
+      "operation": "insert_after",
+      "cell_id": "source-branch-27",
+      "reason": "Compare the two weakest directions at each of the two selected penalties.",
+      "evidence_cells": [
+        "8e35e077-13e1-46ef-9961-b26d1dfbd3c2",
+        "6b7e4bdc-13d3-44f6-b42b-519f918e2799"
+      ],
+      "added_cell_ids": [
+        "correction-t7-1-1",
+        "correction-t7-1-2",
+        "correction-t7-1-3"
+      ]
+    },
+    {
+      "operation": "replace",
+      "cell_id": "source-branch-34",
+      "reason": "The two original fits changed design and penalty together. Neither alone ranks the importance of those changes to selection.",
+      "evidence_cells": [
+        "8ab13f17-697b-4d66-b904-8a9c4c290e46",
+        "7a7191f8-78d5-42ed-bcb8-9a2b7713ba12"
+      ],
+      "before_sha256": "9c5cee251a59dc1c4171b730b43caf66713f50b995ea822919727b0a46b71aee",
+      "after_sha256": "272561147a971eda2e2425de133e1d39c8a979233df9ab2cb5e08deac374bafa",
+      "replacements": [
+        {
+          "old": "more importantly, the predictor geometry changed, and we can see that S1 and S2 are no longer as easily replaceable by the rest of the serum block.",
+          "new": "removing three controls also changed the predictor geometry. We can examine each change separately by using each selected penalty in both designs."
+        }
+      ]
+    },
+    {
+      "operation": "insert_after",
+      "cell_id": "source-branch-34",
+      "reason": "Show how the sign and exact zero of the S2 slope depend on the other predictors and the selected penalty.",
+      "evidence_cells": [
+        "8ab13f17-697b-4d66-b904-8a9c4c290e46",
+        "7a7191f8-78d5-42ed-bcb8-9a2b7713ba12"
+      ],
+      "added_cell_ids": [
+        "correction-t7-3-1",
+        "correction-t7-3-2"
+      ]
+    }
+  ],
+  "comparison": {
+    "shared_prefix_exact": true,
+    "authored_cell_order_preserved": true,
+    "unchanged_authored_source_cells": [
+      "c05-title",
+      "787211b5",
+      "f9111d9b",
+      "017c9171",
+      "b5cfc0ce",
+      "c05-predictors",
+      "c05-split-heading",
+      "c05-study-protocol",
+      "c377da85",
+      "c05-original-helpers",
+      "10cae8a1",
+      "c05-conditioning-table",
+      "8a43fc99",
+      "c05-overlap",
+      "d2372417",
+      "004469c8",
+      "cd417a52",
+      "c05-branch-interface",
+      "ad1413cf",
+      "28b724a2",
+      "ef7d8639",
+      "c05-continue",
+      "c05-receipt",
+      "source-added-4db543e14e6f",
+      "source-added-90c468505b18",
+      "f17e2f04",
+      "640b72da-2586-4ab6-9501-a9b2fd4efc01",
+      "source-branch-03",
+      "bedec7c2-4cb7-4a4e-b4d5-cf4464f8fb5b",
+      "00400bc9",
+      "e70d9894-454d-4402-b7d7-ffeeb7773511",
+      "a5114d40-2085-46fe-927a-eb7f5b484819",
+      "source-added-999d1fcd5cce",
+      "source-branch-20",
+      "source-branch-21",
+      "source-branch-22",
+      "source-branch-23",
+      "source-branch-18",
+      "source-branch-24",
+      "source-branch-25",
+      "source-branch-26",
+      "source-branch-27",
+      "3cc336e2",
+      "5e3214f4",
+      "source-branch-28",
+      "source-branch-29",
+      "source-branch-30",
+      "source-branch-31",
+      "source-branch-32",
+      "source-branch-33",
+      "source-branch-35",
+      "source-branch-36",
+      "source-branch-37",
+      "source-branch-38"
+    ],
+    "unchanged_authored_output_cells": [
+      "f9111d9b",
+      "017c9171",
+      "c05-predictors",
+      "c05-study-protocol",
+      "c05-original-helpers",
+      "10cae8a1",
+      "c05-conditioning-table",
+      "cd417a52",
+      "c05-branch-interface",
+      "ef7d8639",
+      "c05-receipt",
+      "source-added-90c468505b18",
+      "640b72da-2586-4ab6-9501-a9b2fd4efc01",
+      "bedec7c2-4cb7-4a4e-b4d5-cf4464f8fb5b",
+      "source-branch-20",
+      "source-branch-21",
+      "source-branch-22",
+      "source-branch-23",
+      "source-branch-24",
+      "source-branch-26",
+      "source-branch-29",
+      "source-branch-30",
+      "source-branch-31",
+      "source-branch-32",
+      "source-branch-33",
+      "source-branch-38"
+    ],
+    "declared_output_changes": [],
+    "comparison_scope": "Exact displayed outputs except execution counters and transient display IDs; cell execution metadata may differ."
+  },
+  "locked_environment_sha256": "f920047d2ba63fd2d09953e9a4a346a6d1bd055d040f91c3aa6bc90a818ca38b",
+  "tool_sha256": "4add0f47fed9f869ba7e541edf332dca6c8f0b446dc359c30c67e5234b42218f",
+  "nbconvert_command": [
+    "/Users/rahul/Harvard/Classes/section-05-ridge-pca-ai/.venv/bin/python3",
+    "-m",
+    "nbconvert",
+    "--to",
+    "notebook",
+    "--execute",
+    "--ExecutePreprocessor.kernel_name=section05-source-correction",
+    "--ExecutePreprocessor.timeout=1200",
+    "--output-dir",
+    "/Users/rahul/Harvard/Classes/section-05-ridge-pca-ai/work/student-replays/t7-review/corrected/outputs",
+    "--output",
+    "section05_t7_penalties_controls_source_reference_03.ipynb",
+    "/Users/rahul/Harvard/Classes/section-05-ridge-pca-ai/work/student-replays/t7-review/corrected/notebooks/section05_t7_penalties_controls_source_reference_03.ipynb"
+  ],
+  "promoted": true,
+  "source": "notebooks/section05_t7_penalties_controls_source_reference_03.ipynb",
+  "output": "outputs/section05_t7_penalties_controls_source_reference_03.ipynb"
+}

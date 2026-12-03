@@ -35,6 +35,8 @@ T5 checks all 3,000 patient resamples and both sets of 1,000 shuffles against th
 
 T6 is the code-focused rehearsal. The learner reproduced the reference's fitted-mean intervals and drew a separate training residual for each held-out patient in each replicate. That gave 64 of 67 observed outcomes inside their individual intervals. Sharing one residual across patients within a replicate gave 65 of 67. The comparison identifies the one changed case and explains why both methods have the same marginal residual law.
 
+T7 compares full and reduced designs for OLS, ridge and lasso. All 30 held-out errors were checked. The student crossed the two penalty values with the two designs. The corrected TA reference uses those checks to distinguish the effects on the weakest ridge direction and on the LDL coefficient in lasso. Full OLS had the lowest mean held-out RMSE of the six procedures.
+
 ## Shared design and software
 
 `data/study-design.json` is the authority for feature order, patient membership, fold positions, and random seeds.
