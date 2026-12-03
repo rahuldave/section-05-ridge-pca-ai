@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "topic": "T1",
+  "core_sha256": "5b6e89de6df57a18a2dbf1eee5e06355b04a4d868a2ffa84f96a3256b94a1c7c",
+  "reference_source_sha256": "990f62d938ed300316f93d5f8a141de49cdbcb8f2284a1906b46e33322faf97a",
+  "reference_output_sha256": "be659cf38888ecbf6876082da83b4a58ab853de787bef9d91a2b52c57dc6dd2b",
+  "source_run_sha256": "277e8b71f2ac472a3bcfa719a86350b209da056115ea6acd3d38171af8163f3c",
+  "backend": "openai_codex_subscription",
+  "model": "gpt-6-sol",
+  "style": "learning",
+  "ui_reply_count": 16,
+  "opening_pairs": 4,
+  "max_fenced_hint_lines": 6,
+  "notebook": "section05_t1_conditioning_source_ai_01.ipynb",
+  "starter": "section05_t1_conditioning_source_starter_01.ipynb",
+  "files_sha256": {
+    "notebooks/section05_t1_conditioning_source_ai_01.ipynb": "277e8b71f2ac472a3bcfa719a86350b209da056115ea6acd3d38171af8163f3c",
+    "outputs/section05_t1_conditioning_source_ai_01.ipynb": "e8ee06052e4a9b5f1c1a73d589e8923173aceb6fa991960844d97e097685ad26",
+    "notebooks/section05_t1_conditioning_source_starter_01.ipynb": "283b6dcece52659308f3a83fbac8b76bc5c9f66c01ea78c7da89a63d850ec95b",
+    "outputs/section05_t1_conditioning_source_starter_01.ipynb": "d03ec240e120e569a16f52ad6bc921e280a2db9539ba9e0979631533141a81ec",
+    "sol/t1-source-dialogue-01.json": "7e4f0e8fb87df029c8d021591bf7b09b975cdcb65091ae7de3fdc533b4f578f8",
+    "validation/t1-source-comparison-01.md": "ea37117fdc354c934f2ebcfaf18e91e21fc677bb6d8d05bec188305566de3ff1"
+  }
+}

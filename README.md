@@ -50,6 +50,10 @@ Run `make source-topics` to assemble and replay the seven notebooks in `work/sou
 
 Revision 04 and the first source-based excursions are preserved. The earlier AI rehearsals used revision 03. Use `make topics` for the first set of historical references.
 
+## Student-role reproductions of the seven excursions
+
+The [notebook collection](https://rahuldave.com/section-05-ridge-pca-ai/) lists the completed full AI notebooks, short student starters, and TA comparisons alongside the instructor excursions. The full notebooks retain the tutor replies and the learner's own code and interpretation. The [T1 correction note](validation/t1-source-correction-01.md) shows how a learner's check became part of a new TA reference. It includes the public change plan and the command to reproduce it.
+
 ## How teams work with the tutor
 
 Ask one small question at a time. Start with a point you want to understand, then ask how to implement the next step. Run the suggested code and use its output to decide what to ask next. When a result changes your understanding, pause and write a short Markdown note. Point to the calculation, table, or figure behind your claim. Connect it to what you already knew and use it to decide what to try next.

@@ -21,6 +21,10 @@ The second half of the original reduced-serum appendix is now T7. T1 ends after 
 
 All seven source notebooks executed with their identical core 05 prefix. The topic receipt records each original cell, any changes to its text, and the numerical comparisons against the earlier worked version. The standalone readings use one page title and peer headings for the main sections.
 
+## New student-role reproductions
+
+T1's native Learning-mode exploration has sixteen prompt and reply pairs. It reproduces the paired slope and validation results. Its comparison of the 1,000-draw and 3,000-draw intervals led to a corrected TA reference. The student starter keeps four early exchanges through the learner's first reduced-design overlap calculation. Each published comparison links to the saved questions and numbers.
+
 ## Shared design and software
 
 `data/study-design.json` is the authority for feature order, patient membership, fold positions, and random seeds.

@@ -1,0 +1,121 @@
+{
+  "team": "T1",
+  "summary": "Add the completed learner's 1,000-to-3,000 bootstrap endpoint sensitivity check.",
+  "teaching_benefit": "Students can distinguish uncertainty across resampled patients from finite simulation sensitivity of percentile endpoints, using existing arrays and retaining the original inference and prediction conclusions.",
+  "learner": {
+    "path": "notebooks/section05_t1_conditioning_source_ai_01.ipynb",
+    "sha256": "277e8b71f2ac472a3bcfa719a86350b209da056115ea6acd3d38171af8163f3c",
+    "status": "COMPLETE",
+    "evidence_cells": [
+      "fbf5ecf4-37e4-4172-80d7-51ed5f64e49e",
+      "c28e25a2-fef7-4fbc-a42a-d1cdbc3cd9c6",
+      "f557b9dd-bfa8-4afa-bc36-1a8402e7e8bb",
+      "a104386d-3519-408a-be85-7eba0dda32e3",
+      "03997bf4-3e99-4028-a20a-6bdf600924d7"
+    ]
+  },
+  "authored": {
+    "source_sha256": "990f62d938ed300316f93d5f8a141de49cdbcb8f2284a1906b46e33322faf97a",
+    "output_sha256": "be659cf38888ecbf6876082da83b4a58ab853de787bef9d91a2b52c57dc6dd2b"
+  },
+  "edits": [
+    {
+      "kind": "insert_after",
+      "cell_id": "source-branch-17",
+      "reason": "The completed learner checked endpoint movement after continuing its matched bootstrap stream from 1,000 to 3,000 draws. Add the same check before the preserved final decision, using already saved fixed-unit bootstrap arrays.",
+      "evidence_cells": [
+        "fbf5ecf4-37e4-4172-80d7-51ed5f64e49e",
+        "c28e25a2-fef7-4fbc-a42a-d1cdbc3cd9c6",
+        "f557b9dd-bfa8-4afa-bc36-1a8402e7e8bb",
+        "a104386d-3519-408a-be85-7eba0dda32e3",
+        "03997bf4-3e99-4028-a20a-6bdf600924d7"
+      ],
+      "cells": [
+        {
+          "cell_type": "markdown",
+          "label": "simulation sensitivity of the percentile endpoints",
+          "source": "The completed T1 learner compared the first 1,000 matched draws with all 3,000. Repeat that check using the two bootstrap arrays already computed above. Each array row uses the same patient draw and reports slopes per original development SD.\n\nBefore running the next cell, predict whether more draws will change these judgments. Does the full S1 interval cross zero? Does the reduced S1 interval stay positive? Does the paired difference interval stay positive?"
+        },
+        {
+          "cell_type": "code",
+          "label": "reuse the saved draws at two simulation sizes",
+          "source": "correction_t1_draws = pd.DataFrame({\n    \"Full S1\": full_boot[:, FULL.index(\"s1\")],\n    \"Reduced S1\": reduced_boot[:, REDUCED.index(\"s1\")],\n    \"Reduced minus full S1\": paired_s1,\n})\nassert correction_t1_draws.shape == (3000, 3)\ncorrection_t1_first = correction_t1_draws.iloc[:1000].quantile([0.025, 0.975]).T\ncorrection_t1_all = correction_t1_draws.quantile([0.025, 0.975]).T\ncorrection_t1_endpoint_changes = correction_t1_all - correction_t1_first\ncorrection_t1_endpoint_check = pd.concat({\n    \"1,000 draws\": correction_t1_first,\n    \"3,000 draws\": correction_t1_all,\n    \"Endpoint change\": correction_t1_endpoint_changes,\n}, axis=1)\ndisplay(correction_t1_endpoint_check.round(3))\ncorrection_t1_max_movement = correction_t1_endpoint_changes.abs().to_numpy().max()\nprint(f\"Largest absolute endpoint movement: {correction_t1_max_movement:.3f} \"\n      \"progression points per S1 development SD.\")"
+        },
+        {
+          "cell_type": "markdown",
+          "label": "interpret the simulation check",
+          "source": "The largest endpoint movement is about 2.14 points, for the paired difference's lower endpoint. The full S1 interval still crosses zero, the reduced interval stays positive, and the paired difference stays positive. Report rounded endpoints and retain the comparison when explaining simulation precision.\n\nThese estimates share their first 1,000 draws. Their differences describe sensitivity along one generator stream; another seed can give different endpoints. This check provides neither a bound on simulation error nor evidence that the intervals have their stated coverage.\n\nResampling patient rows treats them as approximately independent draws from the relevant population. Clinic or family dependence can require resampling groups together. Adding draws refines the simulated distribution while leaving the observed patients, the scientific choice of controls, and these assumptions unchanged."
+        }
+      ]
+    }
+  ],
+  "allowed_output_changes": [],
+  "educator_review": {
+    "decision": "Adopt this added check; preserve every authored02 passage and numerical output.",
+    "scope": "Independent review of saved code, outputs, native dialogue structure, and learner explanation; followed by nbconvert replay of the corrected TA reference.",
+    "native_prompt_reply_pairs": 16,
+    "checked_learner_refactor_cells": [
+      "f47f7168-82ec-4764-a54d-a02eececcfce",
+      "2ec0fb6b-cdaa-451a-995c-6bf65caa8d76",
+      "c28e25a2-fef7-4fbc-a42a-d1cdbc3cd9c6"
+    ],
+    "matched_recipe": {
+      "development_patients": 331,
+      "reserved_patients": 111,
+      "saved_folds": 5,
+      "full_features": 10,
+      "reduced_features": 7,
+      "removed_features": [
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "bootstrap_draws": 3000,
+      "bootstrap_seed": 12345,
+      "slope_units": "Progression points per original development SD",
+      "validation_preprocessing": "Scaling fitted on each training fold."
+    },
+    "learner_displayed_results": {
+      "full_s1_slope": -32.678333,
+      "reduced_s1_slope": 46.601978,
+      "full_s1_vif": 61.580729,
+      "reduced_s1_vif": 8.469579,
+      "full_s1_bootstrap_sd_3000": 23.348,
+      "reduced_s1_bootstrap_sd_3000": 11.016,
+      "full_s1_interval_1000": [
+        -74.189,
+        14.491
+      ],
+      "full_s1_interval_3000": [
+        -74.236,
+        16.275
+      ],
+      "reduced_s1_interval_1000": [
+        28.149,
+        72.157
+      ],
+      "reduced_s1_interval_3000": [
+        28.356,
+        71.576
+      ],
+      "paired_s1_interval_1000": [
+        38.654,
+        121.723
+      ],
+      "paired_s1_interval_3000": [
+        36.512,
+        120.303
+      ],
+      "full_mean_validation_rmse": 54.905,
+      "reduced_mean_validation_rmse": 55.5858,
+      "reduced_fold_wins": 2
+    },
+    "limits": [
+      "Two bootstrap sizes share a generator prefix; the observed movement is not a simulation-error bound.",
+      "This exercise does not measure interval coverage.",
+      "Changing controls changes the conditional estimand; narrower intervals do not select scientific controls.",
+      "Five overlapping validation folds give an exploratory prediction comparison.",
+      "The row bootstrap relies on approximately independent patients from the relevant population."
+    ]
+  }
+}

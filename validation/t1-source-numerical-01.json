@@ -1,0 +1,83 @@
+{
+  "status": "PASS",
+  "native_source_sha256": "277e8b71f2ac472a3bcfa719a86350b209da056115ea6acd3d38171af8163f3c",
+  "core_sha256": "5b6e89de6df57a18a2dbf1eee5e06355b04a4d868a2ffa84f96a3256b94a1c7c",
+  "reference_source_sha256": "990f62d938ed300316f93d5f8a141de49cdbcb8f2284a1906b46e33322faf97a",
+  "reference_saved_output_sha256": "be659cf38888ecbf6876082da83b4a58ab853de787bef9d91a2b52c57dc6dd2b",
+  "backend": "openai_codex_subscription",
+  "model": "gpt-6-sol",
+  "style": "learning",
+  "genuine_exchanges": 16,
+  "maximum_fenced_hint_lines": 6,
+  "code_cells": 31,
+  "core_cells": 23,
+  "new_figures": 3,
+  "all_figures": 4,
+  "opening_pairs": 4,
+  "opening_last_cell": "4b177c93-f64d-47a8-9937-b6e0c851e51c",
+  "replay_source_and_tutor_parity": true,
+  "native_and_replay_png_parity": true,
+  "bootstrap_draws": 3000,
+  "bootstrap_columns": [
+    "Full_s1",
+    "Full_s2",
+    "Full_s3",
+    "Reduced_s1",
+    "Reduced_s2",
+    "Reduced_s3"
+  ],
+  "bootstrap_max_reference_abs_difference": 0.0,
+  "bootstrap_max_independent_abs_difference": 3.140598892059643e-12,
+  "s1_full": -32.678333137988965,
+  "s1_reduced": 46.60197792053312,
+  "paired_s1_interval": [
+    36.512481389047984,
+    120.30347796991938
+  ],
+  "full_rmse": [
+    51.59512176796401,
+    62.31191316809259,
+    54.86304836411941,
+    55.07711085990638,
+    50.677852568518375
+  ],
+  "reduced_rmse": [
+    50.796197843184125,
+    62.10533543492711,
+    56.16508984109562,
+    56.76884458252288,
+    52.093596579441446
+  ],
+  "mean_rmse_change": 0.6808035105140859,
+  "reduced_winning_folds": 2,
+  "prediction_choice": "full OLS provisionally under lowest observed mean RMSE",
+  "figures": [
+    {
+      "cell": "cd417a52",
+      "sha256": "ad2099c7f39b7105f7ff620554af013657cb1fbbdb76e571871bc1827f8c1cd6"
+    },
+    {
+      "cell": "cca41ff6-0557-46e7-9506-3c07f2e0f094",
+      "sha256": "e9ef702ef5c30d05c76b32d8d5061e6a5b69dcdca69dfcc7c717bbe6d9c12c5b"
+    },
+    {
+      "cell": "10f96947-1c17-49cf-8919-a00cf3a52ef9",
+      "sha256": "0964a4a1be10ee72c2c7f9f89bdda70b5d6338ffb163751590ee5d93c9045748"
+    },
+    {
+      "cell": "922654c6-5595-4056-b244-bcb382d33aed",
+      "sha256": "1480674fc4c4fea4096ee4f3302814afe85ef2f2e2fa23f2209bc786d630c50e"
+    }
+  ],
+  "checks": [
+    "Frozen original/data hashes and exact core05 prefix",
+    "Native actual tutor replies/order/status and ten-line ceiling",
+    "Locked Python3.13.3 nbconvert replay of student and authored reference",
+    "Source/text outputs and all PNGs unchanged in student replay",
+    "All 3000 six-coefficient bootstrap rows match reference",
+    "Independent raw-unit NumPy OLS and paired resampling",
+    "Independent inverse-correlation VIFs",
+    "All five held-out RMSE/R2 values and training-only reduced scaler checks",
+    "No reserved-test fitting/scoring; no penalty investigation"
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "topic": "T1",
+  "backend": "openai_codex_subscription",
+  "model": "gpt-6-sol",
+  "style": "learning",
+  "dialogue": [
+    {
+      "question_cell": "6e6e8ef4-ea3c-4177-b190-4fd156e3a2b8",
+      "question": "If I remove S4, S5 and S6 from the core's OLS model, what comparison does the S1 slope describe now?",
+      "reply_cell": "b9e2d103-8b4d-49d0-afa5-ebc3907b688e",
+      "reply": "The reduced-model S1 slope compares two patients who differ by one development-set standard deviation in total cholesterol (S1), while holding **age, sex, BMI, blood pressure, S2, and S3** fixed. It no longer holds S4, S5, or S6 fixed. This is a conditional association, not necessarily a causal effect.\n\nWhich of the removed measurements might share information with S1 and therefore change its slope? ",
+      "fenced_hint_lines": 0
+    },
+    {
+      "question_cell": "68bd37da-532f-4be2-aa2b-6edd18f6f9ae",
+      "question": "How can I fit that reduced OLS model using the helpers and development rows already in this notebook?",
+      "reply_cell": "0eb33058-cbe3-4d34-927f-10af33f63664",
+      "reply": "You already have `REDUCED` for the seven columns and `standardized_ols()` for the scaling-and-OLS pipeline. What would you put in the blank to fit only development patients?\n\n```python\nreduced_ols = standardized_ols().fit(X_dev[_____], y_dev)\n```\n\nAfter fitting, which helper would give you the S1 coefficient with its column label? ",
+      "fenced_hint_lines": 1
+    },
+    {
+      "question_cell": "1643ce8b-1995-4d84-abef-a1a809b135d7",
+      "question": "The reduced slope is +46.60 instead of −32.68. How can I check whether dropping those controls left more S1 variation available to estimate its slope?",
+      "reply_cell": "d6a56baf-ee54-4c1e-81b9-263604eb96b2",
+      "reply": "Check how well the *other predictors* reconstruct S1 in each model, using only `X_dev`. For each conditioning set, regress S1 on the remaining columns and calculate $R^2$; the leftover fraction is $1-R^2$.\n\nWhich columns would you use to predict S1 in the full model, and which in `REDUCED`? If dropping S4–S6 leaves more independent S1 variation, which model should have the larger $1-R^2$? This comparison addresses available variation—not, by itself, the slope’s precision.",
+      "fenced_hint_lines": 0
+    },
+    {
+      "question_cell": "5d9c0ed9-4ced-411b-b870-6bb408aee0c2",
+      "question": "How can I calculate that leftover fraction for S1 with the full conditioning set in a few lines of code?",
+      "reply_cell": "c4344850-a7f3-4954-9420-b9bcfbd21ad5",
+      "reply": "Use `s1` as the response and the other **full-model predictors** as inputs. The auxiliary regression’s `score` gives $R^2$:\n\n```python\nother_full = [col for col in FULL if col != \"s1\"]\nr2_full = LinearRegression().fit(X_dev[other_full], X_dev[\"s1\"]).score(X_dev[other_full], X_dev[\"s1\"])\n```\n\nWhat expression using `r2_full` gives the leftover fraction $1-R^2$? Would you expect it to be larger or smaller after removing S4–S6? Manage to compute it before interpreting the sign change.",
+      "fenced_hint_lines": 2
+    },
+    {
+      "question_cell": "ebf81f18-0298-437c-a34e-d1ed66f2673f",
+      "question": "Does S1's VIF falling from 61.58 to 8.47 guarantee that its fitted slope has smaller sampling uncertainty?",
+      "reply_cell": "68590ed4-2df8-4274-a8e0-a2f71c78efc6",
+      "reply": "No. The lower VIF means more of S1’s variation remains after accounting for the **reduced** controls, which tends to help precision. But slope uncertainty also depends on the outcome’s residual variation, and removing S4–S6 could change that.\n\nWhat would you compare across repeated resamples of the same development patients to check whether the reduced S1 slope is actually more stable? Remember to refit the scaler and OLS model in each resample.",
+      "fenced_hint_lines": 0
+    },
+    {
+      "question_cell": "624b8d39-3a97-48dc-be2f-2f01de95fef6",
+      "question": "For the full-versus-reduced coefficient bootstrap, should the two fits use the same resampled patient indices?",
+      "reply_cell": "cf645270-3590-463a-92ff-2875797f1991",
+      "reply": "Yes. Draw one bootstrap sample of development-patient indices, then fit **both** models on those same sampled patients. Repeat with a new shared draw each time. That way, differences between the two S1 slopes reflect the change in controls rather than different patient draws.\n\nWithin each draw, what needs to be refitted before extracting each S1 coefficient? And if you want coefficients in the same units across draws, how might you keep the S1 standard deviation fixed?",
+      "fenced_hint_lines": 0
+    },
+    {
+      "question_cell": "01aebc08-2e6b-42a9-958e-d424b31829a1",
+      "question": "How do I create one bootstrap patient-index draw using SEEDS[\"bootstrap\"]? I want to try one draw before writing a loop.",
+      "reply_cell": "5da84bab-ec50-4e28-b0dd-85fb6961ea4f",
+      "reply": "Use positions within `X_dev`, so the draw can include the same patient more than once:\n\n```python\nrng = np.random.default_rng(SEEDS[\"bootstrap\"])\npositions = rng.integers(0, len(X_dev), size=len(X_dev))\nX_draw, y_draw = X_dev.iloc[positions], y_dev.iloc[positions]\n```\n\nIs `len(X_draw)` 331? Do any patient indices appear more than once? For the full and reduced fits, reuse this **same** `X_draw, y_draw` pair.",
+      "fenced_hint_lines": 3
+    },
+    {
+      "question_cell": "9b1d43d6-d9a0-4e01-833d-b067e9a31314",
+      "question": "How do I convert this draw's S1 coefficient to original-development-SD units while still refitting the scaler in each draw?",
+      "reply_cell": "85e3fdd2-bf41-45d2-ae88-8d5a9e13ae6a",
+      "reply": "Keep fitting `standardized_ols()` anew on each draw. Its S1 coefficient is per **draw SD**, so convert it by multiplying by $\\text{original development S1 SD}/\\text{draw S1 SD}$. Use `ddof=0` for both SDs to match `StandardScaler`.\n\nWith your printed SDs, would that factor be $35.844603/35.264119$ or its inverse? Apply the same factor to the full and reduced S1 coefficients from this shared draw.",
+      "fenced_hint_lines": 0
+    },
+    {
+      "question_cell": "605ccb39-374b-4ca4-8039-e5bcfc1eae02",
+      "question": "How should I store repeated full and reduced S1/S2/S3 coefficients so row-by-row bootstrap comparisons stay paired?",
+      "reply_cell": "5c84a02c-a9a7-46a6-a76e-7d27863a4341",
+      "reply": "Use **one row per bootstrap draw**, with columns such as `Full_s1`, `Reduced_s1`, …, `Reduced_s3`. Give each row a draw number, and use the **same sampled positions** for both fits in that row. Your `fixed_unit_coefs` helper keeps the coefficients in comparable units.\n\nWould a list of one dictionary per draw, converted to a DataFrame afterward, make it easy to compare `Full_s1` and `Reduced_s1` row by row? What would be lost if you stored the two models in separate, unlabelled lists?",
+      "fenced_hint_lines": 0
+    },
+    {
+      "question_cell": "25f246df-a77c-4c4a-82e3-433d8896c9e8",
+      "question": "What should I summarize from these bootstrap rows to compare the precision of the two S1 slopes?",
+      "reply_cell": "cdc04821-7e69-4840-84fd-d904ce248963",
+      "reply": "Your 1,000 rows are paired and already in fixed development-SD units. For `Full_s1` and `Reduced_s1`, compare their **bootstrap standard deviations** and **2.5th–97.5th percentile intervals**. A smaller spread suggests a more stable fitted slope; whether an interval crosses zero is a separate question.\n\nWhat do those two summaries show? Since each row uses the same patients, you could also summarize `Reduced_s1 - Full_s1` to assess how consistently the slopes differ. Bootstrap spread measures stability under this resampling procedure, not whether either slope is causal or unbiased.",
+      "fenced_hint_lines": 0
+    },
+    {
+      "question_cell": "89baa507-7026-4918-b833-6efbb81d5d1e",
+      "question": "How can I check whether 1,000 draws are enough for these percentile interval endpoints to be reasonably stable?",
+      "reply_cell": "c848b5d2-09d7-45b2-8045-dd4530d258bb",
+      "reply": "You’ve saved the 1,000-draw endpoints in `initial_intervals`. **Continue the existing `bootstrap_rng`** for another 1,000–2,000 shared draws rather than restarting it, then compare the new 2.5% and 97.5% quantiles with those saved endpoints. Check `Full_s1`, `Reduced_s1`, and the paired difference `Reduced_s1 - Full_s1`.\n\nHow much do the endpoints move when you add draws? Are those changes small enough, in progression points, that they wouldn’t alter the conclusion you plan to show in the figure? This checks simulation sensitivity, not whether the bootstrap interval itself is unbiased.",
+      "fenced_hint_lines": 0
+    },
+    {
+      "question_cell": "4c10715e-3196-44ec-bf1c-d5d6663eebe6",
+      "question": "How can I draw one horizontal bootstrap percentile interval together with its fitted slope in matplotlib?",
+      "reply_cell": "bbfa92a1-5296-449d-99ba-04c68e488a89",
+      "reply": "Use `errorbar` with `xerr` for a horizontal interval. The two error lengths are the distances from the fitted slope to each endpoint:\n\n```python\nrow = boot_summary.loc[\"Full_s1\"]\nslope = row[\"fitted slope\"]\nfig, ax = plt.subplots()\nax.errorbar(slope, 0, xerr=[[slope - row[\"2.5%\"]],\n                             [row[\"97.5%\"] - slope]], fmt=\"o\", capsize=4)\nax.axvline(0, color=\"gray\", linewidth=1)\n```\n\nDoes the dot sit at the fitted slope and the whisker span the two percentile endpoints? What would you change to place `Reduced_s1` on a second row of the same plot?",
+      "fenced_hint_lines": 6
+    },
+    {
+      "question_cell": "176dc825-a27c-49f7-bd0c-c2d3e4f61ada",
+      "question": "Can I choose the reduced model for prediction just because its coefficient intervals are narrower?",
+      "reply_cell": "afb3f35e-f09f-4825-8d94-960605b98916",
+      "reply": "Not yet. Narrower intervals tell you the reduced model’s **individual coefficients** are more stable; they don’t tell you which model predicts new patients better.\n\nUsing the same `CV_SPLITS`, how would you compare full and reduced OLS by held-out-fold RMSE (and perhaps $R^2$)? What needs to be refitted *inside each fold*, and which 111 patients must remain untouched? Give that comparison a try before choosing a predictive model.",
+      "fenced_hint_lines": 0
+    },
+    {
+      "question_cell": "4dcd3780-6221-4c76-a80b-ba698c97d8c2",
+      "question": "How do I run reduced OLS on CV_SPLITS with the same RMSE score used in the core, keeping the scaler inside each fit?",
+      "reply_cell": "a86af4aa-9a49-47a3-a6ca-210cf36c697a",
+      "reply": "Use the core’s `make_regression(LinearRegression())`: it puts `StandardScaler` **inside** the pipeline, so cross-validation refits it on each training fold.\n\n```python\nreduced_cv = cross_validate(\n    make_regression(LinearRegression()), X_dev[_____], y_dev,\n    cv=CV_SPLITS, scoring=\"neg_root_mean_squared_error\"\n)\n```\n\nWhich existing column list fills the blank? Why would you negate `reduced_cv[\"test_score\"]` before comparing its fold RMSEs with the full model’s `cv_fold_scores[\"RMSE\"]`? Keep `X_test` and `y_test` untouched.",
+      "fenced_hint_lines": 4
+    },
+    {
+      "question_cell": "5ec09bca-d323-41d6-94ed-d3ba0a5960f5",
+      "question": "Why can the reduced coefficients be more stable while the reduced model's mean held-out RMSE is slightly worse, 55.586 versus 54.905?",
+      "reply_cell": "f8a0dd13-26aa-45ae-aeeb-94d722c59574",
+      "reply": "Your results measure two different things: the bootstrap tracks how much **individual S1 slopes** move across patient samples, while held-out RMSE measures errors in the **combined prediction**. Removing S4–S6 can make S1’s slope easier to estimate while also removing information useful for predicting progression.\n\nWhat do the five paired fold results tell you about how consistent the 0.681-point mean RMSE difference is? Would you treat that small difference as decisive evidence, given that the reduced model wins two folds? Follow that distinction before choosing a fit for prediction.",
+      "fenced_hint_lines": 0
+    },
+    {
+      "question_cell": "dac3cdeb-22c2-462f-88fc-1cbc595f5f8c",
+      "question": "What assumption about the patients makes resampling individual rows a reasonable way to assess these coefficient spreads?",
+      "reply_cell": "0be7c267-2adb-45bf-9108-6ca04c6cf114",
+      "reply": "Resampling individual rows assumes the patients are approximately **independent, exchangeable draws from the population of interest**. Then sampling rows with replacement can mimic collecting another group of patients and refitting the slopes.\n\nIf several rows came from the same family or clinic, would resampling those rows independently still capture the uncertainty from that shared source? What might you resample instead?",
+      "fenced_hint_lines": 0
+    }
+  ]
+}

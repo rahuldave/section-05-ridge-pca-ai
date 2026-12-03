@@ -1,0 +1,303 @@
+{
+  "status": "PASS",
+  "id": "T1",
+  "revision": "03",
+  "notebook": "section05_t1_conditioning_source_reference_03.ipynb",
+  "source_sha256": "c01b7362f1ce2a8d8bdd10e1d149cd22d62a1f11b0d44954f8718b50ed5e43ae",
+  "output_sha256": "fb2e43882ec62976f130dfd76b55c78e008963f1019ba323ea7d8be00b78766e",
+  "core_sha256": "5b6e89de6df57a18a2dbf1eee5e06355b04a4d868a2ffa84f96a3256b94a1c7c",
+  "core_cells": 23,
+  "figures": [
+    "cd417a52",
+    "84fd82f4-44cc-4e38-88cc-317847345866",
+    "69f64128",
+    "6615c8d6-808a-4809-aba2-3c1b5a80f2b0",
+    "8c7a537f-b19e-48e1-89d7-768b265869b7",
+    "d4fa477e-a773-4c6a-8c60-32096432ac55",
+    "source-branch-07",
+    "source-branch-11",
+    "source-branch-17"
+  ],
+  "summary": "Add the completed learner's 1,000-to-3,000 bootstrap endpoint sensitivity check.",
+  "teaching_benefit": "Students can distinguish uncertainty across resampled patients from finite simulation sensitivity of percentile endpoints, using existing arrays and retaining the original inference and prediction conclusions.",
+  "educator_review": {
+    "decision": "Adopt this added check; preserve every authored02 passage and numerical output.",
+    "scope": "Independent review of saved code, outputs, native dialogue structure, and learner explanation; followed by nbconvert replay of the corrected TA reference.",
+    "native_prompt_reply_pairs": 16,
+    "checked_learner_refactor_cells": [
+      "f47f7168-82ec-4764-a54d-a02eececcfce",
+      "2ec0fb6b-cdaa-451a-995c-6bf65caa8d76",
+      "c28e25a2-fef7-4fbc-a42a-d1cdbc3cd9c6"
+    ],
+    "matched_recipe": {
+      "development_patients": 331,
+      "reserved_patients": 111,
+      "saved_folds": 5,
+      "full_features": 10,
+      "reduced_features": 7,
+      "removed_features": [
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "bootstrap_draws": 3000,
+      "bootstrap_seed": 12345,
+      "slope_units": "Progression points per original development SD",
+      "validation_preprocessing": "Scaling fitted on each training fold."
+    },
+    "learner_displayed_results": {
+      "full_s1_slope": -32.678333,
+      "reduced_s1_slope": 46.601978,
+      "full_s1_vif": 61.580729,
+      "reduced_s1_vif": 8.469579,
+      "full_s1_bootstrap_sd_3000": 23.348,
+      "reduced_s1_bootstrap_sd_3000": 11.016,
+      "full_s1_interval_1000": [
+        -74.189,
+        14.491
+      ],
+      "full_s1_interval_3000": [
+        -74.236,
+        16.275
+      ],
+      "reduced_s1_interval_1000": [
+        28.149,
+        72.157
+      ],
+      "reduced_s1_interval_3000": [
+        28.356,
+        71.576
+      ],
+      "paired_s1_interval_1000": [
+        38.654,
+        121.723
+      ],
+      "paired_s1_interval_3000": [
+        36.512,
+        120.303
+      ],
+      "full_mean_validation_rmse": 54.905,
+      "reduced_mean_validation_rmse": 55.5858,
+      "reduced_fold_wins": 2
+    },
+    "limits": [
+      "Two bootstrap sizes share a generator prefix; the observed movement is not a simulation-error bound.",
+      "This exercise does not measure interval coverage.",
+      "Changing controls changes the conditional estimand; narrower intervals do not select scientific controls.",
+      "Five overlapping validation folds give an exploratory prediction comparison.",
+      "The row bootstrap relies on approximately independent patients from the relevant population."
+    ]
+  },
+  "learner": {
+    "path": "notebooks/section05_t1_conditioning_source_ai_01.ipynb",
+    "sha256": "277e8b71f2ac472a3bcfa719a86350b209da056115ea6acd3d38171af8163f3c",
+    "status": "COMPLETE",
+    "evidence_cells": [
+      "fbf5ecf4-37e4-4172-80d7-51ed5f64e49e",
+      "c28e25a2-fef7-4fbc-a42a-d1cdbc3cd9c6",
+      "f557b9dd-bfa8-4afa-bc36-1a8402e7e8bb",
+      "a104386d-3519-408a-be85-7eba0dda32e3",
+      "03997bf4-3e99-4028-a20a-6bdf600924d7"
+    ]
+  },
+  "plan": {
+    "path": "validation/t1-source-correction-01.plan.json",
+    "sha256": "9cb16db02359c284c25bac0177dee329358c63f8231fc98264eb58cf869a3984"
+  },
+  "authored_reference": {
+    "source": "notebooks/section05_t1_conditioning_source_reference_02.ipynb",
+    "output": "outputs/section05_t1_conditioning_source_reference_02.ipynb",
+    "source_sha256": "990f62d938ed300316f93d5f8a141de49cdbcb8f2284a1906b46e33322faf97a",
+    "output_sha256": "be659cf38888ecbf6876082da83b4a58ab853de787bef9d91a2b52c57dc6dd2b",
+    "release_receipt": "validation/source-topics-02.json",
+    "release_receipt_sha256": "a504b78ba79d2817d2ed007ea23390d7962b0070fbea829dc33cdc0cd1874cce"
+  },
+  "changes": [
+    {
+      "operation": "insert_after",
+      "cell_id": "source-branch-17",
+      "reason": "The completed learner checked endpoint movement after continuing its matched bootstrap stream from 1,000 to 3,000 draws. Add the same check before the preserved final decision, using already saved fixed-unit bootstrap arrays.",
+      "evidence_cells": [
+        "fbf5ecf4-37e4-4172-80d7-51ed5f64e49e",
+        "c28e25a2-fef7-4fbc-a42a-d1cdbc3cd9c6",
+        "f557b9dd-bfa8-4afa-bc36-1a8402e7e8bb",
+        "a104386d-3519-408a-be85-7eba0dda32e3",
+        "03997bf4-3e99-4028-a20a-6bdf600924d7"
+      ],
+      "added_cell_ids": [
+        "correction-t1-1-1",
+        "correction-t1-1-2",
+        "correction-t1-1-3"
+      ]
+    }
+  ],
+  "comparison": {
+    "shared_prefix_exact": true,
+    "authored_cell_order_preserved": true,
+    "unchanged_authored_source_cells": [
+      "c05-title",
+      "787211b5",
+      "f9111d9b",
+      "017c9171",
+      "b5cfc0ce",
+      "c05-predictors",
+      "c05-split-heading",
+      "c05-study-protocol",
+      "c377da85",
+      "c05-original-helpers",
+      "10cae8a1",
+      "c05-conditioning-table",
+      "8a43fc99",
+      "c05-overlap",
+      "d2372417",
+      "004469c8",
+      "cd417a52",
+      "c05-branch-interface",
+      "ad1413cf",
+      "28b724a2",
+      "ef7d8639",
+      "c05-continue",
+      "c05-receipt",
+      "source-added-0b8db72dde86",
+      "source-added-a1013da008d4",
+      "ad8c3e11",
+      "97d2d6f5",
+      "source-branch-04",
+      "source-branch-05",
+      "source-added-55b6b03a6de8",
+      "ddf65bf3-6563-4e02-a215-f72ae1fc94e0",
+      "14a31edf",
+      "5f8a856e",
+      "84fd82f4-44cc-4e38-88cc-317847345866",
+      "2fb28f6d",
+      "2147cd7c",
+      "d44e73df",
+      "69f64128",
+      "89047381",
+      "c539364b-7439-47c3-bb7d-56b7dc5d8370",
+      "6615c8d6-808a-4809-aba2-3c1b5a80f2b0",
+      "e21a176f-3d4f-41e3-9802-0e79071e4012",
+      "source-added-c5e4d18d055b",
+      "827b7d18-659e-41f8-9b02-b28dec010325",
+      "source-branch-09",
+      "3495d1fc",
+      "9abac889-3d59-45e5-9d54-d0326c9d91da",
+      "8c7a537f-b19e-48e1-89d7-768b265869b7",
+      "417aa44e-3b2e-45e6-9cc0-c5e0a3221992",
+      "d4fa477e-a773-4c6a-8c60-32096432ac55",
+      "530457b5",
+      "f17e2f04",
+      "640b72da-2586-4ab6-9501-a9b2fd4efc01",
+      "source-branch-03",
+      "source-branch-06",
+      "source-branch-07",
+      "source-branch-08",
+      "source-branch-10",
+      "source-branch-11",
+      "source-branch-12",
+      "source-branch-13",
+      "source-branch-14",
+      "source-branch-15",
+      "source-branch-16",
+      "source-branch-17",
+      "source-added-824101dc7d82"
+    ],
+    "unchanged_authored_output_cells": [
+      "f9111d9b",
+      "017c9171",
+      "c05-predictors",
+      "c05-study-protocol",
+      "c05-original-helpers",
+      "10cae8a1",
+      "c05-conditioning-table",
+      "cd417a52",
+      "c05-branch-interface",
+      "ef7d8639",
+      "c05-receipt",
+      "source-added-a1013da008d4",
+      "source-branch-05",
+      "source-added-55b6b03a6de8",
+      "ddf65bf3-6563-4e02-a215-f72ae1fc94e0",
+      "84fd82f4-44cc-4e38-88cc-317847345866",
+      "69f64128",
+      "c539364b-7439-47c3-bb7d-56b7dc5d8370",
+      "6615c8d6-808a-4809-aba2-3c1b5a80f2b0",
+      "source-branch-09",
+      "8c7a537f-b19e-48e1-89d7-768b265869b7",
+      "d4fa477e-a773-4c6a-8c60-32096432ac55",
+      "640b72da-2586-4ab6-9501-a9b2fd4efc01",
+      "source-branch-06",
+      "source-branch-07",
+      "source-branch-10",
+      "source-branch-11",
+      "source-branch-14",
+      "source-branch-17",
+      "source-added-824101dc7d82"
+    ],
+    "declared_output_changes": [],
+    "comparison_scope": "Exact displayed outputs except execution counters and transient display IDs; cell execution metadata may differ."
+  },
+  "locked_environment_sha256": "f920047d2ba63fd2d09953e9a4a346a6d1bd055d040f91c3aa6bc90a818ca38b",
+  "tool_sha256": "4add0f47fed9f869ba7e541edf332dca6c8f0b446dc359c30c67e5234b42218f",
+  "nbconvert_command": [
+    "/Users/rahul/Harvard/Classes/section-05-ridge-pca-ai/.venv/bin/python3",
+    "-m",
+    "nbconvert",
+    "--to",
+    "notebook",
+    "--execute",
+    "--ExecutePreprocessor.kernel_name=section05-source-correction",
+    "--ExecutePreprocessor.timeout=1200",
+    "--output-dir",
+    "/Users/rahul/Harvard/Classes/section-05-ridge-pca-ai/work/t1-source-correction-01-replay/outputs",
+    "--output",
+    "section05_t1_conditioning_source_reference_03.ipynb",
+    "/Users/rahul/Harvard/Classes/section-05-ridge-pca-ai/work/t1-source-correction-01-replay/notebooks/section05_t1_conditioning_source_reference_03.ipynb"
+  ],
+  "promoted": true,
+  "source": "notebooks/section05_t1_conditioning_source_reference_03.ipynb",
+  "output": "outputs/section05_t1_conditioning_source_reference_03.ipynb",
+  "saved_output_educator_check": {
+    "status": "PASS",
+    "learner_endpoint_cell": "f557b9dd-bfa8-4afa-bc36-1a8402e7e8bb",
+    "corrected_endpoint_cell": "correction-t1-1-2",
+    "display_precision_decimals": 3,
+    "all_18_displayed_endpoint_values_equal": true,
+    "endpoint_rows": [
+      [
+        "Full S1",
+        "-74.189",
+        "14.491",
+        "-74.236",
+        "16.275",
+        "-0.047",
+        "1.784"
+      ],
+      [
+        "Reduced S1",
+        "28.149",
+        "72.157",
+        "28.356",
+        "71.576",
+        "0.207",
+        "-0.581"
+      ],
+      [
+        "Reduced minus full S1",
+        "38.654",
+        "121.723",
+        "36.512",
+        "120.303",
+        "-2.142",
+        "-1.420"
+      ]
+    ],
+    "retained_authored_source_cells": 66,
+    "retained_authored_code_output_cells": 30,
+    "figure_cells": 9,
+    "executed_code_cells": 31,
+    "source_sha256": "c01b7362f1ce2a8d8bdd10e1d149cd22d62a1f11b0d44954f8718b50ed5e43ae",
+    "output_sha256": "fb2e43882ec62976f130dfd76b55c78e008963f1019ba323ea7d8be00b78766e",
+    "learner_sha256": "277e8b71f2ac472a3bcfa719a86350b209da056115ea6acd3d38171af8163f3c"
+  }
+}

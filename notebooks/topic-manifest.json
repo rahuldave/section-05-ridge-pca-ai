@@ -17,7 +17,9 @@
       "dialogue_status": "complete",
       "corrected_reference": "notebooks/section05_t1_conditioning_reference_02.ipynb",
       "comparison": "validation/t1-comparison-02.json",
-      "synthesis_receipt": "validation/t1-synthesis-03.json"
+      "synthesis_receipt": "validation/t1-synthesis-03.json",
+      "source_rehearsal": "validation/t1-source-ai-01.json",
+      "source_correction": "validation/t1-source-correction-01.json"
     },
     {
       "id": "T2",
