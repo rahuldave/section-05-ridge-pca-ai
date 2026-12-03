@@ -1,0 +1,490 @@
+{
+  "status": "PASS",
+  "release": "student-01",
+  "release_receipt": "validation/student-presentations-01.json",
+  "release_sha256": "3227fb9903efb6ff333d9efc46340b931ae6b825b5703b2c417018459edfa093",
+  "visual_review": "Reviewed all audience slide images, the questions, the visible evidence, and the conclusions against the student notebooks. Verified all native speaker-note counts and audience and presenter slide steps in Chromium.",
+  "checks": [
+    {
+      "id": "T1",
+      "slides": 12,
+      "notebook": "outputs/section05_t1_conditioning_source_ai_01.ipynb",
+      "figure_cells": {
+        "core-pca": "cd417a52",
+        "held-out": "922654c6-5595-4056-b244-bcb382d33aed",
+        "paired-slopes": "10f96947-1c17-49cf-8919-a00cf3a52ef9",
+        "slopes-vif": "cca41ff6-0557-46e7-9506-3c07f2e0f094"
+      },
+      "views": [
+        {
+          "view": "audience",
+          "viewport": {
+            "width": 1440,
+            "height": 900,
+            "pixelRatio": 1
+          },
+          "htmlSha256": "bdcc1865ab295e6014b4ca6f94326acfc41d83ab582403251480ff4da5143a10",
+          "provenanceSha256": "74887f3cb565c58f0d9941c0346fdf5eed54e0416c165827c80479b80bbd7ced",
+          "status": "PASS",
+          "checked_slide_and_step_states": 16
+        },
+        {
+          "view": "presenter",
+          "viewport": {
+            "width": 1440,
+            "height": 900,
+            "pixelRatio": 1
+          },
+          "htmlSha256": "61202f76a8a9bf5534bc4f1b2df6963bf0a8c32e0ea8dfa23b98cb4575c3239e",
+          "provenanceSha256": "74887f3cb565c58f0d9941c0346fdf5eed54e0416c165827c80479b80bbd7ced",
+          "status": "PASS",
+          "checked_slide_and_step_states": 16
+        },
+        {
+          "view": "audience",
+          "viewport": {
+            "width": 390,
+            "height": 844,
+            "pixelRatio": 1
+          },
+          "htmlSha256": "bdcc1865ab295e6014b4ca6f94326acfc41d83ab582403251480ff4da5143a10",
+          "provenanceSha256": "74887f3cb565c58f0d9941c0346fdf5eed54e0416c165827c80479b80bbd7ced",
+          "status": "PASS",
+          "checked_slide_and_step_states": 16
+        },
+        {
+          "view": "presenter",
+          "viewport": {
+            "width": 390,
+            "height": 844,
+            "pixelRatio": 1
+          },
+          "htmlSha256": "61202f76a8a9bf5534bc4f1b2df6963bf0a8c32e0ea8dfa23b98cb4575c3239e",
+          "provenanceSha256": "74887f3cb565c58f0d9941c0346fdf5eed54e0416c165827c80479b80bbd7ced",
+          "status": "PASS",
+          "checked_slide_and_step_states": 16
+        }
+      ]
+    },
+    {
+      "id": "T2",
+      "slides": 12,
+      "notebook": "outputs/section05_t2_directions_source_ai_01.ipynb",
+      "figure_cells": {
+        "core-pca": "cd417a52",
+        "direction-errors": "6f9aaa41-15a9-420f-9439-b70d1f262811",
+        "direction-tuning": "d8f48e23-dfca-450f-99fd-d71c2dab0dfc",
+        "pc-bootstrap": "d13f781a-81c8-4edc-b8bf-ccfdf5fd9a55"
+      },
+      "views": [
+        {
+          "view": "audience",
+          "viewport": {
+            "width": 1440,
+            "height": 900,
+            "pixelRatio": 1
+          },
+          "htmlSha256": "3148557325d2f6f1b5d7fbf17bf192b88f3db0d912ba1e4be05d48604716e6f1",
+          "provenanceSha256": "1355cced38e55a8e0b9c4a1f5b4e143e587839af2dfc0467133200757c6aeb0c",
+          "status": "PASS",
+          "checked_slide_and_step_states": 16
+        },
+        {
+          "view": "presenter",
+          "viewport": {
+            "width": 1440,
+            "height": 900,
+            "pixelRatio": 1
+          },
+          "htmlSha256": "5a549a3660583f9d4a8a5235cbeb44d36eed7ececbfe5d5072dcb567c514c8d8",
+          "provenanceSha256": "1355cced38e55a8e0b9c4a1f5b4e143e587839af2dfc0467133200757c6aeb0c",
+          "status": "PASS",
+          "checked_slide_and_step_states": 16
+        },
+        {
+          "view": "audience",
+          "viewport": {
+            "width": 390,
+            "height": 844,
+            "pixelRatio": 1
+          },
+          "htmlSha256": "3148557325d2f6f1b5d7fbf17bf192b88f3db0d912ba1e4be05d48604716e6f1",
+          "provenanceSha256": "1355cced38e55a8e0b9c4a1f5b4e143e587839af2dfc0467133200757c6aeb0c",
+          "status": "PASS",
+          "checked_slide_and_step_states": 16
+        },
+        {
+          "view": "presenter",
+          "viewport": {
+            "width": 390,
+            "height": 844,
+            "pixelRatio": 1
+          },
+          "htmlSha256": "5a549a3660583f9d4a8a5235cbeb44d36eed7ececbfe5d5072dcb567c514c8d8",
+          "provenanceSha256": "1355cced38e55a8e0b9c4a1f5b4e143e587839af2dfc0467133200757c6aeb0c",
+          "status": "PASS",
+          "checked_slide_and_step_states": 16
+        }
+      ]
+    },
+    {
+      "id": "T3",
+      "slides": 12,
+      "notebook": "outputs/section05_t3_selection_source_ai_01.ipynb",
+      "figure_cells": {
+        "core-pca": "cd417a52",
+        "joint-selection": "b568518f-d96c-48ce-82a9-3eda25371b4d",
+        "serum-errors": "7386d4eb-817e-48e8-a547-fbb720f9d9da",
+        "serum-path": "546f2236-bc5b-4a68-8006-c7dbe72ea583"
+      },
+      "views": [
+        {
+          "view": "audience",
+          "viewport": {
+            "width": 1440,
+            "height": 900,
+            "pixelRatio": 1
+          },
+          "htmlSha256": "77bf5ccdfa791bdc58030525c8e3cdfa98570cb60e9f8ad632a211659afc3e41",
+          "provenanceSha256": "a7ae3c2926ef1d724ab18ec7c32657f426ec3432cc22e3f7f645ae3281db730b",
+          "status": "PASS",
+          "checked_slide_and_step_states": 16
+        },
+        {
+          "view": "presenter",
+          "viewport": {
+            "width": 1440,
+            "height": 900,
+            "pixelRatio": 1
+          },
+          "htmlSha256": "64a458e39d252ce512c92edad42ae229be4666a4f460ed0dc5f03b85cb6ecad3",
+          "provenanceSha256": "a7ae3c2926ef1d724ab18ec7c32657f426ec3432cc22e3f7f645ae3281db730b",
+          "status": "PASS",
+          "checked_slide_and_step_states": 16
+        },
+        {
+          "view": "audience",
+          "viewport": {
+            "width": 390,
+            "height": 844,
+            "pixelRatio": 1
+          },
+          "htmlSha256": "77bf5ccdfa791bdc58030525c8e3cdfa98570cb60e9f8ad632a211659afc3e41",
+          "provenanceSha256": "a7ae3c2926ef1d724ab18ec7c32657f426ec3432cc22e3f7f645ae3281db730b",
+          "status": "PASS",
+          "checked_slide_and_step_states": 16
+        },
+        {
+          "view": "presenter",
+          "viewport": {
+            "width": 390,
+            "height": 844,
+            "pixelRatio": 1
+          },
+          "htmlSha256": "64a458e39d252ce512c92edad42ae229be4666a4f460ed0dc5f03b85cb6ecad3",
+          "provenanceSha256": "a7ae3c2926ef1d724ab18ec7c32657f426ec3432cc22e3f7f645ae3281db730b",
+          "status": "PASS",
+          "checked_slide_and_step_states": 16
+        }
+      ]
+    },
+    {
+      "id": "T4",
+      "slides": 12,
+      "notebook": "outputs/section05_t4_expansion_source_ai_01.ipynb",
+      "figure_cells": {
+        "core-pca": "cd417a52",
+        "expansion-folds": "24da7463-2cab-436d-9fb8-41659f678c52"
+      },
+      "views": [
+        {
+          "view": "audience",
+          "viewport": {
+            "width": 1440,
+            "height": 900,
+            "pixelRatio": 1
+          },
+          "htmlSha256": "794ca75aa5a9e7b43eeffaeae77edfbeffc578fbfde4be408dadecc1c909bbcd",
+          "provenanceSha256": "53e896640304df586068e5238ac10541354dc3a819cf096743b3e66e4ec13ac9",
+          "status": "PASS",
+          "checked_slide_and_step_states": 16
+        },
+        {
+          "view": "presenter",
+          "viewport": {
+            "width": 1440,
+            "height": 900,
+            "pixelRatio": 1
+          },
+          "htmlSha256": "5a337875c901b3f1c225b711dce7e287c6cd3f78ee894f48a22e04076568bc70",
+          "provenanceSha256": "53e896640304df586068e5238ac10541354dc3a819cf096743b3e66e4ec13ac9",
+          "status": "PASS",
+          "checked_slide_and_step_states": 16
+        },
+        {
+          "view": "audience",
+          "viewport": {
+            "width": 390,
+            "height": 844,
+            "pixelRatio": 1
+          },
+          "htmlSha256": "794ca75aa5a9e7b43eeffaeae77edfbeffc578fbfde4be408dadecc1c909bbcd",
+          "provenanceSha256": "53e896640304df586068e5238ac10541354dc3a819cf096743b3e66e4ec13ac9",
+          "status": "PASS",
+          "checked_slide_and_step_states": 16
+        },
+        {
+          "view": "presenter",
+          "viewport": {
+            "width": 390,
+            "height": 844,
+            "pixelRatio": 1
+          },
+          "htmlSha256": "5a337875c901b3f1c225b711dce7e287c6cd3f78ee894f48a22e04076568bc70",
+          "provenanceSha256": "53e896640304df586068e5238ac10541354dc3a819cf096743b3e66e4ec13ac9",
+          "status": "PASS",
+          "checked_slide_and_step_states": 16
+        }
+      ]
+    },
+    {
+      "id": "T5",
+      "slides": 12,
+      "notebook": "outputs/section05_t5_hypotheses_source_ai_01.ipynb",
+      "figure_cells": {
+        "core-pca": "cd417a52",
+        "partial-regression": "b3e4f93a-953a-4f37-ae68-bbae175a44ed",
+        "shuffle-histograms": "b5bd05fb-b62d-4f58-af67-d69f7b8b83ac"
+      },
+      "views": [
+        {
+          "view": "audience",
+          "viewport": {
+            "width": 1440,
+            "height": 900,
+            "pixelRatio": 1
+          },
+          "htmlSha256": "dfda2bf21f9a21a2435b44fc8bff018e3c544ac9641077313ee5025f542a6374",
+          "provenanceSha256": "940875cc4fe14e87389c96a29af525fefda553ecce7548283eb148066d152a35",
+          "status": "PASS",
+          "checked_slide_and_step_states": 15
+        },
+        {
+          "view": "presenter",
+          "viewport": {
+            "width": 1440,
+            "height": 900,
+            "pixelRatio": 1
+          },
+          "htmlSha256": "1688c009afc44a680f0bf6053bb0f1db26ccdc37a796021d8f0a9199d78e3ab9",
+          "provenanceSha256": "940875cc4fe14e87389c96a29af525fefda553ecce7548283eb148066d152a35",
+          "status": "PASS",
+          "checked_slide_and_step_states": 15
+        },
+        {
+          "view": "audience",
+          "viewport": {
+            "width": 390,
+            "height": 844,
+            "pixelRatio": 1
+          },
+          "htmlSha256": "dfda2bf21f9a21a2435b44fc8bff018e3c544ac9641077313ee5025f542a6374",
+          "provenanceSha256": "940875cc4fe14e87389c96a29af525fefda553ecce7548283eb148066d152a35",
+          "status": "PASS",
+          "checked_slide_and_step_states": 15
+        },
+        {
+          "view": "presenter",
+          "viewport": {
+            "width": 390,
+            "height": 844,
+            "pixelRatio": 1
+          },
+          "htmlSha256": "1688c009afc44a680f0bf6053bb0f1db26ccdc37a796021d8f0a9199d78e3ab9",
+          "provenanceSha256": "940875cc4fe14e87389c96a29af525fefda553ecce7548283eb148066d152a35",
+          "status": "PASS",
+          "checked_slide_and_step_states": 15
+        }
+      ]
+    },
+    {
+      "id": "T6",
+      "slides": 13,
+      "notebook": "outputs/section05_t6_intervals_source_ai_01.ipynb",
+      "figure_cells": {
+        "core-pca": "cd417a52",
+        "held-intervals": "65a2fe99-c5b8-47af-b938-d3e4b8e15f33",
+        "patient-330": "25c28c64-d9e7-4207-bc96-b9b1c6709013",
+        "residual-spread": "02f7fa69-7808-4d68-9933-05ffa93d7678"
+      },
+      "views": [
+        {
+          "view": "audience",
+          "viewport": {
+            "width": 1440,
+            "height": 900,
+            "pixelRatio": 1
+          },
+          "htmlSha256": "2de3c8957d568d75f9f0d5c2957a5c75ffb13a63205b0188ec3fbb37dad3d5b0",
+          "provenanceSha256": "bbddd8c68c8e0fb843eecb5a55dcff4511f594859c716f99306991100bb06e72",
+          "status": "PASS",
+          "checked_slide_and_step_states": 17
+        },
+        {
+          "view": "presenter",
+          "viewport": {
+            "width": 1440,
+            "height": 900,
+            "pixelRatio": 1
+          },
+          "htmlSha256": "482e4d4dab1d732f606dba89360cc2c3c940eee6d68aa97b358a1fb0b147eee8",
+          "provenanceSha256": "bbddd8c68c8e0fb843eecb5a55dcff4511f594859c716f99306991100bb06e72",
+          "status": "PASS",
+          "checked_slide_and_step_states": 17
+        },
+        {
+          "view": "audience",
+          "viewport": {
+            "width": 390,
+            "height": 844,
+            "pixelRatio": 1
+          },
+          "htmlSha256": "2de3c8957d568d75f9f0d5c2957a5c75ffb13a63205b0188ec3fbb37dad3d5b0",
+          "provenanceSha256": "bbddd8c68c8e0fb843eecb5a55dcff4511f594859c716f99306991100bb06e72",
+          "status": "PASS",
+          "checked_slide_and_step_states": 17
+        },
+        {
+          "view": "presenter",
+          "viewport": {
+            "width": 390,
+            "height": 844,
+            "pixelRatio": 1
+          },
+          "htmlSha256": "482e4d4dab1d732f606dba89360cc2c3c940eee6d68aa97b358a1fb0b147eee8",
+          "provenanceSha256": "bbddd8c68c8e0fb843eecb5a55dcff4511f594859c716f99306991100bb06e72",
+          "status": "PASS",
+          "checked_slide_and_step_states": 17
+        }
+      ]
+    },
+    {
+      "id": "T7",
+      "slides": 13,
+      "notebook": "outputs/section05_t7_penalties_controls_source_ai_01.ipynb",
+      "figure_cells": {
+        "core-pca": "cd417a52",
+        "paired-errors": "daba5902-2bea-4caf-9a1c-651703fe0766",
+        "ridge-swap": "8e35e077-13e1-46ef-9961-b26d1dfbd3c2"
+      },
+      "views": [
+        {
+          "view": "audience",
+          "viewport": {
+            "width": 1440,
+            "height": 900,
+            "pixelRatio": 1
+          },
+          "htmlSha256": "6791db7a8354d9fc9ccc2a49f31057e1ad78b1f6d1db5713d05cfcb4452c575b",
+          "provenanceSha256": "8ee71c6c8eaf85a6071428adfd9c10f34da7b8da2a96e0df85c02a1cc5af19e4",
+          "status": "PASS",
+          "checked_slide_and_step_states": 16
+        },
+        {
+          "view": "presenter",
+          "viewport": {
+            "width": 1440,
+            "height": 900,
+            "pixelRatio": 1
+          },
+          "htmlSha256": "a7b09dbf16d979461fd2c6f7273ac0897894220d7c4abcd6c234e082707ecdd9",
+          "provenanceSha256": "8ee71c6c8eaf85a6071428adfd9c10f34da7b8da2a96e0df85c02a1cc5af19e4",
+          "status": "PASS",
+          "checked_slide_and_step_states": 16
+        },
+        {
+          "view": "audience",
+          "viewport": {
+            "width": 390,
+            "height": 844,
+            "pixelRatio": 1
+          },
+          "htmlSha256": "6791db7a8354d9fc9ccc2a49f31057e1ad78b1f6d1db5713d05cfcb4452c575b",
+          "provenanceSha256": "8ee71c6c8eaf85a6071428adfd9c10f34da7b8da2a96e0df85c02a1cc5af19e4",
+          "status": "PASS",
+          "checked_slide_and_step_states": 16
+        },
+        {
+          "view": "presenter",
+          "viewport": {
+            "width": 390,
+            "height": 844,
+            "pixelRatio": 1
+          },
+          "htmlSha256": "a7b09dbf16d979461fd2c6f7273ac0897894220d7c4abcd6c234e082707ecdd9",
+          "provenanceSha256": "8ee71c6c8eaf85a6071428adfd9c10f34da7b8da2a96e0df85c02a1cc5af19e4",
+          "status": "PASS",
+          "checked_slide_and_step_states": 16
+        }
+      ]
+    },
+    {
+      "id": "TA-DEMO",
+      "slides": 7,
+      "notebook": "outputs/section05_t4_expansion_source_ai_01.ipynb",
+      "figure_cells": {
+        "t4-folds": "24da7463-2cab-436d-9fb8-41659f678c52"
+      },
+      "views": [
+        {
+          "view": "audience",
+          "viewport": {
+            "width": 1440,
+            "height": 900,
+            "pixelRatio": 1
+          },
+          "htmlSha256": "c9ef2e3642ecfb48614e5d8f766872be378b9237f6d7725416dacfe9a3b68ed6",
+          "provenanceSha256": "012f9bde928412e0621d1161fe8ad457953544e6eb26e482fc619457cfbe2dbd",
+          "status": "PASS",
+          "checked_slide_and_step_states": 10
+        },
+        {
+          "view": "presenter",
+          "viewport": {
+            "width": 1440,
+            "height": 900,
+            "pixelRatio": 1
+          },
+          "htmlSha256": "3f83edb55277c03c305337f855397ef33bfcdd0c01c1193203b15ac9ae1359bb",
+          "provenanceSha256": "012f9bde928412e0621d1161fe8ad457953544e6eb26e482fc619457cfbe2dbd",
+          "status": "PASS",
+          "checked_slide_and_step_states": 10
+        },
+        {
+          "view": "audience",
+          "viewport": {
+            "width": 390,
+            "height": 844,
+            "pixelRatio": 1
+          },
+          "htmlSha256": "c9ef2e3642ecfb48614e5d8f766872be378b9237f6d7725416dacfe9a3b68ed6",
+          "provenanceSha256": "012f9bde928412e0621d1161fe8ad457953544e6eb26e482fc619457cfbe2dbd",
+          "status": "PASS",
+          "checked_slide_and_step_states": 10
+        },
+        {
+          "view": "presenter",
+          "viewport": {
+            "width": 390,
+            "height": 844,
+            "pixelRatio": 1
+          },
+          "htmlSha256": "3f83edb55277c03c305337f855397ef33bfcdd0c01c1193203b15ac9ae1359bb",
+          "provenanceSha256": "012f9bde928412e0621d1161fe8ad457953544e6eb26e482fc619457cfbe2dbd",
+          "status": "PASS",
+          "checked_slide_and_step_states": 10
+        }
+      ]
+    }
+  ]
+}

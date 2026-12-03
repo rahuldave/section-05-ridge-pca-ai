@@ -11,7 +11,7 @@ The executed notebook, HTML reading copy, and build receipt are in `outputs/`.
 
 `FOLLOW_ON_TOPICS.md` describes seven investigations with the same reporting and presentation requirements.
 T1 through T6 cover conditioning sets, principal directions and ridge, sparse selection, expanded features, conditional hypotheses, and prediction intervals. T7 follows the second half of Appendix 1 into ridge and lasso after three serum controls are removed.
-The seven revised excursions draw from the original master. The earlier student-role rehearsals and reference-based talks remain identifiable by stage. The new order is shared core, worked excursions, student-role AI reproductions, and presentations made from those reproductions.
+The seven revised excursions draw from the original master. Each has a checked full student-role AI reproduction, a student starter, a TA comparison, and a corrected instructor edition. The earlier student-role rehearsals and reference-based talks remain identifiable by stage. The new order is shared core, worked excursions, student-role AI reproductions, and presentations made from those reproductions.
 
 ## Pulling the common start out of the master
 
@@ -37,6 +37,12 @@ T6 is the code-focused rehearsal. The learner reproduced the reference's fitted-
 
 T7 compares full and reduced designs for OLS, ridge and lasso. All 30 held-out errors were checked. The student crossed the two penalty values with the two designs. The corrected TA reference uses those checks to distinguish the effects on the weakest ridge direction and on the LDL coefficient in lasso. Full OLS had the lowest mean held-out RMSE of the six procedures.
 
+## Current student presentations
+
+The seven team talks use the checked learner notebooks. Each opens with the group's question, includes four shared frames, and ends with a decision and the concepts that explain it. T1 through T5 each use twelve slides. T6 and T7 each use thirteen. The TA demonstration uses seven slides in five minutes and follows the first two real T4 prompts through a learner-designed prediction check.
+
+The public SmallDocs collection links the current talks and presenter notes under their teams. Teachers can download the assembled Quarto source beside each talk or edit the Markdown under `presentations/student-source/`. The browser review is in `validation/student-presentations-01-review.json`. The six earlier talks have their own routes.
+
 ## Shared design and software
 
 `data/study-design.json` is the authority for feature order, patient membership, fold positions, and random seeds.
@@ -53,7 +59,7 @@ The htmpres 0.2.0 extension is vendored under `presentations/_extensions/htmpres
 Its exact source commit is `c854f4095e5c3b47d0c457bc823f9bd02123e8a7`.
 The presentation toolchain lock records the commit, Git tree, and hashes of all 172 extension files.
 Quarto 1.8.26 is installed separately on this machine and is outside Python's uv lock.
-`make presentations` renders and verifies the six Atelier audience decks and presenter views using the pinned htmpres extension.
+`make presentations` renders the six archived Atelier talks and the current release. `make student-presentations` renders the seven student talks and the five-minute TA demonstration from their Markdown and checked learner figures. `make student-presentation-release-check` checks the complete set. The handoff from Quarto to SmallDocs uses the site's static presentation resources.
 
 ## Commands and validation
 

@@ -1,0 +1,231 @@
+{
+  "release": "student-01",
+  "shared": {
+    "source": "presentations/student-source/core.md",
+    "core_source": "notebooks/section05_common_core_05.ipynb",
+    "css": "presentations/student-source/student.css",
+    "figures": {
+      "core-pca": {
+        "from": "core",
+        "cell_id": "cd417a52",
+        "output_index": 0
+      }
+    }
+  },
+  "entries": [
+    {
+      "id": "T1",
+      "topic": "T1",
+      "slug": "t1",
+      "kind": "team",
+      "title": "T1 \u00b7 Changing the conditioning set",
+      "status": "ready",
+      "source": "presentations/student-source/t1.md",
+      "student_receipt": "validation/t1-source-ai-01.json",
+      "include_shared": true,
+      "minutes": 5,
+      "max_slides": 20,
+      "figures": {
+        "slopes-vif": {
+          "cell_id": "cca41ff6-0557-46e7-9506-3c07f2e0f094",
+          "output_index": 0
+        },
+        "paired-slopes": {
+          "cell_id": "10f96947-1c17-49cf-8919-a00cf3a52ef9",
+          "output_index": 0
+        },
+        "held-out": {
+          "cell_id": "922654c6-5595-4056-b244-bcb382d33aed",
+          "output_index": 0
+        }
+      },
+      "assets": {
+        "split.svg": "presentations/student-source/diagrams/split.svg"
+      }
+    },
+    {
+      "id": "T2",
+      "topic": "T2",
+      "slug": "t2",
+      "kind": "team",
+      "title": "T2 \u00b7 Principal directions, truncation, and ridge",
+      "status": "ready",
+      "source": "presentations/student-source/t2.md",
+      "student_receipt": "validation/t2-source-ai-01.json",
+      "include_shared": true,
+      "minutes": 5,
+      "max_slides": 20,
+      "figures": {
+        "pc-bootstrap": {
+          "cell_id": "d13f781a-81c8-4edc-b8bf-ccfdf5fd9a55",
+          "output_index": 0
+        },
+        "direction-tuning": {
+          "cell_id": "d8f48e23-dfca-450f-99fd-d71c2dab0dfc",
+          "output_index": 0
+        },
+        "direction-errors": {
+          "cell_id": "6f9aaa41-15a9-420f-9439-b70d1f262811",
+          "output_index": 0
+        }
+      },
+      "assets": {
+        "split.svg": "presentations/student-source/diagrams/split.svg"
+      }
+    },
+    {
+      "id": "T3",
+      "topic": "T3",
+      "slug": "t3",
+      "kind": "team",
+      "title": "T3 \u00b7 Lasso, elastic net, and selection stability",
+      "status": "ready",
+      "source": "presentations/student-source/t3.md",
+      "student_receipt": "validation/t3-source-ai-01.json",
+      "include_shared": true,
+      "minutes": 5,
+      "max_slides": 20,
+      "figures": {
+        "serum-path": {
+          "cell_id": "546f2236-bc5b-4a68-8006-c7dbe72ea583",
+          "output_index": 0
+        },
+        "joint-selection": {
+          "cell_id": "b568518f-d96c-48ce-82a9-3eda25371b4d",
+          "output_index": 0
+        },
+        "serum-errors": {
+          "cell_id": "7386d4eb-817e-48e8-a547-fbb720f9d9da",
+          "output_index": 0
+        }
+      },
+      "assets": {
+        "split.svg": "presentations/student-source/diagrams/split.svg"
+      }
+    },
+    {
+      "id": "T4",
+      "topic": "T4",
+      "slug": "t4",
+      "kind": "team",
+      "title": "T4 \u00b7 Feature expansion and regularization",
+      "status": "ready",
+      "source": "presentations/student-source/t4.md",
+      "student_receipt": "validation/t4-source-ai-01.json",
+      "include_shared": true,
+      "minutes": 5,
+      "max_slides": 20,
+      "figures": {
+        "expansion-folds": {
+          "cell_id": "24da7463-2cab-436d-9fb8-41659f678c52",
+          "output_index": 0
+        }
+      },
+      "assets": {
+        "split.svg": "presentations/student-source/diagrams/split.svg"
+      }
+    },
+    {
+      "id": "T5",
+      "topic": "T5",
+      "slug": "t5",
+      "kind": "team",
+      "title": "T5 \u00b7 Bootstrap uncertainty and conditional hypotheses",
+      "status": "ready",
+      "source": "presentations/student-source/t5.md",
+      "student_receipt": "validation/t5-source-ai-01.json",
+      "include_shared": true,
+      "minutes": 5,
+      "max_slides": 20,
+      "figures": {
+        "shuffle-histograms": {
+          "cell_id": "b5bd05fb-b62d-4f58-af67-d69f7b8b83ac",
+          "output_index": 0
+        },
+        "partial-regression": {
+          "cell_id": "b3e4f93a-953a-4f37-ae68-bbae175a44ed",
+          "output_index": 0
+        }
+      },
+      "assets": {
+        "split.svg": "presentations/student-source/diagrams/split.svg"
+      }
+    },
+    {
+      "id": "T6",
+      "topic": "T6",
+      "slug": "t6",
+      "kind": "team",
+      "title": "T6 \u00b7 Intervals for a mean and an individual outcome",
+      "status": "ready",
+      "source": "presentations/student-source/t6.md",
+      "student_receipt": "validation/t6-source-ai-01.json",
+      "include_shared": true,
+      "minutes": 5,
+      "max_slides": 20,
+      "figures": {
+        "patient-330": {
+          "cell_id": "25c28c64-d9e7-4207-bc96-b9b1c6709013",
+          "output_index": 0
+        },
+        "residual-spread": {
+          "cell_id": "02f7fa69-7808-4d68-9933-05ffa93d7678",
+          "output_index": 0
+        },
+        "held-intervals": {
+          "cell_id": "65a2fe99-c5b8-47af-b938-d3e4b8e15f33",
+          "output_index": 0
+        }
+      },
+      "assets": {
+        "split.svg": "presentations/student-source/diagrams/split.svg"
+      }
+    },
+    {
+      "id": "T7",
+      "topic": "T7",
+      "slug": "t7",
+      "kind": "team",
+      "title": "T7 \u00b7 What changes when ridge and lasso lose three serum controls?",
+      "status": "ready",
+      "source": "presentations/student-source/t7.md",
+      "student_receipt": "validation/t7-source-ai-01.json",
+      "include_shared": true,
+      "minutes": 5,
+      "max_slides": 20,
+      "figures": {
+        "ridge-swap": {
+          "cell_id": "8e35e077-13e1-46ef-9961-b26d1dfbd3c2",
+          "output_index": 0
+        },
+        "paired-errors": {
+          "cell_id": "daba5902-2bea-4caf-9a1c-651703fe0766",
+          "output_index": 0
+        }
+      },
+      "assets": {
+        "split.svg": "presentations/student-source/diagrams/split.svg"
+      }
+    },
+    {
+      "id": "TA-DEMO",
+      "topic": "T4",
+      "slug": "ta-demo",
+      "kind": "demo",
+      "title": "TA \u00b7 Learning-mode demonstration",
+      "status": "ready",
+      "source": "presentations/student-source/ta-demo.md",
+      "student_receipt": "validation/t4-source-ai-01.json",
+      "include_shared": false,
+      "minutes": 5,
+      "max_slides": 20,
+      "figures": {
+        "t4-folds": {
+          "cell_id": "24da7463-2cab-436d-9fb8-41659f678c52",
+          "output_index": 0
+        }
+      },
+      "assets": {}
+    }
+  ]
+}

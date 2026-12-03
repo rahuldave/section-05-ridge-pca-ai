@@ -48,7 +48,9 @@ When results differ, identify the earliest calculation where they diverge. Repro
 
 ## Run section day
 
-A section with six teams can choose six of the seven excursions. For a 60-minute section, allow eight minutes for the shared opening, seven minutes per team, and ten minutes for discussion. Each team gets five minutes to present and two for questions. The TA can use part of the shared opening for the prompting demonstration.
+A section with six teams can choose six of the seven excursions. For a 60-minute section, allow eight minutes for the shared opening, seven minutes per team, and ten minutes for discussion. Each team gets five minutes to present and two for questions. The TA can use part of the shared opening for the [five-minute T4 prompting demonstration](https://rahuldave.com/section-05-ridge-pca-ai/presentations/student-01/ta-demo/index.html). Its presenter notes give the timing and say when to pause for a prediction.
+
+To adapt a presentation for another class, start with its [editable slide Markdown](https://github.com/rahuldave/section-05-ridge-pca-ai/tree/main/presentations/student-source). The team files identify their figures by name. Each presentation's sources link on the collection page gives the corresponding notebook cell IDs.
 
 Ask the presenter which result changed the team's answer. Ask a second team member to point to the cell behind that result. A third can explain what the analysis leaves uncertain. For example, detecting a change in a cholesterol slope and choosing a model for prediction require different evidence.
 

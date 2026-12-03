@@ -8,12 +8,14 @@ import json
 from pathlib import Path
 from urllib.parse import urljoin
 import re
+from shutil import copyfile
 import subprocess
 
 from bs4 import BeautifulSoup
 import nbformat as nb
 
 from build_presentations import build_decks, publishable_decks
+from build_student_presentations import build_release as build_student_release, publishable_student_decks
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
@@ -75,7 +77,8 @@ def write_page(book: nb.NotebookNode, path: Path, title: str) -> None:
 
 
 def topic_page(
-    topic: dict, source_core: list, rehearsal_core: list, record: dict, has_deck: bool
+    topic: dict, source_core: list, rehearsal_core: list, record: dict, has_deck: bool,
+    student_deck: dict | None = None, student_release: str = "student-01",
 ) -> str:
     """Write the topic notebooks and return their direct links for the index."""
     base = SITE / "topics" / topic["id"].lower()
@@ -150,13 +153,20 @@ def topic_page(
         ))
         write_page(dialogue, base / "walkthrough.ipynb", f"{title} · Earlier student AI rehearsal")
         links.append(f"  - [Earlier student AI rehearsal]({route}/walkthrough.ipynb)")
-    if not has_deck:
-        return "\n".join(links)
-    deck_route = f"presentations/{topic['id'].lower()}"
-    links.append(
-        f"  - [Earlier presentation]({deck_route}/index.html) "
-        f"([presenter notes]({deck_route}/presenter.html))"
-    )
+    if student_deck is not None:
+        if student_deck["state"] == "ready":
+            route = f"presentations/{student_release}/{student_deck['slug']}"
+            links.append(f"  - [Student presentation]({route}/index.html) "
+                         f"([presenter notes]({route}/presenter.html), "
+                         f"[sources]({route}/provenance.json))")
+        else:
+            links.append("  - Student presentation: in preparation.")
+    if has_deck:
+        deck_route = f"presentations/{topic['id'].lower()}"
+        links.append(
+            f"  - [Earlier presentation]({deck_route}/index.html) "
+            f"([presenter notes]({deck_route}/presenter.html))"
+        )
     return "\n".join(links)
 
 
@@ -225,11 +235,22 @@ def main(*, reuse_presentations: bool = False) -> None:
     deck_records = json.loads((ROOT / manifest["presentation_release"]).read_text())
     deck_ids = {record["id"] for record in deck_records["topics"]}
     deck_topics = [topic for topic in manifest["topics"] if topic["id"] in deck_ids]
-    topics = [topic_page(topic, prefix, rehearsal_prefix, records[topic["id"]], topic["id"] in deck_ids)
+    student_release = build_student_release(reuse=reuse_presentations)
+    student_decks = {entry["id"]: entry for entry in student_release["entries"]}
+    topics = [topic_page(topic, prefix, rehearsal_prefix, records[topic["id"]], topic["id"] in deck_ids,
+                         student_decks[topic["id"]], student_release["release"])
               for topic in manifest["topics"]]
     if not reuse_presentations:
         build_decks(manifest)
     publishable_decks(deck_topics, SITE / "presentations")
+    publishable_student_decks(student_release, SITE / "presentations", SITE / "_site/presentations")
+    demo = student_decks["TA-DEMO"]
+    demo_text = "\n\n## TA demonstration\n\nThe five-minute demonstration is in preparation.\n"
+    if demo["state"] == "ready":
+        route = f"presentations/{student_release['release']}/{demo['slug']}"
+        demo_text = ("\n\n## TA demonstration\n\n"
+                     f"[Five-minute demonstration]({route}/index.html) "
+                     f"([presenter notes]({route}/presenter.html), [sources]({route}/provenance.json))\n")
     (SITE / "index.md").write_text(
         "---\ntitle: Section 5 notebooks\ntoc: false\n---\n\n"
         f"The {len(topics)} **instructor worked excursions** below are the teaching team's examples. "
@@ -241,12 +262,18 @@ def main(*, reuse_presentations: bool = False) -> None:
         "[Original master](https://github.com/rahuldave/section-05-ridge-pca-ai/blob/main/cs1090a_sec05.ipynb) "
         "· [What each team builds on](https://github.com/rahuldave/section-05-ridge-pca-ai/blob/main/FOLLOW_ON_TOPICS.md) "
         f"· [Cell sources](https://github.com/rahuldave/section-05-ridge-pca-ai/blob/main/{manifest['source_rebuild']})\n\n"
-        + "\n\n".join(topics) + "\n",
+        + "\n\n".join(topics) + demo_text,
         encoding="utf-8",
     )
     subprocess.run([*SMALLDOCS, "check", str(SITE)], check=True, cwd=ROOT)
     subprocess.run([*SMALLDOCS, "render", str(SITE), "--strict"], check=True, cwd=ROOT)
-    verify_rendered(manifest["topics"], records, core_figures, deck_ids)
+    # SmallDocs treats .qmd as authoring input. Include the checked, assembled
+    # Quarto source as a download beside each student deck for other teachers.
+    for entry in student_release["entries"]:
+        if entry["state"] == "ready":
+            relative = Path("presentations") / student_release["release"] / entry["slug"] / "index.qmd"
+            copyfile(SITE / relative, SITE / "_site" / relative)
+    verify_rendered(manifest["topics"], records, core_figures, deck_ids, student_release)
 
 
 def check_heading_levels(path: Path, *, all_sections_are_peers: bool = False) -> None:
@@ -261,7 +288,8 @@ def check_heading_levels(path: Path, *, all_sections_are_peers: bool = False) ->
         assert len(levels) > 1 and all(level == 2 for level in levels[1:]), (path, levels)
 
 
-def verify_rendered(topics: list[dict], records: dict, core_figures: int, deck_ids: set[str]) -> None:
+def verify_rendered(topics: list[dict], records: dict, core_figures: int, deck_ids: set[str],
+                    student_release: dict | None = None) -> None:
     """Verify the index links, notebook figures, and every numbered exchange."""
     output = SITE / "_site"
     image_pattern = r'<img[^>]+src="data:image/png;base64,'
@@ -284,6 +312,16 @@ def verify_rendered(topics: list[dict], records: dict, core_figures: int, deck_i
         if staged.is_file():
             final = output / staged.relative_to(SITE)
             assert final.read_bytes() == staged.read_bytes(), final
+    if student_release is not None:
+        for entry in student_release["entries"]:
+            route = f"presentations/{student_release['release']}/{entry['slug']}"
+            if entry["state"] == "ready":
+                for view in ("index.html", "presenter.html", "provenance.json"):
+                    assert f'href="{route}/{view}"' in index, (entry["id"], view)
+                    assert (output / route / view).is_file(), (entry["id"], view)
+            else:
+                assert f'href="{route}/index.html"' not in index, entry["id"]
+                assert not (output / route).exists(), entry["id"]
     for topic in topics:
         if topic["id"] in deck_ids:
             for view in ("index.html", "presenter.html"):
@@ -311,6 +349,8 @@ def verify_rendered(topics: list[dict], records: dict, core_figures: int, deck_i
                 expected = [str(i) for i in range(1, length + 1)]
                 assert re.findall(r">Learner question (\d+)<", rendered) == expected
                 assert re.findall(r">Tutor reply (\d+)<", rendered) == expected
+            print(f"{topic['id']} current student: {proof['ui_reply_count']} full pairs and "
+                  f"{proof['opening_pairs']} starter pairs rendered.")
         if topic["dialogue_status"] != "complete":
             continue
         receipt = json.loads((ROOT / topic.get("synthesis_receipt", topic["comparison"])).read_text())
@@ -320,7 +360,7 @@ def verify_rendered(topics: list[dict], records: dict, core_figures: int, deck_i
         expected = [str(n) for n in range(1, receipt["ui_reply_count"] + 1)]
         assert re.findall(r">Learner question (\d+)<", walkthrough) == expected
         assert re.findall(r">Tutor reply (\d+)<", walkthrough) == expected
-        print(f"{topic['id']}: {len(expected)} saved questions and replies rendered.")
+        print(f"{topic['id']} earlier rehearsal: {len(expected)} saved question/reply pairs rendered.")
 
 
 if __name__ == "__main__":

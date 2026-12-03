@@ -16,9 +16,21 @@ lab:
 presentation-check:
 	quarto --version
 	cd presentations && quarto run _extensions/htmpres/htmpres.ts --help
+	uv run --locked python scripts/build_student_presentations.py --check
 
 presentations:
 	uv run --locked python scripts/build_presentations.py
+	uv run --locked python scripts/build_student_presentations.py
+
+.PHONY: student-presentations student-presentation-check student-presentation-release-check
+student-presentations:
+	uv run --locked python scripts/build_student_presentations.py
+
+student-presentation-check:
+	uv run --locked python scripts/build_student_presentations.py --check
+
+student-presentation-release-check:
+	uv run --locked python scripts/build_student_presentations.py --check --require-complete
 
 topics:
 	uv run --locked python scripts/run_topics.py
