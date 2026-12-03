@@ -1,0 +1,97 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="generator" content="smalldocs-0.5.13"><meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes"><title>T3 · Lasso, elastic net, and selection stability · TA comparison – Section 5</title><link rel="icon" href="../../site_libs/themes/atelier/logo.svg"><link rel="stylesheet" href="../../site_libs/themes/atelier/atelier.css" data-mode="light" class="quarto-color-scheme" id="quarto-bootstrap-light" media="not all and (prefers-color-scheme: dark)"><link rel="stylesheet" href="../../site_libs/themes/atelier/atelier-dark.css" data-mode="dark" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap-dark" media="(prefers-color-scheme: dark)"><link rel="stylesheet" href="../../site_libs/bootstrap-icons/bootstrap-icons.min.css"><link rel="stylesheet" href="../../site_libs/smalldocs.css"><meta name="smalldocs:offset" content="../../"><script src="../../site_libs/bootstrap/bootstrap.bundle.min.js"></script><script src="../../site_libs/fuse/fuse.min.js"></script><script src="../../site_libs/smalldocs.js" defer></script><script>(function(){var d=document.documentElement,s=null;try{s=localStorage.getItem('smalldocs-scheme')}catch(e){}var alt=s?s==='alternate':!!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);var ls=document.querySelectorAll('link.quarto-color-scheme');if(alt)d.dataset.scheme='alternate';if(s)ls.forEach(function(l){var on=l.classList.contains('quarto-color-alternate')===alt;if(on)l.setAttribute('blocking','render');l.media=on?'all':'not all'});var on=ls[alt?1:0];if(on&&on.dataset.mode==='dark')d.classList.add('quarto-dark')})();</script></head><body class="nav-fixed"><header id="quarto-header" class="headroom sticky-top"><nav class="navbar navbar-expand-lg sd-navbar-default"><div class="navbar-container container-fluid"><div class="navbar-brand-container mx-auto"><a class="navbar-brand" href="../../index.html"><span class="navbar-title">Section 5</span></a></div><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarCollapse"><ul class="navbar-nav navbar-nav-scroll me-auto"><li class="nav-item"><a class="nav-link" href="../../index.html"><span class="menu-text">Team notebooks</span></a></li><li class="nav-item"><a class="nav-link" href="../../core.html"><span class="menu-text">Shared core</span></a></li><li class="nav-item"><a class="nav-link" href="../../teaching.html"><span class="menu-text">Teaching guide</span></a></li><li class="nav-item"><a class="nav-link" href="../../excursions.html"><span class="menu-text">Assignments</span></a></li><li class="nav-item"><a class="nav-link" href="../../students.html"><span class="menu-text">Student workflow</span></a></li></ul><ul class="navbar-nav navbar-nav-scroll ms-auto"><li class="nav-item"><a class="nav-link" href="https://github.com/rahuldave/section-05-ridge-pca-ai"><i class="bi bi-github" role="img"></i> <span class="menu-text">GitHub</span></a></li><li class="nav-item compact"><a class="quarto-color-scheme-toggle nav-link" href="" title="Toggle dark mode" onclick="window.smalldocsToggleScheme(); return false;"><i class="bi"></i></a></li></ul><div class="quarto-navbar-tools"><div class="smalldocs-search" id="quarto-search"><i class="bi bi-search" aria-hidden="true"></i><input type="search" class="form-control form-control-sm" placeholder="Search" aria-label="Search" autocomplete="off"><div class="smalldocs-search-results dropdown-menu"></div></div></div></div></div></nav></header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article has-margin"><div id="quarto-margin-sidebar" class="sidebar margin-sidebar"><nav id="TOC" role="doc-toc" class="toc-active"><h2 id="toc-title">On this page</h2><ul><li><a href="#which-measurements-survive-together" id="toc-which-measurements-survive-together" class="nav-link" data-scroll-target="#which-measurements-survive-together">Which measurements survive together?</a></li><li><a href="#data-tuning-and-numerical-checks" id="toc-data-tuning-and-numerical-checks" class="nav-link" data-scroll-target="#data-tuning-and-numerical-checks">Data, tuning and numerical checks</a></li><li><a href="#where-the-student-starter-stops" id="toc-where-the-student-starter-stops" class="nav-link" data-scroll-target="#where-the-student-starter-stops">Where the student starter stops</a></li></ul></nav></div><main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title"><h1 class="title">T3 · Lasso, elastic net, and selection stability · TA comparison</h1></div><div class="quarto-title-meta"></div></header><p>Elastic net kept both S1 and S2 in 2,694 of 3,000 patient resamples. Lasso kept both in 236. More frequent joint selection did little for prediction. Elastic net reduced mean outer-fold root mean squared error (RMSE) by 0.0211 progression points relative to lasso. Ordinary least squares (OLS) had the lowest mean error in both the learner and instructor notebooks.</p>
+<div class="sd-table">
+<table class="caption-top table">
+<thead>
+<tr>
+<th>Model</th>
+<th style="text-align:right">Penalty on all 331 development patients</th>
+<th style="text-align:right">Nonzero slopes out of ten</th>
+<th style="text-align:right">Learner mean outer RMSE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OLS</td>
+<td style="text-align:right">None</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">54.9050</td>
+</tr>
+<tr>
+<td>Lasso</td>
+<td style="text-align:right">0.79279</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">55.1093</td>
+</tr>
+<tr>
+<td>Elastic net</td>
+<td style="text-align:right">0.12328 at mixing ratio 0.5</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">55.0882</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Both penalized models improved on OLS in the first three folds. In fold 5, lasso added 2.3924 points of RMSE and elastic net added 1.9830. The learner chose OLS for prediction and lasso for a shorter list of measurements. The small differences across five overlapping training samples limit the prediction ranking. The instructor also compared ridge, which had a mean outer RMSE of 55.141.</p>
+<section id="which-measurements-survive-together" class="level2">
+<h2 class="anchored" data-anchor-id="which-measurements-survive-together">Which measurements survive together?</h2>
+<p>The instructor reports how often each slope survives in 200 matched resamples. The learner counted the four possible outcomes for S1 and S2 together, then extended the check to 3,000 draws. The counts answer whether the model substitutes one measurement for the other.</p>
+<div class="sd-table">
+<table class="caption-top table">
+<thead>
+<tr>
+<th>Development resamples and model</th>
+<th style="text-align:right">S1 only</th>
+<th style="text-align:right">S2 only</th>
+<th style="text-align:right">Both</th>
+<th style="text-align:right">Neither</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First 200, lasso</td>
+<td style="text-align:right">130</td>
+<td style="text-align:right">32</td>
+<td style="text-align:right">22</td>
+<td style="text-align:right">16</td>
+</tr>
+<tr>
+<td>First 200, elastic net</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">183</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>All 3,000, lasso</td>
+<td style="text-align:right">2,017</td>
+<td style="text-align:right">523</td>
+<td style="text-align:right">236</td>
+<td style="text-align:right">224</td>
+</tr>
+<tr>
+<td>All 3,000, elastic net</td>
+<td style="text-align:right">161</td>
+<td style="text-align:right">143</td>
+<td style="text-align:right">2,694</td>
+<td style="text-align:right">2</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Each refit used a fresh scaler, the same draw for both models, and that model’s fixed development penalty. These percentages describe repeated samples at those penalties. They give no probability that a population coefficient is zero. Elastic net retained S2 in the full development fit, but its slope was −2.218. The full OLS fit gave S2 a slope of +20.152.</p>
+<p>The patient measurements of S1 and S2 have correlation +0.902. Their OLS slopes have correlation −0.9601 across 3,000 patient resamples. The 95% bootstrap intervals span zero for both slopes, from −74.24 to 16.28 for S1 and from −19.31 to 52.39 for S2. The lasso keeps S1 and drops S2 at the chosen penalty. The instructor’s side-by-side table makes the same distinction for all ten measurements.</p>
+<p>For a new worked revision, add the four joint counts to the original 200-draw table. Include the larger learner counts as a second comparison if students need to see how the estimate changes with the number of draws. Keep the original OLS interval plot, worked lasso penalties, coefficient paths, ridge comparison and selection table.</p>
+</section>
+<section id="data-tuning-and-numerical-checks" class="level2">
+<h2 class="anchored" data-anchor-id="data-tuning-and-numerical-checks">Data, tuning and numerical checks</h2>
+<p>Both notebooks used the same development patients, five saved outer folds, five shuffled inner folds with seed 0 and mean squared error for tuning lasso and elastic net. Both used the course’s 120 lasso and 100 elastic-net candidate penalties and learned each scaler within its training fold. The 111 reserved patients did not contribute to tuning, fitting or scoring.</p>
+<p>The learner chose a tighter solver tolerance of <code>1e-7</code>. The reference uses the library default of <code>1e-4</code>. The learner counted a slope as selected above <code>1e-6</code> in absolute value per original development standard deviation. Every nonzero slope cleared that cutoff in the learner’s 3,000 draws. The reference counted exact nonzeros.</p>
+<p>The numerical check rebuilt OLS with least squares and fitted each penalized candidate from centered and scaled training rows using coordinate descent. It replayed 3,000 learner draws, the instructor’s original 200 selection draws, the development tuning curves and the nested comparisons at both solver tolerances. The two tolerances selected the same full-development penalties and gave the same joint counts in the first 200 draws. The largest change in any outer RMSE was 0.00058 progression points. The reference’s printed mean RMSEs and all five elastic-net-minus-lasso differences matched the replay at its tolerance.</p>
+</section>
+<section id="where-the-student-starter-stops" class="level2">
+<h2 class="anchored" data-anchor-id="where-the-student-starter-stops">Where the student starter stops</h2>
+<p>Keep the first two exchanges through the single resample in cell <code>f473a4c6-52f5-476f-b5e2-e60dcc194eeb</code>. The tutor first suggested counting lasso selections in response to a question about OLS slopes. The learner inspected the original slopes and asked how to compare their units across samples. That exchange shows students how to redirect a broadly relevant answer toward a specific calculation.</p>
+<p>The starter stops with S1 at −59.57 and S2 at 38.12 in one resample. Students can turn their first fit into a loop and check that it reproduces the first result. The full notebook retains seven tutor exchanges, the 200-draw pilot and the change in interpretation after the larger run.</p>
+<p>The <a href="https://github.com/rahuldave/section-05-ridge-pca-ai/blob/main/validation/t3-source-numerical-01.json">numerical comparison</a> records the checks. The <a href="https://github.com/rahuldave/section-05-ridge-pca-ai/blob/main/sol/t3-source-dialogue-01.json">prompt and reply record</a> preserves the full exchange.</p>
+</section>
+</main></div><footer class="footer"><div class="nav-footer"><div class="nav-footer-left">Harvard Classes · Section 5</div><div class="nav-footer-center"></div><div class="nav-footer-right">Built with SmallDocs and Atelier</div></div></footer></body></html>
