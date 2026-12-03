@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="generator" content="smalldocs-0.5.13"><meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes"><title>T2 · Principal directions, truncation, and ridge · Student starter – Section 5</title><link rel="icon" href="../../site_libs/themes/atelier/logo.svg"><link rel="stylesheet" href="../../site_libs/themes/atelier/atelier.css" data-mode="light" class="quarto-color-scheme" id="quarto-bootstrap-light" media="not all and (prefers-color-scheme: dark)"><link rel="stylesheet" href="../../site_libs/themes/atelier/atelier-dark.css" data-mode="dark" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap-dark" media="(prefers-color-scheme: dark)"><link rel="stylesheet" href="../../site_libs/bootstrap-icons/bootstrap-icons.min.css"><link rel="stylesheet" href="../../site_libs/smalldocs.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" defer></script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" defer></script><meta name="smalldocs:offset" content="../../"><script src="../../site_libs/bootstrap/bootstrap.bundle.min.js"></script><script src="../../site_libs/fuse/fuse.min.js"></script><script src="../../site_libs/smalldocs.js" defer></script><script>(function(){var d=document.documentElement,s=null;try{s=localStorage.getItem('smalldocs-scheme')}catch(e){}var alt=s?s==='alternate':!!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);var ls=document.querySelectorAll('link.quarto-color-scheme');if(alt)d.dataset.scheme='alternate';if(s)ls.forEach(function(l){var on=l.classList.contains('quarto-color-alternate')===alt;if(on)l.setAttribute('blocking','render');l.media=on?'all':'not all'});var on=ls[alt?1:0];if(on&&on.dataset.mode==='dark')d.classList.add('quarto-dark')})();</script></head><body class="nav-fixed"><header id="quarto-header" class="headroom sticky-top"><nav class="navbar navbar-expand-lg sd-navbar-default"><div class="navbar-container container-fluid"><div class="navbar-brand-container mx-auto"><a class="navbar-brand" href="../../index.html"><span class="navbar-title">Section 5</span></a></div><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarCollapse"><ul class="navbar-nav navbar-nav-scroll me-auto"><li class="nav-item"><a class="nav-link" href="../../index.html"><span class="menu-text">Team notebooks</span></a></li><li class="nav-item"><a class="nav-link" href="../../core.html"><span class="menu-text">Shared core</span></a></li><li class="nav-item"><a class="nav-link" href="../../teaching.html"><span class="menu-text">Teaching guide</span></a></li><li class="nav-item"><a class="nav-link" href="../../excursions.html"><span class="menu-text">Assignments</span></a></li><li class="nav-item"><a class="nav-link" href="../../students.html"><span class="menu-text">Student workflow</span></a></li></ul><ul class="navbar-nav navbar-nav-scroll ms-auto"><li class="nav-item"><a class="nav-link" href="https://github.com/rahuldave/section-05-ridge-pca-ai"><i class="bi bi-github" role="img"></i> <span class="menu-text">GitHub</span></a></li><li class="nav-item compact"><a class="quarto-color-scheme-toggle nav-link" href="" title="Toggle dark mode" onclick="window.smalldocsToggleScheme(); return false;"><i class="bi"></i></a></li></ul><div class="quarto-navbar-tools"><div class="smalldocs-search" id="quarto-search"><i class="bi bi-search" aria-hidden="true"></i><input type="search" class="form-control form-control-sm" placeholder="Search" aria-label="Search" autocomplete="off"><div class="smalldocs-search-results dropdown-menu"></div></div></div></div></div></nav></header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article has-margin"><div id="quarto-margin-sidebar" class="sidebar margin-sidebar"><nav id="TOC" role="doc-toc" class="toc-active"><h2 id="toc-title">On this page</h2><ul><li><a href="#t2.-principal-directions-truncation-and-ridge" id="toc-t2.-principal-directions-truncation-and-ridge" class="nav-link" data-scroll-target="#t2.-principal-directions-truncation-and-ridge">T2. Principal directions, truncation, and ridge</a></li><li><a href="#continue-your-investigation" id="toc-continue-your-investigation" class="nav-link" data-scroll-target="#continue-your-investigation">Continue your investigation</a></li></ul></nav></div><main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title"><h1 class="title">T2 · Principal directions, truncation, and ridge · Student starter</h1></div><div class="quarto-title-meta"></div></header><section id="t2.-principal-directions-truncation-and-ridge" class="level2">
+<h2 class="anchored" data-anchor-id="t2.-principal-directions-truncation-and-ridge">T2. Principal directions, truncation, and ridge</h2>
+<p>Which directions of the diabetes measurements should we keep for prediction? Use the shared PCA picture to investigate what OLS, ridge and principal component regression do along individual directions. Compare held-out predictions before choosing a method.</p>
+<div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 1</div></div><div class="callout-body-container callout-body">
+<p>The core shows almost no spread on PC10. How can I tell which measurements actually make up that thin direction?</p>
+</div></div>
+<div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 1</div></div><div class="callout-body-container callout-body">
+<p>Look at the <strong>PC10 loadings</strong>: <code>pca.components_[9]</code> gives one weight for each standardized measurement, in <code>FEATURES</code> order. The largest absolute weights show which measurements contribute most to that thin direction; their signs show how they combine. (Flipping every sign describes the same direction.)</p>
+<p>Which measurements have the largest absolute PC10 weights, and do their signs suggest a contrast between measurements that tend to move together? Remember that PC10’s small spread says nothing by itself about its usefulness for predicting progression.</p>
+</div></div>
+<div id="cell-4" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy cell-code"><code class="sourceCode python">weights <span class="op">=</span> pd<span class="op">.</span>DataFrame(pca<span class="op">.</span>components_[[<span class="dv">0</span>, <span class="dv">9</span>]]<span class="op">.</span>T, index<span class="op">=</span>FEATURES, columns<span class="op">=</span>[<span class="st">&quot;</span><span class="st">PC1</span><span class="st">&quot;</span>, <span class="st">&quot;</span><span class="st">PC10</span><span class="st">&quot;</span>])
+<span class="bu">print</span>(weights<span class="op">.</span>loc[weights<span class="op">.</span>PC10<span class="op">.</span>abs()<span class="op">.</span>sort_values(ascending<span class="op">=</span><span class="cn">False</span>)<span class="op">.</span>index]<span class="op">.</span>round(<span class="dv">3</span>))
+<span class="bu">print</span>(pca_variance<span class="op">.</span>iloc[[<span class="dv">0</span>, <span class="op">-</span><span class="dv">1</span>]]<span class="op">.</span>round(<span class="dv">3</span>))</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>       PC1   PC10
+s1   0.355  0.715
+s2   0.363 -0.568
+s3  -0.270 -0.301
+s5   0.371 -0.260
+s4   0.423 -0.090
+bmi  0.309  0.011
+s6   0.320  0.006
+age  0.212  0.003
+sex  0.187  0.002
+bp   0.275 -0.001
+      score variance  predictor variance (%)
+PC1            4.164                  41.509
+PC10           0.008                   0.083</code></pre>
+</div>
+</div>
+<p>In the loading table, S1 and S2 enter PC1 on the same side. On PC10, S1 (+0.715) opposes S2 (−0.568), with S3 and S5 also contributing. I can see why independent changes along this particular contrast are hard to observe: it accounts for only 0.083% of predictor variance. I still do not know how much information about progression that contrast contains.</p>
+<div class="callout callout-style-default callout-note callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Learner question 2</div></div><div class="callout-body-container callout-body">
+<p>If the PC scores are orthogonal, what small calculation would tell me how much of the fitted OLS variation in progression goes with each PC?</p>
+</div></div>
+<div class="callout callout-style-default callout-tip callout-titled"><div class="callout-header d-flex align-content-center"><div class="callout-title-container flex-fill">Tutor reply 2</div></div><div class="callout-body-container callout-body">
+<p>Because the PC scores are orthogonal, you can rotate the standardized OLS coefficient vector into PC coordinates: <code>pca.components_ @ ols_coefs_full.to_numpy()</code>. Call the resulting coefficient for PC <span class="math inline">\(j\)</span> <span class="math inline">\(b_j\)</span>.</p>
+<p>What would the variance of <span class="math inline">\(b_j t_j\)</span> be, using the score variances already in <code>pca_variance</code>? And to report its <strong>share of fitted variation</strong>, what should you divide by? This lets you check whether PC10’s tiny predictor spread also means a tiny contribution to the OLS fit.</p>
+</div></div>
+<div id="cell-8" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy cell-code"><code class="sourceCode python">pc_slope <span class="op">=</span> pd<span class="op">.</span>Series(pca<span class="op">.</span>components_ <span class="op">@</span> ols_coefs_full<span class="op">.</span>to_numpy(), index<span class="op">=</span>pca_scores<span class="op">.</span>columns)
+fit_variance <span class="op">=</span> pc_slope<span class="op">.</span>pow(<span class="dv">2</span>) <span class="op">*</span> pca_variance[<span class="st">&quot;</span><span class="st">score variance</span><span class="st">&quot;</span>]
+np<span class="op">.</span>testing<span class="op">.</span>assert_allclose(fit_variance<span class="op">.</span>sum(), np<span class="op">.</span>var(ols<span class="op">.</span>predict(X_dev), ddof<span class="op">=</span><span class="dv">1</span>))
+direction_evidence <span class="op">=</span> pca_variance<span class="op">.</span>copy()
+direction_evidence[<span class="st">&quot;</span><span class="st">OLS slope</span><span class="st">&quot;</span>] <span class="op">=</span> pc_slope
+direction_evidence[<span class="st">&quot;</span><span class="st">fitted outcome variance (</span><span class="st">%</span><span class="st">)</span><span class="st">&quot;</span>] <span class="op">=</span> <span class="dv">100</span> <span class="op">*</span> fit_variance <span class="op">/</span> fit_variance<span class="op">.</span>sum()
+<span class="bu">print</span>(direction_evidence<span class="op">.</span>round(<span class="dv">3</span>))</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>      score variance  predictor variance (%)  OLS slope  \
+PC1            4.164                  41.509     21.038   
+PC2            1.406                  14.022     -7.641   
+PC3            1.188                  11.845     14.642   
+PC4            0.973                   9.703    -30.201   
+PC5            0.642                   6.396      3.135   
+PC6            0.607                   6.054     -9.991   
+PC7            0.533                   5.309      6.413   
+PC8            0.432                   4.305      3.938   
+PC9            0.077                   0.773     -5.725   
+PC10           0.008                   0.083    -44.507   
+
+      fitted outcome variance (%)  
+PC1                        57.913  
+PC2                         2.581  
+PC3                         8.005  
+PC4                        27.898  
+PC5                         0.198  
+PC6                         1.905  
+PC7                         0.688  
+PC8                         0.210  
+PC9                         0.080  
+PC10                        0.521  </code></pre>
+</div>
+</div>
+<p>My variance calculation checks out against the variance of all 331 fitted OLS predictions. PC10 has the largest absolute slope (44.5), yet its fitted contribution accounts for only 0.52%. PC4 supplies nearly 28% of fitted variation from 9.7% of predictor variation. Those two columns order the directions differently. Neither tells me yet which directions help a new patient.</p>
+</section>
+<section id="continue-your-investigation" class="level2">
+<h2 class="anchored" data-anchor-id="continue-your-investigation">Continue your investigation</h2>
+<p>Read your team’s question above. Ask one small question about what you need to try next. Run the code and write down how the result changes your reasoning. Use your completed notebook to prepare the group presentation.</p>
+</section>
+</main></div><footer class="footer"><div class="nav-footer"><div class="nav-footer-left">Harvard Classes · Section 5</div><div class="nav-footer-center"></div><div class="nav-footer-right">Built with SmallDocs and Atelier</div></div></footer></body></html>
