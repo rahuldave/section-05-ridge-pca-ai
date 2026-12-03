@@ -90,6 +90,8 @@ It puts the common core on its own page and labels each saved AI exchange in the
 Each team entry links to its restored worked notebook, earlier AI rehearsal, audience deck, and presenter notes.
 Open `site/_site/index.html` to read it locally.
 
+After a full build, use `uv run --locked python scripts/build_site.py --reuse-presentations` to refresh the notebook and guide pages with the same presentation files. Run `make site` when a talk changes.
+
 After checking the build, publish it with `uvx --quiet --python 3.13.3 smalldocs@0.5.13 publish gh-pages site --no-render`.
 The [Section 5 home page](https://rahuldave.com/section-05-ridge-pca-ai/) serves the published build.
 

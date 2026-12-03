@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+from argparse import ArgumentParser
 from hashlib import sha256
 import json
 from pathlib import Path
+from urllib.parse import urljoin
 import re
 import subprocess
 
@@ -120,7 +122,12 @@ def topic_page(
             links.append(f"  - [{label}]({route}/{filename}.ipynb) ([download notebook]({download}))")
         comparison = f"validation/{topic['id'].lower()}-source-comparison-01.md"
         assert comparison in proof["files_sha256"]
-        links.append(f"  - [TA comparison](https://github.com/rahuldave/section-05-ridge-pca-ai/blob/main/{comparison})")
+        comparison_source = (ROOT / comparison).read_text()
+        _, _, body = comparison_source.partition("\n")
+        public_source = f"https://github.com/rahuldave/section-05-ridge-pca-ai/blob/main/{comparison}"
+        body = re.sub(r"\]\(([^()\s]+)\)", lambda match: "](" + urljoin(public_source, match[1]) + ")", body)
+        (base / "comparison.md").write_text("---\ntitle: " + json.dumps(title + " · TA comparison") + "\n---\n" + body)
+        links.append(f"  - [TA comparison]({route}/comparison.md)")
     if topic["dialogue_status"] == "complete":
         receipt = json.loads((ROOT / topic.get("synthesis_receipt", topic["comparison"])).read_text())
         assert receipt["status"] == "PASS"
@@ -177,7 +184,7 @@ def publish_teaching_pages() -> None:
         (SITE / destination).write_text("---\ntitle: " + json.dumps(title[2:].strip()) + "\n---\n" + body)
 
 
-def main() -> None:
+def main(*, reuse_presentations: bool = False) -> None:
     """Build the website from the manifest and the saved verification receipts."""
     manifest = json.loads(MANIFEST.read_text())
     release = json.loads((ROOT / manifest["source_rebuild"]).read_text())
@@ -219,7 +226,8 @@ def main() -> None:
     deck_topics = [topic for topic in manifest["topics"] if topic["id"] in deck_ids]
     topics = [topic_page(topic, prefix, rehearsal_prefix, records[topic["id"]], topic["id"] in deck_ids)
               for topic in manifest["topics"]]
-    build_decks(manifest)
+    if not reuse_presentations:
+        build_decks(manifest)
     publishable_decks(deck_topics, SITE / "presentations")
     (SITE / "index.md").write_text(
         "---\ntitle: Section 5 notebooks\ntoc: false\n---\n\n"
@@ -294,6 +302,8 @@ def verify_rendered(topics: list[dict], records: dict, core_figures: int, deck_i
             assert len(re.findall(image_pattern, corrected.read_text())) == len(correction["figures"]) - core_figures
         if topic.get("source_rehearsal"):
             proof = json.loads((ROOT / topic["source_rehearsal"]).read_text())
+            assert f'href="{relative}/comparison.html"' in index
+            assert (base / "comparison.html").is_file()
             for filename, length in (("student-ai", proof["ui_reply_count"]), ("starter", proof["opening_pairs"])):
                 rendered = (base / f"{filename}.html").read_text()
                 assert f'href="{relative}/{filename}.html"' in index
@@ -313,4 +323,7 @@ def verify_rendered(topics: list[dict], records: dict, core_figures: int, deck_i
 
 
 if __name__ == "__main__":
-    main()
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--reuse-presentations", action="store_true",
+                        help="Reuse the existing rendered htmpres bundles when only notebook or guide pages changed.")
+    main(reuse_presentations=parser.parse_args().reuse_presentations)
