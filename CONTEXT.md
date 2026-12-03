@@ -25,6 +25,8 @@ All seven source notebooks executed with their identical core 05 prefix. The top
 
 T1's native Learning-mode exploration has sixteen prompt and reply pairs. It reproduces the paired slope and validation results. Its comparison of the 1,000-draw and 3,000-draw intervals led to a corrected TA reference. The student starter keeps four early exchanges through the learner's first reduced-design overlap calculation. Each published comparison links to the saved questions and numbers.
 
+T2's full student notebook reproduces the ridge and PCR tuning curves and all fifteen held-out fold errors. Its starter keeps two exchanges about PC loadings and their contribution to the fitted predictions. The TA comparison explains why the fraction of predictor variance on a direction can differ from its share of fitted outcome variation.
+
 ## Shared design and software
 
 `data/study-design.json` is the authority for feature order, patient membership, fold positions, and random seeds.

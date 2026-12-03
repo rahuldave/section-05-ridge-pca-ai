@@ -34,7 +34,8 @@
       "corrected_reference": "notebooks/section05_t2_directions_reference_02.ipynb",
       "comparison": "validation/t2-comparison-02.json",
       "dialogue_catalog": "prompts/t2-dialogue-02.json",
-      "synthesis_receipt": "validation/t2-synthesis-03.json"
+      "synthesis_receipt": "validation/t2-synthesis-03.json",
+      "source_rehearsal": "validation/t2-source-ai-01.json"
     },
     {
       "id": "T3",

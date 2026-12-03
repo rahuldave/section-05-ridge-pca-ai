@@ -1,0 +1,57 @@
+{
+  "topic": "T2",
+  "backend": "openai_codex_subscription",
+  "model": "gpt-6-sol",
+  "style": "learning",
+  "dialogue": [
+    {
+      "question_cell": "ebbbf5c7-9181-4de8-9812-fd17993aaa4a",
+      "question": "The core shows almost no spread on PC10. How can I tell which measurements actually make up that thin direction?",
+      "reply_cell": "0d7ce0eb-c563-4ad8-9c84-77bfd7e6e2cb",
+      "reply": "Look at the **PC10 loadings**: `pca.components_[9]` gives one weight for each standardized measurement, in `FEATURES` order. The largest absolute weights show which measurements contribute most to that thin direction; their signs show how they combine. (Flipping every sign describes the same direction.)\n\nWhich measurements have the largest absolute PC10 weights, and do their signs suggest a contrast between measurements that tend to move together? Remember that PC10’s small spread says nothing by itself about its usefulness for predicting progression.",
+      "fenced_hint_lines": 0
+    },
+    {
+      "question_cell": "2ea1a205-7d63-4906-bbf0-dce8b29e55cf",
+      "question": "If the PC scores are orthogonal, what small calculation would tell me how much of the fitted OLS variation in progression goes with each PC?",
+      "reply_cell": "0f5c9d25-95b0-4c14-8527-87f2b1d9983c",
+      "reply": "Because the PC scores are orthogonal, you can rotate the standardized OLS coefficient vector into PC coordinates: `pca.components_ @ ols_coefs_full.to_numpy()`. Call the resulting coefficient for PC $j$ $b_j$.\n\nWhat would the variance of $b_j t_j$ be, using the score variances already in `pca_variance`? And to report its **share of fitted variation**, what should you divide by? This lets you check whether PC10’s tiny predictor spread also means a tiny contribution to the OLS fit.",
+      "fenced_hint_lines": 0
+    },
+    {
+      "question_cell": "f2096cdb-528d-4cbd-8f83-4ac49e49fe19",
+      "question": "For a single PC score vector t, how does adding the ridge penalty to squared error change the OLS slope? I want to derive its multiplier before picking a penalty.",
+      "reply_cell": "092f3305-cf4c-499e-bada-b990913e0663",
+      "reply": "Good next step. For a centered PC score vector $t$, write the one-direction ridge objective as\n\n$$\n\\sum_i (y_i-\\bar y-bt_i)^2+\\alpha b^2.\n$$\n\nDifferentiate with respect to $b$ and set the result to zero. Compared with the OLS denominator $t^Tt$, what extra term appears? Once you express $t^Tt$ using the PC’s score variance, which direction would you expect ridge to shrink more at the same $\\alpha$: PC1 or PC10? (This uses scikit-learn’s unnormalized squared-error convention.)",
+      "fenced_hint_lines": 0
+    },
+    {
+      "question_cell": "18021edb-faff-457d-9aea-9dfb4a2737aa",
+      "question": "In a patient bootstrap I want slope variability along the original PC1 and PC10. If I refit a scaler in each resample, how do I put those slopes back in the original PC coordinates?",
+      "reply_cell": "5b70c665-35ef-4d93-b7ea-159d2f596bdb",
+      "reply": "Yes—refit the scaler within each development-patient resample, but **project onto the original PCA directions**, not a newly fitted PCA. A bootstrap coefficient is per *bootstrap* SD. How would you first convert it to a coefficient per original development SD?\n\nHint: for each measurement, multiply its bootstrap-standardized coefficient by $\\text{original SD}/\\text{bootstrap SD}$. Then take the dot product with the original PC1 or PC10 loading vector. Why would comparing the bootstrap-standardized coefficients directly mix slope changes with changes in scale? ",
+      "fenced_hint_lines": 0
+    },
+    {
+      "question_cell": "eb8f78e4-363e-4c44-ad8b-ab6b1f7a737c",
+      "question": "How can I read a complete validation curve over PCR component counts from one scikit-learn search, while fitting its scaler and PCA anew in each saved development fold?",
+      "reply_cell": "cc838975-a70e-4833-8187-55dc0f31c747",
+      "reply": "Put `StandardScaler`, `PCA`, and `LinearRegression` in one pipeline, then pass that pipeline to `GridSearchCV` with `cv=CV_SPLITS`. Search `pca__n_components` from 1 through 10, using `neg_root_mean_squared_error`, and fit only on `X_dev, y_dev`. That way, both scaling and PCA are refitted inside each saved fold.\n\nTo draw the *whole* curve rather than just report the winner, which entries in `cv_results_` give you the component count and its mean validation score? What sign change turns that score into RMSE?",
+      "fenced_hint_lines": 0
+    },
+    {
+      "question_cell": "ea8dc2f0-4e8c-432b-8ab8-b5b32e198d5a",
+      "question": "For ridge I want to reuse the same search and mean-fold-R² rule as PCR. What is the smallest useful change to my GridSearchCV call to make the fold split reusable for the outer comparison later?",
+      "reply_cell": "56b3eef6-b7fa-4fe7-8139-a29b07482e2a",
+      "reply": "The key change is to use a **reusable splitter** for the search’s *inner* folds, rather than `cv=CV_SPLITS`. Those saved positions refer to all 331 development rows; inside an outer fold, the training set is smaller, so the same positions won’t apply.\n\nCould you replace that argument with a seeded `KFold` object, then use `CV_SPLITS` only for the outer comparison? Keep `scoring=\"r2\"` for both the PCR and ridge searches so they follow your chosen selection rule. What would happen if you passed `CV_SPLITS` unchanged to a search fitted on one outer training fold?",
+      "fenced_hint_lines": 0
+    },
+    {
+      "question_cell": "a2e12ff6-f899-4060-82c5-777649396cd6",
+      "question": "I have positions from the first saved outer fold. If I tune on its training rows, what's one check that the inner pipeline's final scaler never saw the held-out rows?",
+      "reply_cell": "621cf1b8-2a99-4114-84c0-9ab54ad00bee",
+      "reply": "After fitting the search on `X_dev.iloc[train_positions]`, inspect the scaler in `best_estimator_`. Does its `n_samples_seen_` equal the number of **outer training** rows, and does its `mean_` match those rows’ column means? Neither check should use the outer validation rows.\n\nOne distinction: `best_estimator_` is refitted after tuning. This checks that final refit, not every scaler fitted during the inner search. What in your pipeline and inner-fold setup keeps those inner fits within the outer training rows?",
+      "fenced_hint_lines": 0
+    }
+  ]
+}
