@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 415">
+  <rect width="1160" height="415" rx="14" fill="#f8f5ef"/>
+  <g font-family="system-ui, sans-serif" fill="#172a30" text-anchor="middle">
+    <g font-size="57" font-weight="700" fill="#0c5c62">
+      <text x="207" y="117">10</text>
+      <text x="580" y="117">10</text>
+      <text x="953" y="117">45</text>
+    </g>
+    <g font-size="26" font-weight="650">
+      <text x="207" y="160">Original predictors</text>
+      <text x="580" y="160">Squares</text>
+      <text x="953" y="160">Pairwise products</text>
+    </g>
+    <g font-size="23" fill="#526164">
+      <text x="207" y="212">BMI, blood pressure</text>
+      <text x="580" y="212">BMI², blood pressure²</text>
+      <text x="953" y="212">BMI × blood pressure</text>
+    </g>
+    <path d="M393,69 V230 M766,69 V230" stroke="#d6cdbf" stroke-width="2"/>
+    <path d="M60,264 H1100" stroke="#c5b9a8" stroke-width="2"/>
+    <text x="580" y="329" font-size="34" font-weight="680" fill="#9a451b">sex = sex²</text>
+    <text x="580" y="371" font-size="23">The recoded column contains only 0 or 1, so its square duplicates it.</text>
+  </g>
+</svg>
