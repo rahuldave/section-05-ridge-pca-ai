@@ -21,6 +21,10 @@ Keep the notebook as a record of your reasoning.
 Keep the first attempt. If you see a useful pattern in your own code, write a reusable version in a later cell.
 Check that the new version reproduces the first result and explain what it lets you do next.
 
+If you understand the idea already, ask the tutor for a narrow code hint or help debugging.
+Write your own explanation of what the code should measure and what its output shows.
+Name the evidence you used and keep the explanation next to the calculation.
+
 The opening exchanges show the intended granularity.
 Continue with your own questions until you can explain your investigation, reproduce its evidence, and state a limitation.
 You will use that understanding in your section presentation.

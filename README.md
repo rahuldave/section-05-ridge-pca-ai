@@ -59,6 +59,8 @@ Ask one small question at a time. Start with a point you want to understand, the
 
 Keep early attempts. When you see the same calculation twice, consider writing a reusable function and checking it against the first result. Explain why the refactor helps your investigation.
 
+You can also use the tutor mainly for code. The T6 interval walkthrough will demonstrate that approach. The learner will explain the statistical idea and interpret the results in their own Markdown, while asking the tutor for small implementation or debugging hints.
+
 The current T1 through T4 walkthroughs include learner synthesis added after the live rehearsal. Their recorded questions, replies, code, and outputs stay in the original order.
 
 The student copies will show a short opening sequence to demonstrate the size of a question and a useful follow-up. The number of later exchanges depends on what the team investigates. The T4 feature-expansion rehearsal keeps the full dialogue. The TA can use it for a five-minute walkthrough alongside the six student teams.

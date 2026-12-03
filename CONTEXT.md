@@ -148,3 +148,7 @@ T3 completed its live exploration and passed independent comparison review. The 
 AI03 adds first-person learner Markdown between turning points in T1 through T4. The notes link reported numbers to their calculations and connect each finding to the next check. Every prior cell, output, and authentic reply remains exact. The per-topic synthesis receipts bind the current reading copies to the original comparison receipts.
 
 During T5 and T6, write the learner's synthesis as the exploration happens. Cite the code output or table that prompted the observation. When a repeated calculation calls for a refactor, write and test it in the learner's notebook.
+
+## T6 implementation-focused rehearsal
+
+Finish T5 before opening T6. Use T6 to demonstrate a learner who asks nbinlineai primarily for implementation hints, debugging, and small checks. The learner authors the statistical explanations, decides what the code should measure, and interprets actual outputs in Markdown throughout the notebook. Preserve the genuine replies and the learner-authored refactor. Use the existing Learning-mode connection and ten-line hint limit.
